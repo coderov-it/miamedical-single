@@ -61,7 +61,7 @@ Unpaid renewals have no deadline; the customer can "Pay now" or withdraw.
 ## Configuration
 
 `PAYMENT_PROVIDER=nexi`, `NEXI_API_KEY`, `NEXI_ENVIRONMENT=sandbox|production`,
-`PUBLIC_API_URL` (where Nexi posts). Parsed in `config/payment-env.ts`, resolved
+`PAYMENT_WEBHOOK_RECEIVER` (origin Nexi posts to; unset → `PUBLIC_API_URL`). Parsed in `config/payment-env.ts`, resolved
 once in `config/features.ts` (`FEATURES.payments`). `PAYMENT_PROVIDER=none` is
 development only: orders are placed unpaid with no deadline and nobody is sent
 anywhere. Production refuses to start with it. The sandbox accepts Nexi's

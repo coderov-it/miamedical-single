@@ -187,7 +187,7 @@ export async function dispatch(
       language: input.language,
       resultUrl,
       cancelUrl: resultUrl,
-      notificationUrl: `${feature.apiOrigin}/api/webhooks/payments/${gateway.provider}`,
+      notificationUrl: `${feature.webhookReceiver}/api/webhooks/payments/${gateway.provider}`,
     });
     await attempts.setSecret(db, opened.id, started.secret);
     return { token, redirectUrl: started.redirectUrl };
