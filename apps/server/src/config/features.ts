@@ -5,7 +5,7 @@ import { styleText } from 'node:util';
 import { backupEnv } from './backup-env.ts';
 import { env } from './env.ts';
 import { EXTERNAL_APIS } from './external-apis.ts';
-import { paymentEnv } from './payment-env.ts';
+import { paymentEnv, paymentWebhookReceiver } from './payment-env.ts';
 
 /**
  * Which optional features this process starts with, decided ONCE at boot.
@@ -47,8 +47,8 @@ export interface PaymentsFeature {
   provider: 'nexi';
   apiKey: string;
   baseUrl: string;
-  /** Absolute API origin, for the gateway's notification URL. */
-  apiOrigin: string;
+  /** Absolute origin the gateway posts its notification to. */
+  webhookReceiver: string;
 }
 
 function resolvePayments(): PaymentsFeature | null {
@@ -57,7 +57,7 @@ function resolvePayments(): PaymentsFeature | null {
     provider: 'nexi',
     apiKey: paymentEnv.NEXI_API_KEY,
     baseUrl: EXTERNAL_APIS.nexiBaseUrl[paymentEnv.NEXI_ENVIRONMENT],
-    apiOrigin: paymentEnv.PUBLIC_API_URL,
+    webhookReceiver: paymentWebhookReceiver,
   };
 }
 
