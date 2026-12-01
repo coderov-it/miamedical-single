@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rental Management plan</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/forgedoc@2.2.0/dist/themes/default.css" data-forgedoc="css" data-forgedoc-theme="default">
+</head>
+<body>
+<doc-page doc-id="rental-management-hub" density="comfortable" accent="teal" measure="default">
+
+  <doc-header kicker="Plan · Rental Management">
+    Enough for the rental manager
+    <p slot="lede">One person runs rentals. Every rental job happens in Rental Management, in a few clicks, and the system remembers for them. Each feature must save a screen change, a phone call, or a thing to remember.</p>
+  </doc-header>
+
+  <doc-chips>
+    <doc-chip kind="confirmed">Orders / Contracts / Returns stay for others</doc-chip>
+    <doc-chip kind="confirmed">Status machine unchanged</doc-chip>
+    <doc-chip kind="info">Full text: docs/plan/rental-management.md</doc-chip>
+  </doc-chips>
+
+  <doc-section title="A day of the rental manager">
+    <doc-stats>
+      <doc-stat label="Jobs impossible today" value="8" tone="bad"></doc-stat>
+      <doc-stat label="Jobs that need another screen" value="6" tone="bad"></doc-stat>
+      <doc-stat label="Jobs already fine" value="2" tone="good"></doc-stat>
+    </doc-stats>
+
+    <doc-table size="sm">
+      <table>
+        <thead><tr><th>Job</th><th>Today</th><th>Planned</th></tr></thead>
+        <tbody>
+          <tr><td>Phone booking</td><td>Orders › New order</td><td>“New rental” button</td></tr>
+          <tr><td>“Is a bed free on 10 Dec?”</td><td><doc-badge variant="danger">can't</doc-badge></td><td>Availability by date</td></tr>
+          <tr><td>Get contract signed</td><td>Order page / Contracts</td><td>Inline on the rental</td></tr>
+          <tr><td>Get paid</td><td>Order page</td><td>Inline on the rental</td></tr>
+          <tr><td>Plan tomorrow's deliveries</td><td><doc-badge variant="danger">can't</doc-badge></td><td>Agenda + driver sheet</td></tr>
+          <tr><td>Mark delivered / missed</td><td>Order page only</td><td>Next-step button, bulk</td></tr>
+          <tr><td>Remember who to call</td><td><doc-badge variant="danger">can't</doc-badge></td><td>Call log + morning digest</td></tr>
+          <tr><td>Extension asked</td><td>Rentals → Order page</td><td>Inline on the rental</td></tr>
+          <tr><td>Patient doesn't need it anymore</td><td><doc-badge variant="danger">can't</doc-badge></td><td>End early</td></tr>
+          <tr><td>Equipment breaks at home</td><td><doc-badge variant="danger">can't</doc-badge></td><td>Swap unit</td></tr>
+          <tr><td>Needs one more item</td><td><doc-badge variant="danger">can't</doc-badge></td><td>Add item to running rental</td></tr>
+          <tr><td>Plan pickups</td><td><doc-badge variant="danger">can't</doc-badge></td><td>Planned pickup day + Agenda</td></tr>
+          <tr><td>Mark pickups</td><td>Order page</td><td>Next-step button, bulk</td></tr>
+          <tr><td>Check returned units</td><td>Returns page</td><td>Inline on the rental</td></tr>
+          <tr><td>Unit came back damaged</td><td><doc-badge variant="danger">can't</doc-badge></td><td>Charge damages</td></tr>
+          <tr><td>Customer calls: “what do I have?”</td><td>Search name / email</td><td>Search by phone too + customer card</td></tr>
+        </tbody>
+      </table>
+    </doc-table>
+  </doc-section>
+
+  <doc-section title="New things the manager can do">
+    <doc-tabs>
+      <doc-tab label="Swap unit" active>
+        <doc-walkthrough title="A wheelchair breaks at the patient's home">
+          <doc-actor name="customer" label="Patient" kind="person" tone="cyan"></doc-actor>
+          <doc-actor name="manager" label="Rental manager" kind="person"></doc-actor>
+          <doc-actor name="stock" label="Stock" kind="store" tone="green"></doc-actor>
+          <doc-actor name="repair" label="Repair queue" kind="store" tone="amber"></doc-actor>
+          <doc-scene title="The call">
+            <doc-move from="customer" to="manager" token="wheelchair broken"></doc-move>
+            <p>Manager opens the rental and clicks Swap.</p>
+          </doc-scene>
+          <doc-scene title="Replacement goes out">
+            <doc-move from="stock" to="customer" token="Wheelchair #2" result="accept"></doc-move>
+            <doc-change actor="stock" set="2 → 1"></doc-change>
+          </doc-scene>
+          <doc-scene title="Broken one comes back">
+            <doc-move from="customer" to="repair" token="Wheelchair #1"></doc-move>
+            <doc-change actor="repair" add="Wheelchair #1"></doc-change>
+          </doc-scene>
+          <doc-scene title="Rental keeps running">
+            <doc-change actor="customer" set="same due date" tone="good"></doc-change>
+            <p>No new order, no new contract. Both moves are in the timeline.</p>
+          </doc-scene>
+        </doc-walkthrough>
+      </doc-tab>
+
+      <doc-tab label="End early">
+        <doc-flow>
+          <doc-flow-node title="Patient recovered / hospitalised"></doc-flow-node>
+          <doc-flow-node title="Pick return day"></doc-flow-node>
+          <doc-flow-node title="Pickup on Agenda"></doc-flow-node>
+          <doc-flow-node title="Refund if due"></doc-flow-node>
+        </doc-flow>
+        <doc-choice id="early-refund" question="Client: when a rental ends early, are unused days refunded?">
+          <doc-option>
+            Yes, refund unused days
+            <p slot="desc">Suggested amount prefilled in the existing refund dialog.</p>
+          </doc-option>
+          <doc-option>
+            No, packages are non-refundable
+            <p slot="desc">End early just moves the pickup.</p>
+          </doc-option>
+          <doc-option recommended>
+            Case by case
+            <p slot="desc">Refund dialog opens, manager decides the amount.</p>
+          </doc-option>
+        </doc-choice>
+      </doc-tab>
+
+      <doc-tab label="Charge damages">
+        <doc-flow>
+          <doc-flow-node title="Unit checked: damaged"></doc-flow-node>
+          <doc-flow-node title="Pick from contract's damage prices"></doc-flow-node>
+          <doc-flow-node title="Take from deposit / send pay link"></doc-flow-node>
+        </doc-flow>
+        <p>The damage price list is already in every contract. Today nothing uses it.</p>
+        <doc-choice id="damage-charge" question="Client: how are damages paid?">
+          <doc-option recommended>
+            Payment link to the customer
+            <p slot="desc">Works with the existing pay-by-link.</p>
+          </doc-option>
+          <doc-option>
+            Taken from the deposit
+            <p slot="desc">Needs deposit tracking first.</p>
+          </doc-option>
+        </doc-choice>
+      </doc-tab>
+
+      <doc-tab label="Add item">
+        <doc-flow>
+          <doc-flow-node title="Bed rental running"></doc-flow-node>
+          <doc-flow-node title="Add mattress"></doc-flow-node>
+          <doc-flow-node title="Priced for remaining days"></doc-flow-node>
+          <doc-flow-node title="Addendum signed + paid by link"></doc-flow-node>
+        </doc-flow>
+        <p>Today this means a second order and a second contract.</p>
+      </doc-tab>
+
+      <doc-tab label="Availability by date">
+        <p>Pick product + dates → “2 free, 1 back on 9 Dec”. A booking holds a unit only for its dates. It's the biggest job, so it's built only if it's really needed.</p>
+        <doc-choice id="availability" question="Client: have you ever turned a customer away or double-booked because you couldn't see future availability?">
+          <doc-option>
+            Yes, often
+            <p slot="desc">Build it (large).</p>
+          </doc-option>
+          <doc-option recommended>
+            Rarely / never
+            <p slot="desc">The Fleet counts (in stock, out, back soon) are enough.</p>
+          </doc-option>
+        </doc-choice>
+      </doc-tab>
+    </doc-tabs>
+
+    <doc-choice id="rent-to-buy" question="Client: do customers sometimes buy the item at the end of the rental?">
+      <doc-option>
+        Yes
+        <p slot="desc">Add “Convert to sale” on the rental.</p>
+      </doc-option>
+      <doc-option recommended>
+        No
+        <p slot="desc">Nothing to build.</p>
+      </doc-option>
+    </doc-choice>
+  </doc-section>
+
+  <doc-section title="Never leave Rental Management">
+    <doc-custom title="List mockup: tick rows, click tabs">
+      <style>
+@scope to ([data-doc-chrome]) {
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.pills button { border: 1px solid var(--doc-border, #d4d4d4); background: transparent; color: inherit;
+          padding: 4px 12px; border-radius: 999px; cursor: pointer; font: inherit; font-size: .9em; }
+.pills button.on { background: var(--doc-accent-tint, #e6f4f1); color: var(--doc-accent-text, #0f766e); border-color: transparent; font-weight: 600; }
+.bulk { display: none; gap: 8px; align-items: center; padding: 8px 12px; margin-bottom: 8px; border-radius: 10px;
+          background: var(--doc-accent-tint, #e6f4f1); color: var(--doc-accent-text, #0f766e); font-size: .9em; font-weight: 600; }
+.bulk.show { display: flex; }
+.bulk span.b { padding: 2px 10px; border-radius: 8px; border: 1px solid currentColor; }
+.rows { display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 1.5em 7em 1.3fr 1fr 8em auto; gap: 12px; align-items: center;
+          padding: 10px 12px; border: 1px solid var(--doc-border, #e5e5e5); border-radius: 10px; font-size: .92em; }
+.row[hidden] { display: none; }
+.row small { display: block; opacity: .65; }
+.row small.log { opacity: .85; font-style: italic; }
+.late { color: #dc2626; font-weight: 600; }
+.warn { color: #d97706; font-weight: 600; }
+.ok { color: #16a34a; }
+.next { white-space: nowrap; padding: 4px 10px; border-radius: 8px; font-weight: 600; font-size: .9em;
+          background: var(--doc-accent-tint, #e6f4f1); color: var(--doc-accent-text, #0f766e); }
+.hint { margin-top: 10px; font-size: .85em; opacity: .7; }
+@media (max-width: 640px) { .row { grid-template-columns: 1.5em 1fr 1fr; } }
+}
+</style>
+      <div class="pills">
+        <button data-q="todo" class="on">To do 2</button>
+        <button data-q="deliver">To deliver 1</button>
+        <button data-q="out">With customer 1</button>
+        <button data-q="due">Due soon 1</button>
+        <button data-q="check">To check 1</button>
+        <button data-q="history">History</button>
+      </div>
+      <div class="bulk"><span class="n">0 selected</span><span class="b">Out for pickup</span><span class="b">Send reminder</span></div>
+      <div class="rows">
+        <div class="row" data-in="todo due">
+          <input type="checkbox" aria-label="select MIA-1042">
+          <b>MIA-1042<small class="ok">✓ signed</small></b>
+          <span>Rossi Mario · 333 1234<small class="log">“no answer” · yesterday</small></span>
+          <span>Hospital bed ×1<small>Mattress ×1</small></span>
+          <span class="late">2 days late</span>
+          <span class="next">Out for pickup ▸</span>
+        </div>
+        <div class="row" data-in="todo deliver">
+          <input type="checkbox" aria-label="select MIA-1049">
+          <b>MIA-1049<small class="warn">⚠ not signed</small></b>
+          <span>Bianchi Anna · 347 9876<small class="log">“home after 15:00”</small></span>
+          <span>Wheelchair ×1</span>
+          <span>deliver 27/11</span>
+          <span class="next">Send contract ▸</span>
+        </div>
+        <div class="row" data-in="out">
+          <input type="checkbox" aria-label="select MIA-1058">
+          <b>MIA-1058<small class="ok">✓ signed</small></b>
+          <span>Verdi Luca · 340 5555<small>Via Po 3</small></span>
+          <span>Rollator ×1</span>
+          <span>until 2/12<small>pickup 2/12</small></span>
+          <span class="next">Swap · End early ⋯</span>
+        </div>
+        <div class="row" data-in="check">
+          <input type="checkbox" aria-label="select MIA-1047">
+          <b>MIA-1047<small class="ok">✓ signed</small></b>
+          <span>Neri Sara<small>Via Garibaldi 8</small></span>
+          <span>Bed ×2</span>
+          <span>returned 25/11</span>
+          <span class="next">Check 1 of 2 ▸</span>
+        </div>
+      </div>
+      <p class="hint">The button is always the next step · tick rows for bulk · click a row → side panel with contract, payment, extension, call log, unit check</p>
+      <script type="forgedoc">
+        const pills = block.querySelectorAll('.pills button');
+        const rows = block.querySelectorAll('.row');
+        const bulk = block.querySelector('.bulk');
+        const boxes = block.querySelectorAll('.row input');
+        function count() {
+          const n = [...boxes].filter((b) => b.checked && !b.closest('.row').hidden).length;
+          bulk.querySelector('.n').textContent = n + ' selected';
+          bulk.classList.toggle('show', n > 0);
+        }
+        function show(q) {
+          pills.forEach((p) => p.classList.toggle('on', p.dataset.q === q));
+          rows.forEach((r) => { r.hidden = !r.dataset.in.split(' ').includes(q); });
+          count();
+        }
+        pills.forEach((p) => p.addEventListener('click', () => show(p.dataset.q)));
+        boxes.forEach((b) => b.addEventListener('change', count));
+        show('todo');
+      </script>
+    </doc-custom>
+
+    <doc-collapse title="Before this: make the list trustworthy">
+      <doc-list marker="dot">
+        <li>Unpaid / undelivered orders never show as Overdue</li>
+        <li>One row per order, with phone and address</li>
+        <li>Reminder / extend only after delivery; reminder names the right item and reports failures</li>
+        <li>No “resend” on signed contracts</li>
+      </doc-list>
+      <doc-choice id="old-pending" question="The 13 unpaid phone rentals from October?">
+        <doc-option recommended>
+          Cancel them, and make unpaid phone orders expire
+          <p slot="desc">Stock comes back, and it can't happen again.</p>
+        </doc-option>
+        <doc-option>
+          Keep them, just hide them
+          <p slot="desc">They keep holding stock.</p>
+        </doc-option>
+      </doc-choice>
+    </doc-collapse>
+  </doc-section>
+
+  <doc-section title="Let the system remember">
+    <doc-tabs>
+      <doc-tab label="Agenda / driver sheet" active>
+        <doc-table size="sm">
+          <table>
+            <thead><tr><th>Wed 26 Nov</th><th>Customer</th><th>Address</th><th>Items</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Delivery</td><td>Bianchi Anna · 347 9876</td><td>Via Dante 5 · Maps</td><td>Wheelchair</td><td>after 15:00</td></tr>
+              <tr><td>Pickup</td><td>Rossi Mario · 333 1234</td><td>Via Roma 12 · Maps</td><td>Bed + Mattress</td><td>2 days late</td></tr>
+              <tr><td>Pickup</td><td>Gallo Pietro · 345 2222</td><td>Via Mazzini 1 · Maps</td><td>Hoist</td><td>day picked by customer</td></tr>
+            </tbody>
+          </table>
+        </doc-table>
+        <p>Printable, and readable on the driver's phone. Pickups come from the <strong>planned pickup day</strong>, not the contract's due date.</p>
+        <doc-choice id="visit-time" question="Client: is the day enough, or do you need time windows?">
+          <doc-option recommended>
+            Day + a free-text note
+            <p slot="desc">“after 15:00” in the call log is enough.</p>
+          </doc-option>
+          <doc-option>
+            Morning / afternoon windows
+            <p slot="desc">One more field, sorted on the Agenda.</p>
+          </doc-option>
+        </doc-choice>
+      </doc-tab>
+
+      <doc-tab label="Morning digest">
+        <p>Push + email to the rental manager at 8:00:</p>
+        <doc-list marker="arrow">
+          <li>Today: 1 delivery, 2 pickups</li>
+          <li>Overdue: 1 (Rossi, 2 days)</li>
+          <li>Not signed before delivery: 1</li>
+          <li>Units to check: 2</li>
+        </doc-list>
+      </doc-tab>
+
+      <doc-tab label="Customer picks pickup day">
+        <doc-flow>
+          <doc-flow-node title="Reminder email (T−3)"></doc-flow-node>
+          <doc-flow-node title="Customer picks a day"></doc-flow-node>
+          <doc-flow-node title="Lands on the Agenda"></doc-flow-node>
+        </doc-flow>
+        <p>One phone call saved per rental. Plus an alert to the manager when a rental goes overdue (today: only at T−3).</p>
+      </doc-tab>
+    </doc-tabs>
+  </doc-section>
+
+  <doc-section title="Phases">
+    <doc-roadmap start="1">
+      <doc-stage title="Trust + speed" subtitle="small" current open>
+        <ul>
+          <li>Trustworthy list</li>
+          <li>Next-step button, bulk actions</li>
+          <li>Call log, overdue alert</li>
+        </ul>
+      </doc-stage>
+      <doc-stage title="Never leave" subtitle="medium">
+        <ul>
+          <li>Side panel: contract, payment, extension, unit check</li>
+          <li>New rental button, search by phone, customer card</li>
+        </ul>
+      </doc-stage>
+      <doc-stage title="Plan the day" subtitle="medium">
+        <ul>
+          <li>Planned days, Agenda + driver sheet</li>
+          <li>Morning digest, customer picks pickup day</li>
+        </ul>
+      </doc-stage>
+      <doc-stage title="New capabilities" subtitle="medium–large">
+        <ul>
+          <li>End early, swap unit, charge damages</li>
+          <li>Add item to running rental</li>
+        </ul>
+      </doc-stage>
+      <doc-stage title="If confirmed" subtitle="large">
+        <ul>
+          <li>Availability by date</li>
+        </ul>
+      </doc-stage>
+    </doc-roadmap>
+  </doc-section>
+
+</doc-page>
+<script src="https://cdn.jsdelivr.net/npm/forgedoc@2.2.0/dist/forgedoc.iife.js" data-forgedoc="js" defer></script>
+</body>
+</html>

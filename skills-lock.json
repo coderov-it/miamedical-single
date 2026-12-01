@@ -1,41 +1,42 @@
 {
-  "version": 1,
+  "version": 2,
   "skills": {
     "better-plan": {
-      "source": "naz-ovh/forgedoc",
+      "source": "Naz-Ovh/forgedoc",
+      "commit": "9ece406519b52aae127e31b8665ee75a8346360d",
       "sourceType": "github",
       "skillPath": "skills/better-plan/SKILL.md",
-      "computedHash": "e560f17c4a3474448990b666fc5b41660a8e76b13b3fa34849fe711985956ec1"
+      "computedHash": "a319a02a7c9ddab78d0aa5cbd45d7fa92f1ffcd83863b0417e853b637aab2fc9"
     },
     "design-control-loop": {
       "source": "humanlayer/skills",
       "sourceType": "github",
       "skillPath": "plugins/design-control-loop/skills/design-control-loop/SKILL.md",
-      "computedHash": "b71362e3506b6d44308feb0391a0c7ad982eba578201ca3c8aa414c912724c8a"
+      "computedHash": "05f5766a19f261b1b9678405a0084fb9d6a972926cdfdc7acf7326163bfc386a"
     },
     "find-skills": {
       "source": "vercel-labs/skills",
       "sourceType": "github",
       "skillPath": "skills/find-skills/SKILL.md",
-      "computedHash": "b146008599c31057cef1c145774cea5d5afb30e8f43fa802e47a4b461419aaaf"
+      "computedHash": ""
     },
     "git-commit": {
       "source": "mrbns/plankit",
       "sourceType": "github",
       "skillPath": ".agents/skills/git-commit/SKILL.md",
-      "computedHash": "9f432f24a5838c5c9d3c3632e0ed69e2ab5b4d151028304a99e400031bd570bf"
+      "computedHash": "bf0c1ec9dec71517a921d91f7282be6a9fe0e611805823575a88b357ae7c2488"
     },
     "improve-claude-md": {
       "source": "humanlayer/skills",
       "sourceType": "github",
       "skillPath": "plugins/improve-claude-md/skills/improve-claude-md/SKILL.md",
-      "computedHash": "a93226f53ffa6a2599c89fb983f3aed00c843c04071a7aa59ee3365141619d25"
+      "computedHash": "93e8e924a9d77d04fe9770ff44725d27af561d41eb922da62cffa3380fac9d25"
     },
     "show-me": {
       "source": "humanlayer/skills",
       "sourceType": "github",
       "skillPath": "plugins/show-me/skills/show-me/SKILL.md",
-      "computedHash": "de32a72f802801f08a84641b467f2c6306d35a58ce5e59ea607ac3a993a18c91"
+      "computedHash": "933196bbcb56bcc4ce89ca773ad3e532eb16a204428d1eb81ad79c5fa1898b24"
     }
   }
 }
