@@ -30,7 +30,7 @@
       <dd>{money(quote.subtotal)}</dd>
     </div>
     <div class="flex justify-between">
-      <dt class="text-muted-foreground">{t('newOrder.deliveryFee')}</dt>
+      <dt class="text-muted-foreground">{t('newOrder.deliveryAtDoor')}</dt>
       <dd>{money(quote.shippingTotal)}</dd>
     </div>
     {#if quote.discountTotal !== '0.00'}

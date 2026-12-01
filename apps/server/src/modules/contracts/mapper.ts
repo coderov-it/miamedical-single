@@ -1,4 +1,5 @@
-import type { ContractDetailDto, ContractSummaryDto } from './dto.ts';
+import type { OwnContractRow } from './customer-repo.ts';
+import type { ContractDetailDto, ContractSummaryDto, CustomerContractDto } from './dto.ts';
 import type { ContractDetailRow, ContractSummaryRow } from './repo.ts';
 
 const iso = (value: Date) => value.toISOString();
@@ -37,4 +38,8 @@ export function toContractDetail(row: ContractDetailRow): ContractDetailDto {
     pdfStorageKey: row.pdfStorageKey,
     updatedAt: iso(row.updatedAt),
   };
+}
+
+export function toCustomerContract(row: OwnContractRow): CustomerContractDto {
+  return { number: row.number, orderNumber: row.orderNumber, signedAt: optIso(row.signedAt) };
 }

@@ -7,6 +7,12 @@
  * sending are decisions for `modules/notifications`, not for a transport.
  */
 
+export interface MailAttachment {
+  filename: string;
+  contentType: string;
+  content: Buffer;
+}
+
 export interface MailMessage {
   to: string[];
   subject: string;
@@ -21,6 +27,7 @@ export interface MailMessage {
    */
   html: string;
   text: string;
+  attachments?: MailAttachment[];
 }
 
 /*

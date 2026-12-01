@@ -58,10 +58,9 @@ export const AdminCartQuerySchema = v.object({
  * through `/status`, which runs the state machine and writes a timeline entry.
  * Letting it ride along on a PATCH would create a second, unaudited path.
  *
- * `shippingTotal` is editable BECAUSE nothing computes it. Delivery is not priced
- * online — every order is placed at 0.00 and the storefront tells the customer we
- * will be in touch — so an operator agreeing an amount on the phone is the only
- * source there is. Writing it re-derives the order total; see the service.
+ * `feeOnDelivery` is what the courier collects at the door; `shippingTotal` is a fee
+ * charged online with the goods, which only orders placed before that rule carry.
+ * Writing `shippingTotal` re-derives the order total; see the service.
  */
 export const AdminUpdateOrderSchema = v.pipe(
   v.object({
@@ -69,6 +68,8 @@ export const AdminUpdateOrderSchema = v.pipe(
     shippingAddress: v.optional(v.nullable(AddressSchema)),
     billingAddress: v.optional(v.nullable(AddressSchema)),
     shippingTotal: v.optional(MoneySchema),
+    /** The fee the courier collects at the door. Never moves the order total. */
+    feeOnDelivery: v.optional(MoneySchema),
   }),
   v.check((input) => Object.keys(input).length > 0, 'Provide at least one field to update.'),
 );

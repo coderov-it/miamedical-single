@@ -35,7 +35,8 @@ them, which is what makes them safe for the UI to treat as terminal.
 
 `nextOrderStatuses(from, flow)` and `canMoveOrder(from, to, flow)` take the order's flow:
 `orderFlow(items)` is `rental` when any line has `pricingMode: 'rental'`, else `sale`. Only
-`delivered` branches (sale → `fulfilled`, rental → `out_for_pickup`). The forward step is
+`delivered` branches (sale → `fulfilled`, rental → `out_for_pickup`, or `received` when the
+customer brings the aids back). `pickup_missed` may also go to `received`. The forward step is
 first in every array; the admin makes the first entry that is not an exit or a `*_missed`
 the primary button.
 

@@ -4,7 +4,7 @@ import type { LanguageCode } from '@mia/validators/language';
 import * as templates from '@mia/templates';
 
 import { mailSender } from '../../infra/mail/index.ts';
-import type { MailMessage } from '../../infra/mail/index.ts';
+import type { MailAttachment, MailMessage } from '../../infra/mail/index.ts';
 import { getNotificationRecipients } from '../settings/service.ts';
 import * as links from './links.ts';
 import { errorText, recordMailFailure } from './mail-failure.ts';
@@ -174,18 +174,73 @@ export function sendContractSigned(
     contractNumber: string;
     orderNumber: string | null;
     language: ContractLanguage;
+    /** The signed contract. Null when it could not be made: the receipt still goes. */
+    pdf: MailAttachment | null;
   },
   trail?: OrderTrail,
 ): Promise<MailResult> {
   return sendQuietly(
-    templates.contractSigned({
+    {
+      ...templates.contractSigned({
+        to: input.email,
+        customerName: input.customerName,
+        contractNumber: input.contractNumber,
+        orderNumber: input.orderNumber,
+        language: input.language,
+        attached: input.pdf !== null,
+      }),
+      ...(input.pdf ? { attachments: [input.pdf] } : {}),
+    },
+    { kind: 'contract_signed', context: `contract ${input.contractNumber} signed` },
+    trail,
+  );
+}
+
+export function sendTerminationReady(
+  input: {
+    email: string;
+    customerName: string;
+    orderNumber: string;
+    signingToken: string;
+    language: ContractLanguage;
+  },
+  trail: OrderTrail,
+): Promise<MailResult> {
+  return sendQuietly(
+    templates.terminationReady({
       to: input.email,
       customerName: input.customerName,
-      contractNumber: input.contractNumber,
       orderNumber: input.orderNumber,
+      signingUrl: links.terminationSigningUrl(input.signingToken, input.language),
       language: input.language,
     }),
-    { kind: 'contract_signed', context: `contract ${input.contractNumber} signed` },
+    { kind: 'termination_ready', context: `end of rental ${input.orderNumber} ready` },
+    trail,
+  );
+}
+
+export function sendTerminationSigned(
+  input: {
+    email: string;
+    customerName: string;
+    orderNumber: string;
+    language: ContractLanguage;
+    pdf: MailAttachment | null;
+  },
+  trail: OrderTrail,
+): Promise<MailResult> {
+  return sendQuietly(
+    {
+      ...templates.terminationSigned({
+        to: input.email,
+        customerName: input.customerName,
+        orderNumber: input.orderNumber,
+        language: input.language,
+        attached: input.pdf !== null,
+      }),
+      ...(input.pdf ? { attachments: [input.pdf] } : {}),
+    },
+    { kind: 'termination_signed', context: `end of rental ${input.orderNumber} signed` },
     trail,
   );
 }

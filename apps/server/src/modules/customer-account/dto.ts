@@ -42,3 +42,16 @@ export interface CustomerOrderDetailDto {
    */
   payBy: string | null;
 }
+
+/** The checkout's fields for a signed-in customer. An unknown one is ''. */
+export interface OrderPrefillDto {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  customerType: 'private' | 'company' | 'tourist' | null;
+  codiceFiscale: string;
+  partitaIva: string;
+  /** The last delivery address, as one free-text block. */
+  address: string;
+}

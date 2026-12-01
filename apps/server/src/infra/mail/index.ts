@@ -29,4 +29,4 @@ const TRANSPORTS: Record<Env['MAIL_TRANSPORT'], () => MailSender> = {
 
 export const mailSender: MailSender = TRANSPORTS[env.MAIL_TRANSPORT]();
 
-export type { MailMessage, MailSender } from './port.ts';
+export type { MailAttachment, MailMessage, MailSender } from './port.ts';

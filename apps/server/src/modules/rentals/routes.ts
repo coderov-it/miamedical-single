@@ -52,8 +52,21 @@ export const rentalAdminRoutes = new Hono<AppEnv>()
     },
   )
   /** --------------------------------------------------------------------------
+  POST /api/admin/rentals/:id/return (rental:update)
+  Selects the rental for return: the order goes out for pickup.
+  -------------------------------------------------------------------------- **/
+  .post(
+    '/:id/return',
+    requirePermission(P.RENTAL_UPDATE),
+    validate('param', IdParam),
+    async (c) => {
+      await service.startReturn(c.get('db'), c.req.valid('param').id, currentUser(c));
+      return c.json({ data: { success: true } });
+    },
+  )
+  /** --------------------------------------------------------------------------
   POST /api/admin/rentals/:id/finish (rental:update)
-  Confirms the equipment is back: closes the rental and returns its units to stock.
+  The equipment is back: units go to the return check, the customer is sent the end-of-rental document.
   -------------------------------------------------------------------------- **/
   .post(
     '/:id/finish',

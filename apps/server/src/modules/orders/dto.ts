@@ -65,6 +65,8 @@ export interface OrderDeliveryDto {
    */
   returnToSameAddress: boolean;
   returnAddress: string | null;
+  /** Paid to the courier at the door, outside the totals. Null: none, or still to agree. */
+  feeOnDelivery: string | null;
 }
 
 export interface OrderEventDto {

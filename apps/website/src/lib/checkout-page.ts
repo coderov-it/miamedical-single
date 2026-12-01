@@ -46,6 +46,7 @@ export function checkoutScriptLabels() {
     delivery: t('delivery'),
     free: t('free'),
     deliveryPaidToCarrier: t('deliveryPaidToCarrier'),
+    deliveryFrom: t('deliveryFrom'),
     collectedAtBranch: t('collectedAtBranch'),
     collectedAtBranchSale: t('collectedAtBranchSale'),
     returnStage: t('returnStage'),

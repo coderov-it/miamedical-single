@@ -24,6 +24,8 @@ export interface LinkSummary {
   lines: LinkLine[];
   subtotal: string;
   shippingTotal: string;
+  /** Paid to the courier at the door, outside `total`. */
+  feeOnDelivery: string | null;
   discountTotal: string;
   total: string;
   steps: { details: boolean; sign: boolean; pay: boolean };

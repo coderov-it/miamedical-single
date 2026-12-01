@@ -220,6 +220,8 @@ export interface OrderPatch {
    * only the fee would leave the order's own arithmetic wrong.
    */
   shippingTotal?: string;
+  /** Rewritten whole: it is one jsonb snapshot. */
+  delivery?: Record<string, unknown>;
   /** Set only by `manual/discount.ts`, together with its reason and the total. */
   discountTotal?: string;
   discountReason?: string | null;

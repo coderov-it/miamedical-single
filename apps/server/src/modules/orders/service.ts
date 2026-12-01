@@ -8,6 +8,7 @@
  */
 
 import type { Database } from '@mia/db';
+import { isZero } from '@mia/pricing';
 
 import type { SessionUser } from '../../shared/http/context.ts';
 import { isRealDay, romeToday } from '../../shared/day-range.ts';
@@ -15,6 +16,7 @@ import { conflict, httpError, notFound } from '../../shared/http/errors.ts';
 /* Read-only: the newest live contract, for the signed-before-paid gate. The
    repo depends only on the schema, so no cycle. */
 import * as contractsRepo from '../contracts/repo.ts';
+import * as terminations from '../rental-terminations/service.ts';
 import { multiply, sumMoney } from './mapper.ts';
 import * as cartRepo from './cart-repo.ts';
 import * as listRepo from './list-repo.ts';
@@ -111,19 +113,23 @@ export async function update(
   if (input.shippingAddress !== undefined) patch.shippingAddress = input.shippingAddress;
   if (input.billingAddress !== undefined) patch.billingAddress = input.billingAddress;
 
-  /*
-    The agreed delivery fee, arriving from a phone call rather than from any
-    calculation — nothing prices delivery any more.
-
-    The total is re-derived here rather than accepted from the client, for the
-    same reason placement never read a fee off the request body: the amount owed
-    is the shop's arithmetic, not the caller's. Recomputed from the order's own
-    stored subtotal, so a stale figure in the admin cannot carry the items total
-    backwards with it.
-  */
+  /* An order from before delivery was paid at the door: its fee is in the total,
+     re-derived here rather than accepted from the client. */
   if (input.shippingTotal !== undefined) {
     patch.shippingTotal = input.shippingTotal;
     patch.total = orderTotal(order.subtotal, input.shippingTotal, order.discountTotal);
+  }
+
+  /* The fee agreed for the door: recorded on the delivery block, no total moves. */
+  if (input.feeOnDelivery !== undefined) {
+    if (order.delivery?.method !== 'homeDelivery') {
+      throw invalid('feeOnDelivery', 'Only a home delivery has a delivery fee.');
+    }
+    if (!isZero(order.shippingTotal)) {
+      throw invalid('feeOnDelivery', 'This order already includes delivery in its total.');
+    }
+    const agreed = isZero(input.feeOnDelivery) ? null : input.feeOnDelivery;
+    patch.delivery = { ...order.delivery, feeOnDelivery: agreed };
   }
 
   await repo.update(db, id, patch);
@@ -182,7 +188,7 @@ async function transition(
       note: deliveredNote(note, deliveredOn),
       actorAdminUserId: actor?.id ?? null,
     },
-    { deliveredOn },
+    { deliveredOn, onMoved: options.onMoved },
   );
 
   return getById(db, id);
@@ -270,7 +276,17 @@ export async function moveStatus(
     throw invalid('deliveredOn', 'A delivery day only goes with the delivered status.');
   }
 
-  let order = await transition(db, id, 'status', to, note, actor, options);
+  /* The aids are back: the end-of-rental document exists with the move, and is
+     emailed once it committed. docs/code/rental-terminations.md */
+  const returned = to === 'received';
+  let order = await transition(db, id, 'status', to, note, actor, {
+    ...options,
+    ...(returned ? { onMoved: (tx) => terminations.issueInTx(tx, id) } : {}),
+  });
+  if (returned) {
+    await terminations.sendAfterReturn(db, id, actor?.id ?? null);
+    order = await getById(db, id);
+  }
 
   const follow = PAYMENT_FOLLOWS_ORDER[to];
   if (follow && canMovePayment(order.paymentStatus as PaymentStatus, follow)) {

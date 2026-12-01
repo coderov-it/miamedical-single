@@ -27,4 +27,6 @@ export interface RentalRow {
   rentalPackageName: string | null;
   contractId: string | null;
   contractStatus: string | null;
+  terminationNumber: string | null;
+  terminationSignedAt: Date | null;
 }

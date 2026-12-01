@@ -59,3 +59,10 @@ test('the rendered contract shows a discount row only when the order has one', (
     '20.00',
   );
 });
+
+test('a fee paid at the door is named on the contract and stays out of its total', () => {
+  const html = renderDraft({ ...terms, feeOnDelivery: '30.00' });
+  assert.match(html, /da pagare alla consegna<\/td><td class="num">da €30\.00/);
+  assert.match(html, /Totale<\/td><td class="num">€160\.00/);
+  assert.doesNotMatch(html, /Spedizione/);
+});

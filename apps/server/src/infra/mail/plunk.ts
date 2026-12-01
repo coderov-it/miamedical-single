@@ -1,7 +1,7 @@
 import { env } from '../../config/env.ts';
 import { EXTERNAL_APIS } from '../../config/external-apis.ts';
 import { type FromAddress, parseFromAddress } from './from-address.ts';
-import type { MailMessage, MailSender } from './port.ts';
+import type { MailAttachment, MailMessage, MailSender } from './port.ts';
 
 /**
  * Plunk, over its transactional endpoint.
@@ -79,6 +79,7 @@ export class PlunkMailSender implements MailSender {
         from,
         subject: message.subject,
         body: message.html,
+        ...(message.attachments ? { attachments: message.attachments.map(toAttachment) } : {}),
       }),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
@@ -92,6 +93,10 @@ export class PlunkMailSender implements MailSender {
       throw new Error(`Plunk refused the message (${describeFailure(response.status, payload)}).`);
     }
   }
+}
+
+function toAttachment({ filename, contentType, content }: MailAttachment) {
+  return { filename, contentType, content: content.toString('base64') };
 }
 
 /**

@@ -34,6 +34,8 @@
     "@node-rs/argon2": "catalog:",
     "drizzle-orm": "catalog:",
     "hono": "catalog:",
+    "htmlparser2": "catalog:",
+    "pdfmake": "catalog:",
     "postgres": "catalog:",
     "sanitize-html": "catalog:",
     "sharp": "catalog:",
@@ -42,6 +44,7 @@
   "devDependencies": {
     "@mia/tsconfig": "workspace:*",
     "@types/node": "catalog:",
+    "@types/pdfmake": "catalog:",
     "rolldown": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:"

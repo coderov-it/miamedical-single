@@ -19,6 +19,7 @@ import {
   orderDisputePublicRoutes,
 } from './modules/order-disputes/routes.ts';
 import { blogAdminRoutes, blogPublicRoutes } from './modules/blog/routes.ts';
+import { contractCustomerRoutes } from './modules/contracts/customer-routes.ts';
 import { contractAdminRoutes, contractPublicRoutes } from './modules/contracts/routes.ts';
 import { backupAdminRoutes } from './modules/backup/routes.ts';
 import { settingsPublicRoutes } from './modules/settings/public-routes.ts';
@@ -49,6 +50,10 @@ import {
   rentalExtensionAdminRoutes,
   rentalExtensionCustomerRoutes,
 } from './modules/rental-extensions/routes.ts';
+import {
+  terminationAdminRoutes,
+  terminationPublicRoutes,
+} from './modules/rental-terminations/routes.ts';
 import { rentalAdminRoutes } from './modules/rentals/routes.ts';
 import { legalAdminRoutes, legalPublicRoutes } from './modules/legal/routes.ts';
 import { termsAdminRoutes, termsPublicRoutes } from './modules/terms/routes.ts';
@@ -124,6 +129,7 @@ const routes = app
   .route('/api/customer/push', pushDeviceRoutes)
   .route('/api/customer/account-deletion', accountDeletionRoutes)
   .route('/api/customer/rental-extensions', rentalExtensionCustomerRoutes)
+  .route('/api/customer/contracts', contractCustomerRoutes)
   .route('/api/customer/payments', paymentCustomerRoutes)
   .route('/api/customer', customerAccountRoutes)
   .route('/api/media', mediaRoutes)
@@ -146,11 +152,13 @@ const routes = app
   .route('/api/admin/blog', blogAdminRoutes)
   .route('/api/admin/users', adminUserRoutes)
   .route('/api/admin/rentals', rentalAdminRoutes)
+  .route('/api/admin/rentals', terminationAdminRoutes)
   .route('/api/admin/rental-extensions', rentalExtensionAdminRoutes)
   .route('/api/admin/payments', paymentAdminRoutes)
   .route('/api/admin/translate', translationAdminRoutes)
   .route('/api/admin/notifications', notificationAdminRoutes)
   .route('/api/contracts', contractPublicRoutes)
+  .route('/api/rental-terminations', terminationPublicRoutes)
   .route('/api/blog', blogPublicRoutes);
 
 app.onError(onError);

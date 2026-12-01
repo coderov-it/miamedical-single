@@ -24,6 +24,8 @@ export interface ContractTerms {
   items: ContractData['items'];
   subtotal: string;
   shippingTotal: string;
+  /** Paid to the courier at the door, outside `total`; the contract names it. */
+  feeOnDelivery?: string;
   /** A manual order's discount, already taken off `total`; the contract prints it as a row. */
   discountTotal?: string;
   total: string;
@@ -57,6 +59,7 @@ export function draftContract(
     items: terms.items,
     subtotal: terms.subtotal,
     shippingTotal: terms.shippingTotal,
+    ...(terms.feeOnDelivery ? { feeOnDelivery: terms.feeOnDelivery } : {}),
     ...(terms.discountTotal ? { discountTotal: terms.discountTotal } : {}),
     total: terms.total,
     currency: terms.currency,

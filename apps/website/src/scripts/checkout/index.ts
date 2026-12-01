@@ -26,6 +26,7 @@ import { createContractStep } from './contract.ts';
 import { wireDelivery } from './delivery.ts';
 import { createCheckoutGates } from './gates.ts';
 import { wirePlaceOrder } from './place-order.ts';
+import { prefillCheckout } from './prefill.ts';
 import { createSummary } from './summary.ts';
 import { resumeFromCart } from './resume.ts';
 import { createStepper } from './steps.ts';
@@ -134,4 +135,6 @@ if (context) {
 
   /* Last, so a remembered placement opens the confirm step over the fresh form. */
   placeOrder.resume();
+
+  void prefillCheckout(context, { selectType: stepper.selectType, onFilled: onEdit });
 }

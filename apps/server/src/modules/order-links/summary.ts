@@ -13,6 +13,7 @@ import type { OrderLinkSteps } from '@mia/validators';
 
 import type { OrderItemConfiguration } from '../orders/resolve.ts';
 import type { ManualStage } from '../orders/dto.ts';
+import { toDelivery } from '../orders/mapper.ts';
 import { manualStage } from '../orders/manual/stage.ts';
 import { missingCustomerFields } from '../orders/manual/readiness.ts';
 import type { OrderItemRow, OrderRow } from '../orders/types.ts';
@@ -38,6 +39,8 @@ export interface OrderLinkSummaryDto {
   lines: OrderLinkLineDto[];
   subtotal: string;
   shippingTotal: string;
+  /** Paid to the courier at the door, outside `total`. */
+  feeOnDelivery: string | null;
   discountTotal: string;
   total: string;
   steps: AllowedSteps;
@@ -108,6 +111,7 @@ export function toSummary(input: {
     lines: order.items.map(toLine),
     subtotal: order.subtotal,
     shippingTotal: order.shippingTotal,
+    feeOnDelivery: toDelivery(order.delivery)?.feeOnDelivery ?? null,
     discountTotal: order.discountTotal,
     total: order.total,
     steps: allowedSteps({

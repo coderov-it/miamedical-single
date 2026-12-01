@@ -57,7 +57,8 @@ const single = items.length === 1;
  */
 let homeFeeLabel: string | null = null;
 if (checkout.homeDeliveryFee !== null) {
-  homeFeeLabel = formatMoney(checkout.homeDeliveryFee, checkout.currency, localeTag(localeForRequest()));
+  const amount = formatMoney(checkout.homeDeliveryFee, checkout.currency, localeTag(locale));
+  homeFeeLabel = t('deliveryFrom', { amount });
 }
 const hasRental = items.some((item) => item.product.pricing.mode === 'rental');
 

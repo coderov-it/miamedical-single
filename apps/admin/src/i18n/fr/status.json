@@ -23,6 +23,8 @@
   "emailOrderConfirmation": "Confirmation de commande",
   "emailContractReady": "E-mail de signature du contrat",
   "emailContractSigned": "Reçu du contrat signé",
+  "emailTerminationReady": "E-mail de fin de location",
+  "emailTerminationSigned": "E-mail de fin de location signée",
   "emailRentalReminder": "Rappel de location",
   "emailDisputeAlert": "Alerte de litige",
   "emailNotSent": "Échec de l'envoi : {email}",

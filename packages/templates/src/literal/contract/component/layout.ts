@@ -30,9 +30,10 @@ export function contractLayout(props: {
     print-color-adjust: exact;
   }
   .contract { max-width: 800px; margin: 0 auto; padding: 32px 40px; }
+  .logo { text-align: center; margin-bottom: 20px; }
+  .logo img { display: inline-block; width: 180px; height: auto; }
   .header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 20px; border-bottom: 2px solid ${COLORS.ink}; margin-bottom: 24px; }
   .brand-name { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
-  .brand-tagline { font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: ${COLORS.inkFaint}; margin-top: 4px; }
   .contract-ref { text-align: right; font-size: 12px; color: ${COLORS.inkSoft}; }
   .contract-ref strong { display: block; font-size: 14px; color: ${COLORS.ink}; }
   h2 { font-size: 14px; font-weight: 600; margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 0.04em; }

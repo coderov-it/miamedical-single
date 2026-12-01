@@ -10,6 +10,7 @@ import { toCustomer } from '../customer-auth/mapper.ts';
 import * as customerAuthRepo from '../customer-auth/repo.ts';
 import { toCustomerOrderDetail, toCustomerOrderSummary } from './mapper.ts';
 import * as orderLinks from './order-links.ts';
+import { findLastDetails, toOrderPrefill } from './order-prefill.ts';
 import * as repo from './repo.ts';
 
 /**
@@ -27,6 +28,23 @@ const OrderNumberParamSchema = v.object({
 });
 
 export const customerAccountRoutes = new Hono<AppEnv>()
+  /** --------------------------------------------------------------------------
+  GET /api/customer/order-prefill (customer)
+  The customer's details for the checkout form, from their profile and past orders.
+  -------------------------------------------------------------------------- **/
+  .get('/order-prefill', requireCustomer, async (c) => {
+    const db = c.get('db');
+    const { id } = currentCustomer(c);
+    const [account, last] = await Promise.all([
+      customerAuthRepo.findById(db, id),
+      findLastDetails(db, id),
+    ]);
+    if (!account) throw notFound('Account');
+
+    c.header('cache-control', 'private, no-store');
+    return c.json({ data: toOrderPrefill(account, last) });
+  })
+
   /** --------------------------------------------------------------------------
   GET /api/customer/orders (customer)
   Paged list of the customer's own orders.

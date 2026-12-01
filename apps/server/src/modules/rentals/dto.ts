@@ -19,6 +19,8 @@ export interface RentalSummaryDto {
   paymentStatus: string;
   contractId: string | null;
   contractStatus: string | null;
+  /** The end-of-rental document; null until the rental is finished. */
+  termination: { number: string; signedAt: string | null } | null;
   /** An extension waiting for payment or signature, if one is open. */
   openExtensionStatus: ExtensionStatus | null;
   total: string;

@@ -19,6 +19,7 @@
 
   import AccountLink from './AccountLink.svelte';
   import AccountSection from './AccountSection.svelte';
+  import ContractsSection from './ContractsSection.svelte';
   import OrderCard from './OrderCard.svelte';
   import PasswordForm from './PasswordForm.svelte';
   import ProfileForm from './ProfileForm.svelte';
@@ -84,6 +85,8 @@
     </ul>
   {/if}
 </AccountSection>
+
+<ContractsSection />
 
 <AccountSection class="mt-8" title={say(copy, 'yourDetails')}>
   <ProfileForm />

@@ -12,6 +12,8 @@ const EMAIL_KIND_KEYS: Record<string, MessageKey> = {
   order_placed_confirmation: 'status.emailOrderConfirmation',
   contract_ready: 'status.emailContractReady',
   contract_signed: 'status.emailContractSigned',
+  termination_ready: 'status.emailTerminationReady',
+  termination_signed: 'status.emailTerminationSigned',
   rental_reminder: 'status.emailRentalReminder',
   dispute_alert: 'status.emailDisputeAlert',
 };

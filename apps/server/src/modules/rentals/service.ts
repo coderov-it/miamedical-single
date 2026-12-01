@@ -45,8 +45,20 @@ export async function resendContract(db: Database, orderId: string): Promise<voi
   await contractService.resend(db, contract.id);
 }
 
+/** "Start return": the courier goes out to collect. */
+export async function startReturn(db: Database, orderId: string, user: SessionUser): Promise<void> {
+  await orderService.moveStatus(
+    db,
+    orderId,
+    'out_for_pickup',
+    'Return started via Rent Management.',
+    user,
+  );
+}
+
 /**
- * "Confirm return": the equipment is back (`received`). It does not restock and
+ * "Mark as finished": the equipment is back (`received`) and the customer is sent the
+ * end-of-rental document to sign. It does not restock and
  * does not close the order: each unit is then decided by a return inspection,
  * and the last one moves the order to `fulfilled`.
  */
@@ -55,7 +67,7 @@ export async function finish(db: Database, orderId: string, user: SessionUser): 
     db,
     orderId,
     'received',
-    'Return confirmed via Rent Management.',
+    'Marked as finished via Rent Management.',
     user,
   );
 }

@@ -10,6 +10,7 @@
   "customerTitle": "Kunde",
   "datePlaceholder": "TT/MM/JJJJ",
   "deliveryFee": "Liefergebühr",
+  "deliveryAtDoor": "Lieferung (Zahlung bei Lieferung)",
   "deliveryHome": "Lieferung nach Hause",
   "deliveryPickup": "Abholung in der Filiale",
   "deliveryTitle": "Lieferung und Notizen",

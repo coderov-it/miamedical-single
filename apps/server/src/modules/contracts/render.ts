@@ -8,6 +8,7 @@ import {
 } from '@mia/templates';
 import type { ContractVariant } from '@mia/validators';
 
+import { romeToday } from '../../shared/day-range.ts';
 import { httpError } from '../../shared/http/errors.ts';
 
 export const TEMPLATE_MAP: Record<ContractVariant, (data: ContractData) => string> = {
@@ -53,4 +54,20 @@ export function defaultDamages(language: ContractLanguage): ContractData['damage
     { description: 'Danno o smarrimento batteria (modelli elettrici)', amount: '250.00' },
     { description: 'Perdita totale o furto', amount: 'Valore integrale di sostituzione' },
   ];
+}
+
+/**
+ * The contract with the customer's drawn signature composited in. The stored
+ * `contractData` stays as generated: the signature lives in its own column, and
+ * this is the only place the two meet. The date is Rome's, so a signature at
+ * 00:30 in Italy is not printed as the day before.
+ */
+export function renderSigned(
+  variant: ContractVariant,
+  data: ContractData,
+  imageDataUrl: string,
+  signedAt: Date,
+): string {
+  const signature = { imageDataUrl, signedAt: romeToday(signedAt) };
+  return TEMPLATE_MAP[variant]({ ...data, signature });
 }

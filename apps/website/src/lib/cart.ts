@@ -328,7 +328,10 @@ export async function resolveCart(lines: CartLine[]): Promise<CartView> {
   const currency = views[0]?.currency ?? 'EUR';
 
   let feeLabel: string | null = null;
-  if (fee !== null) feeLabel = formatMoney(fee, currency, localeTag(localeForRequest()));
+  if (fee !== null) {
+    const amount = formatMoney(fee, currency, localeTag(localeForRequest()));
+    feeLabel = t('deliveryFrom', { amount });
+  }
 
   return {
     lines: views,

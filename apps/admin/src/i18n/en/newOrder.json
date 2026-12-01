@@ -10,6 +10,7 @@
   "customerTitle": "Customer",
   "datePlaceholder": "dd/mm/yyyy",
   "deliveryFee": "Delivery fee",
+  "deliveryAtDoor": "Delivery (paid on delivery)",
   "deliveryHome": "Home delivery",
   "deliveryPickup": "Pick-up at a branch",
   "deliveryTitle": "Delivery and notes",

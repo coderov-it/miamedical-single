@@ -1,6 +1,11 @@
 import { escapeHtml } from './escape.ts';
 import type { ContractSignature } from './types.ts';
 
+/** Blank until signed; afterwards both parties carry the day of the signature. */
+function dateLine(signature?: ContractSignature | null): string {
+  return signature ? escapeHtml(signature.signedAt) : '____________________';
+}
+
 /**
  * Blank lines before signing; the drawn signature and its date once a
  * `ContractSignature` is passed — which only the post-signature renders do.
@@ -22,7 +27,7 @@ export function signatureBlockIt(signature?: ContractSignature | null): string {
   </div>
   <div class="signature-area">
     <p>Per M.i.a. Medical Italia</p>
-    <p>Data: ____________________</p>
+    <p>Data: ${dateLine(signature)}</p>
   </div>
 </div>`;
 }
@@ -40,7 +45,7 @@ export function signatureBlockEn(signature?: ContractSignature | null): string {
   </div>
   <div class="signature-area">
     <p>For M.i.a. Medical Italia</p>
-    <p>Date: ____________________</p>
+    <p>Date: ${dateLine(signature)}</p>
   </div>
 </div>`;
 }

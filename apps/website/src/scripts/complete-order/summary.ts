@@ -4,10 +4,10 @@
  * waits. Plain DOM, text only: nothing from the order is ever written as HTML.
  *
  *   lines    "Letto articolato"  /  "7 giorni · 1 dic 2026 – 7 dic 2026"  /  "1 × 180,00 €"  /  180,00 €
- *   money    subtotal, delivery (only if above 0), discount (only if above 0, shown as minus), total
+ *   money    subtotal, delivery (if any; paid at the door, outside the total), discount (only if above 0, shown as minus), total
  *   status   awaiting_signature / awaiting_payment, otherwise the order's own status word
  */
-import type { AccountCopyData } from '../account/copy';
+import { type AccountCopyData, fill } from '../account/copy';
 import { day, money } from './format.ts';
 import type { LinkLine, LinkSummary } from './types.ts';
 
@@ -71,9 +71,14 @@ export function paintSummary(root: HTMLElement, summary: LinkSummary, copy: Acco
   pick('subtotal').textContent = money(summary.subtotal, currency);
   pick('total').textContent = money(summary.total, currency);
 
-  const shipping = Number(summary.shippingTotal) > 0;
-  pick('shipping-row').hidden = !shipping;
-  if (shipping) pick('shipping').textContent = money(summary.shippingTotal, currency);
+  const charged = Number(summary.shippingTotal) > 0;
+  const fee = summary.feeOnDelivery;
+  pick('shipping-row').hidden = !charged && !fee;
+  if (charged) pick('shipping').textContent = money(summary.shippingTotal, currency);
+  if (!charged && fee) {
+    const template = copy.text.deliveryFromAtDoor ?? '';
+    pick('shipping').textContent = fill(template, { amount: money(fee, currency) });
+  }
 
   const discount = Number(summary.discountTotal) > 0;
   pick('discount-row').hidden = !discount;

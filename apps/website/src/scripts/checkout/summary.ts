@@ -5,8 +5,7 @@
  * All display, no decisions. Money here is the SERVER'S figure — the items total
  * arrives in `data-items-total` and a priced home delivery's fee in
  * `data-home-delivery-fee`, both resolved by `@mia/pricing` over the same inputs
- * the order will be written from. The only sum this file makes is goods + that fee,
- * and only to paint it.
+ * the order will be written from. Nothing is summed here: delivery is paid at the door.
  */
 import { requestCopyKey } from '~/lib/product-mode-copy';
 
@@ -23,17 +22,15 @@ export function createSummary(context: CheckoutContext): Summary {
   /**
    * The overview's delivery row, running total and what is paid now.
    *
-   * Three cases, from `state.delivery` and `context.homeDeliveryFee`:
-   *   - home delivery, PRICED   → the row shows the fee; total and pay-now are
-   *     goods + fee, charged online together.
-   *   - home delivery, UNPRICED → the row says it is paid to the carrier on the
-   *     doorstep; total and pay-now are the goods alone.
-   *   - collection / nothing chosen → free, goods alone.
+   * The total and what is paid now are ALWAYS the goods alone; only the row differs:
+   *   - home delivery, PRICED   → "from" its fee, paid to the carrier on the doorstep.
+   *   - home delivery, UNPRICED → paid to the carrier, amount confirmed by phone.
+   *   - collection / nothing chosen → free.
    */
   function paintTotal(): void {
     const home = state.delivery === 'homeDelivery';
     const fee = home ? context.homeDeliveryFee : null;
-    const payNow = context.itemsTotal + (fee ?? 0);
+    const payNow = context.itemsTotal;
 
     const row = overview.querySelector<HTMLElement>('[data-overview-delivery]');
     if (row) {
@@ -49,8 +46,7 @@ export function createSummary(context: CheckoutContext): Summary {
     if (total) total.textContent = money.format(payNow);
 
     const footnote = overview.querySelector('[data-overview-footnote]');
-    const unpricedHome = home && fee === null;
-    const template = unpricedHome ? label('payNowFootnoteCarrier') : label('payNowFootnote');
+    const template = home ? label('payNowFootnoteCarrier') : label('payNowFootnote');
     if (footnote) footnote.textContent = template.replace('{amount}', money.format(payNow));
   }
 
@@ -58,7 +54,7 @@ export function createSummary(context: CheckoutContext): Summary {
   function deliveryAmountText(home: boolean, fee: number | null): string {
     if (!home) return label('free');
     if (fee === null) return label('deliveryPaidToCarrier');
-    return money.format(fee);
+    return label('deliveryFrom').replace('{amount}', money.format(fee));
   }
 
   /** Whichever fiscal identifier the chosen identity carries, if any. */

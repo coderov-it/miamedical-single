@@ -52,7 +52,7 @@ export type PaymentStatus =
  * Forward step FIRST in every array: the admin makes the first entry that is not
  * an exit or a `*_missed` the primary button. `cancelled` and `refunded` are exits,
  * not stages. `delivered` branches on the flow: a sale closes, a rental goes out
- * for pickup. `received → fulfilled` is not here: it is automatic, made by the
+ * for pickup or is received at once. `received → fulfilled` is not here: it is automatic, made by the
  * last return inspection (return-inspections module), never by hand.
  *
  * Deliberately narrow. Reversing a move is not modelled, because the honest
@@ -65,7 +65,7 @@ const COMMON_TRANSITIONS: Record<OrderStatus, readonly OrderStatus[]> = {
   delivery_missed: ['out_for_delivery', 'cancelled'],
   delivered: [],
   out_for_pickup: ['received', 'pickup_missed'],
-  pickup_missed: ['out_for_pickup'],
+  pickup_missed: ['out_for_pickup', 'received'],
   received: [],
   fulfilled: ['refunded'],
   cancelled: [],
@@ -74,7 +74,8 @@ const COMMON_TRANSITIONS: Record<OrderStatus, readonly OrderStatus[]> = {
 
 const DELIVERED_NEXT: Record<OrderFlow, readonly OrderStatus[]> = {
   sale: ['fulfilled'],
-  rental: ['out_for_pickup'],
+  /* `received` directly: the customer brought the aids back themselves. */
+  rental: ['out_for_pickup', 'received'],
 };
 
 /** Every status money was taken for: all but `pending` and `cancelled`. */

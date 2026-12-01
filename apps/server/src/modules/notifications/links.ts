@@ -70,6 +70,10 @@ export const loginUrl = (language: LanguageCode) => siteUrl(PATHS.login, languag
 export const contractSigningUrl = (token: string, language: LanguageCode) =>
   siteUrl(PATHS.signContract, language, token);
 
+/** The same signing page, showing the end-of-rental document. */
+export const terminationSigningUrl = (token: string, language: LanguageCode) =>
+  `${contractSigningUrl(token, language)}&document=termination`;
+
 /** The private page an agent's link opens to finish a manual order. */
 export const completeOrderUrl = (token: string, language: LanguageCode) =>
   siteUrl(PATHS.completeOrder, language, token);

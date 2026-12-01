@@ -16,7 +16,7 @@ export function scooterTourist(data: ContractData): string {
     lang: 'en',
     body: `${contractHeader({ contractNumber: data.contractNumber, title, date: data.generatedAt })}
 ${customerInfoEn(data.customer)}
-${itemsTableEn(data.items, data.subtotal, data.shippingTotal, data.total, data.discountTotal)}
+${itemsTableEn(data.items, data.subtotal, data.shippingTotal, data.total, data.discountTotal, data.feeOnDelivery)}
 ${depositClauseEn(deposit)}
 ${importantNoticeEn()}
 ${articlesEnScooterDeposit(data.damages, deposit)}

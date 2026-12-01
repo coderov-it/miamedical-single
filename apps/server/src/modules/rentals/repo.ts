@@ -1,6 +1,6 @@
 import type { Database } from '@mia/db';
 import { and, asc, count, desc, eq, ilike, ne, or, sql } from '@mia/db';
-import { contracts, orderItems, orders } from '@mia/db/schema';
+import { contracts, orderItems, orders, rentalTerminations } from '@mia/db/schema';
 
 import {
   isRentalLine,
@@ -85,15 +85,21 @@ function latestContract(db: Database) {
 
 function selectRentals(db: Database) {
   const contract = latestContract(db);
-  return db
-    .select({
-      ...selectFields,
-      contractId: sql<string | null>`${contract.id}`,
-      contractStatus: sql<string | null>`${contract.status}`,
-    })
-    .from(orderItems)
-    .innerJoin(orders, eq(orderItems.orderId, orders.id))
-    .leftJoinLateral(contract, sql`true`);
+  return (
+    db
+      .select({
+        ...selectFields,
+        contractId: sql<string | null>`${contract.id}`,
+        contractStatus: sql<string | null>`${contract.status}`,
+        terminationNumber: rentalTerminations.number,
+        terminationSignedAt: rentalTerminations.signedAt,
+      })
+      .from(orderItems)
+      .innerJoin(orders, eq(orderItems.orderId, orders.id))
+      .leftJoinLateral(contract, sql`true`)
+      /* One per order at most, so it never multiplies rows. */
+      .leftJoin(rentalTerminations, eq(rentalTerminations.orderId, orders.id))
+  );
 }
 
 export async function findMany(

@@ -121,8 +121,8 @@ export interface Checkout {
   itemsTotal: string;
   /**
    * What a home delivery of these items costs, as a two-decimal money string, or
-   * `null` while it is unpriced (no product fee and no platform fallback). The
-   * order is charged `itemsTotal + homeDeliveryFee` when set. Display only — the
+   * `null` while it is unpriced (no product fee and no platform fallback). Paid
+   * to the carrier at the door, never part of what is charged. Display only — the
    * server re-resolves it. Rules: docs/code/delivery-fee.md
    */
   homeDeliveryFee: string | null;

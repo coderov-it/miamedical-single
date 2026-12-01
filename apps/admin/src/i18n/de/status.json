@@ -23,6 +23,8 @@
   "emailOrderConfirmation": "Bestellbestätigung",
   "emailContractReady": "E-Mail zur Vertragsunterzeichnung",
   "emailContractSigned": "Bestätigung des unterschriebenen Vertrags",
+  "emailTerminationReady": "Mietende-E-Mail",
+  "emailTerminationSigned": "E-Mail zum unterschriebenen Mietende",
   "emailRentalReminder": "Mieterinnerung",
   "emailDisputeAlert": "Reklamationshinweis",
   "emailNotSent": "Nicht gesendet: {email}",

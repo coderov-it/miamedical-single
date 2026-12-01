@@ -40,25 +40,24 @@ export function assertSignatureMatches(
 }
 
 /**
- * The delivery amount an order for these lines records: the highest of each line's
- * fee (own, else the platform fallback), `0.00` for a collection, and
- * `NO_DELIVERY_FEE` when home delivery is unpriced. Read from the catalogue and
- * the settings, never from the request. `place` and the contract preview both
- * call this, so the contract shows the total the order stores.
- * docs/code/delivery-fee.md.
+ * What a home delivery of these lines costs, paid to the courier at the door: the
+ * highest of each line's fee (own, else the platform fallback). Null for a
+ * collection, or when home delivery is unpriced. Read from the catalogue and the
+ * settings, never from the request. `place` and the contract preview both call this,
+ * so the contract names the fee the order stores. docs/code/delivery-fee.md.
  */
-export async function shippingTotalFor(
+export async function deliveryFeeFor(
   db: Database,
   method: PlaceOrderInput['delivery']['method'],
   lines: readonly ResolvedLine[],
-): Promise<string> {
+): Promise<string | null> {
+  if (method !== 'homeDelivery') return null;
   const { fallback } = await getDeliveryFeeSettings(db);
-  const fee = resolveDeliveryFee(
+  return resolveDeliveryFee(
     method,
     lines.map((line) => line.deliveryFee),
     fallback,
   );
-  return fee ?? NO_DELIVERY_FEE;
 }
 
 /**
@@ -73,7 +72,7 @@ export async function contractTermsFor(
     customer: PlaceOrderInput['customer'];
     lines: ResolvedLine[];
     currency: string;
-    shippingTotal: string;
+    feeOnDelivery: string | null;
     shipTo: NonNullable<PlaceOrderInput['delivery']['address']> | null;
   },
 ): Promise<ContractTerms> {
@@ -92,8 +91,9 @@ export async function contractTermsFor(
     codiceFiscale: customer.codiceFiscale ?? null,
     partitaIva: customer.partitaIva ?? null,
     items,
-    ...contractTotals(items, input.shippingTotal),
-    shippingTotal: input.shippingTotal,
+    ...contractTotals(items, NO_DELIVERY_FEE),
+    shippingTotal: NO_DELIVERY_FEE,
+    ...(input.feeOnDelivery ? { feeOnDelivery: input.feeOnDelivery } : {}),
     currency: input.currency,
     hasDepositProduct: await productsRequireDeposit(
       db,
@@ -120,12 +120,12 @@ export async function previewContract(
     );
   }
   const { shipTo } = deliverySnapshot(input.delivery);
-  const shippingTotal = await shippingTotalFor(db, input.delivery.method, lines);
+  const feeOnDelivery = await deliveryFeeFor(db, input.delivery.method, lines);
   const terms = await contractTermsFor(db, {
     customer: input.customer,
     lines,
     currency,
-    shippingTotal,
+    feeOnDelivery,
     shipTo,
   });
   return { html: renderDraft(terms) };

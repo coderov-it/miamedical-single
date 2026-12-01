@@ -1,21 +1,11 @@
 <script lang="ts">
   import { P } from '@mia/permissions';
   import CalendarClockIcon from '@lucide/svelte/icons/calendar-clock';
-  import CalendarPlusIcon from '@lucide/svelte/icons/calendar-plus';
-  import CheckCircleIcon from '@lucide/svelte/icons/check-circle';
-  import ClipboardIcon from '@lucide/svelte/icons/clipboard';
-  import EllipsisVerticalIcon from '@lucide/svelte/icons/ellipsis-vertical';
-  import FileSignatureIcon from '@lucide/svelte/icons/file-signature';
-  import MailIcon from '@lucide/svelte/icons/mail';
   import SearchIcon from '@lucide/svelte/icons/search';
   import type { InferResponseType } from 'hono/client';
-  import { toast } from 'svelte-sonner';
-
-  import { goto } from '$app/navigation';
 
   import { Badge } from '$lib/components/ui/badge/index.js';
-  import { Button, buttonVariants } from '$lib/components/ui/button/index.js';
-  import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
+  import { Button } from '$lib/components/ui/button/index.js';
   import * as Empty from '$lib/components/ui/empty/index.js';
   import { Input } from '$lib/components/ui/input/index.js';
   import * as Table from '$lib/components/ui/table/index.js';
@@ -28,8 +18,9 @@
   import { QueryDraft, QueryState } from '~/lib/query-state.svelte';
   import ExtendDialog from '~/lib/rentals/extend-dialog.svelte';
   import { extensionStatusMeta } from '~/lib/rentals/extension-status';
+  import RentalRowActions from '~/lib/rentals/rental-row-actions.svelte';
   import { RENTAL_STATUS_ORDER, rentalStatusMeta } from '~/lib/rentals/status';
-  import { errorMessage, unwrap, unwrapFull } from '~/lib/request';
+  import { unwrapFull } from '~/lib/request';
   import { Resource } from '~/lib/resource.svelte';
   import { routes } from '~/lib/routes';
   import { session } from '~/lib/session.svelte';
@@ -61,59 +52,6 @@
   );
 
   const rows = $derived(rentals.data?.data ?? []);
-
-  let acting = $state<string | null>(null);
-
-  async function sendReminder(orderId: string, orderNumber: string) {
-    acting = orderId;
-    try {
-      await unwrap(await api.api.admin.rentals[':id'].reminder.$post({ param: { id: orderId } }));
-      toast.success(t('rentals.toastReminderSent', { number: orderNumber }));
-    } catch (err) {
-      toast.error(errorMessage(err));
-    } finally {
-      acting = null;
-    }
-  }
-
-  async function resendContract(orderId: string, orderNumber: string) {
-    acting = orderId;
-    try {
-      await unwrap(await api.api.admin.rentals[':id'].contract.$post({ param: { id: orderId } }));
-      toast.success(t('rentals.toastContractResent', { number: orderNumber }));
-    } catch (err) {
-      toast.error(errorMessage(err));
-    } finally {
-      acting = null;
-    }
-  }
-
-  async function finishRental(orderId: string, orderNumber: string) {
-    acting = orderId;
-    try {
-      await unwrap(await api.api.admin.rentals[':id'].finish.$post({ param: { id: orderId } }));
-      toast.success(t('rentals.toastReturnConfirmed', { number: orderNumber }));
-      rentals.refresh();
-    } catch (err) {
-      toast.error(errorMessage(err));
-    } finally {
-      acting = null;
-    }
-  }
-
-  async function copySigningLink(contractId: string) {
-    try {
-      const { url } = await unwrap<{ url: string }>(
-        await api.api.admin.contracts[':id']['signing-link'].$post({
-          param: { id: contractId },
-        }),
-      );
-      await navigator.clipboard.writeText(url);
-      toast.success(t('rentals.toastLinkCopied'));
-    } catch (err) {
-      toast.error(errorMessage(err));
-    }
-  }
 
   // --- extension -------------------------------------------------------------
   // Opens an extension waiting for payment; the order page carries it from
@@ -245,6 +183,20 @@
                   <span class={cn('size-1.5 rounded-full', meta.dot)}></span>
                   {meta.label}
                 </Badge>
+                {#if rental.termination}
+                  <p
+                    class={cn(
+                      'mt-0.5 text-[11px] font-semibold',
+                      rental.termination.signedAt
+                        ? 'text-emerald-600 dark:text-emerald-400'
+                        : 'text-amber-600 dark:text-amber-400',
+                    )}
+                  >
+                    {rental.termination.signedAt
+                      ? t('rentals.terminationSigned')
+                      : t('rentals.terminationUnsigned')}
+                  </p>
+                {/if}
                 {#if rental.openExtensionStatus}
                   {@const eMeta = extensionStatusMeta(rental.openExtensionStatus)}
                   <p class={cn('mt-0.5 text-[11px] font-semibold', eMeta.tone)}>
@@ -273,67 +225,12 @@
                 {/if}
               </Table.Cell>
               <Table.Cell>
-                {#if session.can(P.RENTAL_UPDATE) && rental.status !== 'completed'}
-                  <DropdownMenu.Root>
-                    <DropdownMenu.Trigger
-                      class={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
-                      aria-label={t('rentals.rowActions')}
-                      disabled={acting === rental.orderId}
-                    >
-                      <EllipsisVerticalIcon class="size-4" />
-                    </DropdownMenu.Trigger>
-                    <DropdownMenu.Content align="end">
-                      {#if !rental.openExtensionStatus}
-                        <DropdownMenu.Item
-                          onSelect={() =>
-                            (extendTarget = {
-                              orderId: rental.orderId,
-                              orderNumber: rental.orderNumber,
-                            })}
-                        >
-                          <CalendarPlusIcon class="size-4" />
-                          {t('rentals.extendRental')}
-                        </DropdownMenu.Item>
-                      {:else}
-                        <DropdownMenu.Item
-                          onSelect={() => goto(routes.orderDetail(rental.orderId))}
-                        >
-                          <CalendarPlusIcon class="size-4" />
-                          {t('rentals.openExtension')}
-                        </DropdownMenu.Item>
-                      {/if}
-                      <DropdownMenu.Separator />
-                      <DropdownMenu.Item
-                        onSelect={() => sendReminder(rental.orderId, rental.orderNumber)}
-                      >
-                        <MailIcon class="size-4" />
-                        {t('rentals.sendReminder')}
-                      </DropdownMenu.Item>
-                      {#if rental.contractId}
-                        <DropdownMenu.Separator />
-                        <DropdownMenu.Item
-                          onSelect={() => resendContract(rental.orderId, rental.orderNumber)}
-                        >
-                          <FileSignatureIcon class="size-4" />
-                          {t('rentals.resendContract')}
-                        </DropdownMenu.Item>
-                        <DropdownMenu.Item onSelect={() => copySigningLink(rental.contractId!)}>
-                          <ClipboardIcon class="size-4" />
-                          {t('rentals.copySigningLink')}
-                        </DropdownMenu.Item>
-                      {/if}
-                      <!-- The return is confirmed once the courier is out collecting it. -->
-                      {#if rental.orderStatus === 'out_for_pickup'}
-                        <DropdownMenu.Separator />
-                        <DropdownMenu.Item
-                          onSelect={() => finishRental(rental.orderId, rental.orderNumber)}
-                        >
-                          <CheckCircleIcon class="size-4" />
-                          {t('rentals.confirmReturn')}
-                        </DropdownMenu.Item>
-                      {/if}
-                    </DropdownMenu.Content>
-                  </DropdownMenu.Root>
+                {#if session.can(P.RENTAL_UPDATE)}
+                  <RentalRowActions
+                    {rental}
+                    onExtend={(target) => (extendTarget = target)}
+                    onChanged={() => rentals.refresh()}
+                  />
                 {/if}
               </Table.Cell>
             </Table.Row>

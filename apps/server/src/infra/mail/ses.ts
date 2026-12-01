@@ -66,6 +66,15 @@ export class SesMailSender implements MailSender {
               Html: { Data: message.html, Charset: 'UTF-8' },
               Text: { Data: message.text, Charset: 'UTF-8' },
             },
+            ...(message.attachments
+              ? {
+                  Attachments: message.attachments.map((file) => ({
+                    FileName: file.filename,
+                    ContentType: file.contentType,
+                    RawContent: file.content,
+                  })),
+                }
+              : {}),
           },
         },
       }),

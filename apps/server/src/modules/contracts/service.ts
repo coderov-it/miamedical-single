@@ -17,7 +17,7 @@ import {
 import { issueContract } from './issue.ts';
 import type { IssueHook } from './issue.ts';
 import * as lifecycle from './lifecycle.ts';
-import { TEMPLATE_MAP } from './render.ts';
+import { renderSigned, TEMPLATE_MAP } from './render.ts';
 import * as repo from './repo.ts';
 import type { ContractDetailRow, ContractListFilters, ContractSummaryRow } from './repo.ts';
 
@@ -63,14 +63,8 @@ export async function renderPreview(db: Database, id: string): Promise<string> {
       ? (contract.signatureData as { imageDataUrl?: string }).imageDataUrl
       : undefined;
 
-  if (!imageDataUrl) return render(data);
-  return render({
-    ...data,
-    signature: {
-      imageDataUrl,
-      signedAt: contract.signedAt?.toISOString().slice(0, 10) ?? '',
-    },
-  });
+  if (!imageDataUrl || !contract.signedAt) return render(data);
+  return renderSigned(contract.variant, data, imageDataUrl, contract.signedAt);
 }
 
 export async function updatePeriodAndResend(
@@ -145,6 +139,8 @@ export async function termsFromOrder(
 
   /* An extension moves no goods, so it owes no delivery. */
   const shippingTotal = extension ? '0.00' : order.shippingTotal;
+  const fee = extension ? null : order.delivery?.feeOnDelivery;
+  const feeOnDelivery = typeof fee === 'string' && fee ? fee : null;
   const discountTotal = extension ? '0.00' : order.discountTotal;
 
   return {
@@ -161,6 +157,7 @@ export async function termsFromOrder(
     items,
     ...contractTotals(items, shippingTotal, discountTotal),
     shippingTotal,
+    ...(feeOnDelivery ? { feeOnDelivery } : {}),
     ...(discountTotal === '0.00' ? {} : { discountTotal }),
     currency: order.currency,
     hasDepositProduct: await repo.orderRequiresDeposit(db, orderId),

@@ -14,7 +14,7 @@
     /** Which action of the parent is in flight, so the controls wait for it. */
     busy: string | null;
     /** Saves the agreed delivery fee; the parent runs the request. */
-    onSave: (amount: string) => void;
+    onSave: (fee: { shippingTotal: string } | { feeOnDelivery: string }) => void;
   }
 
   let { order, busy, onSave }: Props = $props();
@@ -59,17 +59,12 @@
     delivery && delivery.returnToSameAddress === false ? delivery.returnAddress : null,
   );
 
-  /**
-   * Whether this order still owes a delivery figure.
-   *
-   * Nothing prices delivery — every order is placed at 0,00 € and the storefront
-   * has told the customer we will contact them about it — so a home delivery
-   * sitting at zero is not free, it is UNAGREED, and it is the one thing on this
-   * page an operator has to go and do. A collection owes nothing and says nothing.
-   */
-  const deliveryOwed = $derived(
-    delivery?.method === 'homeDelivery' && Number(order.totals.shippingTotal) === 0,
-  );
+  /** A fee inside the total: only orders placed before delivery was paid at the door. */
+  const charged = $derived(Number(order.totals.shippingTotal) > 0);
+  const fee = $derived(charged ? order.totals.shippingTotal : (delivery?.feeOnDelivery ?? '0.00'));
+  /** A home delivery at zero is not free, it is UNAGREED. A collection owes nothing. */
+  const deliveryOwed = $derived(delivery?.method === 'homeDelivery' && Number(fee) === 0);
+  const editable = $derived(charged || delivery?.method === 'homeDelivery');
 
   /**
    * The amount an operator types after the phone call.
@@ -78,9 +73,10 @@
    * fresh order arriving from the server resets it. That is what stops a status
    * move landing underneath this card from leaving a stale figure sitting in it.
    */
-  let shippingDraft = $derived(order.totals.shippingTotal);
+  let shippingDraft = $derived(fee);
 
-  const saveShipping = () => onSave(shippingDraft);
+  const saveShipping = () =>
+    onSave(charged ? { shippingTotal: shippingDraft } : { feeOnDelivery: shippingDraft });
 </script>
 
 {#if delivery}
@@ -95,20 +91,22 @@
            read as free. The line beside it is what says a figure is owed. -->
       <p class="flex items-center gap-2 tabular-nums">
         <span class="text-muted-foreground">
-          {formatMoney(order.totals.shippingTotal, order.totals.currency)}
+          {formatMoney(fee, order.totals.currency)}
         </span>
         {#if deliveryOwed}
           <span class="text-xs font-semibold text-amber-600 dark:text-amber-400">
             {t('orders.deliveryToAgree')}
           </span>
+        {:else if !charged && Number(fee) > 0}
+          <span class="text-xs text-muted-foreground">{t('orders.deliveryPaidAtDoor')}</span>
         {/if}
       </p>
 
       <!-- Where the agreed amount lands. The only way a delivery fee ever
            reaches an order, which is why it sits on the card the operator is
-           already reading rather than behind an edit screen. Saving
-           re-derives the order total on the server. -->
-      {#if canUpdate}
+           already reading rather than behind an edit screen. A fee
+           paid at the door never moves the order total. -->
+      {#if canUpdate && editable}
         <div class="flex items-end gap-2 pt-2">
           <MoneyInput
             label={t('orders.deliveryFee')}
@@ -123,7 +121,7 @@
             class="h-8"
             busy={busy === 'shipping'}
             busyLabel={t('common.saving')}
-            disabled={busy !== null || shippingDraft === order.totals.shippingTotal}
+            disabled={busy !== null || shippingDraft === fee}
             onclick={saveShipping}
           >
             {t('common.save')}

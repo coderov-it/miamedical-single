@@ -1,7 +1,7 @@
 import { env } from '../../config/env.ts';
 import { EXTERNAL_APIS } from '../../config/external-apis.ts';
 import { type FromAddress, parseFromAddress } from './from-address.ts';
-import type { MailMessage, MailSender } from './port.ts';
+import type { MailAttachment, MailMessage, MailSender } from './port.ts';
 
 /**
  * Cloudflare Email Sending, over its REST API.
@@ -95,6 +95,7 @@ export class CloudflareMailSender implements MailSender {
         subject: message.subject,
         html: message.html,
         text: message.text,
+        ...(message.attachments ? { attachments: message.attachments.map(toAttachment) } : {}),
       }),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
@@ -112,6 +113,16 @@ export class CloudflareMailSender implements MailSender {
 
     assertDelivered(message.to, payload);
   }
+}
+
+/** Cloudflare names the MIME field `type` where Plunk says `contentType`. */
+function toAttachment({ filename, contentType, content }: MailAttachment) {
+  return {
+    filename,
+    type: contentType,
+    content: content.toString('base64'),
+    disposition: 'attachment',
+  };
 }
 
 /**

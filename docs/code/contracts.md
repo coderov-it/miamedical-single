@@ -109,6 +109,29 @@ transaction that holds the order row lock. The terms carry the order's discount 
 "Sconto" / "Discount" row and taken off the total), so the signed amount is the amount charged; the discount
 and the customer details are frozen once it is signed. Flow: `docs/code/manual-orders.md` § Phase 3 as built.
 
+## The signed PDF
+
+Every way of signing ends in `contracts/receipt.ts`, after commit. It reads the stored
+row and emails the confirmation with the signed contract attached.
+
+```text
+ Normal    row → renderSigned (HTML) → contractPdf → email + CTR-2026-001025.pdf
+ Fallback  PDF fails → email without attachment and without the "attached" line,
+           note on the order's timeline
+```
+
+`pdf-content.ts` converts the contract's own HTML to pdfmake content, so the legal text
+lives only in `packages/templates`; `pdf.test.ts` fails if the PDF drops any of it.
+
+The same PDF is in the account area: `GET /api/customer/contracts` lists the customer's
+own signed contracts and `/:number/pdf` renders one (`customer-routes.ts`). Both go
+through the order's account in the WHERE clause, so a manual contract, which has no
+order, is never listed.
+
+The signature is decoded and re-encoded by sharp, never fetched. Fonts are pdfmake's Roboto:
+Latin, Greek and Cyrillic; other scripts have no glyphs. Both signature lines carry the
+day of the signature in Rome. The header logo is inlined (`component/logo-data.ts`).
+
 ## Signing by email link
 
 The admin-issued contracts above. Opening the link never spends the token — `GET /api/contracts/sign` only moves

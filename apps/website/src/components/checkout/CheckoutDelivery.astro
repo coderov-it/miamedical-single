@@ -210,17 +210,10 @@ function cardName(id: DeliveryMethodId): string {
             ></textarea>
           </CheckoutField>
 
-          {/*
-              What happens about the cost, in the customer's own words.
-
-              Only when the delivery is unpriced — decided at render, never toggled by
-              script. A priced delivery has nothing to promise: the amount is on the
-              card. It is a promise of a next step rather than a warning, because
-              that is what it is.
-            */}
-          {homeFee === null && (
-            <p class="text-ink-2 text-[13.5px] leading-[1.45]">{t('deliveryFeeOnRequest')}</p>
-          )}
+          {/* Who takes the money and when; decided at render, never toggled by script. */}
+          <p class="text-ink-2 text-[13.5px] leading-[1.45]">
+            {homeFee === null ? t('deliveryFeeOnRequest') : t('deliveryFeeAtDoor')}
+          </p>
         </div>
       )}
 

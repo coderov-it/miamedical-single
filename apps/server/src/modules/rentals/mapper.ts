@@ -32,6 +32,9 @@ export function toRentalSummary(
     paymentStatus: row.paymentStatus,
     contractId: row.contractId,
     contractStatus: row.contractStatus,
+    termination: row.terminationNumber
+      ? { number: row.terminationNumber, signedAt: row.terminationSignedAt?.toISOString() ?? null }
+      : null,
     openExtensionStatus: openExtension ?? null,
     total: row.total,
     currency: row.currency,

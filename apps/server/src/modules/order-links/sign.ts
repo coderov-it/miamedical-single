@@ -21,7 +21,8 @@ import { orders } from '@mia/db/schema';
 import type { OrderLinkSignInput } from '@mia/validators';
 
 import { notFound } from '../../shared/http/errors.ts';
-import { issueSigned, renderDraft, sendSignedReceipt } from '../contracts/checkout.ts';
+import { issueSigned, renderDraft } from '../contracts/checkout.ts';
+import { sendSignedReceipt } from '../contracts/receipt.ts';
 import * as contractsRepo from '../contracts/repo.ts';
 import { termsFromOrder } from '../contracts/service.ts';
 import {
@@ -97,5 +98,5 @@ export async function signFromLink(
     return { order, contract: issued, terms };
   });
 
-  await sendSignedReceipt(db, signed.order, signed.contract, signed.terms);
+  await sendSignedReceipt(db, signed.contract.id);
 }

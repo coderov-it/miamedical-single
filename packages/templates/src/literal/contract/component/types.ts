@@ -51,6 +51,8 @@ export interface ContractData {
   items: ContractRentalItem[];
   subtotal: string;
   shippingTotal: string;
+  /** Paid to the courier at the door, not part of `total`. Absent: none, or charged online. */
+  feeOnDelivery?: string;
   /** Order-level discount of a manual order, already taken off `total`. Absent: none. */
   discountTotal?: string;
   total: string;

@@ -37,7 +37,7 @@ export interface ManualOrderInput {
   language?: LanguageCode | undefined;
   items: PlaceOrderInput['items'];
   delivery: PlaceOrderInput['delivery'];
-  /** The agreed delivery fee; absent means none. */
+  /** The agreed delivery fee, paid to the courier at the door; absent means none yet. */
   shippingTotal?: string | undefined;
   discount?: { amount: string; reason?: string | null | undefined } | null | undefined;
   notes?: string | null | undefined;
@@ -63,7 +63,8 @@ export async function createManualOrder(
 ): Promise<ManualOrderCreated> {
   const { lines, currency } = await resolveLines(db, input.items);
   const subtotal = sumLines(lines);
-  const shippingTotal = input.shippingTotal ?? NO_DELIVERY_FEE;
+  const feeOnDelivery = input.shippingTotal ?? NO_DELIVERY_FEE;
+  const shippingTotal = NO_DELIVERY_FEE;
 
   /* Priced before anything is written, so a refused discount creates no account either. */
   const discount = priceDiscount({ subtotal, shippingTotal }, input.discount ?? { amount: '0.00' });
@@ -72,7 +73,7 @@ export async function createManualOrder(
     throw invalid('items', 'The order total must be above 0.00.');
   }
 
-  const { block, shipTo } = deliverySnapshot(input.delivery);
+  const { block, shipTo } = deliverySnapshot(input.delivery, feeOnDelivery);
   const snapshot = addressSnapshot(input, shipTo);
 
   const account = await resolveForManualOrder(

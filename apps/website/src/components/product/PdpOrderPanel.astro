@@ -22,6 +22,7 @@
  * the rental fields (`PdpRentalFields.astro`), the overview those two produce,
  * and the actions.
  */
+import PdpDelivery from '~/components/product/PdpDelivery.astro';
 import PdpOrderActions from '~/components/product/PdpOrderActions.astro';
 import PdpRentalFields from '~/components/product/PdpRentalFields.astro';
 import { formatMoney } from '~/lib/api';
@@ -184,7 +185,11 @@ const packages = product.rentalPackages;
       </p>
     </div>
 
-    <PdpOrderActions {isRental} productTitle={product.title} />
+    <div class="flex flex-col gap-3">
+      <PdpDelivery {product} part="row" />
+      <PdpOrderActions {isRental} productTitle={product.title} />
+      <PdpDelivery {product} part="check" />
+    </div>
 
     {/*
       The aggregate review line of the reference design. It reuses the SAME
@@ -208,6 +213,8 @@ const packages = product.rentalPackages;
       <span class="text-ink-2">· {t(REVIEW_AGGREGATE.countKey)}</span>
     </a>
   </div>
+
+  <PdpDelivery {product} part="note" />
 
   {/*
       Asking a human is NOT a third way to order, so it is not a third button

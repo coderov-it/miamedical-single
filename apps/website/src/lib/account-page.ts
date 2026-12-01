@@ -60,6 +60,7 @@ export const ACCOUNT_ISLAND_KEYS = [
   'account.extension.pendingPaymentOnline',
   'account.renewal.paymentOnline',
   'deliveryPaidToCarrier',
+  'deliveryFromAtDoor',
   // notifications
   'account.notifications.metaTitle',
   'account.notifications.title',
@@ -119,6 +120,10 @@ export const ACCOUNT_ISLAND_KEYS = [
   'account.orders.all',
   'account.orders.viewAll',
   'account.summary.lastOrder',
+  // signed contracts
+  'account.contracts.title',
+  'account.contracts.signedOn',
+  'account.contracts.openPdf',
   'retry',
   // one order
   'account.order.metaTitle',

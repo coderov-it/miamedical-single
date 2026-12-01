@@ -2,8 +2,9 @@ import type { Database } from '@mia/db';
 import type { PlaceExtensionInput } from '@mia/validators';
 
 import { conflict, httpError } from '../../shared/http/errors.ts';
-import { issueSigned, renderDraft, sendSignedReceipt } from '../contracts/checkout.ts';
+import { issueSigned, renderDraft } from '../contracts/checkout.ts';
 import { assertNoLiveContract } from '../contracts/issue.ts';
+import { sendSignedReceipt } from '../contracts/receipt.ts';
 import * as contractRepo from '../contracts/repo.ts';
 import { type RenewalSpan, termsFromOrder } from '../contracts/service.ts';
 import { emitToAdmins } from '../notifications/write.ts';
@@ -139,7 +140,7 @@ export async function placeRenewal(
     return { id, contract };
   });
 
-  await sendSignedReceipt(db, order, placed.contract, terms);
+  await sendSignedReceipt(db, placed.contract.id);
   const row = await repo.findById(db, placed.id);
   if (!row) throw conflict('The extension was placed but could not be read back. Reload the page.');
   return toExtension(row);

@@ -61,14 +61,15 @@ export function countDecisions(units: HighlightOrder['returnUnits']): Counts {
   return counts;
 }
 
-/** The path as box ids: `pending`, then each status event; "with customer" sits between delivery and pickup. */
+/** The path as box ids: `pending`, then each status event; "with customer" sits between delivery and pickup or a direct return. */
 function pathOf(order: HighlightOrder): NodeId[] {
   const path: NodeId[] = ['pending'];
   let previous = 'pending';
   for (const event of order.events) {
     if (event.field !== 'status') continue;
     const node = nodeFor(event.toValue, previous);
-    if (node === 'out_for_pickup' && path[path.length - 1] === 'delivered') {
+    const collected = node === 'out_for_pickup' || node === 'received';
+    if (collected && path[path.length - 1] === 'delivered') {
       path.push('withCustomer');
     }
     path.push(node);

@@ -1,0 +1,85 @@
+---
+/**
+ * What delivery costs and when it is paid, in the order panel's three places:
+ *
+ *   row    above the CTA   "Consegna e ritiro    da 30,00 €"
+ *   check  under the CTA   "Consegna da pagare al corriere"
+ *   note   under the panel  what is paid online, and what at the door
+ *
+ * The fee is `homeDeliveryFee`, the figure the checkout shows and the order records.
+ * Null (no own fee, no fallback) says the amount is confirmed by phone.
+ */
+import { formatMoney } from '~/lib/api';
+import type { ProductDetail } from '~/lib/catalog';
+import { getDeliveryFallback, homeDeliveryFee } from '~/lib/delivery-fee';
+import { localeForRequest, localeTag } from '~/lib/i18n';
+import { t } from '~/lib/labels';
+
+interface Props {
+  product: ProductDetail;
+  part: 'row' | 'check' | 'note';
+}
+
+const { product, part } = Astro.props;
+const isRental = product.pricing.mode === 'rental';
+
+const fee = part === 'check' ? null : homeDeliveryFee([product], await getDeliveryFallback());
+const amount =
+  fee === null ? null : formatMoney(fee, product.pricing.currency, localeTag(localeForRequest()));
+
+const name = t(isRental ? 'pdp.delivery.name' : 'pdp.delivery.nameSale');
+const paid = t(isRental ? 'pdp.delivery.payOnline' : 'pdp.delivery.payOnlineSale');
+const cost = amount === null ? t('pdp.delivery.noteUnpriced') : t('pdp.delivery.note', { amount });
+---
+
+{part === 'row' && (
+  <div
+    class="bg-accent-tint flex items-center justify-between gap-3 rounded-[10px] px-3.5 py-2.5 text-[14.5px] font-semibold"
+    data-pdp-delivery
+  >
+    <span class="flex min-w-0 items-center gap-2">
+      <svg
+        class="size-5 flex-none text-accent"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M2.5 5.5h11v10.5h-11zM13.5 9.5h4.2l3.8 3.6V16h-8z" />
+        <circle cx="7" cy="17.5" r="2" />
+        <circle cx="17.5" cy="17.5" r="2" />
+      </svg>
+      {name}
+    </span>
+    <span class="whitespace-nowrap text-accent tabular-nums">
+      {amount === null ? t('pdp.delivery.toAgree') : t('deliveryFrom', { amount })}
+    </span>
+  </div>
+)}
+
+{part === 'check' && (
+  <p class="text-ok m-0 flex items-center justify-center gap-2 text-[14px] font-semibold">
+    <svg
+      class="size-4 flex-none"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
+    </svg>
+    {t('pdp.delivery.payAtDoor')}
+  </p>
+)}
+
+{part === 'note' && (
+  <p class="bg-ok/8 border-ok/20 text-ok rounded-2xl border px-4 py-3.5 text-[14px] leading-[1.5] m-0">
+    {paid} {cost}
+  </p>
+)}

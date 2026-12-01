@@ -1,6 +1,5 @@
-import type { Database, Transaction } from '@mia/db';
+import type { Transaction } from '@mia/db';
 
-import * as notifications from '../notifications/mail.ts';
 import { insertContractEvent } from '../orders/repo.ts';
 import { type ContractTerms, draftContract } from './draft.ts';
 import { contractRow } from './issue.ts';
@@ -22,7 +21,7 @@ import * as repo from './repo.ts';
  *                         │ contract CTR-…, born `signed`  `issueSigned`  │
  *                         │ timeline "signed"                             │
  *                         └───────────────────────────────────────────────┘
- *                         → after commit: "contratto firmato" email
+ *                         → after commit: "contratto firmato" email (`receipt.ts`)
  *
  * The preview and the stored contract are built from the same request by the
  * same `draftContract`, so what was signed is what is stored — only the number
@@ -76,24 +75,4 @@ export async function issueSigned(
     note: `Contract ${contract.number} ${SIGNED_NOTE[channel]}.`,
   });
   return contract;
-}
-
-/** The signed copy's receipt. After commit, and a failed send never unsigns anything. */
-export async function sendSignedReceipt(
-  db: Database,
-  order: { id: string; number: string },
-  contract: { number: string },
-  terms: ContractTerms,
-): Promise<void> {
-  const { variant } = draftContract(terms, null);
-  await notifications.sendContractSigned(
-    {
-      email: terms.email,
-      customerName: terms.customerName,
-      contractNumber: contract.number,
-      orderNumber: order.number,
-      language: variant.language,
-    },
-    { db, orderId: order.id },
-  );
 }

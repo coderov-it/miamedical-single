@@ -204,6 +204,13 @@
       "when": 1795501435375,
       "tag": "0028_add_product_delivery_fee",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1796106136263,
+      "tag": "0029_add_rental_terminations",
+      "breakpoints": true
     }
   ]
 }

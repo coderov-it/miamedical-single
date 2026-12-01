@@ -33,6 +33,7 @@
   import OrderRefundAllConfirm from '~/lib/orders/order-refund-all-confirm.svelte';
   import { orderStatusMeta, type OrderStatus } from '~/lib/orders/status';
   import type { OrderDetail } from '~/lib/orders/types';
+  import FinishConfirm from '~/lib/rentals/finish-confirm.svelte';
   import { errorFields, errorMessage, unwrap } from '~/lib/request';
   import { routes } from '~/lib/routes';
   import { session } from '~/lib/session.svelte';
@@ -62,6 +63,7 @@
   let deliveredOn = $state(localToday());
   let fields = $state<Record<string, string>>({});
   let confirmRefundAll = $state(false);
+  let confirmFinish = $state(false);
 
   const status = $derived(order.status as OrderStatus);
   const primary = $derived(primaryMove(order.allowedStatuses));
@@ -92,11 +94,15 @@
     return false;
   }
 
-  /** `refunded` moves money, so it asks first; every other move goes straight through. */
+  /** `refunded` moves money and `received` emails the customer, so they ask first; every other move goes straight through. */
   function requestMove(to: OrderStatus) {
     if (!check(to)) return;
     if (to === 'refunded') {
       confirmRefundAll = true;
+      return;
+    }
+    if (to === 'received') {
+      confirmFinish = true;
       return;
     }
     void moveStatus(to);
@@ -215,4 +221,13 @@
   open={confirmRefundAll}
   onClose={() => (confirmRefundAll = false)}
   onConfirm={() => void moveStatus('refunded')}
+/>
+
+<FinishConfirm
+  orderNumber={confirmFinish ? order.number : null}
+  onClose={() => (confirmFinish = false)}
+  onConfirm={() => {
+    confirmFinish = false;
+    void moveStatus('received');
+  }}
 />

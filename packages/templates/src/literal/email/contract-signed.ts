@@ -13,6 +13,8 @@ export function contractSigned(input: {
   /** Null for manual contracts, which have no storefront order behind them. */
   orderNumber: string | null;
   language: ContractLanguage;
+  /** Whether the signed PDF travels with the message; the copy line is only true then. */
+  attached: boolean;
 }): EmailMessage {
   const forOrderEn = input.orderNumber ? ` for order ${input.orderNumber}` : '';
   const forOrderIt = input.orderNumber ? ` per l'ordine ${input.orderNumber}` : '';
@@ -24,7 +26,7 @@ export function contractSigned(input: {
       html: `${header({ heading: subject, audience: 'customer', language: input.language })}
 ${paragraph({ text: `Dear ${input.customerName},` })}
 ${paragraph({ text: `Your rental contract ${input.contractNumber}${forOrderEn} has been signed successfully.` })}
-${paragraph({ text: 'A copy of the signed contract has been sent to this email address for your records.' })}
+${input.attached ? paragraph({ text: 'A copy of the signed contract is attached to this email.' }) : ''}
 ${paragraph({ text: 'If you have any questions, please do not hesitate to contact us.' })}
 ${footer({ audience: 'customer', language: input.language })}`,
       text: textBody(
@@ -33,8 +35,9 @@ ${footer({ audience: 'customer', language: input.language })}`,
           '',
           `Your rental contract ${input.contractNumber}${forOrderEn} has been signed successfully.`,
           '',
-          'A copy of the signed contract has been sent to this email address.',
-          '',
+          ...(input.attached
+            ? ['A copy of the signed contract is attached to this email.', '']
+            : []),
           'If you have any questions, please contact us.',
         ],
         'customer',
@@ -50,7 +53,7 @@ ${footer({ audience: 'customer', language: input.language })}`,
     html: `${header({ heading: subject, audience: 'customer', language: input.language })}
 ${paragraph({ text: `Gentile ${input.customerName},` })}
 ${paragraph({ text: `Il tuo contratto di noleggio ${input.contractNumber}${forOrderIt} è stato firmato con successo.` })}
-${paragraph({ text: 'Una copia del contratto firmato è stata inviata a questo indirizzo email per i tuoi archivi.' })}
+${input.attached ? paragraph({ text: 'In allegato trovi una copia del contratto firmato.' }) : ''}
 ${paragraph({ text: 'Per qualsiasi domanda, non esitare a contattarci.' })}
 ${footer({ audience: 'customer', language: input.language })}`,
     text: textBody(
@@ -59,8 +62,7 @@ ${footer({ audience: 'customer', language: input.language })}`,
         '',
         `Il tuo contratto di noleggio ${input.contractNumber}${forOrderIt} è stato firmato con successo.`,
         '',
-        'Una copia del contratto firmato è stata inviata a questo indirizzo email.',
-        '',
+        ...(input.attached ? ['In allegato trovi una copia del contratto firmato.', ''] : []),
         'Per qualsiasi domanda, non esitare a contattarci.',
       ],
       'customer',

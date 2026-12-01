@@ -10,6 +10,7 @@
   "customerTitle": "Client",
   "datePlaceholder": "jj/mm/aaaa",
   "deliveryFee": "Frais de livraison",
+  "deliveryAtDoor": "Livraison (payée à la livraison)",
   "deliveryHome": "Livraison à domicile",
   "deliveryPickup": "Retrait en agence",
   "deliveryTitle": "Livraison et notes",

@@ -27,6 +27,8 @@ export interface StatusEventData {
 export interface TransitionOptions {
   /** `YYYY-MM-DD`, read only on a move to `delivered`: the day the rental starts. */
   deliveredOn?: string | undefined;
+  /** Written with the move or not at all: what the new status owes. */
+  onMoved?: ((tx: Transaction) => Promise<void>) | undefined;
 }
 
 /**
@@ -104,6 +106,7 @@ export async function applyTransitionInTx(
       await tx.update(orders).set({ stockTaken: next }).where(eq(orders.id, event.orderId));
     }
   }
+  if (options.onMoved) await options.onMoved(tx);
   /* The customer's copy of the same fact, in the same transaction and under
      the same rollback. It reaches nobody until the customer feed ships in
      phase two — the row is written now so the feed opens with history rather

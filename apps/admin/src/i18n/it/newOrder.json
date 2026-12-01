@@ -10,6 +10,7 @@
   "customerTitle": "Cliente",
   "datePlaceholder": "gg/mm/aaaa",
   "deliveryFee": "Costo di consegna",
+  "deliveryAtDoor": "Consegna (si paga alla consegna)",
   "deliveryHome": "Consegna a domicilio",
   "deliveryPickup": "Ritiro in sede",
   "deliveryTitle": "Consegna e note",

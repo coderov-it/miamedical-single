@@ -81,7 +81,9 @@ its own errors. There is no retry and no outbox — the entry is the whole of it
 links — to stdout. This is not a stub for convenience: those links are only ever
 delivered by email, so without it there is no way to obtain one locally and every
 account flow is untestable. The plain-text body is what gets printed, because the
-links are readable in it and the HTML body's markup would bury them.
+links are readable in it and the HTML body's markup would bury them. Attachments
+(`MailMessage.attachments`, sent by all three providers) are written to a temp folder
+and their paths printed.
 
 `config/env.ts` **refuses to boot production** on the console transport, without
 `MAIL_FROM_ADDRESS`, or with the selected provider's own credentials missing. Mail

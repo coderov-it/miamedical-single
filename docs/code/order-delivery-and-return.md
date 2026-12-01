@@ -104,8 +104,10 @@ POST /api/admin/attention/:id/resolve   { resolution, note? }          order:upd
   `attention` needs a note; the last unit closes the order, same transaction.
 - The order detail carries `flow`, `allowedStatuses` (flow-aware; `received` is `[]`) and
   `returnUnits` (rental lines with their decisions).
-- Rent Management "Confirm return" (`POST /rentals/:id/finish`) now moves the order to
-  `received`; it no longer restocks or closes.
+- Rent Management "Start return" (`POST /rentals/:id/return`) moves the order to
+  `out_for_pickup`; "Mark as finished" (`/finish`) moves it to `received`, also straight
+  from `delivered` or `pickup_missed`, and sends the end-of-rental document
+  (`rental-terminations.md`). Neither restocks or closes.
 - Legacy orders: `apps/server/script/move-legacy-rentals.ts` (`legacy:delivered`) moves every
   `paid` order with a rental whose booked start had passed to `delivered` (dates not shifted),
   with a timeline row saying so. It is not a migration: enum values added in 0026 cannot be

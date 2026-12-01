@@ -6,6 +6,7 @@
  */
 
 import type { Database } from '@mia/db';
+import { isZero } from '@mia/pricing';
 import type { PlaceOrderInput } from '@mia/validators';
 
 import { httpError } from '../../shared/http/errors.ts';
@@ -93,7 +94,11 @@ export function addressSnapshot(
  * leave both in the record, and an operator reading it could not tell which one is
  * real.
  */
-export function deliverySnapshot(delivery: PlaceOrderInput['delivery']): {
+export function deliverySnapshot(
+  delivery: PlaceOrderInput['delivery'],
+  /** Paid to the courier at the door, outside `total`. Null: to be agreed. */
+  feeOnDelivery: string | null = null,
+): {
   block: Record<string, unknown>;
   /** Where the goods go, or `null` for a branch collection. */
   shipTo: NonNullable<PlaceOrderInput['delivery']['address']> | null;
@@ -132,6 +137,7 @@ export function deliverySnapshot(delivery: PlaceOrderInput['delivery']): {
         controls; per-kilometre pricing will geocode this text.
       */
       deliveryAddress: address?.line1 ?? null,
+      feeOnDelivery: feeOnDelivery && !isZero(feeOnDelivery) ? feeOnDelivery : null,
       ...returnBlock,
     },
     shipTo: address,

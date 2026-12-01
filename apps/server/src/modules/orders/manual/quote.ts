@@ -31,6 +31,7 @@ export interface QuotedLine {
 export interface OrderQuote {
   lines: QuotedLine[];
   subtotal: string;
+  /** The fee paid at the door: shown, never part of `total`. */
   shippingTotal: string;
   discountTotal: string;
   total: string;
@@ -45,7 +46,7 @@ export async function quoteManualOrder(
   const subtotal = sumLines(lines);
   const shippingTotal = input.shippingTotal ?? NO_DELIVERY_FEE;
   const discountTotal = input.discountAmount ?? '0.00';
-  const total = orderTotal(subtotal, shippingTotal, discountTotal);
+  const total = orderTotal(subtotal, NO_DELIVERY_FEE, discountTotal);
   if (isNegative(total) || isZero(total)) {
     throw invalid('amount', 'The discount must leave something to pay.');
   }

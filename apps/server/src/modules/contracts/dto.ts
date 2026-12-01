@@ -29,3 +29,10 @@ export interface ContractDetailDto extends ContractSummaryDto {
   pdfStorageKey: string | null;
   updatedAt: string;
 }
+
+/** A signed contract as its customer lists it: no snapshot, no signature, no operator fields. */
+export interface CustomerContractDto {
+  number: string;
+  orderNumber: string;
+  signedAt: string | null;
+}

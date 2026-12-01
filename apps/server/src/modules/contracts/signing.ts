@@ -2,12 +2,12 @@ import type { Database, Transaction } from '@mia/db';
 import type { ContractData } from '@mia/templates';
 
 import { conflict, httpError, notFound } from '../../shared/http/errors.ts';
-import * as notifications from '../notifications/mail.ts';
 import { emit, emitToAdmins } from '../notifications/write.ts';
 import { insertContractEvent } from '../orders/repo.ts';
 import { activateForContract } from '../rental-extensions/activate.ts';
 import { accountForOrder } from './issue.ts';
-import { asContractLanguage, TEMPLATE_MAP } from './render.ts';
+import { sendSignedReceipt } from './receipt.ts';
+import { TEMPLATE_MAP } from './render.ts';
 import * as repo from './repo.ts';
 import type { ContractDetailRow } from './repo.ts';
 import { hashToken, signingRefusal } from './token.ts';
@@ -84,17 +84,7 @@ export async function sign(
     await recordSignature(tx, contract, signerAccountId);
   });
 
-  const data = contract.contractData as unknown as ContractData;
-  await notifications.sendContractSigned(
-    {
-      email: data.customer.email,
-      customerName: data.customer.fullName,
-      contractNumber: contract.number,
-      orderNumber: contract.orderNumber,
-      language: asContractLanguage(contract.language),
-    },
-    { db, orderId: contract.orderId },
-  );
+  await sendSignedReceipt(db, contract.id);
 
   const fresh = await repo.findById(db, contract.id);
   if (!fresh) throw notFound('Contract');

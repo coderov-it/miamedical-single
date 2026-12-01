@@ -1,4 +1,8 @@
-import type { MailMessage, MailSender } from './port.ts';
+import { mkdtemp, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { basename, join } from 'node:path';
+
+import type { MailAttachment, MailMessage, MailSender } from './port.ts';
 
 /**
  * Development transport: prints the message instead of sending it.
@@ -10,15 +14,18 @@ import type { MailMessage, MailSender } from './port.ts';
  * for reasons the log does not explain.
  *
  * The plain-text body is what gets printed — the links are readable in it, which
- * the HTML body's markup would bury.
+ * the HTML body's markup would bury. Attachments are saved to a temp folder and
+ * their paths printed, so a PDF can be opened without sending anything.
  */
 export class ConsoleMailSender implements MailSender {
   async send(message: MailMessage): Promise<void> {
+    const files = await saveAttachments(message.attachments ?? []);
     const lines = [
       '',
       '┌─ mail (console transport — nothing was sent) ─────────────────────────',
       `│ to:      ${message.to.join(', ')}`,
       `│ subject: ${message.subject}`,
+      ...files.map((path) => `│ file:    ${path}`),
       '├───────────────────────────────────────────────────────────────────────',
       ...message.text.split('\n').map((line) => `│ ${line}`),
       '└───────────────────────────────────────────────────────────────────────',
@@ -27,4 +34,16 @@ export class ConsoleMailSender implements MailSender {
 
     console.log(lines.join('\n'));
   }
+}
+
+async function saveAttachments(attachments: MailAttachment[]): Promise<string[]> {
+  if (attachments.length === 0) return [];
+  const folder = await mkdtemp(join(tmpdir(), 'mia-mail-'));
+  return Promise.all(
+    attachments.map(async (file) => {
+      const path = join(folder, basename(file.filename));
+      await writeFile(path, file.content);
+      return path;
+    }),
+  );
 }

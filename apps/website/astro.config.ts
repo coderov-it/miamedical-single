@@ -85,6 +85,14 @@ export default defineConfig({
      * docs/code/storefront-design-system.md.
      */
     plugins: [tailwindcss()],
+
+    /**
+     * Dev only. Vite marks `.vite/deps` files immutable for a year, and
+     * `astro check` or an install can rewrite them under a running dev server.
+     * A browser holding the old copy then asks for a chunk that is gone (504),
+     * and the account island stays on its spinner until the cache is cleared.
+     */
+    server: { headers: { 'Cache-Control': 'no-store' } },
   },
 
   server: {

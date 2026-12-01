@@ -6,6 +6,9 @@
  * query string is the entire authorisation — no account sign-in needed. The page
  * renders the full contract, a canvas-based signature pad, and submits the drawn
  * signature as a data URL.
+ *
+ * `?document=termination` shows the end-of-rental document instead: same page, its own
+ * endpoint and title. docs/code/rental-terminations.md
  */
 import AccountCopy from '~/components/account/AccountCopy.astro';
 import ContractLinkError from '~/components/contract/ContractLinkError.astro';
@@ -20,6 +23,10 @@ export const prerender = false;
 const locale = localeFromLocals(Astro.locals);
 const text = (key: string, params?: Record<string, string | number>) =>
   translate(locale, key, params);
+
+const ending = Astro.url.searchParams.get('document') === 'termination';
+const title = text(ending ? 'contract.endTitle' : 'contract.title');
+const endpoint = ending ? '/api/rental-terminations/sign' : '/api/contracts/sign';
 
 /*
  * The page used to print every label twice — "Firma / Signature" — because it
@@ -44,7 +51,7 @@ const SCRIPT_KEYS = [
   bare
 >
   <AccountCopy keys={SCRIPT_KEYS} />
-  <div class="mx-auto w-full max-w-3xl px-5 py-8 md:py-12">
+  <div class="mx-auto w-full max-w-3xl px-5 py-8 md:py-12" data-sign-endpoint={endpoint}>
     <ContractLinkError />
 
     <!-- Loading state -->
@@ -57,7 +64,7 @@ const SCRIPT_KEYS = [
       <div class="mb-6 flex items-center justify-between">
         <div>
           <h1 class="text-[clamp(1.4rem,2.2vw,1.75rem)]/[1.2] font-semibold">
-            {text('contract.title')}
+            {title}
           </h1>
           <p class="mt-1 text-sm text-neutral-600">
             {text('contract.number')}
@@ -187,6 +194,9 @@ const SCRIPT_KEYS = [
   const scrollToSign = document.querySelector<HTMLElement>('[data-scroll-to-sign]')!;
   const signatureSection = document.getElementById('signature-section')!;
 
+  const endpoint =
+    document.querySelector<HTMLElement>('[data-sign-endpoint]')!.dataset.signEndpoint ?? '';
+
   const token = new URLSearchParams(window.location.search).get('token');
 
   /**
@@ -259,7 +269,7 @@ const SCRIPT_KEYS = [
   async function loadContract() {
     if (!token) return;
     try {
-      const res = await fetch(`${API_BASE}/api/contracts/sign?token=${encodeURIComponent(token)}`, {
+      const res = await fetch(`${API_BASE}${endpoint}?token=${encodeURIComponent(token)}`, {
         credentials: 'include',
       });
 
@@ -316,7 +326,7 @@ const SCRIPT_KEYS = [
     void (async () => {
       try {
         const res = await fetch(
-          `${API_BASE}/api/contracts/sign?token=${encodeURIComponent(token)}`,
+          `${API_BASE}${endpoint}?token=${encodeURIComponent(token)}`,
           {
             method: 'POST',
             credentials: 'include',

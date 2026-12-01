@@ -23,6 +23,8 @@
   "emailOrderConfirmation": "Conferma d'ordine",
   "emailContractReady": "Email per la firma del contratto",
   "emailContractSigned": "Ricevuta del contratto firmato",
+  "emailTerminationReady": "Email di fine noleggio",
+  "emailTerminationSigned": "Email di fine noleggio firmata",
   "emailRentalReminder": "Promemoria noleggio",
   "emailDisputeAlert": "Avviso di contestazione",
   "emailNotSent": "Invio non riuscito: {email}",

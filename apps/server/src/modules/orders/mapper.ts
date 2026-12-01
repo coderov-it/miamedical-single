@@ -88,6 +88,7 @@ export function toDelivery(value: Record<string, unknown> | null): OrderDelivery
        question existed has neither key, and "the same address" is what it meant. */
     returnToSameAddress: value.returnToSameAddress !== false,
     returnAddress: optional('returnAddress'),
+    feeOnDelivery: optional('feeOnDelivery'),
   };
 }
 

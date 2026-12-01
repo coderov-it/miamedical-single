@@ -22,6 +22,7 @@
   import OrderMoneyCard from '~/lib/orders/order-money-card.svelte';
   import OrderItemsCard from '~/lib/orders/order-items-card.svelte';
   import OrderStatusStepper from '~/lib/orders/order-status-stepper.svelte';
+  import OrderTerminationCard from '~/lib/orders/order-termination-card.svelte';
   import OrderTimelineCard from '~/lib/orders/order-timeline-card.svelte';
   import { EM_DASH, formatDateTime, formatMoney } from '~/lib/format';
   import { STAGE_LABELS } from '~/lib/orders/manual-order';
@@ -65,21 +66,25 @@
   const hasRental = $derived(
     order.items.some((item) => item.configuration?.pricingMode === 'rental'),
   );
+  /** The aids are back, so there is an end-of-rental document to sign. */
+  const returned = $derived(
+    hasRental && (order.status === 'received' || order.status === 'fulfilled'),
+  );
   let contractCard = $state<ReturnType<typeof OrderContractCard>>();
 
   /** The delivery card hands over the agreed fee; the request runs here with the rest. */
-  function saveShipping(amount: string) {
+  function saveShipping(fee: { shippingTotal: string } | { feeOnDelivery: string }) {
     void run(
       'shipping',
       () =>
         api.api.admin.orders[':id'].$patch({
           param: { id: order.id },
-          json: { shippingTotal: amount },
+          json: fee,
         }),
       (updated) =>
         t('orders.shippingSaved', {
           number: updated.number,
-          amount: formatMoney(updated.totals.shippingTotal, updated.totals.currency),
+          amount: formatMoney(Object.values(fee)[0] ?? '0.00', updated.totals.currency),
         }),
     );
   }
@@ -166,6 +171,10 @@
       {/if}
 
       <OrderContractCard {order} bind:this={contractCard} />
+
+      {#if returned}
+        <OrderTerminationCard {order} onChanged={reloadAfterExtension} />
+      {/if}
 
       {#if order.source === 'manual'}
         <OrderManualCard {order} {onUpdated} />

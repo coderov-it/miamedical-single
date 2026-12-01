@@ -8,12 +8,29 @@ function discountRow(label: string, discount: string | undefined): string {
     <tr><td colspan="5">${label}</td><td class="num">−€${escapeHtml(discount)}</td></tr>`;
 }
 
+/**
+ * Delivery in the totals. A fee paid at the door goes UNDER the total, because it is
+ * not in it; a charged one keeps its row above.
+ */
+function chargedRow(label: string, shipping: string, feeOnDelivery: string | undefined): string {
+  if (feeOnDelivery) return '';
+  return `
+    <tr><td colspan="5">${label}</td><td class="num">€${escapeHtml(shipping)}</td></tr>`;
+}
+
+function atDoorRow(label: string, from: string, feeOnDelivery: string | undefined): string {
+  if (!feeOnDelivery) return '';
+  return `
+    <tr><td colspan="5">${label}</td><td class="num">${from} €${escapeHtml(feeOnDelivery)}</td></tr>`;
+}
+
 export function itemsTableIt(
   items: ContractRentalItem[],
   subtotal: string,
   shippingTotal: string,
   total: string,
   discount?: string,
+  feeOnDelivery?: string,
 ): string {
   const rows = items
     .map(
@@ -35,9 +52,8 @@ export function itemsTableIt(
   </tr></thead>
   <tbody>${rows}</tbody>
   <tfoot>
-    <tr><td colspan="5">Subtotale</td><td class="num">€${escapeHtml(subtotal)}</td></tr>
-    <tr><td colspan="5">Spedizione</td><td class="num">€${escapeHtml(shippingTotal)}</td></tr>${discountRow('Sconto', discount)}
-    <tr><td colspan="5">Totale</td><td class="num">€${escapeHtml(total)}</td></tr>
+    <tr><td colspan="5">Subtotale</td><td class="num">€${escapeHtml(subtotal)}</td></tr>${chargedRow('Spedizione', shippingTotal, feeOnDelivery)}${discountRow('Sconto', discount)}
+    <tr><td colspan="5">Totale</td><td class="num">€${escapeHtml(total)}</td></tr>${atDoorRow('Consegna e ritiro, da pagare alla consegna', 'da', feeOnDelivery)}
   </tfoot>
 </table>`;
 }
@@ -48,6 +64,7 @@ export function itemsTableEn(
   shippingTotal: string,
   total: string,
   discount?: string,
+  feeOnDelivery?: string,
 ): string {
   const rows = items
     .map(
@@ -69,9 +86,8 @@ export function itemsTableEn(
   </tr></thead>
   <tbody>${rows}</tbody>
   <tfoot>
-    <tr><td colspan="5">Subtotal</td><td class="num">€${escapeHtml(subtotal)}</td></tr>
-    <tr><td colspan="5">Shipping</td><td class="num">€${escapeHtml(shippingTotal)}</td></tr>${discountRow('Discount', discount)}
-    <tr><td colspan="5">Total</td><td class="num">€${escapeHtml(total)}</td></tr>
+    <tr><td colspan="5">Subtotal</td><td class="num">€${escapeHtml(subtotal)}</td></tr>${chargedRow('Shipping', shippingTotal, feeOnDelivery)}${discountRow('Discount', discount)}
+    <tr><td colspan="5">Total</td><td class="num">€${escapeHtml(total)}</td></tr>${atDoorRow('Delivery and collection, paid on delivery', 'from', feeOnDelivery)}
   </tfoot>
 </table>`;
 }

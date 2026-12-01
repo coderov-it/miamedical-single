@@ -17,6 +17,7 @@
 
   import AccountLink from './AccountLink.svelte';
   import AccountSection from './AccountSection.svelte';
+  import ContractsSection from './ContractsSection.svelte';
   import OrderPayPanel from './OrderPayPanel.svelte';
   import OrderStatusPill from './OrderStatusPill.svelte';
   import RentalExtensionPanel from './RentalExtensionPanel.svelte';
@@ -55,17 +56,17 @@
   }
 
   /**
-   * A priced home delivery shows its amount (charged online with the goods). One
-   * recorded at zero was left unpriced: it is paid to the carrier on the
-   * doorstep, so the row says that instead of "0,00 €". A collection genuinely
-   * is free.
+   * A home delivery is paid to the carrier at the door: from its fee, or to be agreed.
+   * An older order charged it online and shows that amount. A collection is free.
    */
   function deliveryAmount(detail: CustomerOrderDetail): string {
-    const settled = Number(detail.totals.shippingTotal) > 0;
-    if (settled || detail.delivery?.method !== 'homeDelivery') {
-      return formatMoney(detail.totals.shippingTotal, detail.totals.currency);
+    const { currency, shippingTotal } = detail.totals;
+    if (Number(shippingTotal) > 0 || detail.delivery?.method !== 'homeDelivery') {
+      return formatMoney(shippingTotal, currency);
     }
-    return say(copy, 'deliveryPaidToCarrier');
+    const fee = detail.delivery.feeOnDelivery;
+    if (!fee) return say(copy, 'deliveryPaidToCarrier');
+    return fill(say(copy, 'deliveryFromAtDoor'), { amount: formatMoney(fee, currency) });
   }
 
   function addressLine(detail: CustomerOrderDetail): string {
@@ -136,6 +137,8 @@
     </AccountSection>
 
     <RentalExtensionPanel {order} />
+
+    <ContractsSection orderNumber={order.number} />
 
     {#if order.delivery?.method}
       <AccountSection class="mt-6" title={say(copy, 'delivery')}>

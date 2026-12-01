@@ -407,6 +407,20 @@ When another tab writes an outcome, this tab adopts it (placed → confirmation,
 refused → back to idle). Storage that refuses to work degrades to a lock that
 lasts as long as the page.
 
+## Filled in for a signed-in customer
+
+`scripts/checkout/prefill.ts` asks `GET /api/customer/order-prefill` once on load.
+
+```text
+ signed in, ordered before   name, email, phone   ← profile (last order where it has none)
+                             type, fiscal fields  ← last CONFIRMED order
+                             delivery address     ← last CONFIRMED order that had one
+ signed out, or it fails     401 / timeout        → the form stays empty
+```
+
+Only an empty field the customer has not touched is written, and only before the
+contract step. Unverified orders are never read: they were matched by email alone.
+
 ## Known gaps
 
 - **An unpriced home delivery still leaves the customer without a cost.** When no

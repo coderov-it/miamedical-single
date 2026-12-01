@@ -23,6 +23,8 @@
   "emailOrderConfirmation": "Order confirmation",
   "emailContractReady": "Contract signing email",
   "emailContractSigned": "Signed contract receipt",
+  "emailTerminationReady": "End-of-rental email",
+  "emailTerminationSigned": "Signed end-of-rental email",
   "emailRentalReminder": "Rental reminder",
   "emailDisputeAlert": "Dispute alert",
   "emailNotSent": "{email} not sent",

@@ -4,17 +4,19 @@
  */
 
 import type { Database } from '@mia/db';
+import { NO_DELIVERY_FEE } from '@mia/pricing';
 import type { PlaceOrderInput } from '@mia/validators';
 
 import { FEATURES } from '../../config/features.ts';
 import type { SessionCustomer } from '../../shared/http/context.ts';
 import { httpError } from '../../shared/http/errors.ts';
-import { issueSigned, sendSignedReceipt } from '../contracts/checkout.ts';
+import { issueSigned } from '../contracts/checkout.ts';
+import { sendSignedReceipt } from '../contracts/receipt.ts';
 /* Identity is customer-auth's decision, not this module's. The dependency runs one
    way — customer-auth knows nothing about orders — which is why the helper lives
    in its own file there rather than in that module's service. */
 import { resolveForOrder } from '../customer-auth/order-account.ts';
-import { assertSignatureMatches, contractTermsFor, shippingTotalFor } from './placement-contract.ts';
+import { assertSignatureMatches, contractTermsFor, deliveryFeeFor } from './placement-contract.ts';
 import {
   addressSnapshot,
   deliverySnapshot,
@@ -94,19 +96,15 @@ export async function place(
     }
   }
 
-  const { block, shipTo } = deliverySnapshot(input.delivery);
-
   /*
-    The delivery fee is decided HERE, from the catalogue and the settings, and
-    never read off the request body — a crafted body must not be able to name its
-    own shipping total. Each line carries its product's own fee; the platform
-    fallback covers the ones without; the highest wins, and collection is free
-    (`resolveDeliveryFee`). When nothing resolves to a fee the delivery is
-    unpriced: the order records `NO_DELIVERY_FEE` and an operator agrees the
-    amount later, as before. The fee is part of `total`, so it is charged online.
-    docs/code/delivery-fee.md, docs/code/orders-placement.md.
+    The delivery fee is decided HERE, from the catalogue and the settings, never read
+    off the request body. The customer pays it to the courier at the door, so it is
+    recorded on the delivery block and stays out of `total`, which is what is charged
+    online. docs/code/delivery-fee.md, docs/code/orders-placement.md.
   */
-  const shippingTotal = await shippingTotalFor(db, input.delivery.method, lines);
+  const feeOnDelivery = await deliveryFeeFor(db, input.delivery.method, lines);
+  const { block, shipTo } = deliverySnapshot(input.delivery, feeOnDelivery);
+  const shippingTotal = NO_DELIVERY_FEE;
   const total = orderTotal(subtotal, shippingTotal, NO_DISCOUNT);
 
   /*
@@ -149,7 +147,7 @@ export async function place(
         customer: input.customer,
         lines,
         currency,
-        shippingTotal,
+        feeOnDelivery,
         shipTo,
       })
     : null;
@@ -225,11 +223,8 @@ export async function place(
   }
 
   /* The signed copy's receipt, after commit. */
-  if (terms && signed.contract) {
-    await sendSignedReceipt(db, created, signed.contract, {
-      ...terms,
-      orderNumber: created.number,
-    });
+  if (signed.contract) {
+    await sendSignedReceipt(db, signed.contract.id);
   }
 
   /*
