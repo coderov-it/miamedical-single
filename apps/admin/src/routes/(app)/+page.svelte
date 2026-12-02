@@ -63,20 +63,24 @@
     hint: string;
     icon: Component;
     href?: string;
+    /** A figure the operator was not granted is left out, not shown empty. */
+    shown: boolean;
   }
 
-  const tiles = $derived<Tile[]>([
+  const allTiles = $derived<Tile[]>([
     {
       label: t('dashboard.tileRevenue', { days: stats.data?.windowDays ?? 30 }),
-      value: stats.data ? formatMoney(stats.data.revenue, stats.data.currency) : undefined,
+      value: stats.data ? formatMoney(stats.data.revenue ?? '0', stats.data.currency) : undefined,
       hint: stats.data?.revenueBasis ?? t('dashboard.hintRevenueBasis'),
       icon: BanknoteIcon,
+      shown: canReadOrders && session.can(P.ANALYTICS_READ),
     },
     {
       label: t('dashboard.tileOrders', { days: stats.data?.windowDays ?? 30 }),
       value: stats.data ? formatNumber(stats.data.orderCount) : undefined,
       hint: t('dashboard.hintOrders'),
       icon: ShoppingCartIcon,
+      shown: canReadOrders,
       href: routes.orders,
     },
     {
@@ -84,6 +88,7 @@
       value: stats.data ? formatNumber(stats.data.awaitingCount) : undefined,
       hint: t('dashboard.hintAwaiting'),
       icon: ClockIcon,
+      shown: canReadOrders,
       href: routes.orders,
     },
     {
@@ -92,8 +97,10 @@
       hint: t('dashboard.hintProducts'),
       icon: PackageIcon,
       href: routes.products,
+      shown: session.can(P.PRODUCT_READ),
     },
   ]);
+  const tiles = $derived(allTiles.filter((tile) => tile.shown));
 
   // --- calendar state -------------------------------------------------------
 

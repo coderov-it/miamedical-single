@@ -35,9 +35,40 @@ There are no roles. `bundles.ts` is not a role — see below.
 
 ---
 
+## An empty box is a closed door
+
+No permission stands in for another. Each page, endpoint and guarded field asks for its
+own code, and a superuser is the only account that skips the question.
+
+```text
+operator holds order:read, order:update
+  /orders                         open
+  /returns, /carts, /analytics    locked: return:read, order:cart:read, analytics:read
+  dashboard                       no revenue tile: analytics:read (the API sends null)
+  order → delivered               allowed
+  order → paid                    refused: payment:update
+  order → refunded                refused: order:refund
+  order → fulfilled               refused: order:fulfil
+
+operator holds product:update
+  texts, media, specs             allowed
+  status / stock / any price      refused: product:publish / product:stock / product:price
+  saving the same price back      allowed: only a change counts
+```
+
+Rules: moves in `packages/permissions/src/order-moves.ts` (shared with the admin's buttons),
+product fields in `modules/products/field-permissions.ts`, pages in the admin's
+`route-access.ts`. `shared/auth/permissions.test.ts` calls every admin endpoint with all
+codes except its own and expects 403, so a new endpoint cannot borrow another page's code.
+
+Declared but guarding nothing, because the feature does not exist: `order:delete`,
+`order:export`, `media:read`, `customer:read`, `customer:update`, `customer:export`.
+
+---
+
 ## Sets, not roles
 
-A bundle is a **grant-time template**: clicking "Order desk" copies its fourteen
+A bundle is a **grant-time template**: clicking "Order desk" copies its
 codes into the selection and is then forgotten. Nothing at runtime resolves a
 bundle, so:
 
@@ -116,10 +147,10 @@ it is static, and the picker imports the same module the server's guards compare
 against.
 
 Its shape, top to bottom: the superuser switch in its own well (a different kind
-of grant, not a 49th checkbox), the bundle chips, the running `n of 48` count,
+of grant, not one more checkbox), the bundle chips, the running `n of total` count,
 then the groups. A permission the operator does not hold themselves is dimmed
 rather than absent — the server would refuse it, and one line above the grid says
-why rather than repeating it 48 times.
+why rather than repeating it at every box.
 
 The editor sheet saves through **two** calls, access first. Access first because
 its refusals — the last superuser, granting past your own reach — are the ones

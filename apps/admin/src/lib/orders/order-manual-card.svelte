@@ -65,7 +65,7 @@
         {#if session.can(P.ORDER_CREATE)}
           <Button size="sm" onclick={() => (linkOpen = true)}>{t('newOrder.sendLink')}</Button>
         {/if}
-        {#if session.can(P.ORDER_UPDATE)}
+        {#if session.can(P.PAYMENT_UPDATE)}
           <Button size="sm" variant="outline" onclick={() => (paymentOpen = true)}>
             {t('newOrder.recordPayment')}
           </Button>

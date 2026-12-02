@@ -187,6 +187,27 @@ describe(
         await assert.rejects(readSummary(asDb(tx), raw), (e) => status(e) === 410);
       }));
 
+    test('signed before the details were complete: the blanks can still be filled, nothing else', () =>
+      rolledBack(async (tx) => {
+        const { orderId, raw } = await seed(tx);
+        await signFromLink(asDb(tx), raw, signature('160.00'), ctx);
+        await tx.execute(
+          sql`UPDATE orders SET phone = NULL, customer_type = NULL, codice_fiscale = NULL WHERE id = ${orderId}`,
+        );
+        const typed = {
+          firstName: 'Other',
+          lastName: 'Name',
+          phone: '+39 333 0000000',
+          customerType: 'private' as const,
+          codiceFiscale: 'RSSNNA80A41H501Z',
+        };
+        const saved = await saveDetails(asDb(tx), raw, typed);
+        assert.deepEqual(saved.missingFields, []);
+        assert.equal(saved.customer.firstName, 'Anna');
+        assert.equal(saved.customer.phone, '+39 333 0000000');
+        await assert.rejects(saveDetails(asDb(tx), raw, typed), (e) => status(e) === 409);
+      }));
+
     test('an open payment attempt blocks the discount (409); without one it applies', () =>
       rolledBack(async (tx) => {
         const { agent, orderId } = await seed(tx);

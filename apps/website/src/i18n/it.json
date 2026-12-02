@@ -905,6 +905,7 @@
   "completeOrder.contract.signError": "Non siamo riusciti a registrare la firma. Riprova tra un momento.",
   "completeOrder.contract.changed": "L’ordine è cambiato. Rileggi il contratto aggiornato prima di firmare.",
   "completeOrder.pay.button": "Paga {total}",
+  "completeOrder.pay.needDetails": "Completa e salva i tuoi dati per pagare.",
   "completeOrder.pay.signFirst": "Per pagare devi prima firmare il contratto.",
   "completeOrder.pay.unavailable": "Questo ordine non può essere pagato adesso. Contattaci e ti aiutiamo.",
   "completeOrder.pay.signedOnly": "Grazie, il contratto è firmato. Ti contatteremo per il pagamento."

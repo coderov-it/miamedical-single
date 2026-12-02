@@ -11,3 +11,4 @@
 export * from './catalog.ts';
 export * from './check.ts';
 export * from './bundles.ts';
+export * from './order-moves.ts';

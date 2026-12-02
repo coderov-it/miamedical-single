@@ -101,6 +101,8 @@
   );
 
   const canUpdate = $derived(session.can(P.PRODUCT_UPDATE));
+  const canPublish = $derived(canUpdate && session.can(P.PRODUCT_PUBLISH));
+  const canStock = $derived(canUpdate && session.can(P.PRODUCT_STOCK));
   const statusOptions = $derived(optionsOf(PRODUCT_STATUS, uiLang.current));
 
   let saving = $state(false);
@@ -129,8 +131,10 @@
         await api.api.admin.products[':id'].$patch({
           param: { id: product.id },
           json: {
-            stock: form.stock,
-            status: form.status as 'draft',
+            // Only what was edited: each carries its own permission, and an order
+            // may have moved the stock since this form was opened.
+            ...(form.stock !== saved.stock ? { stock: form.stock } : {}),
+            ...(form.status !== saved.status ? { status: form.status as 'draft' } : {}),
             categoryId: form.categoryId,
             isFeatured: form.isFeatured,
             // A row the editor added but never filled is not a chip — dropped
@@ -224,7 +228,7 @@
 
       <div>
         <Label class="mb-1.5">{t('products.fieldStatus')}</Label>
-        <Select.Root type="single" bind:value={form.status}>
+        <Select.Root type="single" bind:value={form.status} disabled={!canPublish}>
           <Select.Trigger class="w-full">
             {statusOptions.find((entry) => entry.value === form.status)?.label ?? form.status}
           </Select.Trigger>
@@ -251,7 +255,7 @@
           id="basics-stock"
           bind:value={form.stock}
           min={0}
-          disabled={!canUpdate}
+          disabled={!canStock}
           label={t('products.fieldStock')}
         />
         {#if fields.stock}

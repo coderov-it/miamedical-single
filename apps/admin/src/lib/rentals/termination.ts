@@ -8,11 +8,11 @@ export async function sendTermination(orderId: string): Promise<void> {
   );
 }
 
-export async function copyTerminationLink(orderId: string): Promise<void> {
+export async function terminationSigningLink(orderId: string): Promise<string> {
   const { url } = await unwrap<{ url: string }>(
     await api.api.admin.rentals[':id'].termination['signing-link'].$post({
       param: { id: orderId },
     }),
   );
-  await navigator.clipboard.writeText(url);
+  return url;
 }

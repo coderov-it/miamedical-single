@@ -9,6 +9,7 @@
   "tabQuestions": "Questions",
   "tabTerms": "Conditions",
   "needUpdatePermission": "Il faut l’autorisation product:update pour modifier.",
+  "needPricePermission": "Il faut l’autorisation product:price pour modifier.",
   "saveChanges": "Enregistrer les modifications",
   "unsavedChanges": "Modifications non enregistrées",
   "discardTitle": "Annuler vos modifications ?",

@@ -27,7 +27,7 @@ import type { Component } from 'svelte';
 
 import type { MessageKey } from '~/lib/ui-text';
 
-import { canVisit } from './route-access.ts';
+import { canVisit, resolveRouteAccess } from './route-access.ts';
 import { routes } from './routes.ts';
 
 export interface NavItem {
@@ -95,6 +95,19 @@ export function visibleNavigation(can: (code: number) => boolean): NavSection[] 
     ...section,
     items: section.items.filter((item) => canVisit(item.url, can)),
   })).filter((section) => section.items.length > 0);
+}
+
+/**
+ * Where an operator without the dashboard starts: the first page granted to them.
+ * A page open to everyone (the inbox) is nobody's job, so it only counts last.
+ */
+export function homePath(can: (code: number) => boolean): string {
+  const urls = NAV_SECTIONS.flatMap((section) => section.items.map((item) => item.url));
+  const granted = urls.find((url) => {
+    const needs = resolveRouteAccess(url)?.requiredAny ?? [];
+    return needs.some(can);
+  });
+  return granted ?? routes.notifications;
 }
 
 /**

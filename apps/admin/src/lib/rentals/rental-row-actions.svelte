@@ -7,6 +7,7 @@
     any open rental            extend · reminder · unsigned contract
 -->
 <script lang="ts">
+  import { P } from '@mia/permissions';
   import CalendarPlusIcon from '@lucide/svelte/icons/calendar-plus';
   import CheckCircleIcon from '@lucide/svelte/icons/check-circle';
   import ClipboardCheckIcon from '@lucide/svelte/icons/clipboard-check';
@@ -23,10 +24,14 @@
   import { buttonVariants } from '$lib/components/ui/button/index.js';
   import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
   import { api } from '~/lib/api';
+  import LinkDialog from '~/lib/components/link-dialog.svelte';
+  import { contractSigningLink } from '~/lib/contracts/signing-link';
   import FinishConfirm from '~/lib/rentals/finish-confirm.svelte';
-  import { copyTerminationLink, sendTermination } from '~/lib/rentals/termination';
+  import { sendTermination, terminationSigningLink } from '~/lib/rentals/termination';
   import { errorMessage, unwrap } from '~/lib/request';
+  import { canVisit } from '~/lib/route-access';
   import { routes } from '~/lib/routes';
+  import { session } from '~/lib/session.svelte';
   import { t } from '~/lib/ui-text';
 
   type Rental = InferResponseType<typeof api.api.admin.rentals.$get, 200>['data'][number];
@@ -49,19 +54,26 @@
   const returned = $derived(['received', 'fulfilled'].includes(rental.orderStatus));
   const canSignEnd = $derived(returned && !rental.termination?.signedAt);
   const contractUnsigned = $derived(
-    open && rental.contractId !== null && rental.contractStatus !== 'signed',
+    open &&
+      rental.contractId !== null &&
+      rental.contractStatus !== 'signed' &&
+      session.can(P.CONTRACT_UPDATE),
   );
-  const hasMenu = $derived(open || canSignEnd || rental.orderStatus === 'received');
+  const canOpenCheck = $derived(
+    rental.orderStatus === 'received' && canVisit(routes.returns, (code) => session.can(code)),
+  );
+  const hasMenu = $derived(open || canSignEnd || canOpenCheck);
 
   let acting = $state(false);
   let confirming = $state(false);
+  let link = $state<{ url: string; label: string } | null>(null);
 
   /** Runs one request; a failure is shown verbatim, a success refreshes when it changed the row. */
-  async function act(work: () => Promise<unknown>, done: string, changes = false) {
+  async function act(work: () => Promise<unknown>, done: string | null, changes = false) {
     acting = true;
     try {
       await work();
-      toast.success(done);
+      if (done) toast.success(done);
       if (changes) onChanged();
     } catch (err) {
       toast.error(errorMessage(err));
@@ -80,13 +92,11 @@
       async () => unwrap(await client.contract.$post({ param })),
       t('rentals.toastContractResent', { number }),
     );
-  const copyContractLink = (contractId: string) =>
+  const showContractLink = (contractId: string) =>
     act(async () => {
-      const { url } = await unwrap<{ url: string }>(
-        await api.api.admin.contracts[':id']['signing-link'].$post({ param: { id: contractId } }),
-      );
-      await navigator.clipboard.writeText(url);
-    }, t('rentals.toastLinkCopied'));
+      const url = await contractSigningLink(contractId);
+      link = { url, label: t('contracts.signingLink') };
+    }, null);
   const startReturn = () =>
     act(
       async () => unwrap(await client.return.$post({ param })),
@@ -103,8 +113,17 @@
   };
   const sendEnd = () =>
     act(() => sendTermination(rental.orderId), t('rentals.toastTerminationSent', { number }), true);
-  const copyEnd = () =>
-    act(() => copyTerminationLink(rental.orderId), t('rentals.toastLinkCopied'), true);
+  const showEndLink = () =>
+    act(async () => {
+      const url = await terminationSigningLink(rental.orderId);
+      link = { url, label: t('rentals.terminationLink') };
+    }, null);
+
+  /** The first link may have written the document; reloading earlier would remove the dialog. */
+  function closeLink() {
+    link = null;
+    if (returned && !rental.termination) onChanged();
+  }
 </script>
 
 {#if hasMenu}
@@ -135,12 +154,12 @@
           <FileSignatureIcon class="size-4" />
           {t('rentals.sendTermination')}
         </DropdownMenu.Item>
-        <DropdownMenu.Item onSelect={() => void copyEnd()}>
+        <DropdownMenu.Item onSelect={() => void showEndLink()}>
           <ClipboardIcon class="size-4" />
           {t('rentals.copyTerminationLink')}
         </DropdownMenu.Item>
       {/if}
-      {#if rental.orderStatus === 'received'}
+      {#if canOpenCheck}
         <DropdownMenu.Item onSelect={() => void goto(routes.returns)}>
           <ClipboardCheckIcon class="size-4" />
           {t('rentals.openReturnCheck')}
@@ -171,7 +190,7 @@
           <FileSignatureIcon class="size-4" />
           {t('rentals.resendContract')}
         </DropdownMenu.Item>
-        <DropdownMenu.Item onSelect={() => void copyContractLink(rental.contractId!)}>
+        <DropdownMenu.Item onSelect={() => void showContractLink(rental.contractId!)}>
           <ClipboardIcon class="size-4" />
           {t('rentals.copySigningLink')}
         </DropdownMenu.Item>
@@ -184,4 +203,5 @@
     onClose={() => (confirming = false)}
     onConfirm={() => void finish()}
   />
+  <LinkDialog {number} label={link?.label ?? ''} url={link?.url ?? null} onClose={closeLink} />
 {/if}

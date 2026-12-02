@@ -34,18 +34,21 @@ export const PERMISSION_BUNDLES: readonly PermissionBundle[] = [
     key: 'read_only',
     label: 'Read only',
     // Deliberately without `admin:read`: who the operators are, and what each
-    // of them can reach, is not part of "let them look around".
-    description: 'Look at everything, change nothing.',
+    // of them can reach, is not part of "let them look around". Nor is
+    // `analytics:read`, which no set carries: revenue is granted by hand.
+    description: 'Look around, change nothing.',
     codes: [
       P.DASHBOARD_READ,
       P.ORDER_READ,
       P.ORDER_DISPUTE_READ,
+      P.ORDER_CART_READ,
       P.PRODUCT_READ,
       P.CATEGORY_READ,
       P.TERMS_READ,
       P.MEDIA_READ,
       P.CUSTOMER_READ,
       P.CONTRACT_READ,
+      P.RETURN_READ,
       P.BLOG_READ,
       P.BLOG_CATEGORY_READ,
       P.LEGAL_PAGE_READ,
@@ -57,7 +60,7 @@ export const PERMISSION_BUNDLES: readonly PermissionBundle[] = [
     label: 'Order desk',
     // Refunds and deletions are absent on purpose: money leaving the business
     // and a vanished order are both decisions, not parts of running the queue.
-    description: 'Run the order queue, draw up contracts, answer disputes.',
+    description: 'Run the order queue, record payments, draw up contracts, answer disputes.',
     codes: [
       P.DASHBOARD_READ,
       P.ORDER_READ,
@@ -67,6 +70,8 @@ export const PERMISSION_BUNDLES: readonly PermissionBundle[] = [
       P.ORDER_EXPORT,
       P.ORDER_DISPUTE_READ,
       P.ORDER_DISPUTE_UPDATE,
+      P.ORDER_CART_READ,
+      P.PAYMENT_UPDATE,
       P.CONTRACT_READ,
       P.CONTRACT_CREATE,
       P.CONTRACT_UPDATE,
@@ -74,6 +79,13 @@ export const PERMISSION_BUNDLES: readonly PermissionBundle[] = [
       P.CUSTOMER_UPDATE,
       P.PRODUCT_READ,
     ],
+  },
+  {
+    key: 'return_technician',
+    label: 'Return technician',
+    // Nothing of the order itself: no totals, no refunds, no customer record.
+    description: 'Check the units that come back and close their repairs.',
+    codes: [P.RETURN_READ, P.RETURN_UPDATE],
   },
   {
     key: 'catalog_editor',

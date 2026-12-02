@@ -23,6 +23,9 @@
   "next": "Next",
   "upload": "Upload",
   "replace": "Replace",
+  "copy": "Copy",
+  "copied": "Copied",
+  "copyRefused": "The browser refused the copy. The link is selected: copy it from the box.",
   "uploadFailed": "Upload failed.",
   "somethingWrong": "Something went wrong."
 }

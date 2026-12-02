@@ -22,12 +22,12 @@ function asValidationError(error: unknown): never {
 
 export const analyticsAdminRoutes = new Hono<AppEnv>()
   /** --------------------------------------------------------------------------
-  GET /api/admin/analytics/sales (order:read)
+  GET /api/admin/analytics/sales (analytics:read)
   Revenue, orders and units over a date range, bucketed, with the previous period.
   -------------------------------------------------------------------------- **/
   .get(
     '/sales',
-    requirePermission(P.ORDER_READ),
+    requirePermission(P.ANALYTICS_READ),
     validate('query', SalesQuerySchema),
     async (c) => {
       try {
@@ -39,12 +39,12 @@ export const analyticsAdminRoutes = new Hono<AppEnv>()
   )
 
   /** --------------------------------------------------------------------------
-  GET /api/admin/analytics/views (order:read)
+  GET /api/admin/analytics/views (analytics:read)
   Product page views over a date range, bucketed, with the previous period and the most viewed products.
   -------------------------------------------------------------------------- **/
   .get(
     '/views',
-    requirePermission(P.ORDER_READ),
+    requirePermission(P.ANALYTICS_READ),
     validate('query', SalesQuerySchema),
     async (c) => {
       try {

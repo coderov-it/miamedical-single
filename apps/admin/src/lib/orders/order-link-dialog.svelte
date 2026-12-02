@@ -10,11 +10,11 @@
   import { Button } from '$lib/components/ui/button/index.js';
   import { Checkbox } from '$lib/components/ui/checkbox/index.js';
   import * as Dialog from '$lib/components/ui/dialog/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
   import { Label } from '$lib/components/ui/label/index.js';
   import * as RadioGroup from '$lib/components/ui/radio-group/index.js';
   import { api } from '~/lib/api';
   import BusyButton from '~/lib/components/busy-button.svelte';
+  import CopyField from '~/lib/components/copy-field.svelte';
   import { focusFirstIssue } from '~/lib/form-gate';
   import {
     fieldLabelKey,
@@ -47,7 +47,11 @@
   let includeDetails = $state(true);
   let fields = $state<Record<string, string>>({});
   let busy = $state<'email' | 'copy' | null>(null);
-  let copiedUrl = $state('');
+  let created = $state<{ url: string; steps: LinkSteps; includeDetails: boolean } | null>(null);
+  /** Hidden once the choices no longer describe it. */
+  const shownUrl = $derived(
+    created?.steps === choice && created.includeDetails === includeDetails ? created.url : null,
+  );
 
   /** The missing details, as a sentence naming each one. */
   function missingText(keys: string[]): string {
@@ -78,11 +82,12 @@
     }
     fields = {};
     busy = deliver;
+    const asked = { steps: choice, includeDetails };
     try {
       const link = await unwrap<{ url: string; emailSent: boolean | null }>(
         await api.api.admin.orders[':id'].link.$post({
           param: { id: order.id },
-          json: { steps: choice, includeDetails, deliver },
+          json: { ...asked, deliver },
         }),
       );
       onSent();
@@ -92,13 +97,7 @@
         onClose();
         return;
       }
-      copiedUrl = link.url;
-      try {
-        await navigator.clipboard.writeText(link.url);
-        toast.success(t('newOrder.linkCopied'));
-      } catch {
-        // Clipboard refused (permissions, insecure context): the URL stays visible to copy by hand.
-      }
+      created = { url: link.url, ...asked };
     } catch (err) {
       const server = errorFields(err);
       const { steps: stepsError, ...rest } = server;
@@ -123,7 +122,7 @@
     if (!next && busy === null) onClose();
   }}
 >
-  <Dialog.Content class="sm:max-w-md">
+  <Dialog.Content class="sm:max-w-lg">
     <Dialog.Header>
       <Dialog.Title>{t('newOrder.linkTitle', { number: order.number })}</Dialog.Title>
     </Dialog.Header>
@@ -157,13 +156,10 @@
         {/if}
       </div>
 
-      {#if copiedUrl}
-        <Input
-          readonly
-          value={copiedUrl}
-          aria-label={t('newOrder.linkUrl')}
-          onfocus={(e) => e.currentTarget.select()}
-        />
+      {#if shownUrl}
+        {#key shownUrl}
+          <CopyField value={shownUrl} label={t('newOrder.linkUrl')} autoCopy />
+        {/key}
       {/if}
     </div>
 

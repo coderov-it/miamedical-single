@@ -39,12 +39,12 @@ export const rentalAdminRoutes = new Hono<AppEnv>()
     },
   )
   /** --------------------------------------------------------------------------
-  POST /api/admin/rentals/:id/contract (rental:update)
+  POST /api/admin/rentals/:id/contract (rental:update + contract:update)
   Re-sends the rental's contract to the customer.
   -------------------------------------------------------------------------- **/
   .post(
     '/:id/contract',
-    requirePermission(P.RENTAL_UPDATE),
+    requirePermission(P.RENTAL_UPDATE, P.CONTRACT_UPDATE),
     validate('param', IdParam),
     async (c) => {
       await service.resendContract(c.get('db'), c.req.valid('param').id);

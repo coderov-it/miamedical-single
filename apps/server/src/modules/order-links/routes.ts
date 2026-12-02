@@ -33,7 +33,7 @@ export const orderLinkPublicRoutes = new Hono<AppEnv>()
 
   /** --------------------------------------------------------------------------
   PUT /api/order-links/details (public, order link token)
-  Saves the customer's own details; refused once the contract is signed.
+  Saves the customer's own details; once the contract is signed, only the missing ones.
   -------------------------------------------------------------------------- **/
   .put(
     '/details',

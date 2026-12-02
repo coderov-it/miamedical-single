@@ -84,14 +84,14 @@ Status names are the enum members; labels shown to agents come from i18n.
 
 ```text
 POST /api/admin/orders/:id/status       { to, note?, deliveredOn? }   order:update
-POST /api/admin/orders/:id/inspections  { orderItemId, outcome, note? }  order:update
-GET  /api/admin/returns/pending                                        order:read
-GET  /api/admin/attention                                              order:read
-POST /api/admin/attention/:id/resolve   { resolution, note? }          order:update
+POST /api/admin/orders/:id/inspections  { orderItemId, outcome, note? }  return:update
+GET  /api/admin/returns/pending                                        return:read
+GET  /api/admin/attention                                              return:read
+POST /api/admin/attention/:id/resolve   { resolution, note? }          return:update
 ```
 
-- Admin page `/returns` ("Return check", under Rent Management, `order:read`; buttons need
-  `order:update`) has two tabs, kept in `?tab=`: **To check** (undecided units of `received`
+- Admin page `/returns` ("Return check", under Rent Management, `return:read`;
+  buttons need `return:update`) has two tabs, kept in `?tab=`: **To check** (undecided units of `received`
   rentals, grouped by order, from `/returns/pending`) and **Needs attention** (the repair queue,
   from `/attention`). Units are decided only here; the order page shows a progress line and a link to this page.
   Code: `routes/(app)/returns/`, `lib/returns/`.
@@ -99,7 +99,10 @@ POST /api/admin/attention/:id/resolve   { resolution, note? }          order:upd
   `{ orderId, orderNumber, customerName, orderItemId, productId, productTitle, unitNumber, receivedAt }`:
   `quantity − decisions` per rental line, `unitNumber` continuing after the decided ones, oldest
   `receivedAt` first (latest `received` status event). Pure part: `pending-units.ts`.
-- Every new move uses `order:update` (reads `order:read`); no new permissions.
+- Order moves use `order:update` (reads `order:read`). The technician holds only `return:read` and
+  `return:update` (set "Return technician"): the units to check, and no order, total or customer
+  record. A decision therefore answers with the order's number and status alone, the cards link
+  only to pages the viewer may open, and signing in lands on `/returns` (`homePath`, `lib/nav.ts`).
 - `return_inspections`: one row per physical unit. Inspecting needs the order `received`;
   `attention` needs a note; the last unit closes the order, same transaction.
 - The order detail carries `flow`, `allowedStatuses` (flow-aware; `received` is `[]`) and
@@ -119,8 +122,9 @@ period it was signed with. A contract generated after delivery reads the shifted
 
 ## Decisions taken
 
-- Permissions stay on `order:update` / `order:read`. The proposed `order:deliver`,
-  `rental:inspect`, `product:stock` split and the Driver and Warehouse bundles are dropped.
+- Moving an order stays on `order:update` / `order:read`; the proposed `order:deliver`,
+  `product:stock` split and the Driver and Warehouse bundles are dropped. The return check has
+  its own pair since a dedicated technician does it; the order codes do not open it.
 - The booked length is kept and only the start moves (decision 4).
 - Returns of sold items are out of scope: a sale ends at `fulfilled`; a goods return stays a hand
   edit of stock.

@@ -21,8 +21,7 @@ export interface RouteAccess {
 
 export const ROUTE_ACCESS: readonly RouteAccess[] = [
   { pattern: routes.dashboard, requiredAny: [P.DASHBOARD_READ] },
-  // Sales figures are order data, so the grant that reads orders reads these.
-  { pattern: routes.analytics, requiredAny: [P.ORDER_READ] },
+  { pattern: routes.analytics, requiredAny: [P.ANALYTICS_READ] },
 
   { pattern: routes.products, requiredAny: [P.PRODUCT_READ] },
   { pattern: routes.productNew, requiredAny: [P.PRODUCT_CREATE] },
@@ -32,7 +31,7 @@ export const ROUTE_ACCESS: readonly RouteAccess[] = [
   { pattern: routes.terms, requiredAny: [P.TERMS_READ] },
 
   { pattern: routes.rentals, requiredAny: [P.RENTAL_READ] },
-  { pattern: routes.returns, requiredAny: [P.ORDER_READ] },
+  { pattern: routes.returns, requiredAny: [P.RETURN_READ] },
   { pattern: routes.payments, requiredAny: [P.PAYMENT_READ] },
 
   { pattern: routes.orders, requiredAny: [P.ORDER_READ] },
@@ -41,7 +40,7 @@ export const ROUTE_ACCESS: readonly RouteAccess[] = [
   { pattern: routes.contracts, requiredAny: [P.CONTRACT_READ] },
   { pattern: routes.contractNew, requiredAny: [P.CONTRACT_CREATE] },
   { pattern: routePatterns.contractDetail, requiredAny: [P.CONTRACT_READ] },
-  { pattern: routes.carts, requiredAny: [P.ORDER_READ] },
+  { pattern: routes.carts, requiredAny: [P.ORDER_CART_READ] },
   { pattern: routes.orderDisputes, requiredAny: [P.ORDER_DISPUTE_READ] },
 
   { pattern: routes.blog, requiredAny: [P.BLOG_READ] },

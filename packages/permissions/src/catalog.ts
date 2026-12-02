@@ -11,7 +11,9 @@
  *    retired code — rows in the database already hold the old number.
  * 2. **One block of 100 per capability area.** Within a block:
  *    `+0` read · `+1` update · `+2` create · `+3` delete · `+10…` area-specific.
- * 3. Retiring a permission means deleting the entry and leaving its code unused
+ * 3. **No permission stands in for another.** Every page and every action asks for
+ *    its own code, so a box left empty in the picker really closes that door.
+ * 4. Retiring a permission means deleting the entry and leaving its code unused
  *    forever. Stale codes on existing users are dropped by
  *    `normalizePermissions`, so no cleanup migration is required.
  *
@@ -32,6 +34,8 @@
  * | 2200  | Blog                        |
  * | 2300  | Rentals                     |
  * | 2400  | Payments                    |
+ * | 2500  | Legal pages                 |
+ * | 2600  | Return check                |
  */
 
 export interface PermissionDefinition {
@@ -60,6 +64,7 @@ export const PERMISSION_GROUPS = [
   'Contracts',
   'Blog',
   'Rentals',
+  'Returns',
   'Payments',
 ] as const;
 
@@ -68,6 +73,13 @@ export type PermissionGroup = (typeof PERMISSION_GROUPS)[number];
 export const PERMISSION_DEFINITIONS = {
   // --- 1000 · general ------------------------------------------------------
   DASHBOARD_READ: { code: 1000, key: 'dashboard:read', label: 'View dashboard', group: 'General' },
+  // Revenue is a decision of its own: seeing orders never opens it.
+  ANALYTICS_READ: {
+    code: 1010,
+    key: 'analytics:read',
+    label: 'View analytics',
+    group: 'General',
+  },
 
   // --- 1100 · orders -------------------------------------------------------
   ORDER_READ: { code: 1100, key: 'order:read', label: 'View orders', group: 'Orders' },
@@ -87,6 +99,12 @@ export const PERMISSION_DEFINITIONS = {
     code: 1114,
     key: 'order:dispute:update',
     label: 'Resolve disputed orders',
+    group: 'Orders',
+  },
+  ORDER_CART_READ: {
+    code: 1115,
+    key: 'order:cart:read',
+    label: 'View carts',
     group: 'Orders',
   },
 
@@ -342,6 +360,21 @@ export const PERMISSION_DEFINITIONS = {
     key: 'legal_page:update',
     label: 'Update legal pages',
     group: 'Content',
+  },
+
+  // --- 2600 · return check ---------------------------------------------------
+  // The technician's own grant: the returned units and nothing else of the order.
+  RETURN_READ: {
+    code: 2600,
+    key: 'return:read',
+    label: 'View return check',
+    group: 'Returns',
+  },
+  RETURN_UPDATE: {
+    code: 2601,
+    key: 'return:update',
+    label: 'Check and repair returned units',
+    group: 'Returns',
   },
 } as const satisfies Record<string, PermissionDefinition>;
 

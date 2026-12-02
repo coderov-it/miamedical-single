@@ -267,7 +267,8 @@ export interface OrderListStatsDto {
  */
 export interface OrderWindowStatsDto {
   windowDays: number;
-  revenue: string;
+  /** Null for an operator without `analytics:read`. */
+  revenue: string | null;
   currency: string;
   orderCount: number;
   awaitingCount: number;

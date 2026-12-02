@@ -43,6 +43,12 @@ export function requirePermission(...codes: number[]) {
   });
 }
 
+/** The same refusal from inside a handler, for what only the body can decide. */
+export function assertPermissions(c: Context<AppEnv>, codes: readonly number[]): void {
+  const user = currentUser(c);
+  if (!canAll(user, codes)) throw missingPermission(codes.filter((code) => !can(user, code)));
+}
+
 export function requireAnyPermission(...codes: number[]) {
   return createMiddleware<AppEnv>(async (c, next) => {
     const user = c.get('user');

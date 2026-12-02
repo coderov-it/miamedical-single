@@ -229,7 +229,7 @@
         <ArrowLeftIcon />
         {t('nav.products')}
       </Button>
-      {#if session.can(P.PRODUCT_UPDATE) && product.data}
+      {#if session.can(P.PRODUCT_UPDATE) && session.can(P.PRODUCT_PUBLISH) && product.data}
         <ProductStatusControl
           productId={product.data.id}
           status={product.data.status}

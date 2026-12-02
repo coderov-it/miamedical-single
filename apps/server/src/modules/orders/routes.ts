@@ -1,10 +1,10 @@
 /** HTTP edge only: validate, delegate to a service, map records to DTOs. */
 
-import { P } from '@mia/permissions';
+import { can, orderMovePermissions, P } from '@mia/permissions';
 import { CheckoutDraftSchema, DEFAULT_LANGUAGE, PlaceOrderSchema } from '@mia/validators';
 import { Hono } from 'hono';
 
-import { requirePermission } from '../../shared/auth/guards.ts';
+import { assertPermissions, requirePermission } from '../../shared/auth/guards.ts';
 import type { AppEnv } from '../../shared/http/context.ts';
 import { clientIp, rateLimit } from '../../shared/http/rate-limit.ts';
 import { validate } from '../../shared/http/validate.ts';
@@ -124,14 +124,16 @@ export const orderAdminRoutes = new Hono<AppEnv>()
 
   /** --------------------------------------------------------------------------
   GET /api/admin/orders/stats (order:read)
-  Order counts and value over the last 30 days.
+  Order counts over the last 30 days; `revenue` is null without analytics:read.
   -------------------------------------------------------------------------- **/
   /**
    * Registered before `/:id` so the literal segment is never swallowed by the
    * parameter route.
    */
   .get('/stats', requirePermission(P.ORDER_READ), async (c) => {
-    return c.json({ data: await service.windowStats(c.get('db'), 30) });
+    const stats = await service.windowStats(c.get('db'), 30);
+    const revenue = can(c.get('user'), P.ANALYTICS_READ) ? stats.revenue : null;
+    return c.json({ data: { ...stats, revenue } });
   })
 
   /** --------------------------------------------------------------------------
@@ -214,6 +216,7 @@ export const orderAdminRoutes = new Hono<AppEnv>()
   POST /api/admin/orders/:id/status (order:update)
   Moves the order to a new status, with an optional note. Body `{ to, note?, deliveredOn? }`:
   `deliveredOn` (YYYY-MM-DD) only with to=delivered; a missed status needs a note.
+  paid also needs payment:update, refunded order:refund, fulfilled order:fulfil.
   -------------------------------------------------------------------------- **/
   /**
    * Every mutation returns the whole refreshed detail, so the client's cache
@@ -227,6 +230,7 @@ export const orderAdminRoutes = new Hono<AppEnv>()
     validate('json', OrderStatusTransitionSchema),
     async (c) => {
       const { to, note, deliveredOn } = c.req.valid('json');
+      assertPermissions(c, orderMovePermissions(to));
       const order = await service.moveStatus(
         c.get('db'),
         c.req.valid('param').id,
@@ -240,12 +244,12 @@ export const orderAdminRoutes = new Hono<AppEnv>()
   )
 
   /** --------------------------------------------------------------------------
-  POST /api/admin/orders/:id/payment (order:update)
-  Moves the payment to a new status, with an optional note.
+  POST /api/admin/orders/:id/payment (payment:update)
+  Moves the payment to a new status, with an optional note. Returns its number and payment status only.
   -------------------------------------------------------------------------- **/
   .post(
     '/:id/payment',
-    requirePermission(P.ORDER_UPDATE),
+    requirePermission(P.PAYMENT_UPDATE),
     validate('param', OrderIdParamSchema),
     validate('json', PaymentStatusTransitionSchema),
     async (c) => {
@@ -257,36 +261,42 @@ export const orderAdminRoutes = new Hono<AppEnv>()
         note ?? null,
         c.get('user'),
       );
-      return c.json({ data: toOrderDetail(order) });
+      return c.json({ data: { number: order.number, paymentStatus: order.paymentStatus } });
     },
   );
 
-/**
- * Carts reuse `ORDER_READ` rather than minting a `CART_*` block: a cart is a
- * pre-order, anyone who may read orders may read them, and the view is
- * read-only so there is nothing to authorise beyond looking.
- */
+/** Read-only: there is nothing to authorise beyond looking. */
 export const cartAdminRoutes = new Hono<AppEnv>()
   /** --------------------------------------------------------------------------
-  GET /api/admin/carts (order:read)
+  GET /api/admin/carts (order:cart:read)
   Paged list of customer carts.
   -------------------------------------------------------------------------- **/
-  .get('/', requirePermission(P.ORDER_READ), validate('query', AdminCartQuerySchema), async (c) => {
-    const query = c.req.valid('query');
-    const result = await service.listCarts(c.get('db'), query);
-    const now = new Date();
+  .get(
+    '/',
+    requirePermission(P.ORDER_CART_READ),
+    validate('query', AdminCartQuerySchema),
+    async (c) => {
+      const query = c.req.valid('query');
+      const result = await service.listCarts(c.get('db'), query);
+      const now = new Date();
 
-    return c.json({
-      data: result.rows.map((row) => toCartSummary(row, now)),
-      meta: toPageMeta(query.page, query.perPage, result.total),
-    });
-  })
+      return c.json({
+        data: result.rows.map((row) => toCartSummary(row, now)),
+        meta: toPageMeta(query.page, query.perPage, result.total),
+      });
+    },
+  )
 
   /** --------------------------------------------------------------------------
-  GET /api/admin/carts/:id (order:read)
+  GET /api/admin/carts/:id (order:cart:read)
   One cart with its items.
   -------------------------------------------------------------------------- **/
-  .get('/:id', requirePermission(P.ORDER_READ), validate('param', CartIdParamSchema), async (c) => {
-    const cart = await service.getCartById(c.get('db'), c.req.valid('param').id);
-    return c.json({ data: toCartDetail(cart) });
-  });
+  .get(
+    '/:id',
+    requirePermission(P.ORDER_CART_READ),
+    validate('param', CartIdParamSchema),
+    async (c) => {
+      const cart = await service.getCartById(c.get('db'), c.req.valid('param').id);
+      return c.json({ data: toCartDetail(cart) });
+    },
+  );

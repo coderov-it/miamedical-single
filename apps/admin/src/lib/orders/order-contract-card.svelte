@@ -11,6 +11,8 @@
   import { cn } from '$lib/utils.js';
   import { api } from '~/lib/api';
   import BusyButton from '~/lib/components/busy-button.svelte';
+  import LinkCopier from '~/lib/components/link-copier.svelte';
+  import { contractSigningLink } from '~/lib/contracts/signing-link';
   import { contractStatusMeta, variantLabel } from '~/lib/contracts/status';
   import { formatDate, formatDateTime } from '~/lib/format';
   import type { OrderDetail } from '~/lib/orders/types';
@@ -112,6 +114,15 @@
           <FileSignatureIcon class="size-4" />
           {t('orders.contractView')}
         </Button>
+        {#if liveContract.status !== 'signed' && session.can(P.CONTRACT_UPDATE)}
+          {#key liveContract.id}
+            <LinkCopier
+              action={t('contracts.copySigningLink')}
+              label={t('contracts.signingLink')}
+              create={() => contractSigningLink(liveContract.id)}
+            />
+          {/key}
+        {/if}
 
         {#if (orderContracts.data?.length ?? 0) > 1}
           <div class="space-y-1 border-t pt-2">

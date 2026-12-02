@@ -23,6 +23,9 @@
   "next": "Weiter",
   "upload": "Hochladen",
   "replace": "Ersetzen",
+  "copy": "Kopieren",
+  "copied": "Kopiert",
+  "copyRefused": "Der Browser hat das Kopieren abgelehnt. Der Link ist markiert: Kopieren Sie ihn aus dem Feld.",
   "uploadFailed": "Hochladen fehlgeschlagen.",
   "somethingWrong": "Etwas ist schiefgelaufen."
 }

@@ -26,7 +26,7 @@
   const query = new QueryState({ tab: 'pending' }, { pageKey: null });
   const tab = $derived(query.current.tab === 'attention' ? 'attention' : 'pending');
 
-  const enabled = () => session.can(P.ORDER_READ);
+  const enabled = () => session.can(P.RETURN_READ);
   const pending = new Resource(
     () => true,
     async (_, signal) =>
@@ -42,7 +42,7 @@
     { enabled },
   );
 
-  const canUpdate = $derived(session.can(P.ORDER_UPDATE));
+  const canUpdate = $derived(session.can(P.RETURN_UPDATE));
   const counts = $derived({
     pending: pending.data?.length ?? 0,
     attention: attention.data?.length ?? 0,

@@ -23,6 +23,9 @@
   "next": "Successivo",
   "upload": "Carica",
   "replace": "Sostituisci",
+  "copy": "Copia",
+  "copied": "Copiato",
+  "copyRefused": "Il browser ha rifiutato la copia. Il link è selezionato: copialo dalla casella.",
   "uploadFailed": "Caricamento non riuscito.",
   "somethingWrong": "Si è verificato un errore."
 }

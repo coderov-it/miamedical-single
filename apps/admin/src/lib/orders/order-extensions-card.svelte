@@ -143,12 +143,12 @@
           </p>
           {#if canUpdate}
             <div class="flex flex-wrap gap-2 pt-1">
-              {#if open.status === 'renew_pending'}
+              {#if open.status === 'renew_pending' && session.can(P.PAYMENT_UPDATE)}
                 <Button size="sm" onclick={() => (payTarget = open)}>
                   {t('orders.extRecordPayment')}
                 </Button>
               {/if}
-              {#if open.status === 'awaiting_signature' && (!open.contractId || open.contractStatus === 'voided')}
+              {#if open.status === 'awaiting_signature' && (!open.contractId || open.contractStatus === 'voided') && session.can(P.CONTRACT_CREATE)}
                 <BusyButton
                   size="sm"
                   busy={reissuing}

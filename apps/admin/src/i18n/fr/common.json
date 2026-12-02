@@ -23,6 +23,9 @@
   "next": "Suivant",
   "upload": "Téléverser",
   "replace": "Remplacer",
+  "copy": "Copier",
+  "copied": "Copié",
+  "copyRefused": "Le navigateur a refusé la copie. Le lien est sélectionné : copiez-le depuis le champ.",
   "uploadFailed": "Échec du téléversement.",
   "somethingWrong": "Une erreur s'est produite."
 }

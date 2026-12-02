@@ -2,7 +2,7 @@
 
 `apps/server/src/modules/analytics/`. Tables: `sales_daily`, `product_sales_daily`
 (`packages/db/src/schema/analytics.ts`). Endpoint: `GET /api/admin/analytics/sales`
-(`order:read`).
+(`analytics:read`, its own grant: `order:read` does not open it and no set includes it).
 
 ## Rollup: what an order is finally worth, on its placed day
 

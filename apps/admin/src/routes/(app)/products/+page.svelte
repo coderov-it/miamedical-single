@@ -267,7 +267,7 @@
               <Table.Cell class="text-muted-foreground">{product.categoryName}</Table.Cell>
 
               <Table.Cell>
-                {#if session.can(P.PRODUCT_UPDATE)}
+                {#if session.can(P.PRODUCT_UPDATE) && session.can(P.PRODUCT_PUBLISH)}
                   <ProductStatusControl
                     productId={product.id}
                     status={savedStatus[product.id] ?? product.status}

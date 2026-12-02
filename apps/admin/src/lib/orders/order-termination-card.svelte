@@ -9,9 +9,10 @@
   import { Skeleton } from '$lib/components/ui/skeleton/index.js';
   import { api } from '~/lib/api';
   import BusyButton from '~/lib/components/busy-button.svelte';
+  import LinkCopier from '~/lib/components/link-copier.svelte';
   import { formatDateTime } from '~/lib/format';
   import type { OrderDetail } from '~/lib/orders/types';
-  import { copyTerminationLink, sendTermination } from '~/lib/rentals/termination';
+  import { sendTermination, terminationSigningLink } from '~/lib/rentals/termination';
   import { errorMessage, unwrap } from '~/lib/request';
   import { Resource } from '~/lib/resource.svelte';
   import { session } from '~/lib/session.svelte';
@@ -54,20 +55,27 @@
     return t('rentals.terminationNotSent');
   });
 
-  let busy = $state<'send' | 'copy' | null>(null);
+  let sending = $state(false);
 
-  async function act(kind: 'send' | 'copy', work: () => Promise<void>, done: string) {
-    busy = kind;
+  async function send() {
+    sending = true;
     try {
-      await work();
-      toast.success(done);
+      await sendTermination(order.id);
+      toast.success(t('rentals.toastTerminationSent', { number: order.number }));
       document.refresh();
       onChanged();
     } catch (err) {
       toast.error(errorMessage(err));
     } finally {
-      busy = null;
+      sending = false;
     }
+  }
+
+  /** The first link of an order that came back before this existed also writes the document. */
+  async function createLink() {
+    const url = await terminationSigningLink(order.id);
+    if (!row) document.refresh();
+    return url;
   }
 </script>
 
@@ -98,28 +106,19 @@
           variant="outline"
           size="sm"
           class="w-full"
-          busy={busy === 'send'}
+          busy={sending}
           busyLabel={t('rentals.sendTermination')}
-          onclick={() =>
-            act(
-              'send',
-              () => sendTermination(order.id),
-              t('rentals.toastTerminationSent', { number: order.number }),
-            )}
+          onclick={send}
         >
           {t('rentals.sendTermination')}
         </BusyButton>
-        <BusyButton
-          variant="outline"
-          size="sm"
-          class="w-full"
-          busy={busy === 'copy'}
-          busyLabel={t('rentals.copyTerminationLink')}
-          onclick={() =>
-            act('copy', () => copyTerminationLink(order.id), t('rentals.toastLinkCopied'))}
-        >
-          {t('rentals.copyTerminationLink')}
-        </BusyButton>
+        {#key order.id}
+          <LinkCopier
+            action={t('rentals.copyTerminationLink')}
+            label={t('rentals.terminationLink')}
+            create={createLink}
+          />
+        {/key}
       {/if}
     {/if}
   </div>

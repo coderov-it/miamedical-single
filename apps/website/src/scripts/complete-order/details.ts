@@ -5,6 +5,7 @@
  *                   → PUT /api/order-links/details → the summary back, the next step opens
  *   server 422      the server's `fields` keep their messages showing until edited
  *   contract signed the form gives way to a one-line note (the contract states these details)
+ *   signed, details missing   only what is blank can be typed; the rest shows read-only
  *
  * The button is never disabled and a click never returns silently: the gate marks every
  * missing field, scrolls to the first and moves focus there (lib/form-validation.ts).
@@ -126,7 +127,7 @@ export function createDetailsStep(root: HTMLElement, options: DetailsOptions): D
 
   function paint(summary: LinkSummary): void {
     const { customer } = summary;
-    const frozen = summary.contractSigned;
+    const frozen = summary.contractSigned && summary.missingFields.length === 0;
     form.hidden = frozen;
     failure.hidden = true;
     note.hidden = !frozen;
@@ -143,7 +144,19 @@ export function createDetailsStep(root: HTMLElement, options: DetailsOptions): D
       customer.customerType === 'company' ? (customer.codiceFiscale ?? '') : '';
     field('partitaIva').value = customer.partitaIva ?? '';
     selectType(customer.customerType ?? 'private');
+    lockFilled(summary);
     saved = snapshot();
+  }
+
+  /** The signed contract states these, so they can be read and not retyped. */
+  function lockFilled({ contractSigned, customer }: LinkSummary): void {
+    for (const input of form.querySelectorAll<HTMLInputElement>('input[data-field]')) {
+      input.readOnly = contractSigned && input.value.trim() !== '';
+    }
+    for (const chip of chips) {
+      const other = customer.customerType !== null && chip.dataset.customerType !== type;
+      chip.hidden = contractSigned && other;
+    }
   }
 
   async function save(): Promise<void> {
@@ -176,7 +189,7 @@ export function createDetailsStep(root: HTMLElement, options: DetailsOptions): D
     }
     if (
       error instanceof LinkError &&
-      error.status === 422 &&
+      (error.status === 422 || error.status === 409) &&
       Object.keys(error.fields).length > 0
     ) {
       markFields(error.fields);
@@ -207,6 +220,8 @@ export function createDetailsStep(root: HTMLElement, options: DetailsOptions): D
     demandSave: (message) => {
       failure.textContent = message;
       failure.hidden = false;
+      /* Something missing: the gate marks it and moves there. Otherwise only Save is left. */
+      if (!gate.enforce()) return;
       saveButton.focus({ preventScroll: true });
       saveButton.scrollIntoView({ block: 'center', behavior: 'smooth' });
     },

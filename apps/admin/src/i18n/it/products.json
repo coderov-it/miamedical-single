@@ -9,6 +9,7 @@
   "tabQuestions": "Domande",
   "tabTerms": "Termini",
   "needUpdatePermission": "Serve il permesso product:update per modificare.",
+  "needPricePermission": "Serve il permesso product:price per modificare.",
   "saveChanges": "Salva modifiche",
   "unsavedChanges": "Modifiche non salvate",
   "discardTitle": "Scartare le modifiche?",

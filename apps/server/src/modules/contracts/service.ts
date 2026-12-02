@@ -4,7 +4,8 @@ import { orders } from '@mia/db/schema';
 import type { ContractData } from '@mia/templates';
 import type { ManualContractInput } from '@mia/validators';
 
-import { conflict, notFound } from '../../shared/http/errors.ts';
+import { conflict, httpError, notFound } from '../../shared/http/errors.ts';
+import { missingCustomerFields } from '../orders/manual/readiness.ts';
 import {
   type ContractLine,
   type ContractTerms,
@@ -171,11 +172,31 @@ export async function termsFromOrder(
  * sign on the page instead (`contracts/checkout.ts`); all of them build through
  * `draft.ts`, so none can disagree about what a contract says.
  */
+/**
+ * A phone order may hold only an email. A contract written from that would miss the
+ * customer's fiscal identity and take the wrong language, since both follow the type.
+ * The order link collects the details and signs in one go.
+ */
+async function assertCustomerKnown(db: Database, orderId: string): Promise<void> {
+  const order = await db.query.orders.findFirst({ where: eq(orders.id, orderId) });
+  if (!order || order.source !== 'manual') return;
+  const missing = missingCustomerFields(order);
+  if (missing.length === 0) return;
+  const fields = Object.fromEntries(missing.map((key) => [key, 'Required.']));
+  throw httpError(
+    409,
+    'The customer details are incomplete. Use "Send link" with the details form: the customer fills them in and signs there.',
+    'conflict',
+    { fields },
+  );
+}
+
 export async function generateFromOrder(
   db: Database,
   orderId: string,
   options: GenerateFromOrderOptions = {},
 ): Promise<{ id: string; number: string }> {
+  if (!options.extension) await assertCustomerKnown(db, orderId);
   const terms = await termsFromOrder(db, orderId, options.extension);
   return issueContract(db, {
     ...terms,

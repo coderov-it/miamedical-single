@@ -905,6 +905,7 @@
   "completeOrder.contract.signError": "We could not record your signature. Try again in a moment.",
   "completeOrder.contract.changed": "The order has changed. Read the updated contract before signing.",
   "completeOrder.pay.button": "Pay {total}",
+  "completeOrder.pay.needDetails": "Complete and save your details to pay.",
   "completeOrder.pay.signFirst": "Sign the contract before you pay.",
   "completeOrder.pay.unavailable": "This order cannot be paid right now. Contact us and we will help.",
   "completeOrder.pay.signedOnly": "Thank you, the contract is signed. We will contact you about payment."

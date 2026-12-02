@@ -9,6 +9,7 @@
   "tabQuestions": "Fragen",
   "tabTerms": "Bedingungen",
   "needUpdatePermission": "Zum Ändern wird die Berechtigung product:update benötigt.",
+  "needPricePermission": "Zum Ändern wird die Berechtigung product:price benötigt.",
   "saveChanges": "Änderungen speichern",
   "unsavedChanges": "Nicht gespeicherte Änderungen",
   "discardTitle": "Änderungen verwerfen?",

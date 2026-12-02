@@ -11,7 +11,6 @@
   import { Spinner } from '$lib/components/ui/spinner/index.js';
   import { api } from '~/lib/api';
   import { focusFirstIssue } from '~/lib/form-gate';
-  import type { OrderDetail } from '~/lib/orders/types';
   import { errorFields, errorMessage, unwrap } from '~/lib/request';
   import type { PendingUnit } from '~/lib/returns/types';
   import { t } from '~/lib/ui-text';
@@ -45,7 +44,7 @@
     busy = outcome;
     error = '';
     try {
-      const updated = await unwrap<OrderDetail>(
+      const updated = await unwrap<{ number: string; status: string }>(
         await api.api.admin.orders[':id'].inspections.$post({
           param: { id: unit.orderId },
           json: { orderItemId: unit.orderItemId, outcome, ...(text ? { note: text } : {}) },
@@ -70,9 +69,7 @@
 </script>
 
 <!-- One row while the actions span the card's width, stacked once they get a column. -->
-<div
-  class="flex flex-col gap-1.5 @2xl:flex-row @2xl:items-start @6xl:flex-col @6xl:items-stretch"
->
+<div class="flex flex-col gap-1.5 @2xl:flex-row @2xl:items-start @6xl:flex-col @6xl:items-stretch">
   <div class="min-w-0 @2xl:flex-1">
     <Input
       id={noteId}

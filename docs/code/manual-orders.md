@@ -72,12 +72,13 @@ Rental, sign only: the customer signs from the link, pays outside, the agent cli
   There is no price field anywhere in the body.
 - Total is `subtotal + shippingTotal - discountTotal` and must stay above 0.00 (the gateway cannot charge nothing).
   The discount cannot change after the customer signed (the contract states the amount) or while a payment attempt is open (409).
+- "Generate contract" on a manual order is refused (409) until the details are complete: the contract's language and
+  fiscal block follow the customer type. The account's "Pay now" and the result page's retry apply the same two rules as
+  the link (details complete, rental signed): `assertManualReady`, `payments/start.ts`.
 - Details are "complete" when the `CheckoutCustomerSchema` rules hold: first name, last name, phone,
   `customerType`, `codiceFiscale` (private, company), `partitaIva` (company).
-- Record payment permission: `ORDER_UPDATE` (`order:update`). It is the code that already gates
-  `POST /api/admin/orders/:id/status` (the move to `paid`) and `/payment`; recording a payment is exactly that
-  move plus a note, so a new grant would only add a second way to the same act. `PAYMENT_UPDATE` is unused today and
-  belongs to the gateway payments list. `ORDER_CREATE` (in the `order_desk` bundle) gates create, send link, discount.
+- Record payment permission: `payment:update` (with `order:read`), the same code the move to `paid` asks for
+  (`access-control.md`). `ORDER_CREATE` (in the `order_desk` bundle) gates create, send link, discount.
 
 ## Schema changes (`packages/db/src/schema/orders.ts`, new migration after `0024_add_product_views.sql`)
 
@@ -128,7 +129,7 @@ POST /api/admin/orders/manual/quote         (order:create)      lines → priced
 POST /api/admin/orders/manual               (order:create)      creates the order (+ discount event)
 POST /api/admin/orders/:id/discount         (order:create)      set/replace discount on a pending manual order, reason required
 POST /api/admin/orders/:id/link             (order:create)      mint token; deliver 'email' or 'copy'; resend = mint again
-POST /api/admin/orders/:id/record-payment   (order:update)      { method: bank_transfer|cash|card_pos, reference? }
+POST /api/admin/orders/:id/record-payment   (payment:update)    { method: bank_transfer|cash|card_pos, reference? }
 
 GET  /api/order-links?token=                (public, order link token)  summary, allowed steps, missing fields
 PUT  /api/order-links/details?token=        (public, order link token)  save customer details
@@ -171,7 +172,7 @@ Reuse and refactor:
   `contracts/service.ts` `termsFromOrder(db, orderId)` → `contracts/checkout.ts` `renderDraft` for preview →
   inside `db.transaction`, `issueSigned(tx, order, terms, signature, 'order_link')` (add `'order_link'` to `SignedChannel` and
   `SIGNED_NOTE`), then `sendSignedReceipt` after commit. No contract row exists until the customer signs.
-  Details saved after signing are refused (409): the contract is frozen. The contract states the order discount, so the signed
+  Details saved after signing are refused (409): the contract is frozen. Only a contract signed while some were missing (older ones) leaves those blanks fillable, or the order could never be paid. The contract states the order discount, so the signed
   amount equals what is charged (decision 6; `contracts/draft.ts` totals, Phase 3).
 - Token module `order-links/{token,service,routes,repo}.ts`: `generateToken`/`hashToken` from `contracts/token.ts`; a token whose
   order is no longer `pending`, or is revoked/expired, answers 410.

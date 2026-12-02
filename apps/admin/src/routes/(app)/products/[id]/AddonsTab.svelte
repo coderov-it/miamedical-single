@@ -76,6 +76,7 @@
   $effect(() => dirty.set(SECTION, isDirty));
 
   const canUpdate = $derived(session.can(P.PRODUCT_UPDATE));
+  const canPrice = $derived(session.can(P.PRODUCT_PRICE));
 
   /** fixed product → ['fixed']; rental product → ['rental', 'fixed']. */
   const allowedModes = $derived(product.allowedAddonModes);
@@ -186,7 +187,7 @@
           <div class="flex flex-wrap items-end gap-3">
             <div>
               <Label class="mb-1.5">{t('products.addonPricing')}</Label>
-              <Select.Root type="single" bind:value={addon.pricingMode}>
+              <Select.Root type="single" bind:value={addon.pricingMode} disabled={!canPrice}>
                 <Select.Trigger class="w-28">
                   {pricingModeLabel(addon.pricingMode as 'fixed', uiLang.current)}
                 </Select.Trigger>
@@ -201,7 +202,7 @@
             {#if addon.pricingMode === 'rental'}
               <div>
                 <Label class="mb-1.5">{t('products.addonPer')}</Label>
-                <Select.Root type="single" bind:value={addon.rentalUnit}>
+                <Select.Root type="single" bind:value={addon.rentalUnit} disabled={!canPrice}>
                   <Select.Trigger class="w-24">
                     {unitLabel(addon.rentalUnit as 'day', uiLang.current)}
                   </Select.Trigger>
@@ -217,6 +218,7 @@
             <MoneyInput
               label={t('products.price')}
               bind:value={addon.price}
+              disabled={!canPrice}
               suffix={addon.pricingMode === 'rental'
                 ? `€ / ${unitLabel(addon.rentalUnit as 'day', uiLang.current)}`
                 : '€'}

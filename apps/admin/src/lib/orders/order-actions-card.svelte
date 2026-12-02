@@ -9,7 +9,7 @@
   the note, moves focus there and sends nothing (see `form-gate.ts`).
 -->
 <script lang="ts">
-  import { P, permissionByCode } from '@mia/permissions';
+  import { orderMovePermissions, P, permissionByCode } from '@mia/permissions';
   import LockIcon from '@lucide/svelte/icons/lock';
   import { toast } from 'svelte-sonner';
 
@@ -35,6 +35,7 @@
   import type { OrderDetail } from '~/lib/orders/types';
   import FinishConfirm from '~/lib/rentals/finish-confirm.svelte';
   import { errorFields, errorMessage, unwrap } from '~/lib/request';
+  import { canVisit } from '~/lib/route-access';
   import { routes } from '~/lib/routes';
   import { session } from '~/lib/session.svelte';
   import { t } from '~/lib/ui-text';
@@ -48,7 +49,15 @@
   let { order, onUpdated }: Props = $props();
 
   const canUpdate = $derived(session.can(P.ORDER_UPDATE));
-  const updateKey = permissionByCode(P.ORDER_UPDATE)?.key ?? 'order:update';
+  const canCheckReturns = $derived(canVisit(routes.returns, (code) => session.can(code)));
+
+  const missingFor = (to: string) => orderMovePermissions(to).filter((code) => !session.can(code));
+  /** Every permission a move on offer still lacks, each named once. */
+  const missingKeys = $derived.by(() => {
+    const codes = order.allowedStatuses.flatMap(missingFor);
+    if (!canUpdate) codes.unshift(P.ORDER_UPDATE);
+    return [...new Set(codes)].map((code) => permissionByCode(code)?.key ?? String(code));
+  });
 
   const NOTE_ID = 'order-action-note';
   const DATE_ID = 'order-action-delivered-on';
@@ -144,10 +153,10 @@
 <Card.Root class="gap-0 py-0">
   <div class="flex items-center gap-2 border-b px-4 py-2.5">
     <span class="text-sm font-medium">{t('orders.actionsTitle')}</span>
-    {#if !canUpdate}
+    {#if missingKeys.length > 0}
       <Badge variant="outline" class="gap-1 text-muted-foreground">
         <LockIcon class="size-3" />
-        {t('orders.actionsNeeds')} <code class="font-mono">{updateKey}</code>
+        {t('orders.actionsNeeds')} <code class="font-mono">{missingKeys.join(', ')}</code>
       </Badge>
     {/if}
   </div>
@@ -157,9 +166,11 @@
       <p class="text-sm text-muted-foreground">
         {t('orders.actionsWaitingReturnCheck', { decided: decidedUnits, total: totalUnits })}
       </p>
-      <Button variant="outline" size="sm" href={routes.returns}>
-        {t('orders.actionsOpenReturnCheck')}
-      </Button>
+      {#if canCheckReturns}
+        <Button variant="outline" size="sm" href={routes.returns}>
+          {t('orders.actionsOpenReturnCheck')}
+        </Button>
+      {/if}
     {:else if order.allowedStatuses.length === 0}
       <p class="text-sm text-muted-foreground">
         {t('orders.actionsNothingLeft', { status: orderStatusMeta(order.status).label })}
@@ -204,7 +215,7 @@
               DESTRUCTIVE.includes(to) &&
                 'border-destructive/40 text-destructive hover:bg-destructive/10 hover:text-destructive',
             )}
-            disabled={!canUpdate || busy !== null}
+            disabled={missingFor(to).length > 0 || busy !== null}
             onclick={() => requestMove(to as OrderStatus)}
           >
             {#if busy === `status:${to}`}<Spinner />{/if}

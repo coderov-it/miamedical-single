@@ -11,11 +11,14 @@
   import LockIcon from '@lucide/svelte/icons/lock';
   import type { Snippet } from 'svelte';
 
+  import { goto } from '$app/navigation';
   import { page } from '$app/state';
 
   import * as Empty from '$lib/components/ui/empty/index.js';
   import { permissionLabelByCode } from '~/lib/access/permission-labels';
+  import { homePath } from '~/lib/nav';
   import { resolveRouteAccess } from '~/lib/route-access';
+  import { routes } from '~/lib/routes';
   import { session } from '~/lib/session.svelte';
   import { t } from '~/lib/ui-text';
   import { languageOf } from '~/lib/i18n/languages';
@@ -27,6 +30,16 @@
   const allowed = $derived(
     !entry || entry.requiredAny.length === 0 || entry.requiredAny.some((c) => session.can(c)),
   );
+
+  /* The one redirect: signing in lands on the dashboard, and nobody chose that address.
+     An operator without it (a return technician) starts on their own page instead. */
+  $effect(() => {
+    if (allowed || page.url.pathname !== routes.dashboard) return;
+    void goto(
+      homePath((code) => session.can(code)),
+      { replaceState: true },
+    );
+  });
 
   // Naming the exact missing permission turns a dead end into something the
   // visitor can act on — they can ask for it by name.

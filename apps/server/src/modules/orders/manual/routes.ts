@@ -141,12 +141,12 @@ export const manualOrderRoutes = new Hono<AppEnv>()
   )
 
   /** --------------------------------------------------------------------------
-  POST /api/admin/orders/:id/record-payment (order:update)
+  POST /api/admin/orders/:id/record-payment (payment:update + order:read)
   Records a payment taken outside the gateway and moves the order to paid.
   -------------------------------------------------------------------------- **/
   .post(
     '/:id/record-payment',
-    requirePermission(P.ORDER_UPDATE),
+    requirePermission(P.PAYMENT_UPDATE, P.ORDER_READ),
     validate('param', OrderIdParamSchema),
     validate('json', RecordPaymentSchema),
     async (c) => {

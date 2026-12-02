@@ -21,6 +21,8 @@ import type { LanguageCode } from '@mia/validators';
 import { FEATURES } from '../../config/features.ts';
 import { paymentGateway } from '../../infra/payments/index.ts';
 import { conflict, notFound } from '../../shared/http/errors.ts';
+import * as contractsRepo from '../contracts/repo.ts';
+import { assertStartable } from '../orders/manual/readiness.ts';
 import { paymentResultUrl } from '../notifications/links.ts';
 import * as attempts from './attempt-repo.ts';
 
@@ -42,9 +44,28 @@ export function isPayable(order: {
 }
 
 async function findOrder(db: Database, orderId: string) {
-  const order = await db.query.orders.findFirst({ where: eq(orders.id, orderId) });
+  const order = await db.query.orders.findFirst({
+    where: eq(orders.id, orderId),
+    with: { items: true },
+  });
   if (!order) throw notFound('Order');
   return order;
+}
+
+/**
+ * An online order is complete and signed before it exists; a manual one may be neither.
+ * Money taken now could not move it to `paid`, so it is refused before the gateway opens.
+ */
+async function assertManualReady(
+  db: Database,
+  order: Awaited<ReturnType<typeof findOrder>>,
+): Promise<void> {
+  if (order.source !== 'manual') return;
+  assertStartable(order);
+  const rented = order.items.some((item) => item.configuration?.['pricingMode'] === 'rental');
+  if (!rented) return;
+  const contract = await contractsRepo.findLatestActiveByOrderId(db, order.id);
+  if (contract?.status !== 'signed') throw conflict('Sign the contract first.');
 }
 
 /**
@@ -61,6 +82,7 @@ export async function startForOrder(
   if (!isPayable(order)) {
     throw conflict(`Order ${order.number} can no longer be paid online.`);
   }
+  await assertManualReady(db, order);
   return begin(db, {
     orderId,
     orderNumber: order.number,

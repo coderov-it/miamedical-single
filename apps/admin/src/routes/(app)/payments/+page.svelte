@@ -343,7 +343,7 @@
                       <ExternalLinkIcon class="size-4" />
                       {t('payments.viewOrder')}
                     </DropdownMenu.Item>
-                    {#if payment.paymentStatus !== 'paid' && payment.paymentStatus !== 'refunded' && session.can(P.ORDER_UPDATE)}
+                    {#if payment.paymentStatus !== 'paid' && payment.paymentStatus !== 'refunded' && session.can(P.PAYMENT_UPDATE)}
                       <DropdownMenu.Separator />
                       <DropdownMenu.Item
                         onSelect={() => markAsPaid(payment.orderId, payment.orderNumber)}

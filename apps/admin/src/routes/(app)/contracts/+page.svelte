@@ -12,15 +12,17 @@
 
   import { Badge } from '$lib/components/ui/badge/index.js';
   import { Button, buttonVariants } from '$lib/components/ui/button/index.js';
-  import * as Dialog from '$lib/components/ui/dialog/index.js';
   import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
   import * as Empty from '$lib/components/ui/empty/index.js';
   import { Input } from '$lib/components/ui/input/index.js';
   import * as Table from '$lib/components/ui/table/index.js';
   import { cn } from '$lib/utils.js';
   import { api } from '~/lib/api';
+  import LinkDialog from '~/lib/components/link-dialog.svelte';
   import ListCard from '~/lib/components/list-card.svelte';
   import PageHeader from '~/lib/components/page-header.svelte';
+  import PeriodDialog from '~/lib/contracts/period-dialog.svelte';
+  import { contractSigningLink } from '~/lib/contracts/signing-link';
   import { CONTRACT_STATUS_ORDER, contractStatusMeta, variantLabel } from '~/lib/contracts/status';
   import { formatDate, relativeTime } from '~/lib/format';
   import { QueryDraft, QueryState } from '~/lib/query-state.svelte';
@@ -29,7 +31,6 @@
   import { routes } from '~/lib/routes';
   import { session } from '~/lib/session.svelte';
   import { t } from '~/lib/ui-text';
-  import BusyButton from '~/lib/components/busy-button.svelte';
 
   type ListResponse = InferResponseType<typeof api.api.admin.contracts.$get, 200>;
 
@@ -58,40 +59,7 @@
 
   const rows = $derived(contracts.data?.data ?? []);
 
-  let periodDialogOpen = $state(false);
-  let periodContractId = $state('');
-  let periodContractNumber = $state('');
-  let periodFrom = $state('');
-  let periodTo = $state('');
-  let periodSubmitting = $state(false);
-
-  function openPeriodDialog(contractId: string, contractNumber: string) {
-    periodContractId = contractId;
-    periodContractNumber = contractNumber;
-    periodFrom = '';
-    periodTo = '';
-    periodDialogOpen = true;
-  }
-
-  async function submitPeriodUpdate() {
-    if (!periodFrom || !periodTo) return;
-    periodSubmitting = true;
-    try {
-      await unwrap(
-        await api.api.admin.contracts[':id']['update-period'].$post({
-          param: { id: periodContractId },
-          json: { from: periodFrom, to: periodTo },
-        }),
-      );
-      toast.success(t('contracts.toastPeriodUpdated', { number: periodContractNumber }));
-      periodDialogOpen = false;
-      contracts.refresh();
-    } catch (err) {
-      toast.error(errorMessage(err));
-    } finally {
-      periodSubmitting = false;
-    }
-  }
+  let periodTarget = $state<{ id: string; number: string } | null>(null);
 
   async function resendContract(contractId: string, contractNumber: string) {
     try {
@@ -103,15 +71,11 @@
     }
   }
 
-  async function copySigningLink(contractId: string) {
+  let link = $state<{ url: string; number: string } | null>(null);
+
+  async function showSigningLink(id: string, number: string) {
     try {
-      const { url } = await unwrap<{ url: string }>(
-        await api.api.admin.contracts[':id']['signing-link'].$post({
-          param: { id: contractId },
-        }),
-      );
-      await navigator.clipboard.writeText(url);
-      toast.success(t('contracts.toastLinkCopied'));
+      link = { url: await contractSigningLink(id), number };
     } catch (err) {
       toast.error(errorMessage(err));
     }
@@ -284,13 +248,16 @@
                         <MailIcon class="size-4" />
                         {t('contracts.sendSigningLink')}
                       </DropdownMenu.Item>
-                      <DropdownMenu.Item onSelect={() => copySigningLink(contract.id)}>
+                      <DropdownMenu.Item
+                        onSelect={() => showSigningLink(contract.id, contract.number)}
+                      >
                         <ClipboardIcon class="size-4" />
                         {t('contracts.copySigningLink')}
                       </DropdownMenu.Item>
                       <DropdownMenu.Separator />
                       <DropdownMenu.Item
-                        onSelect={() => openPeriodDialog(contract.id, contract.number)}
+                        onSelect={() =>
+                          (periodTarget = { id: contract.id, number: contract.number })}
                       >
                         <CalendarIcon class="size-4" />
                         {t('contracts.sendUpdated')}
@@ -327,43 +294,18 @@
     {/snippet}
   </ListCard>
 
-  <Dialog.Root bind:open={periodDialogOpen}>
-    <Dialog.Content class="sm:max-w-md">
-      <Dialog.Header>
-        <Dialog.Title>{t('contracts.periodTitle')}</Dialog.Title>
-        <Dialog.Description>
-          {t('contracts.periodDescription', { number: periodContractNumber })}
-        </Dialog.Description>
-      </Dialog.Header>
-      <form
-        class="grid gap-4 py-2"
-        onsubmit={(e) => {
-          e.preventDefault();
-          submitPeriodUpdate();
-        }}
-      >
-        <div class="grid gap-1.5">
-          <label for="period-from" class="text-sm font-medium">{t('contracts.periodFrom')}</label>
-          <Input id="period-from" type="date" bind:value={periodFrom} required />
-        </div>
-        <div class="grid gap-1.5">
-          <label for="period-to" class="text-sm font-medium">{t('contracts.periodTo')}</label>
-          <Input id="period-to" type="date" bind:value={periodTo} required />
-        </div>
-        <Dialog.Footer>
-          <Button type="button" variant="destructive" onclick={() => (periodDialogOpen = false)}>
-            {t('common.cancel')}
-          </Button>
-          <BusyButton
-            type="submit"
-            busy={periodSubmitting}
-            busyLabel={t('contracts.periodSending')}
-            disabled={!periodFrom || !periodTo}
-          >
-            {t('contracts.periodSubmit')}
-          </BusyButton>
-        </Dialog.Footer>
-      </form>
-    </Dialog.Content>
-  </Dialog.Root>
+  <LinkDialog
+    number={link?.number ?? ''}
+    label={t('contracts.signingLink')}
+    url={link?.url ?? null}
+    onClose={() => (link = null)}
+  />
+
+  {#if periodTarget}
+    <PeriodDialog
+      contract={periodTarget}
+      onClose={() => (periodTarget = null)}
+      onDone={() => contracts.refresh()}
+    />
+  {/if}
 </section>

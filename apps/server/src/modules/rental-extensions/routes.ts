@@ -64,12 +64,12 @@ export const rentalExtensionAdminRoutes = new Hono<AppEnv>()
     },
   )
   /** --------------------------------------------------------------------------
-  POST /api/admin/rental-extensions/:id/payment (rental:update)
+  POST /api/admin/rental-extensions/:id/payment (rental:update + payment:update)
   Records the extension as paid and sends its renewal contract.
   -------------------------------------------------------------------------- **/
   .post(
     '/:id/payment',
-    requirePermission(P.RENTAL_UPDATE),
+    requirePermission(P.RENTAL_UPDATE, P.PAYMENT_UPDATE),
     validate('param', IdParam),
     validate('json', RecordExtensionPaymentSchema),
     async (c) => {
@@ -84,12 +84,12 @@ export const rentalExtensionAdminRoutes = new Hono<AppEnv>()
     },
   )
   /** --------------------------------------------------------------------------
-  POST /api/admin/rental-extensions/:id/contract (rental:update)
+  POST /api/admin/rental-extensions/:id/contract (rental:update + contract:create)
   Issues a fresh renewal contract for a paid extension whose contract was voided.
   -------------------------------------------------------------------------- **/
   .post(
     '/:id/contract',
-    requirePermission(P.RENTAL_UPDATE),
+    requirePermission(P.RENTAL_UPDATE, P.CONTRACT_CREATE),
     validate('param', IdParam),
     async (c) => {
       const { id } = c.req.valid('param');

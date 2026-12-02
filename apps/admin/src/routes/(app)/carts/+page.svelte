@@ -53,7 +53,7 @@
           { init: { signal } },
         ),
       ),
-    { enabled: () => session.can(P.ORDER_READ) },
+    { enabled: () => session.can(P.ORDER_CART_READ) },
   );
 
   const rows = $derived(carts.data?.data ?? []);

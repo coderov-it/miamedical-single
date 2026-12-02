@@ -39,6 +39,8 @@ function wire(root: HTMLElement): void {
     show('gone', say(`completeOrder.gone.${reason ?? 'unknown'}`));
   }
 
+  let current: LinkSummary | null = null;
+
   const step = (name: string) => root.querySelector<HTMLElement>(`[data-co-step="${name}"]`)!;
 
   const details = createDetailsStep(step('details'), {
@@ -66,12 +68,19 @@ function wire(root: HTMLElement): void {
   const pay = createPayStep(step('pay'), {
     client,
     copy,
+    beforePay: () => {
+      if (!current?.steps.details) return false;
+      if (current.missingFields.length === 0 && !details.isDirty()) return false;
+      details.demandSave(say('completeOrder.pay.needDetails'));
+      return true;
+    },
     resultPath: root.dataset.paymentResult ?? window.location.pathname,
     onFields: markFields,
     onGone: gone,
   });
 
   function paint(summary: LinkSummary): void {
+    current = summary;
     const { steps } = summary;
     const signed = summary.contractSigned;
     const complete = summary.missingFields.length === 0;

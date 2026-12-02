@@ -905,6 +905,7 @@
   "completeOrder.contract.signError": "Wir konnten Ihre Unterschrift nicht speichern. Versuchen Sie es gleich noch einmal.",
   "completeOrder.contract.changed": "Die Bestellung hat sich geändert. Lesen Sie den aktualisierten Vertrag, bevor Sie unterschreiben.",
   "completeOrder.pay.button": "{total} bezahlen",
+  "completeOrder.pay.needDetails": "Vervollständigen und speichern Sie Ihre Daten, um zu bezahlen.",
   "completeOrder.pay.signFirst": "Unterschreiben Sie zuerst den Vertrag, um zu bezahlen.",
   "completeOrder.pay.unavailable": "Diese Bestellung kann gerade nicht bezahlt werden. Kontaktieren Sie uns, wir helfen Ihnen.",
   "completeOrder.pay.signedOnly": "Danke, der Vertrag ist unterschrieben. Wir melden uns wegen der Zahlung."

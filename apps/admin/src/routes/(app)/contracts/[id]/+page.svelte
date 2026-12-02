@@ -3,9 +3,7 @@
   import { P } from '@mia/permissions';
   import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
   import CheckIcon from '@lucide/svelte/icons/check';
-  import ExternalLinkIcon from '@lucide/svelte/icons/external-link';
   import MailIcon from '@lucide/svelte/icons/mail';
-  import PrinterIcon from '@lucide/svelte/icons/printer';
   import XCircleIcon from '@lucide/svelte/icons/x-circle';
   import type { InferResponseType } from 'hono/client';
   import { toast } from 'svelte-sonner';
@@ -15,13 +13,15 @@
   import { Badge } from '$lib/components/ui/badge/index.js';
   import { Button } from '$lib/components/ui/button/index.js';
   import * as Card from '$lib/components/ui/card/index.js';
-  import { Skeleton } from '$lib/components/ui/skeleton/index.js';
   import { Spinner } from '$lib/components/ui/spinner/index.js';
   import { Textarea } from '$lib/components/ui/textarea/index.js';
   import { cn } from '$lib/utils.js';
-  import { api, apiUrl } from '~/lib/api';
+  import { api } from '~/lib/api';
+  import LinkCopier from '~/lib/components/link-copier.svelte';
   import PageHeader from '~/lib/components/page-header.svelte';
   import ResourceView from '~/lib/components/resource-view.svelte';
+  import ContractPreviewCard from '~/lib/contracts/contract-preview-card.svelte';
+  import { contractSigningLink } from '~/lib/contracts/signing-link';
   import { contractStatusMeta, variantLabel } from '~/lib/contracts/status';
   import { EM_DASH, formatDateTime, orDash } from '~/lib/format';
   import { errorMessage, unwrap } from '~/lib/request';
@@ -53,49 +53,6 @@
 
   let busy = $state<string | null>(null);
   let voidReason = $state('');
-  let previewHtml = $state<string | null>(null);
-  let previewError = $state<string | null>(null);
-  let previewFrame = $state<HTMLIFrameElement | null>(null);
-
-  /*
-    The preview is fetched with credentials and rendered via `srcdoc` rather than
-    pointing the iframe at the API: a bare iframe `src` carries no error handling
-    and, depending on cookie SameSite, sometimes no session either. Fetching also
-    hands us the HTML for "open in new tab" and printing. Re-runs whenever the
-    contract is replaced by an action, so a fresh signature shows up in it.
-  */
-  $effect(() => {
-    const c = contract.data;
-    if (!c) return;
-    const controller = new AbortController();
-    previewError = null;
-    fetch(apiUrl(`/api/admin/contracts/${c.id}/preview`), {
-      credentials: 'include',
-      signal: controller.signal,
-    })
-      .then(async (r) => {
-        if (!r.ok) throw new Error(t('contracts.previewLoadFailedStatus', { status: r.status }));
-        previewHtml = await r.text();
-      })
-      .catch((err: unknown) => {
-        if (err instanceof DOMException && err.name === 'AbortError') return;
-        previewError = err instanceof Error ? err.message : t('contracts.previewLoadFailed');
-      });
-    return () => controller.abort();
-  });
-
-  function openPreviewTab() {
-    if (!previewHtml) return;
-    const url = URL.createObjectURL(new Blob([previewHtml], { type: 'text/html' }));
-    window.open(url, '_blank', 'noopener');
-    // The new tab has the document by now; the URL itself can go.
-    setTimeout(() => URL.revokeObjectURL(url), 60_000);
-  }
-
-  /** The browser's print dialog on the contract alone — "Save as PDF" lives there. */
-  function printContract() {
-    previewFrame?.contentWindow?.print();
-  }
 
   const TIMELINE_STEPS = [
     { key: 'createdAt', labelKey: 'status.contractGenerated' },
@@ -218,36 +175,7 @@
 
       <div class="@container grid gap-5 @4xl:grid-cols-3">
         <div class="space-y-5 @4xl:col-span-2">
-          <!-- Contract preview -->
-          <Card.Root class="gap-0 overflow-hidden py-0">
-            <div class="flex items-center justify-between gap-2 border-b px-4 py-2.5">
-              <span class="text-sm font-medium">{t('contracts.previewTitle')}</span>
-              <div class="flex items-center gap-1">
-                <Button variant="ghost" size="sm" disabled={!previewHtml} onclick={openPreviewTab}>
-                  <ExternalLinkIcon class="size-4" />
-                  {t('contracts.openInNewTab')}
-                </Button>
-                <Button variant="ghost" size="sm" disabled={!previewHtml} onclick={printContract}>
-                  <PrinterIcon class="size-4" />
-                  {t('contracts.printPdf')}
-                </Button>
-              </div>
-            </div>
-            {#if previewHtml}
-              <iframe
-                bind:this={previewFrame}
-                srcdoc={previewHtml}
-                title={t('contracts.previewTitle')}
-                class="h-[600px] w-full border-0 bg-white"
-              ></iframe>
-            {:else if previewError}
-              <div class="flex h-40 items-center justify-center p-4 text-sm text-muted-foreground">
-                {previewError}
-              </div>
-            {:else}
-              <div class="p-4"><Skeleton class="h-[600px] w-full" /></div>
-            {/if}
-          </Card.Root>
+          <ContractPreviewCard contract={c} />
         </div>
 
         <div class="space-y-5">
@@ -354,6 +282,15 @@
                   <MailIcon class="size-4" />
                   {c.sentAt ? t('contracts.resendSigningLink') : t('contracts.sendSigningLink')}
                 </Button>
+                {#if canUpdate}
+                  {#key c.id}
+                    <LinkCopier
+                      action={t('contracts.copySigningLink')}
+                      label={t('contracts.signingLink')}
+                      create={() => contractSigningLink(c.id)}
+                    />
+                  {/key}
+                {/if}
 
                 <div class="space-y-2">
                   <Textarea

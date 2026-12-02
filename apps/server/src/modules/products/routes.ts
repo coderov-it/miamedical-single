@@ -2,10 +2,11 @@ import { P } from '@mia/permissions';
 import { Hono } from 'hono';
 
 import { r2FileUploader } from '../../infra/media.ts';
-import { requirePermission } from '../../shared/auth/guards.ts';
+import { assertPermissions, requirePermission } from '../../shared/auth/guards.ts';
 import type { AppEnv } from '../../shared/http/context.ts';
 import { validate } from '../../shared/http/validate.ts';
 import * as addonsService from './addons/service.ts';
+import { addonPermissions, createPermissions, updatePermissions } from './field-permissions.ts';
 import * as catalogService from './catalog/service.ts';
 import * as faqsService from './faqs/service.ts';
 import {
@@ -116,14 +117,16 @@ export const productAdminRoutes = new Hono<AppEnv>()
 
   /** --------------------------------------------------------------------------
   POST /api/admin/products (product:create)
-  Creates a product.
+  Creates a product; opening published or with stock needs product:publish / product:stock.
   -------------------------------------------------------------------------- **/
   .post(
     '/',
     requirePermission(P.PRODUCT_CREATE),
     validate('json', CreateProductSchema),
     async (c) => {
-      const product = await catalogService.create(c.get('db'), c.req.valid('json'), c.get('user'));
+      const input = c.req.valid('json');
+      assertPermissions(c, createPermissions(input));
+      const product = await catalogService.create(c.get('db'), input, c.get('user'));
       return c.json({ data: toAdminDetail(product) }, 201);
     },
   )
@@ -144,7 +147,8 @@ export const productAdminRoutes = new Hono<AppEnv>()
 
   /** --------------------------------------------------------------------------
   PATCH /api/admin/products/:id (product:update)
-  Edits a product; moving it to another category prunes stale spec values.
+  Edits a product; moving it to another category prunes stale spec values. A changed
+  status, stock or price also needs product:publish, product:stock or product:price.
   -------------------------------------------------------------------------- **/
   .patch(
     '/:id',
@@ -154,6 +158,8 @@ export const productAdminRoutes = new Hono<AppEnv>()
     async (c) => {
       const { id } = c.req.valid('param');
       const input = c.req.valid('json');
+      const stored = await catalogService.getAggregate(c.get('db'), id);
+      assertPermissions(c, updatePermissions(stored, input));
       let product = await catalogService.update(
         c.get('db'),
         r2FileUploader,
@@ -203,7 +209,7 @@ export const productAdminRoutes = new Hono<AppEnv>()
 
   /** --------------------------------------------------------------------------
   PUT /api/admin/products/:id/addons (product:update)
-  Replaces the product's whole set of add-ons.
+  Replaces the product's whole set of add-ons; a changed price also needs product:price.
   -------------------------------------------------------------------------- **/
   .put(
     '/:id/addons',
@@ -212,7 +218,10 @@ export const productAdminRoutes = new Hono<AppEnv>()
     validate('json', AddonsPutSchema),
     async (c) => {
       const { id } = c.req.valid('param');
-      await addonsService.replaceAddons(c.get('db'), r2FileUploader, id, c.req.valid('json'));
+      const addons = c.req.valid('json');
+      const stored = await catalogService.getAggregate(c.get('db'), id);
+      assertPermissions(c, addonPermissions(stored.addons, addons));
+      await addonsService.replaceAddons(c.get('db'), r2FileUploader, id, addons);
       const product = await catalogService.getAggregate(c.get('db'), id);
       return c.json({ data: toAdminDetail(product) });
     },

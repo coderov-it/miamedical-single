@@ -13,8 +13,10 @@
   import { cn } from '$lib/utils.js';
   import { mediaUrl } from '~/lib/api';
   import { formatDate, relativeTime } from '~/lib/format';
+  import { canVisit } from '~/lib/route-access';
   import type { ReturnUnit } from '~/lib/returns/types';
   import { routes } from '~/lib/routes';
+  import { session } from '~/lib/session.svelte';
   import { t } from '~/lib/ui-text';
 
   interface Props {
@@ -31,6 +33,9 @@
       ? `${formatDate(unit.rentalStartDate)} → ${formatDate(unit.rentalEndDate)}`
       : null,
   );
+  /** A technician may hold neither: the names stay, without a link into a locked page. */
+  const opens = (url: string) => canVisit(url, (code) => session.can(code));
+
   /** Email and city, the parts of the contact line that are plain text. */
   const contact = $derived([unit.customerEmail, unit.customerCity].filter(Boolean).join(' · '));
   const receivedLine = $derived.by(() => {
@@ -103,7 +108,7 @@
           )}
           title={unit.productTitle}
         >
-          {#if unit.productId}
+          {#if unit.productId && opens(routes.productDetail(unit.productId))}
             <a href={routes.productDetail(unit.productId)} class="hover:underline">
               {unit.productTitle}
             </a>
@@ -127,12 +132,16 @@
     </div>
 
     <div class="col-span-2 min-w-0 space-y-0.5 @2xl:col-span-1">
-      <a
-        href={routes.orderDetail(unit.orderId)}
-        class="font-mono text-xs font-medium hover:underline"
-      >
-        {unit.orderNumber}
-      </a>
+      {#if opens(routes.orderDetail(unit.orderId))}
+        <a
+          href={routes.orderDetail(unit.orderId)}
+          class="font-mono text-xs font-medium hover:underline"
+        >
+          {unit.orderNumber}
+        </a>
+      {:else}
+        <p class="font-mono text-xs font-medium">{unit.orderNumber}</p>
+      {/if}
       <p class="truncate text-sm font-medium" title={unit.customerName}>{unit.customerName}</p>
       <p class="truncate text-xs text-muted-foreground">
         {#if unit.customerPhone}

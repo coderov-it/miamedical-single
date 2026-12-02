@@ -12,7 +12,7 @@ import {
   assertSameTotal,
   linkRefusal,
 } from './access.ts';
-import { detailsPatch } from './details.ts';
+import { detailsPatch, fillBlanks } from './details.ts';
 import { orderHasRental } from './summary.ts';
 
 const NOW = new Date('2026-12-01T10:00:00Z');
@@ -178,4 +178,33 @@ test('a rented line makes the order a rental', () => {
     orderHasRental([{ configuration: { pricingMode: 'fixed' } }, { configuration: null }]),
     false,
   );
+});
+
+test('after signing, only blank details are filled', () => {
+  const order = {
+    firstName: 'Anna',
+    lastName: 'Rossi',
+    phone: null,
+    customerType: null,
+    codiceFiscale: null,
+    partitaIva: null,
+  };
+  const typed = detailsPatch({
+    firstName: 'Other',
+    lastName: 'Name',
+    phone: '+39 333 1234567',
+    customerType: 'private',
+    codiceFiscale: 'RSSNNA80A41H501Z',
+  });
+  assert.deepEqual(fillBlanks(order, typed), {
+    firstName: 'Anna',
+    lastName: 'Rossi',
+    phone: '+39 333 1234567',
+    customerType: 'private',
+    codiceFiscale: 'RSSNNA80A41H501Z',
+    partitaIva: null,
+  });
+  const known = { ...order, phone: '1', customerType: 'tourist' as const };
+  assert.equal(fillBlanks(known, typed).phone, '1');
+  assert.equal(fillBlanks(known, typed).customerType, 'tourist');
 });

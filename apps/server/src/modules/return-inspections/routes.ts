@@ -6,12 +6,14 @@ import { Hono } from 'hono';
 import { requirePermission } from '../../shared/auth/guards.ts';
 import type { AppEnv } from '../../shared/http/context.ts';
 import { validate } from '../../shared/http/validate.ts';
-import { toOrderDetail } from '../orders/mapper.ts';
 import { OrderIdParamSchema } from '../orders/validators.ts';
 import type { AttentionRecord } from './attention-repo.ts';
 import * as service from './service.ts';
 import type { UnitDetails } from './unit-details.ts';
 import { AttentionIdParamSchema, InspectUnitSchema, ResolveAttentionSchema } from './validators.ts';
+
+const canRead = requirePermission(P.RETURN_READ);
+const canDecide = requirePermission(P.RETURN_UPDATE);
 
 /** What both lists print around a unit; dates go out as ISO strings. */
 function toUnitDto(row: UnitDetails) {
@@ -47,12 +49,12 @@ function toAttentionDto(row: AttentionRecord) {
 /** Mounted at /api/admin/orders. */
 export const returnInspectionOrderRoutes = new Hono<AppEnv>()
   /** --------------------------------------------------------------------------
-  POST /api/admin/orders/:id/inspections (order:update)
-  Decides one returned unit (restocked | attention); the last unit closes the order. Returns the order detail.
+  POST /api/admin/orders/:id/inspections (return:update)
+  Decides one returned unit (restocked | attention); the last unit closes the order. Returns its number and status only.
   -------------------------------------------------------------------------- **/
   .post(
     '/:id/inspections',
-    requirePermission(P.ORDER_UPDATE),
+    canDecide,
     validate('param', OrderIdParamSchema),
     validate('json', InspectUnitSchema),
     async (c) => {
@@ -62,19 +64,19 @@ export const returnInspectionOrderRoutes = new Hono<AppEnv>()
         c.req.valid('json'),
         c.get('user'),
       );
-      return c.json({ data: toOrderDetail(order) });
+      return c.json({ data: { number: order.number, status: order.status } });
     },
   );
 
 /** Mounted at /api/admin/returns. */
 export const returnsAdminRoutes = new Hono<AppEnv>()
   /** --------------------------------------------------------------------------
-  GET /api/admin/returns/pending (order:read)
+  GET /api/admin/returns/pending (return:read)
   Every returned rental unit not yet decided, oldest received first. Each unit carries
   order, unitNumber/quantity, productId (null once the product is deleted), productTitle/productImage, customer name/email/phone/city,
   rental start/end dates and receivedAt/receivedByName.
   -------------------------------------------------------------------------- **/
-  .get('/pending', requirePermission(P.ORDER_READ), async (c) => {
+  .get('/pending', canRead, async (c) => {
     const units = await service.listPending(c.get('db'));
     return c.json({
       data: units.map((unit) => ({
@@ -93,22 +95,22 @@ export const returnsAdminRoutes = new Hono<AppEnv>()
 /** Mounted at /api/admin/attention. */
 export const attentionAdminRoutes = new Hono<AppEnv>()
   /** --------------------------------------------------------------------------
-  GET /api/admin/attention (order:read)
+  GET /api/admin/attention (return:read)
   Returned units waiting for a repair decision, oldest first, with the same unit
   details as /returns/pending plus the inspection note, inspectedAt and inspectedByName.
   -------------------------------------------------------------------------- **/
-  .get('/', requirePermission(P.ORDER_READ), async (c) => {
+  .get('/', canRead, async (c) => {
     const rows = await service.listAttention(c.get('db'));
     return c.json({ data: rows.map(toAttentionDto) });
   })
 
   /** --------------------------------------------------------------------------
-  POST /api/admin/attention/:id/resolve (order:update)
+  POST /api/admin/attention/:id/resolve (return:update)
   Marks a unit repaired (back in stock) or written off; returns the item with its resolution fields.
   -------------------------------------------------------------------------- **/
   .post(
     '/:id/resolve',
-    requirePermission(P.ORDER_UPDATE),
+    canDecide,
     validate('param', AttentionIdParamSchema),
     validate('json', ResolveAttentionSchema),
     async (c) => {

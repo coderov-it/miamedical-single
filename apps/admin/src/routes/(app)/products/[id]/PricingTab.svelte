@@ -98,7 +98,11 @@
   );
   $effect(() => dirty.set(SECTION, isDirty));
 
-  const canUpdate = $derived(session.can(P.PRODUCT_UPDATE));
+  const blocked = $derived.by(() => {
+    if (!session.can(P.PRODUCT_UPDATE)) return t('products.needUpdatePermission');
+    if (!session.can(P.PRODUCT_PRICE)) return t('products.needPricePermission');
+    return undefined;
+  });
 
   /** Matches `RentalPackagesSchema` — the server rejects a 16th, and a zeroth. */
   const MAX_PACKAGES = 15;
@@ -197,7 +201,7 @@
   {error}
   onSave={save}
   onDiscard={discard}
-  disabledReason={canUpdate ? undefined : t('products.needUpdatePermission')}
+  disabledReason={blocked}
 >
   <div class="space-y-6">
     <div class="max-w-md space-y-4">

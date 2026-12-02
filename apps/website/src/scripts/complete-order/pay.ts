@@ -23,6 +23,8 @@ export interface PayStep {
 export interface PayOptions {
   client: LinkClient;
   copy: AccountCopyData;
+  /** Details missing or typed but not saved: the details form says so. Returns true when it did. */
+  beforePay: () => boolean;
   /** The result page's path, where Nexi returns the customer. */
   resultPath: string;
   onFields: (fields: Record<string, string>) => void;
@@ -59,6 +61,7 @@ export function createPayStep(root: HTMLElement, options: PayOptions): PayStep {
 
   async function pay(): Promise<void> {
     errorLine.hidden = true;
+    if (options.beforePay()) return;
     if (busy) return;
     busy = true;
     button.setAttribute('aria-busy', 'true');

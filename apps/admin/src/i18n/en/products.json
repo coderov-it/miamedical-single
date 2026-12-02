@@ -9,6 +9,7 @@
   "tabQuestions": "Questions",
   "tabTerms": "Terms",
   "needUpdatePermission": "You need product:update to change this.",
+  "needPricePermission": "You need product:price to change this.",
   "saveChanges": "Save changes",
   "unsavedChanges": "Unsaved changes",
   "discardTitle": "Discard your changes?",

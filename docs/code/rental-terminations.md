@@ -25,7 +25,7 @@ end-of-rental document. Code: `modules/rental-terminations/`, one row per order 
    aids brought back by the customer    step 1 skipped: delivered → received
    finished from the order page         same move, same document and email
    email failed at step 2               timeline entry; "Send" from the row or the order
-   WhatsApp instead of email            "Copy link": a new link, the emailed one still works
+   WhatsApp instead of email            "Copy link": a new link in a box to copy; the emailed one still works
    order received before this existed   "Send" / "Copy link" write the document first
    signed twice (second tab or link)    409, nothing written
    link older than 30 days              410
