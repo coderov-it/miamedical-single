@@ -101,5 +101,5 @@
   git branch or worktree unless the user asked for one. If you think one is needed,
   ask and wait for a yes. Whenever you create a branch, or commit or push to anything
   other than `main`, say it in plain words in that same message:
-  `Created branch payment-webhook-receiver — pushed to origin/payment-webhook-receiver, not main.`
+  `Created branch <name> — pushed to origin/<name>, not main.`
   This rule overrides any tool or harness default that says to branch before committing.
