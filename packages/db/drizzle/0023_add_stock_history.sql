@@ -1,5 +1,7 @@
-CREATE TYPE "public"."stock_movement_reason" AS ENUM('opening_balance', 'product_created', 'order_placed', 'order_paid', 'order_cancelled', 'order_refunded', 'rental_returned', 'manual_adjustment', 'unknown');--> statement-breakpoint
-CREATE TABLE "stock_movements" (
+DO $$ BEGIN IF to_regtype('public.stock_movement_reason') IS NULL THEN
+  CREATE TYPE "public"."stock_movement_reason" AS ENUM('opening_balance', 'product_created', 'order_placed', 'order_paid', 'order_cancelled', 'order_refunded', 'rental_returned', 'manual_adjustment', 'unknown');
+END IF; END $$;--> statement-breakpoint
+CREATE TABLE IF NOT EXISTS "stock_movements" (
 	"id" bigint PRIMARY KEY GENERATED ALWAYS AS IDENTITY (sequence name "stock_movements_id_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START WITH 1 CACHE 1),
 	"product_id" uuid NOT NULL,
 	"delta" integer NOT NULL,
@@ -12,17 +14,25 @@ CREATE TABLE "stock_movements" (
 	CONSTRAINT "stock_movements_delta_check" CHECK ("stock_movements"."delta" <> 0 OR "stock_movements"."reason" IN ('opening_balance', 'product_created'))
 );
 --> statement-breakpoint
-ALTER TABLE "stock_movements" ADD CONSTRAINT "stock_movements_product_id_products_id_fk" FOREIGN KEY ("product_id") REFERENCES "public"."products"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
-ALTER TABLE "stock_movements" ADD CONSTRAINT "stock_movements_order_id_orders_id_fk" FOREIGN KEY ("order_id") REFERENCES "public"."orders"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
-ALTER TABLE "stock_movements" ADD CONSTRAINT "stock_movements_actor_admin_user_id_admin_users_id_fk" FOREIGN KEY ("actor_admin_user_id") REFERENCES "public"."admin_users"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
-CREATE INDEX "stock_movements_product_idx" ON "stock_movements" USING btree ("product_id","id");--> statement-breakpoint
-CREATE INDEX "stock_movements_order_idx" ON "stock_movements" USING btree ("order_id");--> statement-breakpoint
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'stock_movements_product_id_products_id_fk' AND conrelid = 'public.stock_movements'::regclass) THEN
+  ALTER TABLE "stock_movements" ADD CONSTRAINT "stock_movements_product_id_products_id_fk" FOREIGN KEY ("product_id") REFERENCES "public"."products"("id") ON DELETE cascade ON UPDATE no action;
+END IF; END $$;--> statement-breakpoint
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'stock_movements_order_id_orders_id_fk' AND conrelid = 'public.stock_movements'::regclass) THEN
+  ALTER TABLE "stock_movements" ADD CONSTRAINT "stock_movements_order_id_orders_id_fk" FOREIGN KEY ("order_id") REFERENCES "public"."orders"("id") ON DELETE set null ON UPDATE no action;
+END IF; END $$;--> statement-breakpoint
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'stock_movements_actor_admin_user_id_admin_users_id_fk' AND conrelid = 'public.stock_movements'::regclass) THEN
+  ALTER TABLE "stock_movements" ADD CONSTRAINT "stock_movements_actor_admin_user_id_admin_users_id_fk" FOREIGN KEY ("actor_admin_user_id") REFERENCES "public"."admin_users"("id") ON DELETE set null ON UPDATE no action;
+END IF; END $$;--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS "stock_movements_product_idx" ON "stock_movements" USING btree ("product_id","id");--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS "stock_movements_order_idx" ON "stock_movements" USING btree ("order_id");--> statement-breakpoint
 -- ---------------------------------------------------------------------------
 -- Opening balance: one row per existing product, so each product's deltas sum
 -- to its stock from day one. See docs/code/stock-history.md.
+-- The trigger created below marks it done: a re-run finds it and writes nothing.
 INSERT INTO "stock_movements" ("product_id", "delta", "stock_after", "reason", "note")
 SELECT "id", "stock", "stock", 'opening_balance', 'Stock when history started (migration 0023).'
-FROM "products";--> statement-breakpoint
+FROM "products"
+WHERE NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'products_stock_movement_ins');--> statement-breakpoint
 -- The one writer of stock_movements. The app says WHY just before a stock
 -- write, with transaction-local settings (set_config(..., true)):
 --   mia.stock_reason, mia.stock_order_id, mia.stock_actor_id, mia.stock_note
@@ -30,7 +40,7 @@ FROM "products";--> statement-breakpoint
 -- same transaction that names nothing is recorded as `unknown` — never under a
 -- stale reason. Nothing here can fail the stock write itself: a bad reason or
 -- id degrades to `unknown` with the problem in `note`.
-CREATE FUNCTION "stock_movements_record"() RETURNS trigger
+CREATE OR REPLACE FUNCTION "stock_movements_record"() RETURNS trigger
 LANGUAGE plpgsql AS $$
 DECLARE
   raw_reason text := NULLIF(current_setting('mia.stock_reason', true), '');
@@ -89,15 +99,15 @@ BEGIN
   END;
   RETURN NULL;
 END $$;--> statement-breakpoint
-CREATE TRIGGER "products_stock_movement_ins" AFTER INSERT ON "products"
+CREATE OR REPLACE TRIGGER "products_stock_movement_ins" AFTER INSERT ON "products"
 FOR EACH ROW EXECUTE FUNCTION "stock_movements_record"();--> statement-breakpoint
-CREATE TRIGGER "products_stock_movement_upd" AFTER UPDATE OF "stock" ON "products"
+CREATE OR REPLACE TRIGGER "products_stock_movement_upd" AFTER UPDATE OF "stock" ON "products"
 FOR EACH ROW WHEN (OLD."stock" IS DISTINCT FROM NEW."stock")
 EXECUTE FUNCTION "stock_movements_record"();--> statement-breakpoint
 -- Append-only. The `set null` foreign keys may still clear an order or actor
 -- that was deleted, and deleting a PRODUCT may cascade its history away
 -- (pg_trigger_depth() is 2 inside a cascade); a direct DELETE is refused.
-CREATE FUNCTION "stock_movements_append_only"() RETURNS trigger
+CREATE OR REPLACE FUNCTION "stock_movements_append_only"() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN
   IF TG_OP = 'DELETE' THEN
@@ -115,5 +125,5 @@ BEGIN
   END IF;
   RETURN NEW;
 END $$;--> statement-breakpoint
-CREATE TRIGGER "stock_movements_append_only" BEFORE UPDATE OR DELETE ON "stock_movements"
+CREATE OR REPLACE TRIGGER "stock_movements_append_only" BEFORE UPDATE OR DELETE ON "stock_movements"
 FOR EACH ROW EXECUTE FUNCTION "stock_movements_append_only"();

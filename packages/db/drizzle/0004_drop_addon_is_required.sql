@@ -1,1 +1,1 @@
-ALTER TABLE "product_addons" DROP COLUMN "is_required";
+ALTER TABLE "product_addons" DROP COLUMN IF EXISTS "is_required";

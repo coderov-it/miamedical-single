@@ -12,4 +12,4 @@
 -- The registry's searchConfig for this language is `german`. It must exist on
 -- the instance — SELECT cfgname FROM pg_ts_config — or every write of a German
 -- translation row throws.
-ALTER TYPE "public"."language_code" ADD VALUE 'de';
+ALTER TYPE "public"."language_code" ADD VALUE IF NOT EXISTS 'de';

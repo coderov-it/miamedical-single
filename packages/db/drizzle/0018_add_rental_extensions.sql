@@ -1,5 +1,7 @@
-CREATE TYPE "public"."rental_extension_status" AS ENUM('renew_pending', 'awaiting_signature', 'active', 'cancelled');--> statement-breakpoint
-CREATE TABLE "rental_extensions" (
+DO $$ BEGIN IF to_regtype('public.rental_extension_status') IS NULL THEN
+  CREATE TYPE "public"."rental_extension_status" AS ENUM('renew_pending', 'awaiting_signature', 'active', 'cancelled');
+END IF; END $$;--> statement-breakpoint
+CREATE TABLE IF NOT EXISTS "rental_extensions" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"order_id" uuid NOT NULL,
 	"status" "rental_extension_status" DEFAULT 'renew_pending' NOT NULL,
@@ -26,11 +28,21 @@ CREATE TABLE "rental_extensions" (
 	CONSTRAINT "rental_extensions_cancelled_check" CHECK ("rental_extensions"."status" <> 'cancelled' OR "rental_extensions"."cancelled_at" IS NOT NULL)
 );
 --> statement-breakpoint
-ALTER TABLE "rental_extensions" ADD CONSTRAINT "rental_extensions_order_id_orders_id_fk" FOREIGN KEY ("order_id") REFERENCES "public"."orders"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
-ALTER TABLE "rental_extensions" ADD CONSTRAINT "rental_extensions_requested_by_admin_user_id_admin_users_id_fk" FOREIGN KEY ("requested_by_admin_user_id") REFERENCES "public"."admin_users"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
-ALTER TABLE "rental_extensions" ADD CONSTRAINT "rental_extensions_paid_by_admin_user_id_admin_users_id_fk" FOREIGN KEY ("paid_by_admin_user_id") REFERENCES "public"."admin_users"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
-ALTER TABLE "rental_extensions" ADD CONSTRAINT "rental_extensions_contract_id_contracts_id_fk" FOREIGN KEY ("contract_id") REFERENCES "public"."contracts"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
-ALTER TABLE "rental_extensions" ADD CONSTRAINT "rental_extensions_customer_fk" FOREIGN KEY ("requested_by_customer_account_id") REFERENCES "public"."customer_accounts"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
-CREATE INDEX "rental_extensions_order_idx" ON "rental_extensions" USING btree ("order_id","to_date");--> statement-breakpoint
-CREATE INDEX "rental_extensions_contract_idx" ON "rental_extensions" USING btree ("contract_id");--> statement-breakpoint
-CREATE UNIQUE INDEX "rental_extensions_one_open_key" ON "rental_extensions" USING btree ("order_id") WHERE "rental_extensions"."status" IN ('renew_pending', 'awaiting_signature');
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'rental_extensions_order_id_orders_id_fk' AND conrelid = 'public.rental_extensions'::regclass) THEN
+  ALTER TABLE "rental_extensions" ADD CONSTRAINT "rental_extensions_order_id_orders_id_fk" FOREIGN KEY ("order_id") REFERENCES "public"."orders"("id") ON DELETE cascade ON UPDATE no action;
+END IF; END $$;--> statement-breakpoint
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'rental_extensions_requested_by_admin_user_id_admin_users_id_fk' AND conrelid = 'public.rental_extensions'::regclass) THEN
+  ALTER TABLE "rental_extensions" ADD CONSTRAINT "rental_extensions_requested_by_admin_user_id_admin_users_id_fk" FOREIGN KEY ("requested_by_admin_user_id") REFERENCES "public"."admin_users"("id") ON DELETE set null ON UPDATE no action;
+END IF; END $$;--> statement-breakpoint
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'rental_extensions_paid_by_admin_user_id_admin_users_id_fk' AND conrelid = 'public.rental_extensions'::regclass) THEN
+  ALTER TABLE "rental_extensions" ADD CONSTRAINT "rental_extensions_paid_by_admin_user_id_admin_users_id_fk" FOREIGN KEY ("paid_by_admin_user_id") REFERENCES "public"."admin_users"("id") ON DELETE set null ON UPDATE no action;
+END IF; END $$;--> statement-breakpoint
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'rental_extensions_contract_id_contracts_id_fk' AND conrelid = 'public.rental_extensions'::regclass) THEN
+  ALTER TABLE "rental_extensions" ADD CONSTRAINT "rental_extensions_contract_id_contracts_id_fk" FOREIGN KEY ("contract_id") REFERENCES "public"."contracts"("id") ON DELETE set null ON UPDATE no action;
+END IF; END $$;--> statement-breakpoint
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'rental_extensions_customer_fk' AND conrelid = 'public.rental_extensions'::regclass) THEN
+  ALTER TABLE "rental_extensions" ADD CONSTRAINT "rental_extensions_customer_fk" FOREIGN KEY ("requested_by_customer_account_id") REFERENCES "public"."customer_accounts"("id") ON DELETE set null ON UPDATE no action;
+END IF; END $$;--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS "rental_extensions_order_idx" ON "rental_extensions" USING btree ("order_id","to_date");--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS "rental_extensions_contract_idx" ON "rental_extensions" USING btree ("contract_id");--> statement-breakpoint
+CREATE UNIQUE INDEX IF NOT EXISTS "rental_extensions_one_open_key" ON "rental_extensions" USING btree ("order_id") WHERE "rental_extensions"."status" IN ('renew_pending', 'awaiting_signature');

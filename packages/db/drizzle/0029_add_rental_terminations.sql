@@ -1,4 +1,4 @@
-CREATE TABLE "rental_terminations" (
+CREATE TABLE IF NOT EXISTS "rental_terminations" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"number" text NOT NULL,
 	"order_id" uuid NOT NULL,
@@ -14,7 +14,9 @@ CREATE TABLE "rental_terminations" (
 	CONSTRAINT "rental_terminations_signed_check" CHECK (("rental_terminations"."signed_at" IS NULL) = ("rental_terminations"."signature_data" IS NULL))
 );
 --> statement-breakpoint
-ALTER TABLE "rental_terminations" ADD CONSTRAINT "rental_terminations_order_id_orders_id_fk" FOREIGN KEY ("order_id") REFERENCES "public"."orders"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
-CREATE UNIQUE INDEX "rental_terminations_number_key" ON "rental_terminations" USING btree ("number");--> statement-breakpoint
-CREATE UNIQUE INDEX "rental_terminations_order_key" ON "rental_terminations" USING btree ("order_id");--> statement-breakpoint
-CREATE INDEX "rental_terminations_links_idx" ON "rental_terminations" USING gin ("signing_links");
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'rental_terminations_order_id_orders_id_fk' AND conrelid = 'public.rental_terminations'::regclass) THEN
+  ALTER TABLE "rental_terminations" ADD CONSTRAINT "rental_terminations_order_id_orders_id_fk" FOREIGN KEY ("order_id") REFERENCES "public"."orders"("id") ON DELETE restrict ON UPDATE no action;
+END IF; END $$;--> statement-breakpoint
+CREATE UNIQUE INDEX IF NOT EXISTS "rental_terminations_number_key" ON "rental_terminations" USING btree ("number");--> statement-breakpoint
+CREATE UNIQUE INDEX IF NOT EXISTS "rental_terminations_order_key" ON "rental_terminations" USING btree ("order_id");--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS "rental_terminations_links_idx" ON "rental_terminations" USING gin ("signing_links");

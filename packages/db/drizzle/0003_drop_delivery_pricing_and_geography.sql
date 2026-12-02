@@ -1,11 +1,11 @@
-DROP TABLE "delivery_zones" CASCADE;--> statement-breakpoint
-DROP TABLE "istat_comune_caps" CASCADE;--> statement-breakpoint
-DROP TABLE "istat_comuni" CASCADE;--> statement-breakpoint
-DROP TABLE "istat_provinces" CASCADE;--> statement-breakpoint
-DROP TABLE "istat_regions" CASCADE;--> statement-breakpoint
-DROP TABLE "zone_resolution_misses" CASCADE;--> statement-breakpoint
-DROP TYPE "public"."delivery_zone_level";--> statement-breakpoint
-DROP TYPE "public"."delivery_zone_value";--> statement-breakpoint
+DROP TABLE IF EXISTS "delivery_zones" CASCADE;--> statement-breakpoint
+DROP TABLE IF EXISTS "istat_comune_caps" CASCADE;--> statement-breakpoint
+DROP TABLE IF EXISTS "istat_comuni" CASCADE;--> statement-breakpoint
+DROP TABLE IF EXISTS "istat_provinces" CASCADE;--> statement-breakpoint
+DROP TABLE IF EXISTS "istat_regions" CASCADE;--> statement-breakpoint
+DROP TABLE IF EXISTS "zone_resolution_misses" CASCADE;--> statement-breakpoint
+DROP TYPE IF EXISTS "public"."delivery_zone_level";--> statement-breakpoint
+DROP TYPE IF EXISTS "public"."delivery_zone_value";--> statement-breakpoint
 -- Hand-added, like 0008_retire_hotel_delivery before it.
 --
 -- An order's `delivery` block carried a `quote` object naming the zone that priced

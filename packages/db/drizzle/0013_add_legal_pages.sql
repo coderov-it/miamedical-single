@@ -9,7 +9,7 @@
 -- translations table, per the rule in packages/db/src/schema/i18n.ts: a
 -- translations table is for text PostgreSQL indexes (full-text search, a
 -- per-locale unique slug), and this is neither. A new language is a key.
-CREATE TABLE "legal_pages" (
+CREATE TABLE IF NOT EXISTS "legal_pages" (
 	"code" text PRIMARY KEY NOT NULL,
 	"title" jsonb NOT NULL,
 	"body" jsonb NOT NULL,
@@ -24,4 +24,6 @@ CREATE TABLE "legal_pages" (
 	CONSTRAINT "legal_pages_meta_desc_it_check" CHECK ("legal_pages"."meta_description" IS NULL OR ("legal_pages"."meta_description" ? 'it' AND length("legal_pages"."meta_description"->>'it') > 0))
 );
 --> statement-breakpoint
-ALTER TABLE "legal_pages" ADD CONSTRAINT "legal_pages_updated_by_admin_user_id_admin_users_id_fk" FOREIGN KEY ("updated_by_admin_user_id") REFERENCES "public"."admin_users"("id") ON DELETE set null ON UPDATE no action;
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'legal_pages_updated_by_admin_user_id_admin_users_id_fk' AND conrelid = 'public.legal_pages'::regclass) THEN
+  ALTER TABLE "legal_pages" ADD CONSTRAINT "legal_pages_updated_by_admin_user_id_admin_users_id_fk" FOREIGN KEY ("updated_by_admin_user_id") REFERENCES "public"."admin_users"("id") ON DELETE set null ON UPDATE no action;
+END IF; END $$;
