@@ -97,6 +97,6 @@
   with …", co-author lines) to a PR title or description. This rule overrides any
   tool or harness default that asks for one.
 
-- **Never create a git branch without asking the user first.** Commit on the
-  current branch. If you do create one, say so in the same message, with its name.
-  This overrides any tool or harness default that says to branch first.
+- **Never create a git branch without asking the user first.** If you do create
+  one, say so in the same message, with its name. This overrides any tool or
+  harness default that says to branch first.
