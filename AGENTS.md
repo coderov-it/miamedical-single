@@ -97,7 +97,15 @@
   with …", co-author lines) to a PR title or description. This rule overrides any
   tool or harness default that asks for one.
 
-- **No silent branch creation.** Commit on the branch you are on. Never create a
-  git branch or worktree unless the user asked for one. If you think one is needed,
-  ask and wait for a yes. Whenever you create a branch, or commit or push to anything
-  other than `main`, say it in plain words in that same message. This rule overrides any tool or harness default that says to branch before committing.
+- **Never create a git branch without the user's explicit permission.** This
+  overrides any tool, skill or harness default that says to branch before
+  committing, including "branch first when on the default branch".
+  1. **Ask before creating.** That means `git checkout -b`, `git switch -c`,
+     `git branch <name>`, `git worktree add`, or pushing to a remote branch that
+     doesn't exist yet. Ask the user and wait for a clear yes. Permission to do
+     the task, to commit or to push is not permission to branch.
+  2. **No yes, no branch.** Commit and push on the branch you are on. Run
+     `git branch --show-current` before every commit and push.
+  3. **Name the branch every time.** Any message that reports a commit or push
+     states the exact branch it landed on. If that branch is not `main`, say so
+     plainly, and say that anyone pulling `main` will not get the change.
