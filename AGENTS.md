@@ -3,6 +3,8 @@
 - **DB index names ≤ 63 bytes** (Postgres truncates past that). explicitly Name indexes
   explicitly instead of trusting ORM-generated names.
 
+- **Migrations are repeat-safe.** Running one twice must not fail.
+
 - **Docs live in the code file as comments.** Past ~10 lines, move them to
   `/docs/code/*.md` and keep that file in sync with the code.
 
