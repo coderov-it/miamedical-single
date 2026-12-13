@@ -55,7 +55,8 @@ const jsonLd = [
       </p>
     </header>
 
-    <ul class="mid:grid-cols-3 grid grid-cols-1 gap-4.5">
+    {/* As many 18rem columns as fit: three on a desktop, two on a tablet, one on a phone. */}
+    <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-4.5">
       <li class="rounded-card bg-tint flex flex-col items-start gap-3.5 p-5.5">
         <h2 class="text-lead">{text('support.freephone')}</h2>
         <p class="text-ui text-ink-2 flex-1">{text('support.freephoneDetail')}</p>
@@ -79,10 +80,11 @@ const jsonLd = [
         <h2 class="text-lead">{text('email')}</h2>
         <p class="text-ui text-ink-2 flex-1">{text('support.emailDetail')}</p>
         <a
-          class:list={[BUTTON_SECONDARY]}
+          class:list={[BUTTON_SECONDARY, "max-w-full !px-3 text-center"]}
           href={`mailto:${CONTACT.email}`}
         >
-          {CONTACT.email}
+          {/* `<wbr>`: a narrow card breaks the address after the `@`, never mid-word. */}
+          {CONTACT.email.split('@')[0]}@<wbr />{CONTACT.email.split('@')[1]}
         </a>
       </li>
     </ul>

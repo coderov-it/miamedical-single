@@ -11,10 +11,10 @@ const locale = localeForRequest();
 {products.length > 0 && <section class:list={[EDITORIAL_THEME, 'pt-[54px] max-mid:pt-10']} aria-labelledby="most-rented-title">
   <div class={EDITORIAL_CONTAINER}>
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <h2 class={HOME_TITLE} id="most-rented-title">{translate(locale, 'home.rail.title')}</h2>
+      <h2 class:list={[HOME_TITLE, "mid:!text-[30px] mid:leading-[1.27]"]} id="most-rented-title">{translate(locale, 'home.rail.title')}</h2>
       <a class={HOME_SEE_ALL} href={routePath(locale, 'catalog')}>{translate(locale, 'home.rail.seeAll')}</a>
     </div>
-    <div class="mt-6 grid grid-cols-2 gap-4 min-[900px]:grid-cols-4">
+    <div class="mt-6 grid grid-cols-[repeat(2,minmax(0,1fr))] gap-4 min-[900px]:grid-cols-4">
       {products.map((product) => <HomeProductCard {product} />)}
     </div>
   </div>

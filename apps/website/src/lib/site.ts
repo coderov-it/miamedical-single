@@ -14,6 +14,8 @@ export const CONTACT = {
   whatsappDisplay: '+39 392 65 09 237',
 
   email: 'info@miamedicalitalia.it',
+  romeAddress: 'Via Gian Pietro Talamini 44',
+  florenceAddress: 'Viale Guidoni 129',
 } as const;
 
 /**
@@ -51,7 +53,7 @@ export function serviceAreaCity(value: string | null | undefined): string | null
   return SERVICE_AREAS.find((area) => area.value === value)?.city ?? null;
 }
 
-export function whatsappUrl(message?: string): string {
+export function whatsappUrl(message = 'Ciao! Vorrei informazioni sul noleggio.'): string {
   const base = `https://wa.me/${CONTACT.whatsappE164.replace('+', '')}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }

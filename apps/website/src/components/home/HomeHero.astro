@@ -83,52 +83,36 @@ const checks = [
 <section
   class:list={[
     EDITORIAL_THEME,
-    '[--hero-overlap:clamp(64px,calc(3.57vw+38.3px),84px)]',
+    '[--hero-overlap:193px]',
     'max-mid:flex max-mid:flex-col',
   ]}
   aria-labelledby="home-title"
 >
-  <div class="max-mid:order-2 max-mid:pt-6 max-mid:pb-7 bg-white pt-[clamp(36px,calc(3.57vw+10.3px),56px)] pb-[calc(var(--hero-overlap)+18px)]">
+  {/*
+      717px is the reference's band at `wide`, but as a MINIMUM: the bottom
+      padding always reserves the search card's overlap plus 2rem, so a taller
+      column (the stacked tablet layout, a longer translation) grows the band
+      instead of running under the card. Italian at 1440 stays 717px.
+    */}
+  <div class="max-mid:order-2 max-mid:pt-6 max-mid:pb-7 bg-white wide:min-h-[717px] mid:pt-[46px] mid:pb-[calc(var(--hero-overlap)+2rem)]">
     <div
       class:list={[
         EDITORIAL_CONTAINER,
-        'wide:grid-cols-[minmax(0,1.6fr)_minmax(360px,1fr)] wide:gap-x-14',
-        'max-mid:gap-6 grid items-center gap-10',
+        'wide:grid-cols-[minmax(0,632px)_490px] wide:gap-x-12 wide:!max-w-[1244px] wide:!px-8',
+        'max-mid:gap-6 grid items-start gap-10',
       ]}
     >
       {/* `contents` below `wide` — see the header note. */}
-      <div class="max-wide:contents">
+      <div class="max-wide:contents wide:pt-2">
         <div>
-          {/*
-           * ONE LINE ON A PHONE, NORMAL WEIGHT (owner, 2026-08-31). One line is
-           * a width problem before it is a type one, which is why this carries
-           * a formula rather than a size:
-           *
-           *   "Rome and Florence · home delivery in 24–48 hours"   48 chars
-           *   its width in Lexend 400 at 14px                      340px
-           *   room inside the pill at 390px (390 − 40 − 24 − 22)   304px
-           *
-           * 14px does not fit, and no single fixed size fits every phone width
-           * and every translation. So the size is solved for the width: the
-           * string measures ~24.28px per point of font size, the pill has
-           * `100vw − 64px` to put it in once the pin is gone, and
-           * `4.12vw − 2.64px` is those two solved against each other. Clamped
-           * at 12px so a 320px phone stays legible and at 14px so nothing
-           * wider overshoots the owner's phone size.
-           *
-           * The pin stands down below `mid` because it is the cheapest 22px in
-           * the row: it is `aria-hidden`, and "Rome and Florence" is already
-           * the two words beside it.
-           *
-           * `whitespace-nowrap` is the GUARD, not the mechanism. If a longer
-           * translation ever beats the formula it overflows visibly here,
-           * rather than quietly returning to the two lines this replaced.
-           */}
-          <p class="bg-accent-tint mid:px-4 mid:py-2 mid:text-[0.9375rem] mid:font-bold max-mid:px-3 max-mid:py-1.5 max-mid:text-[clamp(0.75rem,calc(4.12vw-2.64px),0.875rem)] max-mid:font-normal max-mid:whitespace-nowrap mid:rounded-full max-mid:rounded-[10px] inline-flex items-center gap-2 leading-[1.35] text-[var(--color-accent)]">
+          {/* The mobile clamp scales the chip text with its available width:
+              4.12vw − 2.64px approximates one line between 320 and 390px,
+              bounded by 12–14px for readability. Longer copy may wrap. */}
+          <p class="bg-accent-tint mid:px-4 mid:py-2 mid:text-base mid:font-bold max-mid:px-3 max-mid:py-1.5 max-mid:text-[clamp(0.75rem,calc(4.12vw-2.64px),0.875rem)] max-mid:font-normal max-w-full mid:rounded-full max-mid:rounded-[10px] inline-flex items-center gap-2 leading-[1.35] text-[var(--color-accent)]">
             <svg
               class="max-mid:hidden flex-none"
-              width="17"
-              height="17"
+              width="16"
+              height="16"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -144,28 +128,26 @@ const checks = [
           </p>
 
           <h1
-            class="mid:mt-5 mid:text-[clamp(2.125rem,3.3vw,2.625rem)] mid:leading-[1.14] max-mid:mt-3.5 max-mid:text-[1.75rem] max-mid:leading-[1.18] font-[760] tracking-[-0.028em]"
+            class="mid:mt-[15px] mid:text-[42px] mid:leading-[1.14] max-mid:mt-3.5 max-mid:text-[1.75rem] max-mid:leading-[1.18] font-extrabold text-pretty"
             id="home-title"
           >
-            {text('home.hero.line1')}
-            <br />
-            {text('home.hero.line2')}
+            {text('home.hero.line1')} {text('home.hero.line2')}
           </h1>
 
-          <p class="mid:mt-5 mid:text-[1.0625rem] mid:leading-[1.65] max-mid:mt-3 max-mid:text-(length:--text-phone-lead) max-mid:leading-[1.45] max-w-[52ch] text-[var(--color-ink-soft)]">
+          <p class="mid:mt-4 mid:max-w-[508px] mid:text-[18.5px] mid:leading-[29.6px] max-mid:mt-3 max-mid:text-(length:--text-phone-lead) max-mid:leading-[1.45] max-w-[52ch] text-[var(--color-ink-soft)]">
             {text('home.hero.sub')}
           </p>
 
           {/* Stacked and full width on a phone, the reference's own pair. */}
-          <div class="mid:mt-7 mid:flex-row mid:flex-wrap mid:items-center max-mid:mt-5 max-mid:flex-col flex gap-3">
+          <div class="mid:mt-[25px] mid:flex-row mid:flex-wrap mid:items-center max-mid:mt-5 max-mid:flex-col flex gap-3">
             <a
-              class:list={[BUTTON_PRIMARY, 'max-mid:w-full']}
+              class:list={[BUTTON_PRIMARY, 'mid:w-[224px] mid:min-w-max whitespace-nowrap max-mid:w-full max-[360px]:!px-2 max-[360px]:!text-base']}
               href={routePath(locale, 'catalogRental')}
             >
               {text('home.hero.rentNow')}
               <svg
-                width="18"
-                height="18"
+                width="20"
+                height="20"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -178,7 +160,7 @@ const checks = [
               </svg>
             </a>
             <a
-              class:list={[BUTTON_WHATSAPP, 'max-mid:w-full']}
+              class:list={[BUTTON_WHATSAPP, 'mid:w-[264px] mid:gap-[9px] whitespace-nowrap max-mid:w-full max-[360px]:!px-2 max-[360px]:!text-base']}
               href={whatsappUrl()}
               target="_blank"
               rel="noopener"
@@ -197,13 +179,14 @@ const checks = [
 
         {/* Last of the grid's items below `wide`, so it reads after the
              showcase card; last child of this column above it, 24px under the
-             CTAs (owner, 2026-08-31). */}
-        <ul class="wide:mt-6 max-wide:order-last max-mid:gap-x-3 max-mid:gap-y-2 max-mid:[&_li]:gap-1.5 max-mid:[&_svg]:size-4 flex list-none flex-wrap gap-x-5 gap-y-3 [&_li]:flex [&_li]:items-center [&_li]:gap-2 [&_li]:text-sm [&_li]:font-semibold [&_svg]:flex-none [&_svg]:text-[var(--color-live)]">
+             CTAs (owner, 2026-08-31). Italian fits one line, as the reference;
+             longer translations wrap instead of running under the card. */}
+        <ul class="wide:mt-[22px] max-wide:order-last max-mid:gap-x-3 max-mid:gap-y-2 max-mid:[&_li]:gap-1.5 max-mid:[&_svg]:size-4 flex list-none flex-wrap gap-x-[15px] gap-y-3 [&_li]:flex [&_li]:items-center [&_li]:gap-1.5 [&_li]:font-ui [&_li]:text-base [&_li]:leading-5 [&_li]:font-bold [&_li]:whitespace-nowrap [&_li]:text-[var(--color-ink-soft)] [&_svg]:flex-none [&_svg]:text-[var(--color-live)]">
           {checks.map((check) => (
             <li>
               <svg
-                width="19"
-                height="19"
+                width="17"
+                height="17"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -236,7 +219,7 @@ const checks = [
     */}
   <div class="mid:flow-root mid:bg-[var(--color-page)] max-mid:order-1 max-mid:bg-white">
     <div
-      class:list={[EDITORIAL_CONTAINER, 'mid:relative mid:-mt-[var(--hero-overlap)] max-mid:px-0']}
+      class:list={[EDITORIAL_CONTAINER, 'mid:relative mid:-mt-[var(--hero-overlap)] mid:!max-w-[1100px] mid:!px-0 max-mid:px-0']}
     >
       <HomeSearch items={suggestItems} />
     </div>

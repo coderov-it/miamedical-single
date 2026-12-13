@@ -61,7 +61,7 @@ const locale = localeForRequest();
     which is the same complete path it always was.
   */}
   <button
-    class:list={[BUTTON_PRIMARY]}
+    class:list={[BUTTON_PRIMARY, "whitespace-nowrap max-mid:!px-2 max-mid:!text-base"]}
     type="submit"
     data-est-submit
   >
@@ -69,7 +69,7 @@ const locale = localeForRequest();
   </button>
 
   <button
-    class:list={[BUTTON_SOFT]}
+    class:list={[BUTTON_SOFT, "whitespace-nowrap max-mid:!px-2 max-mid:!text-sm"]}
     type="submit"
     formaction={routePath(locale, 'cart')}
     formmethod="get"

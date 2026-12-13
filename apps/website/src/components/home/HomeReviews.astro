@@ -7,9 +7,9 @@ const testimonials = homeTestimonials(locale);
 ---
 <section class:list={[EDITORIAL_THEME, 'pt-[54px] max-mid:pt-10']} aria-labelledby="reviews-title">
   <div class={EDITORIAL_CONTAINER}>
-    <div class="flex flex-wrap items-center gap-4"><h2 class={HOME_TITLE} id="reviews-title">{translate(locale, 'home.testimonials.title')}</h2>
-      <p class="flex flex-wrap items-center gap-2 rounded-full border border-hair bg-white px-4 py-2 text-sm"><strong class="font-ui text-lg">{ratingText(REVIEW_AGGREGATE.rating, locale)}</strong><span class="text-star" aria-label={translate(locale, 'home.testimonials.starsFull')}>★★★★★</span><span>{translate(locale, REVIEW_AGGREGATE.countKey)}</span></p>
+    <div class="flex flex-wrap items-center gap-4"><h2 class:list={[HOME_TITLE, "mid:!text-[30px] mid:leading-[1.27]"]} id="reviews-title">{translate(locale, 'home.testimonials.title')}</h2>
+      <p class="flex flex-wrap items-center gap-2.5 rounded-[999px] border border-hair bg-white px-4 py-2 text-base text-ink-2"><strong class="font-ui text-[20px] font-extrabold text-ink">{ratingText(REVIEW_AGGREGATE.rating, locale)}</strong><span class="text-star tracking-[2px]" aria-label={translate(locale, 'home.testimonials.starsFull')}>★★★★★</span><span>{translate(locale, REVIEW_AGGREGATE.countKey)}</span></p>
     </div>
-    <div class="mt-6 grid gap-4 min-[900px]:grid-cols-3">{testimonials.map((review) => <figure class="rounded-card border border-hair bg-white p-[22px]"><div class="text-star" aria-label={translate(locale, 'home.testimonials.starsFull')}>★★★★★</div><blockquote class="mt-2">“{review.text}”</blockquote><figcaption class="font-ui mt-3 font-bold text-ink-2">{review.name}</figcaption></figure>)}</div>
+    <div class="mt-[14px] grid gap-4 min-[900px]:grid-cols-3">{testimonials.map((review) => <figure class="rounded-card flex flex-col border border-hair bg-white p-[22px]"><div class="text-star tracking-[2px]" aria-label={translate(locale, 'home.testimonials.starsFull')}>★★★★★</div><blockquote class="mt-2.5 leading-[1.55]">“<span>{review.text}</span>”</blockquote><figcaption class="font-ui mt-auto pt-3 text-base font-bold text-ink-2"><span>{review.name}</span></figcaption></figure>)}</div>
   </div>
 </section>

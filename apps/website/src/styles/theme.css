@@ -14,15 +14,24 @@
   --font-card: var(--font-ui);
   --font-pdp: var(--font-body);
 
+  /* -- weight ------------------------------------------------------------- */
+  /* 2026-12-13: the layout copies miamedicalitalia.it 1:1, but its weights do
+     not: Lexend is a wide face, and the reference's 700/800 everywhere reads as
+     shouting. Every named weight sits one step lighter than Tailwind's default,
+     so `font-bold` is 600 and the page title's `font-extrabold` is 700.
+     Atkinson Hyperlegible ships 400 and 700 only, so its bold still renders 700. */
+  --font-weight-semibold: 500;
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 700;
+
   /* -- colour ------------------------------------------------------------- */
 
   /* 2026-12-13: adopt the miamedicalitalia.it palette.
-     On white: ink 15.51:1, ink-2 7.68:1, placeholder 3.89:1 (3.68:1 on a field).
-     The live site's placeholder #8a93a8 is 2.92:1 on a field, so ours is one
-     step darker on the same hue. Placeholders are examples, not labels. */
+     On white: ink 15.51:1, ink-2 7.68:1. The placeholder is the reference's own
+     #8a93a8 (2.92:1 on a field): the client requires a 1:1 match. */
   --color-ink: #1b2437;
   --color-ink-2: #49536b;
-  --color-ink-placeholder: #78819a;
+  --color-ink-placeholder: #8a93a8;
   --color-ink-decorative: #8a93a8;
   --color-page: #f6f7fa;
   --color-tint: #f7f9fc;

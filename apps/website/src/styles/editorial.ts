@@ -58,5 +58,5 @@ export const SECTION_LEAD = 'mt-3.5 text-[1.0625rem] leading-[1.65] text-[var(--
 export const NOTE_BAR =
   'flex items-start gap-3 border-t border-[var(--color-line)] bg-[#f6f7f9] px-7 py-4 ' +
   'text-[0.9688rem] leading-[1.6] text-[var(--color-ink-soft)] [&_svg]:mt-0.5 ' +
-  '[&_svg]:flex-none [&_strong]:font-[650] [&_strong]:text-[var(--color-ink)] ' +
-  '[&_a]:font-[650] [&_a]:text-[var(--color-accent)] [&_a]:no-underline hover:[&_a]:underline';
+  '[&_svg]:flex-none [&_strong]:font-[550] [&_strong]:text-[var(--color-ink)] ' +
+  '[&_a]:font-[550] [&_a]:text-[var(--color-accent)] [&_a]:no-underline hover:[&_a]:underline';

@@ -35,10 +35,10 @@ const choices = LANGUAGES.flatMap((language) => {
 
 <details class="relative" data-language-switcher>
   <summary
-    class="mid:max-wide:min-w-11 mid:max-wide:px-1.5 text-ink inline-flex min-h-11 min-w-13.5 cursor-pointer list-none items-center justify-center gap-1.5 rounded-xl bg-[rgb(11_18_32/0.05)] px-2.5 text-sm font-bold hover:bg-[rgb(11_18_32/0.09)] hover:text-accent [&::-webkit-details-marker]:hidden"
+    class="font-ui text-accent border-accent-edge bg-accent-tint inline-flex h-[39px] cursor-pointer list-none items-center justify-center gap-1.5 rounded-field border px-[13px] text-[14.5px] font-bold hover:bg-white [&::-webkit-details-marker]:hidden"
     aria-label={translate(locale, 'language.switch')}
   >
-    <span class="mid:max-wide:hidden">
+    <span class="flex-none">
       <LanguageFlag code={locale} />
     </span>
     <span>{locale.toUpperCase()}</span>

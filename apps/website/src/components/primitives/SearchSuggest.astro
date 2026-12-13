@@ -34,6 +34,7 @@ import type { SuggestItem } from '~/lib/search-suggest';
 
 interface Props {
   id: string;
+  variant?: 'home';
   /**
    * Right padding, in the caller's own units, for a submit button the caller
    * overlays on the field's end. The field cannot know the button is there —
@@ -48,7 +49,7 @@ interface Props {
   items: SuggestItem[];
 }
 
-const { id, name = 'q', label, placeholder, value = '', items, endInset = '' } = Astro.props;
+const { id, name = 'q', label, placeholder, value = '', items, endInset = '', variant }  = Astro.props;
 
 const locale = localeForRequest();
 const listboxId = `${id}-listbox`;
@@ -59,6 +60,7 @@ const listboxId = `${id}-listbox`;
     class:list={[
       `${FIELD} ${FIELD_LG} flex cursor-text items-center gap-3 focus-within:border-accent focus-within:bg-white focus-within:shadow-[0_0_0_4px_rgb(46_70_153/0.12)]`,
       endInset,
+      variant === 'home' && 'mid:!border-[#c9d4ee] mid:!bg-[#f7f9fc] mid:!px-[18px]',
     ]}
     for={id}
   >
@@ -80,7 +82,7 @@ const listboxId = `${id}-listbox`;
          pattern wrapped it in a combobox div, which screen readers now read as
          two controls. `aria-expanded` starts false and the script owns it. */}
     <input
-      class="placeholder:text-ink-placeholder font-ui text-ink min-h-0 w-full min-w-0 self-stretch border-0 bg-transparent p-0 text-[18px] font-semibold placeholder:font-normal placeholder:opacity-100"
+      class:list={["placeholder:text-ink-placeholder font-ui text-ink min-h-0 w-full min-w-0 self-stretch border-0 bg-transparent p-0 text-[18px] font-semibold placeholder:font-normal placeholder:opacity-100", variant === 'home' && 'mid:font-bold mid:placeholder:font-bold mid:placeholder:text-[#8a93a8]']}
       {id}
       {name}
       {value}

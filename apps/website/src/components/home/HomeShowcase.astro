@@ -20,7 +20,7 @@ const arrowClass = `${BUTTON_ICON_ROUND} absolute top-1/2 -translate-y-1/2`;
 
 {slides.length > 0 && (
   <section
-    class="max-wide:max-w-130 relative mx-auto w-full rounded-(--radius-bar) border border-(--color-line) bg-white px-5 pt-4.5 pb-5 shadow-(--shadow-whisper)"
+    class="max-wide:max-w-130 relative mx-auto w-full rounded-[22px] border border-(--color-line) bg-white px-[22px] pt-[22px] pb-2 shadow-[0_1px_3px_rgb(27_36_55/0.05)]"
     data-carousel="spot"
     aria-labelledby="spot-label"
   >
@@ -33,27 +33,27 @@ const arrowClass = `${BUTTON_ICON_ROUND} absolute top-1/2 -translate-y-1/2`;
           top edge flush with the image's top, right edge overhanging it by a
           few px — exactly where the reference card pins it.
         */}
-    <div class="relative mt-1">
-      <div class="absolute top-0 -right-1 z-1 grid justify-items-end" data-spot-swap>
+    <div class="relative">
+      <div class="absolute -top-1 -right-1 z-1 grid justify-items-end" data-spot-swap>
         {slides.map((product, index) => {
           const offer = productOffer(product, locale);
           return (
             <span
               class:list={[
-                'text-ink invisible col-start-1 row-start-1 inline-flex items-baseline gap-1.5 rounded-[10px] border border-(--color-line) bg-white px-4 py-1.75 text-sm font-medium whitespace-nowrap shadow-[0_6px_18px_rgb(11_18_32/0.08)] [&.is-active]:visible',
+                'text-ink invisible col-start-1 row-start-1 inline-flex items-center gap-1 rounded-full border border-(--color-line) bg-white px-3.5 py-2 font-ui text-base leading-5 font-bold whitespace-nowrap shadow-[0_2px_8px_rgb(27_36_55/0.08)] [&.is-active]:visible',
                 index === 0 && 'is-active',
               ]}
             >
               {offer ? (
                 <>
                   {text('home.showcase.from')}
-                  <strong class="font-ui text-[1.0625rem] font-[750] tracking-[-0.01em] tabular-nums">
+                  <strong class="font-ui text-base leading-5 font-bold tabular-nums">
                     {offer.money}
                   </strong>
                   {offer.unit}
                 </>
               ) : (
-                <strong class="text-[1.0625rem] font-[750] tracking-[-0.01em]">
+                <strong class="text-base font-bold">
                   {text('home.showcase.onRequest')}
                 </strong>
               )}
@@ -76,7 +76,7 @@ const arrowClass = `${BUTTON_ICON_ROUND} absolute top-1/2 -translate-y-1/2`;
               it. Absolute sizing resolves against the slide box, so
               `object-contain` can always letterbox instead of cropping.
             */}
-        <ul class="flex aspect-3/2 touch-pan-y">
+        <ul class="flex h-[310px] max-wide:h-auto max-wide:aspect-3/2 touch-pan-y">
           {slides.map((product, index) => (
             <li class="relative min-w-full">
               {product.thumbnail && (
@@ -96,14 +96,14 @@ const arrowClass = `${BUTTON_ICON_ROUND} absolute top-1/2 -translate-y-1/2`;
       {slides.length > 1 && (
         <>
           <button
-            class:list={[arrowClass, '-left-2.5']}
+            class:list={[arrowClass, '-left-3']}
             type="button"
             data-spot-prev
             aria-label={text('home.showcase.previous')}
           >
             <svg
-              width="19"
-              height="19"
+              width="20"
+              height="20"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -116,14 +116,14 @@ const arrowClass = `${BUTTON_ICON_ROUND} absolute top-1/2 -translate-y-1/2`;
             </svg>
           </button>
           <button
-            class:list={[arrowClass, '-right-2.5']}
+            class:list={[arrowClass, '-right-3']}
             type="button"
             data-spot-next
             aria-label={text('home.showcase.next')}
           >
             <svg
-              width="19"
-              height="19"
+              width="20"
+              height="20"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -140,12 +140,12 @@ const arrowClass = `${BUTTON_ICON_ROUND} absolute top-1/2 -translate-y-1/2`;
     </div>
 
     {slides.length > 1 && (
-      <div class="mt-1.5 flex justify-center gap-2" data-spot-dots>
+      <div class="flex justify-center gap-[7px] pt-3.5 pb-0.5" data-spot-dots>
         {slides.map((_, index) => (
           <button
             type="button"
             class:list={[
-              "relative size-2 min-h-0 min-w-0 rounded-full border-0 bg-[rgb(11_18_32/0.18)] p-0 transition-[width] duration-200 ease-out after:absolute after:-inset-x-1 after:-inset-y-3.5 after:content-[''] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] [&.is-active]:w-5.5 [&.is-active]:bg-[var(--color-accent)]",
+              "relative size-[9px] min-h-0 min-w-0 rounded-full border-0 bg-[#c9d4ee] p-0 transition-[width] duration-200 ease-out after:absolute after:-inset-x-1 after:-inset-y-3.5 after:content-[''] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] [&.is-active]:w-[26px] [&.is-active]:bg-[var(--color-accent)]",
               index === 0 && 'is-active',
             ]}
             aria-label={text('home.showcase.showSlide', {
@@ -157,20 +157,21 @@ const arrowClass = `${BUTTON_ICON_ROUND} absolute top-1/2 -translate-y-1/2`;
       </div>
     )}
 
-    <div class="mt-4 grid" data-spot-swap>
+    <div class="mt-2 grid border-t border-[#edf0f6] px-1 py-3.5" data-spot-swap>
       {slides.map((product, index) => (
         <a
           class:list={[
-            'group/card invisible col-start-1 row-start-1 flex items-center justify-between gap-5 no-underline [&.is-active]:visible',
+            'group/card invisible col-start-1 row-start-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 no-underline [&.is-active]:visible',
             index === 0 && 'is-active',
           ]}
           href={productPath(product.slug, {}, locale)}
           aria-label={text('home.showcase.cardLabel', { title: product.title })}
         >
-          <span class="text-ink line-clamp-4 min-w-0 text-[0.9063rem] leading-[1.4] font-semibold">
+          {/* 12rem floor: when a translated action leaves the title less than that, the action wraps below instead of squeezing the title into mid-word breaks. */}
+          <span lang="it" class="text-ink line-clamp-4 min-w-0 flex-[1_1_12rem] break-words font-ui text-base leading-[1.25] font-bold">
             {product.title}
           </span>
-          <span class="inline-flex flex-none items-center gap-1.5 text-[0.9375rem] font-semibold text-accent group-hover/card:underline">
+          <span class="inline-flex flex-none items-center gap-1.5 font-ui text-base font-bold text-accent group-hover/card:underline">
             {text('home.showcase.view')}
             <svg
               width="17"

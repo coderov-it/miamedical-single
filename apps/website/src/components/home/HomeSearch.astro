@@ -51,21 +51,21 @@ const text = (key: string) => translate(locale, key);
 ---
 
 <section
-  class="mid:rounded-[var(--radius-bar)] mid:border mid:border-[var(--color-line)] mid:px-6 mid:pt-5.5 mid:pb-6 mid:shadow-[var(--shadow-whisper)] max-mid:border-b max-mid:border-[var(--color-line)] max-mid:px-gutter max-mid:pt-4 max-mid:pb-4.5 relative bg-white"
+  class="mid:rounded-[22px] mid:border mid:border-[#d9e1f2] mid:px-6 mid:pt-5.5 mid:pb-6 mid:shadow-[0_20px_50px_rgb(27_36_55/0.14),0_2px_6px_rgb(27_36_55/0.05)] max-mid:border-b max-mid:border-[var(--color-line)] max-mid:px-gutter max-mid:pt-4 max-mid:pb-4.5 relative bg-white"
   aria-labelledby="home-search-title"
 >
   <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
     <h2
-      class="mid:text-[clamp(1.25rem,2vw,1.5rem)] mid:tracking-[-0.02em] max-mid:text-base max-mid:mb-2 font-bold"
+      class="mid:text-[21px] mid:leading-[29px] mid:font-extrabold max-mid:text-base max-mid:mb-2 font-bold"
       id="home-search-title"
     >
       {text('home.search.title')}
     </h2>
-    <p class="max-mid:hidden text-sm text-[var(--color-ink-soft)]">{text('home.search.note')}</p>
+    <p class="max-mid:hidden text-base text-[#5a6478]">{text('home.search.note')}</p>
   </div>
 
   <form
-    class="mid:mt-4 max-mid:relative flex gap-3 text-left"
+    class="mid:mt-[11px] max-mid:relative flex gap-2.5 text-left"
     method="get"
     action={routePath(locale, 'search')}
     role="search"
@@ -77,11 +77,12 @@ const text = (key: string) => translate(locale, key);
       placeholder={text('home.search.placeholder')}
       {items}
       endInset="max-mid:pe-13"
+      variant="home"
     />
 
     {/* Inside the field's right end on a phone, its own column on desktop. */}
     <button
-      class:list={[BUTTON_PRIMARY, 'mid:relative mid:inset-auto max-mid:absolute max-mid:end-2 max-mid:top-2 max-mid:size-10 max-mid:min-h-10 max-mid:rounded-field max-mid:px-0 max-mid:shadow-none flex-none']}
+      class:list={[BUTTON_PRIMARY, 'mid:!min-h-[58px] mid:!h-[58px] mid:!px-7 mid:!text-[18px] mid:relative mid:inset-auto max-mid:absolute max-mid:end-2 max-mid:top-2 max-mid:size-10 max-mid:min-h-10 max-mid:rounded-field max-mid:px-0 max-mid:shadow-none flex-none']}
       type="submit"
     >
       <svg
@@ -104,9 +105,9 @@ const text = (key: string) => translate(locale, key);
   {/* The other way in. A customer who cannot name the aid is exactly who the
        guided selector is for, and this is the moment they find out they cannot
        name it — so the offer belongs under the empty field, not in a nav. */}
-  <div class="mid:flex-row mid:items-center mid:gap-4 mid:mt-3.5 mt-3 flex flex-col items-start gap-2.5">
+  <div class="mid:flex-row mid:items-center mid:gap-3.5 mid:mt-3.5 mt-3 flex flex-col items-start gap-2.5">
     <a
-      class:list={[BUTTON_SOFT, 'max-mid:w-full justify-start py-2 text-left']}
+      class:list={[BUTTON_SOFT, 'mid:!w-[416px] mid:!border-2 mid:!border-[#c9d4ee] mid:!bg-white mid:!px-[18px] mid:!gap-2.5 max-mid:w-full justify-start py-2 text-left']}
       href={routePath(locale, 'productFinder')}
     >
       <svg
@@ -124,20 +125,20 @@ const text = (key: string) => translate(locale, key);
       </svg>
       {/* One text run, so a narrow phone wraps it as a sentence, not two columns. */}
       <span>
-        <span class="font-normal text-[var(--color-ink-soft)]">{text('home.search.unsure')}</span>{' '}
-        <span class="text-accent">{text('home.search.unsureAction')}</span>
+        <span class="font-bold text-accent">{text('home.search.unsure')}</span>{' '}
+        <span class="text-accent underline">{text('home.search.unsureAction')}</span>
       </span>
     </a>
 
-    <p class="max-mid:hidden text-sm text-[var(--color-ink-soft)]">{text('home.search.or')}</p>
+    <p class="max-mid:hidden text-base text-[#5a6478]">{text('home.search.or')}</p>
 
     <a
-      class="font-ui text-ink inline-flex min-h-12 items-center gap-2 text-[1.0313rem] font-semibold tabular-nums no-underline hover:text-[var(--color-accent)]"
-      href={`tel:${CONTACT.phoneE164}`}
+      class="font-ui text-ink inline-flex min-h-12 items-center gap-2 text-[18px] font-bold tabular-nums no-underline hover:text-[var(--color-accent)]"
+      href={`tel:${CONTACT.whatsappE164}`}
       data-analytics="phone-call"
     >
       <svg
-        class="size-4.5 flex-none text-[var(--color-phone-ink)]"
+        class="size-[19px] flex-none text-[var(--color-phone-ink)]"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -147,7 +148,7 @@ const text = (key: string) => translate(locale, key);
       >
         <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2Z"></path>
       </svg>
-      {CONTACT.phoneDisplay}
+      {CONTACT.whatsappDisplay}
     </a>
   </div>
 </section>

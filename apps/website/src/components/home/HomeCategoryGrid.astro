@@ -11,14 +11,15 @@ const locale = localeForRequest();
 {situations.length > 0 && <section class:list={[EDITORIAL_THEME, 'pt-[54px] max-mid:pt-10']} aria-labelledby="situations-title">
   <div class={EDITORIAL_CONTAINER}>
     <div class="flex flex-wrap items-start justify-between gap-3">
-      <div><h2 class={HOME_TITLE} id="situations-title">{translate(locale, 'home.categories.title')}</h2><p class={HOME_LEAD}>{translate(locale, 'home.categories.lede')}</p></div>
+      <div><h2 class:list={[HOME_TITLE, "mid:!text-[30px] mid:leading-[1.27]"]} id="situations-title">{translate(locale, 'home.categories.title')}</h2><p class:list={[HOME_LEAD, "mid:!text-[18.5px]"]}>{translate(locale, 'home.categories.lede')}</p></div>
       <a class={HOME_SEE_ALL} href={routePath(locale, 'catalog')}>{translate(locale, 'home.rail.seeAll')}</a>
     </div>
-    <ul class="mt-5 grid list-none grid-cols-2 gap-4 min-[900px]:grid-cols-4">
-      {situations.map((tile) => <li><a href={tile.href} class="flex h-full flex-col overflow-hidden rounded-field border border-hair bg-white text-ink no-underline hover:shadow-raised">
+    {/* Every card stretches to its row, and the price/count line sits on the card floor (`mt-auto`), so a short description never lifts it out of line. */}
+    <ul class="mt-5 grid list-none grid-cols-[repeat(2,minmax(0,1fr))] gap-4 min-[900px]:grid-cols-4">
+      {situations.map((tile) => <li class="flex"><a href={tile.href} class="flex min-w-0 flex-1 flex-col overflow-hidden break-words max-[400px]:hyphens-auto max-[400px]:[hyphenate-limit-chars:10_4_4] rounded-[14px] border border-hair bg-white text-ink no-underline hover:shadow-raised">
         <div class="bg-page flex h-[150px] items-center justify-center p-3">{tile.image && <img src={mediaUrl(tile.image)} alt="" loading="lazy" class="h-full max-w-full object-contain" />}</div>
-        <div class="flex flex-1 flex-col p-4"><h3 class="font-ui text-base leading-snug font-bold">{tile.title}</h3><p class="mt-1 text-sm text-ink-2">{tile.description}</p>
-          <div class="mt-auto flex flex-wrap justify-between gap-x-2 pt-3 text-sm font-bold"><span class="text-accent">{tile.offer && <>{translate(locale, 'card.from')} {tile.offer.money} {tile.offer.unit}</>}</span><span class="text-ink-2">{translate(locale, tile.count === 1 ? 'catalog.tile.count.one' : 'catalog.tile.count.many', { count: tile.count })}</span></div>
+        <div class="flex flex-1 flex-col p-4"><h3 class="font-ui text-[17px] leading-[1.25] font-bold">{tile.title}</h3><p class="mt-1 text-base leading-[1.45] text-ink-2">{tile.description}</p>
+          <div class="mt-auto flex flex-wrap justify-between gap-x-2 pt-3 font-ui text-base font-bold"><span class="text-accent">{tile.offer && <>{translate(locale, 'card.from')} {tile.offer.money} {tile.offer.unit}</>}</span><span class="text-ink-2">{translate(locale, tile.count === 1 ? 'catalog.tile.count.one' : 'catalog.tile.count.many', { count: tile.count })}</span></div>
         </div>
       </a></li>)}
     </ul>

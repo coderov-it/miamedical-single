@@ -110,13 +110,7 @@ export function supportFaq(locale: SiteLocale): FaqItem[] {
 /**
  * Aggregate rating, shown in the PDP order panel.
  *
- * The reviews are NOT a single platform's: they are collected from the social
- * profiles below and aggregated by hand, so the label must stay source-neutral.
- * Calling them "recensioni Google" would claim a Google-verified figure the
- * business does not have. This still needs a governed source before launch,
- * which is why it is deliberately absent from the pages' JSON-LD: a stale
- * aggregate rating in structured data is a Google policy problem, not just an
- * inaccuracy.
+ * The client's own site states the Google review count.
  */
 export const REVIEW_AGGREGATE = {
   /** A number — `ratingText()` writes it in the reader's language. */

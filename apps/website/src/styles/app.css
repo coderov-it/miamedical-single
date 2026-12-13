@@ -74,10 +74,8 @@
   h5,
   h6 {
     font-family: var(--font-display);
-    /* 700, with the page title at 800 below — the reference site's weights
-       (owner, 2026-08-30). The editorial regions set their own and are
-       un-layered, so the home page's blueprint headings are unaffected. */
-    font-weight: 700;
+    /* The named weights from theme.css (one step lighter than the reference). */
+    font-weight: var(--font-weight-bold);
     /* Normal, which is what Lexend is drawn for and what the reference site sets
        on every heading. This has been three values: -0.028em for Lexend, then
        -0.015em when Instrument Sans went muddy at that, now none. The editorial
@@ -89,7 +87,7 @@
 
   /* The page title carries one step more than the sections under it. */
   h1 {
-    font-weight: 800;
+    font-weight: var(--font-weight-extrabold);
   }
 
   a {

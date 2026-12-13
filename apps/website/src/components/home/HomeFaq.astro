@@ -7,11 +7,11 @@ const faq = supportFaq(locale);
 ---
 <section class:list={[EDITORIAL_THEME, 'pt-[54px] max-mid:pt-10']} aria-labelledby="faq-title">
   <div class={EDITORIAL_CONTAINER}>
-    <h2 class={HOME_TITLE} id="faq-title">{translate(locale, 'home.faq.title')}</h2>
+    <h2 class:list={[HOME_TITLE, "mid:!text-[30px] mid:leading-[1.27]"]} id="faq-title">{translate(locale, 'home.faq.title')}</h2>
     <div class="mt-6 grid grid-cols-1 gap-x-6 rounded-card border border-hair bg-white px-6 mid:grid-cols-2">
-      {faq.map((item) => <details class="group border-b border-hair">
-        <summary class="font-ui flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-3 py-4 font-bold [&::-webkit-details-marker]:hidden">
-          {item.question}<svg class="shrink-0 text-accent transition-transform group-open:rotate-180" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      {faq.map((item) => <details class="group border-b border-b-[#edf0f6]">
+        <summary class="font-ui flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-3 py-4 text-[17.5px] leading-[1.35] font-bold [&::-webkit-details-marker]:hidden">
+          {item.question}<svg class="shrink-0 text-accent transition-transform group-open:rotate-180" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </summary><p class="pb-4 text-ink-2">{item.answer}</p>
       </details>)}
     </div>

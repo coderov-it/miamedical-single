@@ -140,12 +140,12 @@ const leftColumn = 'flex min-w-0 flex-[1_1_540px] flex-col gap-13';
   data-pdp-price-bar
 >
   <div class="max-w-page mx-auto flex items-center justify-between gap-4">
-    <p class="m-0 flex items-baseline gap-2 text-white">
+    <p class="m-0 flex min-w-0 flex-wrap items-baseline gap-x-2 text-white">
       {barPrice?.prefix && <span class="text-[14px] opacity-70">{barPrice.prefix}</span>}
       <span class="text-[18px] font-bold tabular-nums">{barPrice?.text ?? ''}</span>
     </p>
     <a
-      class:list={[BUTTON_PRIMARY]}
+      class:list={[BUTTON_PRIMARY, "shrink-0 whitespace-nowrap max-mid:!px-4 max-mid:!text-base"]}
       href="#order"
     >
       {barAction}

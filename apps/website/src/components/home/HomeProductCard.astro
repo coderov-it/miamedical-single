@@ -12,14 +12,16 @@ const locale = localeForRequest();
 const offer = productOffer(product, locale);
 const href = productPath(product.slug, {}, locale);
 ---
-<article class="rounded-card flex h-full flex-col border border-hair bg-white p-4">
+<article class="rounded-card min-w-0 flex flex-col border border-hair bg-white p-4 max-[360px]:p-3">
   <a href={href} tabindex="-1" aria-hidden="true" class="bg-page flex aspect-[4/3] items-center justify-center overflow-hidden rounded-field p-3">
     {product.thumbnail && <img src={mediaUrl(product.thumbnail.path)} alt="" loading="lazy" class="h-full w-full object-contain" />}
   </a>
-  <h3 class="font-ui mt-3 text-base leading-snug font-bold"><a href={href} class="text-ink no-underline">{product.title}</a></h3>
-  <div class="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-sm font-bold">
+  {/* Titles are Italian catalogue data in every locale: `lang` gives them Italian hyphenation, used only on a phone too narrow for the word. */}
+  <h3 lang="it" class="font-ui mt-3 text-[17px] leading-[1.3] font-bold break-words max-[400px]:hyphens-auto max-[400px]:[hyphenate-limit-chars:10_4_4]"><a href={href} class="text-ink no-underline">{product.title}</a></h3>
+  <div class="mt-2 mb-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-base font-bold">
     {offer && <p class="text-accent">{translate(locale, 'card.from')} {offer.money}{offer.unit && ` ${offer.unit}`}</p>}
-    <p class:list={[product.inStock ? 'text-ok' : 'text-ink-2', 'whitespace-nowrap']}><span aria-hidden="true">●</span> {translate(locale, product.inStock ? 'card.available' : 'card.outOfStock')}</p>
+    <p class:list={[product.inStock ? 'text-ok' : 'text-ink-2', 'max-w-full']}><span aria-hidden="true">●</span> {translate(locale, product.inStock ? 'card.available' : 'card.outOfStock')}</p>
   </div>
-  <a href={href} class:list={[BUTTON_SOFT, 'mt-3 w-full whitespace-nowrap max-mid:px-2 max-mid:text-[15px]']}>{translate(locale, 'home.showcase.view')}</a>
+  {/* `mt-auto`: the action sits on the card floor, so every button in a row lines up whatever the title length. */}
+  <a href={href} class:list={[BUTTON_SOFT, 'mt-auto w-full py-1.5 max-mid:px-2 max-mid:text-[15px] text-center leading-[1.25] text-balance']}>{translate(locale, 'home.showcase.view')}</a>
 </article>
