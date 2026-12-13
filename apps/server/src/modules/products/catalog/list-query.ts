@@ -97,6 +97,9 @@ export function listWhere(filters: ProductListFilters) {
  */
 const rentalFirst = sql`(${products.pricingMode} = 'rental') DESC`;
 
+/** The card's figure. NULLs (a product with no price at all) sort last either way. */
+const headlinePrice = sql`COALESCE(${products.marketingRate}, ${products.startingPrice})`;
+
 function sortKeys(sort: ProductListFilters['sort']) {
   switch (sort) {
     /**
@@ -107,14 +110,18 @@ function sortKeys(sort: ProductListFilters['sort']) {
     case 'popular':
       return [desc(products.orderCount), desc(products.createdAt)];
     /**
-     * "Price" across both modes: a fixed product's own rate, or a rental's
-     * cheapest package — `starting_price`, written on save so the sort reads an
-     * indexed column instead of opening `rental_packages` on every row.
+     * "Price" is the figure the card prints (owner, 2026-12-13): a rental's
+     * daily rate when the back office typed one, otherwise `starting_price` —
+     * a rental's cheapest package, a fixed product's own price. Sorting on the
+     * package total alone put "da €12,40/giorno" (a 350 € package) above
+     * "da €18,40/giorno" (a 320 € one), so a sorted page read as unsorted.
+     * `marketing_rate` is NULL on every fixed product, so the COALESCE is the
+     * same headline figure the category tiles use (categories/repo.ts).
      */
     case 'price_asc':
-      return [asc(products.startingPrice)];
+      return [sql`${headlinePrice} ASC NULLS LAST`];
     case 'price_desc':
-      return [desc(products.startingPrice)];
+      return [sql`${headlinePrice} DESC NULLS LAST`];
     case 'title':
       return [
         sql`(
