@@ -1,0 +1,25 @@
+---
+import { mediaUrl } from '~/lib/api';
+import type { ProductSummary } from '~/lib/catalog';
+import { productOffer } from '~/lib/home-content';
+import { localeForRequest, translate } from '~/lib/i18n';
+import { productPath } from '~/lib/routes';
+import { BUTTON_SOFT } from '~/styles/buttons';
+
+interface Props { product: ProductSummary }
+const { product } = Astro.props;
+const locale = localeForRequest();
+const offer = productOffer(product, locale);
+const href = productPath(product.slug, {}, locale);
+---
+<article class="rounded-card flex h-full flex-col border border-hair bg-white p-4">
+  <a href={href} tabindex="-1" aria-hidden="true" class="bg-page flex aspect-[4/3] items-center justify-center overflow-hidden rounded-field p-3">
+    {product.thumbnail && <img src={mediaUrl(product.thumbnail.path)} alt="" loading="lazy" class="h-full w-full object-contain" />}
+  </a>
+  <h3 class="font-ui mt-3 text-base leading-snug font-bold"><a href={href} class="text-ink no-underline">{product.title}</a></h3>
+  <div class="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-sm font-bold">
+    {offer && <p class="text-accent">{translate(locale, 'card.from')} {offer.money}{offer.unit && ` ${offer.unit}`}</p>}
+    <p class:list={[product.inStock ? 'text-ok' : 'text-ink-2', 'whitespace-nowrap']}><span aria-hidden="true">●</span> {translate(locale, product.inStock ? 'card.available' : 'card.outOfStock')}</p>
+  </div>
+  <a href={href} class:list={[BUTTON_SOFT, 'mt-3 w-full whitespace-nowrap max-mid:px-2 max-mid:text-[15px]']}>{translate(locale, 'home.showcase.view')}</a>
+</article>

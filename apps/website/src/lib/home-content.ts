@@ -9,14 +9,15 @@
 import { perUnitLabel } from '@mia/i18n';
 
 import { formatMoney } from './api.ts';
-import { buildCategoryTiles, type CategoryTile } from './catalog-page.ts';
 import type { Category, ProductSummary } from './catalog.ts';
 import { localeTag, translate, type SiteLocale } from './i18n.ts';
 import { formatRating } from './rating.ts';
+import { categorySlugs, PRODUCT_TYPES, productTypeImage, productTypeLabel, productTypeLede, selectProducts } from './product-types.ts';
+import { catalogPath } from './routes.ts';
 
 /**
  * The products shown in the hero showcase (3) and the "I più noleggiati"
- * carousel (8), in a stable order.
+ * grid (4), in a stable order.
  *
  * Editorially featured rentals come first — that flag is the back office's
  * only way to say "show this on the home page". Remaining slots are filled
@@ -58,30 +59,26 @@ export function productOffer(
   };
 }
 
-/**
- * Category tiles for the home grid.
- *
- * The shape and the "da …" line are the catalogue's — one tile model, so the
- * home grid and the catalogue directory can never say different things about
- * the same category. Home adds only its own selection: the busiest categories
- * first, capped at eight, and a product thumbnail standing in for a category
- * that has no icon of its own.
- */
-export function buildHomeCategories(
-  categories: Category[],
-  products: ProductSummary[],
-  limit = 8,
-  locale: SiteLocale = 'it',
-): CategoryTile[] {
-  const firstImage = new Map<string, string>();
-  for (const product of products) {
-    const { slug } = product.category;
-    if (product.thumbnail && !firstImage.has(slug)) firstImage.set(slug, product.thumbnail.path);
-  }
-
-  return buildCategoryTiles(categories, { locale, imageFallback: firstImage })
-    .sort((a, b) => b.productCount - a.productCount)
-    .slice(0, limit);
+export function buildHomeSituations(categories: Category[], products: ProductSummary[], locale: SiteLocale) {
+  return PRODUCT_TYPES.flatMap((type) => {
+    const matches = selectProducts(products, categorySlugs(categories, type.categories));
+    if (matches.length === 0) return [];
+    const rates = matches.filter((product) =>
+      product.pricing.mode === 'rental' && product.pricing.rentalUnit === 'day' && product.pricing.marketingRate !== null,
+    );
+    rates.sort((a, b) => Number(a.pricing.marketingRate) - Number(b.pricing.marketingRate));
+    let offer: ProductOffer | null = null;
+    if (rates[0]) offer = productOffer(rates[0], locale);
+    return [{
+      id: type.id,
+      title: productTypeLabel(type, locale),
+      description: productTypeLede(type, locale),
+      image: productTypeImage(type, categories, matches),
+      href: catalogPath({ type: type.id }, locale),
+      count: matches.length,
+      offer,
+    }];
+  });
 }
 
 export interface FaqItem {
@@ -89,24 +86,7 @@ export interface FaqItem {
   answer: string;
 }
 
-/**
- * The home page's six questions, and the support page's longer, more
- * operational list.
- *
- * Both are keys rather than literals: the answers are customer-facing prose and
- * the storefront serves them in two languages, so they belong in the message
- * catalog with everything else a customer reads. The KEYS are the running order
- * — change the array to reorder a list, the JSON to reword an answer.
- */
-const HOME_FAQ_KEYS = [
-  'delivery',
-  'minimum',
-  'hygiene',
-  'prescription',
-  'payment',
-  'earlyReturn',
-] as const;
-
+/** Shared support and homepage FAQ order. */
 const SUPPORT_FAQ_KEYS = [
   'payment',
   'deposit',
@@ -121,10 +101,6 @@ function faqFrom(namespace: string, keys: readonly string[], locale: SiteLocale)
     question: translate(locale, `${namespace}.${key}.q`),
     answer: translate(locale, `${namespace}.${key}.a`),
   }));
-}
-
-export function homeFaq(locale: SiteLocale): FaqItem[] {
-  return faqFrom('home.faq', HOME_FAQ_KEYS, locale);
 }
 
 export function supportFaq(locale: SiteLocale): FaqItem[] {
@@ -150,53 +126,12 @@ export const REVIEW_AGGREGATE = {
   sources: ['Google Maps', 'Trustpilot', 'Facebook'],
 } as const;
 
-export type TestimonialSource = 'google' | 'trustpilot' | 'facebook';
-
-export interface Testimonial {
-  name: string;
-  /** Two letters for the avatar disc. */
-  initials: string;
-  /** Month and year, never a relative date — "Giugno 2026". */
-  date: string;
-  text: string;
-  source: TestimonialSource;
-}
-
-/**
- * The home testimonial band. PLACEHOLDER people and figures: swap for the
- * governed reviews source before launch, and keep the count in step with
- * `REVIEW_AGGREGATE` when either becomes real.
- *
- * The names and initials are identity, so they stay here; the quote and the
- * month are prose a customer reads, so they live in the message catalog and
- * come back translated. A real reviews source will carry both per language.
- */
-const TESTIMONIAL_PEOPLE = [
-  { key: '1', name: 'Giulia R.', initials: 'GR', source: 'google' },
-  { key: '2', name: 'Franco M.', initials: 'FM', source: 'google' },
-  { key: '3', name: 'Sara T.', initials: 'ST', source: 'trustpilot' },
-  { key: '4', name: 'Alessandro B.', initials: 'AB', source: 'google' },
-  { key: '5', name: 'Marta C.', initials: 'MC', source: 'facebook' },
-  { key: '6', name: 'Paolo V.', initials: 'PV', source: 'trustpilot' },
-] as const satisfies readonly {
-  key: string;
-  name: string;
-  initials: string;
-  source: TestimonialSource;
-}[];
-
-export function homeTestimonials(locale: SiteLocale): Testimonial[] {
-  return TESTIMONIAL_PEOPLE.map((person) => ({
-    name: person.name,
-    initials: person.initials,
-    source: person.source,
-    date: translate(locale, `home.testimonial.${person.key}.date`),
-    text: translate(locale, `home.testimonial.${person.key}.text`),
+export function homeTestimonials(locale: SiteLocale) {
+  return ['1', '2', '3'].map((key) => ({
+    name: translate(locale, `home.testimonial.${key}.name`),
+    text: translate(locale, `home.testimonial.${key}.text`),
   }));
 }
-
-/** The band's headline rating. Its count label is `home.reviews.verifiedCount`. */
-export const TESTIMONIAL_RATING = 4.9;
 
 /** A rating as the locale writes it: "4,9" in Italian, "4.9" in English. */
 export function ratingText(value: number, locale: SiteLocale): string {

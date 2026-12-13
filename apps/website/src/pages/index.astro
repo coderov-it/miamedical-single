@@ -1,36 +1,9 @@
 ---
-/**
- * Storefront home page, matched section-for-section to the owner's reference
- * (miamedicalitalia.it, 2026-08-31). Section order is the reference's: hero
- * (copy, showcase, booking card, trust strip) → how it works → most rented →
- * for sale → categories → testimonials → faq → speak-to-a-person band. Below
- * the hero everything sits on ONE grey ground (`--color-page`, the reference's
- * own body colour) with white cards — which is why the sections are wrapped in
- * a single `bg-page` div and paint no grounds of their own. The only
- * framework-free JavaScript on the page is the Embla carousels, the booking
- * date floor and the header's cart badge.
- *
- * The page coordinates data and SEO; every visual section is a focused
- * component. (HomeDelivery still exists but is unmounted — the reference order
- * has no delivery section; re-adding it is one import and one line.)
- *
- * Rendered on demand, not prerendered: the hero and the trending rail are live
- * catalogue state — a product added, retired or gone out of stock has to show
- * without a deploy, and a build must not need the API to be up. The cost is a
- * ~4 ms render, and `cached()` keeps the API out of the common path; the layers
- * and their numbers are in docs/code/storefront-caching.md.
- *
- * Reads still go through `safely()` as the last line: a cold cache plus an API
- * that is down means sections with no data, and those hide themselves rather
- * than break the page.
- *
- * The only page on the site with a WHITE ground (`ground="white"`). Every other
- * page raises white content on a muted field; here the
- * editorial bands paint their own grounds and stack against each other, so a
- * muted field behind them would be one ground too many.
+/** Homepage composition, live catalogue data and FAQ structured data.
+ * Empty catalogue sections hide when the safely wrapped reads fail.
  */
-import FinderEntry from '~/components/global/FinderEntry.astro';
 import HomeCategoryGrid from '~/components/home/HomeCategoryGrid.astro';
+import HomeDelivery from '~/components/home/HomeDelivery.astro';
 import HomeFaq from '~/components/home/HomeFaq.astro';
 import HomeHero from '~/components/home/HomeHero.astro';
 import HomeHowItWorks from '~/components/home/HomeHowItWorks.astro';
@@ -39,12 +12,11 @@ import HomeReviews from '~/components/home/HomeReviews.astro';
 import HomeSpeakToPerson from '~/components/home/HomeSpeakToPerson.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { cached, CATALOG_POLICY } from '~/lib/cache';
-import { listAllProducts, listCategories, safely, type ProductSummary } from '~/lib/catalog';
-import { buildHomeCategories, homeFaq, selectHomeFeatured } from '~/lib/home-content';
+import { listAllProducts, listCategories, safely } from '~/lib/catalog';
+import { buildHomeSituations, supportFaq, selectHomeFeatured } from '~/lib/home-content';
 import { buildSuggestIndex } from '~/lib/search-suggest';
 import { cacheHtml } from '~/lib/http-cache';
 import { localeFromLocals, translate } from '~/lib/i18n';
-import { routePath } from '~/lib/routes';
 
 export const prerender = false;
 
@@ -67,24 +39,12 @@ const [products, categories] = await Promise.all([
 ]);
 
 const spotlight = selectHomeFeatured(products.items, 3);
-/* Each rail is one pricing mode, in-stock products ahead of the rest — the
-   sort inside selectHomeFeatured is stable, so this input order survives
-   within each featured class. Out-of-stock cards stay in the rail with their
-   honest "esaurito" state: they sell less than available ones, but an empty
-   rail sells nothing at all. */
-const byAvailability = (items: ProductSummary[]) => [
-  ...items.filter((product) => product.inStock),
-  ...items.filter((product) => !product.inStock),
-];
-const mostRented = selectHomeFeatured(
-  byAvailability(products.items.filter((product) => product.pricing.mode === 'rental')),
-  8,
-);
-const forSale = selectHomeFeatured(
-  byAvailability(products.items.filter((product) => product.pricing.mode === 'fixed')),
-  8,
-);
-const categoryCards = buildHomeCategories(categories, products.items, 8, locale);
+const rentals = products.items.filter((product) => product.pricing.mode === 'rental');
+const mostRented = [
+  ...selectHomeFeatured(rentals.filter((product) => product.inStock), 4),
+  ...selectHomeFeatured(rentals.filter((product) => !product.inStock), 4),
+].slice(0, 4);
+const situationCards = buildHomeSituations(categories, products.items, locale);
 /* The hero's search field suggests from the same two reads the rails use, so
    the index costs a pass over memory rather than a request. */
 const suggestItems = buildSuggestIndex(products.items, categories, locale);
@@ -93,7 +53,7 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: homeFaq(locale).map((item) => ({
+    mainEntity: supportFaq(locale).map((item) => ({
       '@type': 'Question',
       name: item.question,
       acceptedAnswer: { '@type': 'Answer', text: item.answer },
@@ -112,28 +72,9 @@ const jsonLd = [
   {/* One grey ground under everything below the hero — the reference's body. */}
   <div class="bg-page">
     <HomeHowItWorks />
-    <HomeProductRail
-      id="most-rented"
-      title={translate(locale, 'home.rail.title')}
-      seeAllLabel={translate(locale, 'home.rail.seeAll')}
-      seeAllHref={routePath(locale, 'catalog')}
-      products={mostRented}
-      total={products.total}
-    />
-    <HomeProductRail
-      id="for-sale"
-      title={translate(locale, 'home.sale.title')}
-      seeAllLabel={translate(locale, 'home.sale.seeAll')}
-      seeAllHref={routePath(locale, 'catalogSale')}
-      products={forSale}
-    />
-    <HomeCategoryGrid categories={categoryCards} />
-    {/* After the categories, not before: someone who found their category in
-        the grid above never needs this, and someone who did not just proved
-        they need it. */}
-    <div class="max-w-page px-gutter mx-auto w-full pt-[clamp(28px,3vw,44px)]">
-      <FinderEntry />
-    </div>
+    <HomeProductRail products={mostRented} />
+    <HomeCategoryGrid situations={situationCards} />
+    <HomeDelivery />
     <HomeReviews />
     <HomeFaq />
     <HomeSpeakToPerson />

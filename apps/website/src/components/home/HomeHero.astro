@@ -56,7 +56,6 @@ import { BUTTON_PRIMARY, BUTTON_WHATSAPP } from '~/styles/buttons';
  */
 import HomeSearch from '~/components/home/HomeSearch.astro';
 import HomeShowcase from '~/components/home/HomeShowcase.astro';
-import HomeTrustBar from '~/components/home/HomeTrustBar.astro';
 import type { ProductSummary } from '~/lib/catalog';
 import type { SuggestItem } from '~/lib/search-suggest';
 import { localeForRequest, translate } from '~/lib/i18n';
@@ -250,9 +249,4 @@ const checks = [
       34px WHITE stripe between two grey children — the seam the strip's air was
       meant to be part of. Keep the air inside the ground that pays for it.
     */}
-  <div class="mid:flow-root mid:bg-[var(--color-page)] max-mid:order-3 max-mid:bg-white">
-    <div class:list={[EDITORIAL_CONTAINER, 'mid:pb-9 max-mid:px-0']}>
-      <HomeTrustBar />
-    </div>
-  </div>
 </section>

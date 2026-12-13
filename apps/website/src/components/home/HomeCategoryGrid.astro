@@ -1,49 +1,26 @@
 ---
-/**
- * "Categorie" — quiet white tiles, one hairline each, on the home page's grey
- * ground (reference layout, miamedicalitalia.it 2026-08-31).
- *
- * The tile itself is `components/catalog/CategoryTile`, shared with the
- * catalogue directory: one component, so the two grids can never say different
- * things about the same category.
- *
- * Categories without products are already dropped by `buildHomeCategories`,
- * and the section hides itself when nothing is left — a grid of dead tiles
- * would read as a broken shop.
- */
-import CategoryTile from '~/components/catalog/CategoryTile.astro';
-import type { CategoryTile as CategoryTileModel } from '~/lib/catalog-page';
+import { mediaUrl } from '~/lib/api';
+import type { buildHomeSituations } from '~/lib/home-content';
 import { localeForRequest, translate } from '~/lib/i18n';
-import {
-  CATEGORY_GRID,
-  EDITORIAL_CONTAINER,
-  EDITORIAL_THEME,
-  HOME_BAND,
-  HOME_TITLE,
-} from '~/styles/editorial';
-
-interface Props {
-  categories: CategoryTileModel[];
-}
-
-const { categories } = Astro.props;
+import { routePath } from '~/lib/routes';
+import { EDITORIAL_CONTAINER, EDITORIAL_THEME, HOME_TITLE, HOME_LEAD, HOME_SEE_ALL } from '~/styles/editorial';
+interface Props { situations: ReturnType<typeof buildHomeSituations> }
+const { situations } = Astro.props;
 const locale = localeForRequest();
 ---
-
-{categories.length > 0 && (
-  <section class:list={[EDITORIAL_THEME, HOME_BAND]} aria-labelledby="categories-title">
-    <div class={EDITORIAL_CONTAINER}>
-      <h2 class={HOME_TITLE} id="categories-title">
-        {translate(locale, 'home.categories.title')}
-      </h2>
-
-      <ul class={CATEGORY_GRID}>
-        {categories.map((tile) => (
-          <li>
-            <CategoryTile {tile} headingLevel={3} />
-          </li>
-        ))}
-      </ul>
+{situations.length > 0 && <section class:list={[EDITORIAL_THEME, 'pt-[54px] max-mid:pt-10']} aria-labelledby="situations-title">
+  <div class={EDITORIAL_CONTAINER}>
+    <div class="flex flex-wrap items-start justify-between gap-3">
+      <div><h2 class={HOME_TITLE} id="situations-title">{translate(locale, 'home.categories.title')}</h2><p class={HOME_LEAD}>{translate(locale, 'home.categories.lede')}</p></div>
+      <a class={HOME_SEE_ALL} href={routePath(locale, 'catalog')}>{translate(locale, 'home.rail.seeAll')}</a>
     </div>
-  </section>
-)}
+    <ul class="mt-5 grid list-none grid-cols-2 gap-4 min-[900px]:grid-cols-4">
+      {situations.map((tile) => <li><a href={tile.href} class="flex h-full flex-col overflow-hidden rounded-field border border-hair bg-white text-ink no-underline hover:shadow-raised">
+        <div class="bg-page flex h-[150px] items-center justify-center p-3">{tile.image && <img src={mediaUrl(tile.image)} alt="" loading="lazy" class="h-full max-w-full object-contain" />}</div>
+        <div class="flex flex-1 flex-col p-4"><h3 class="font-ui text-base leading-snug font-bold">{tile.title}</h3><p class="mt-1 text-sm text-ink-2">{tile.description}</p>
+          <div class="mt-auto flex flex-wrap justify-between gap-x-2 pt-3 text-sm font-bold"><span class="text-accent">{tile.offer && <>{translate(locale, 'card.from')} {tile.offer.money} {tile.offer.unit}</>}</span><span class="text-ink-2">{translate(locale, tile.count === 1 ? 'catalog.tile.count.one' : 'catalog.tile.count.many', { count: tile.count })}</span></div>
+        </div>
+      </a></li>)}
+    </ul>
+  </div>
+</section>}
