@@ -1,4 +1,5 @@
 ---
+import { HINT, FIELD_ERROR } from '~/styles/fields';
 /**
  * The bottom band of a field: its hint, and the message the form gate reveals
  * when the field is what is holding the customer up.
@@ -35,10 +36,10 @@ const locale = localeForRequest();
 ---
 
 <div class="flex flex-col gap-1">
-  {help && <p class="text-ink-2 m-0 text-[12.5px] font-normal">{help}</p>}
+  {help && <p class={HINT}>{help}</p>}
   {gate && (
     <p
-      class="text-danger m-0 flex items-start gap-1.5 text-[13px] font-medium before:flex-none before:not-italic before:content-['⚠']"
+      class={FIELD_ERROR}
       data-field-error={gate}
       hidden
     >

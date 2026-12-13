@@ -1,4 +1,5 @@
 ---
+import { FIELD, FIELD_LG } from '~/styles/fields';
 /**
  * A search field that suggests as you type — categories first, then products.
  *
@@ -56,7 +57,7 @@ const listboxId = `${id}-listbox`;
 <div class="relative min-w-0 flex-1" data-search-suggest>
   <label
     class:list={[
-      'rounded-field bg-tint mid:min-h-15 flex min-h-14 cursor-text items-center gap-3 border border-transparent px-4 transition-[border-color,background-color,box-shadow] duration-150 focus-within:border-accent focus-within:bg-white focus-within:shadow-[0_0_0_4px_rgb(56_70_177/0.12)]',
+      `${FIELD} ${FIELD_LG} flex cursor-text items-center gap-3 focus-within:border-accent focus-within:bg-white focus-within:shadow-[0_0_0_4px_rgb(46_70_153/0.12)]`,
       endInset,
     ]}
     for={id}
@@ -79,7 +80,7 @@ const listboxId = `${id}-listbox`;
          pattern wrapped it in a combobox div, which screen readers now read as
          two controls. `aria-expanded` starts false and the script owns it. */}
     <input
-      class="placeholder:text-ink-placeholder font-ui text-ink mid:text-[1.0625rem] min-h-0 w-full min-w-0 self-stretch border-0 bg-transparent p-0 text-[1.0313rem] font-semibold placeholder:font-normal placeholder:opacity-100"
+      class="placeholder:text-ink-placeholder font-ui text-ink min-h-0 w-full min-w-0 self-stretch border-0 bg-transparent p-0 text-[18px] font-semibold placeholder:font-normal placeholder:opacity-100"
       {id}
       {name}
       {value}

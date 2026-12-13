@@ -19,6 +19,7 @@
   interpolated. See `lib/cart-state.svelte.ts`.
 -->
 <script lang="ts">
+  import { FIELD, LABEL, FIELD_ERROR } from '~/styles/fields';
   import { BUTTON_DANGER, BUTTON_SM } from '~/styles/buttons';
   import type { CartLineView } from '~/lib/cart';
   import type { CartRowLabels } from '~/lib/cart-state.svelte';
@@ -149,14 +150,14 @@
          day; a typed one is stored, re-checked, and still marked. -->
     {#if pastStart}
       <div class="flex flex-col gap-1.5" data-past-start>
-        <p class="text-danger m-0 text-[15px] font-semibold" id={startErrorId}>
+        <p class={FIELD_ERROR} id={startErrorId}>
           {startPassedText}
         </p>
-        <label class="text-ink-2 text-[13px] font-medium" for={startFieldId}>
+        <label class={LABEL} for={startFieldId}>
           {newStartDateText}
         </label>
         <input
-          class="bg-tint rounded-field min-h-12 w-full max-w-60 px-3.5 text-[15px] font-semibold tabular-nums"
+          class={FIELD + ' max-w-60 tabular-nums'}
           id={startFieldId}
           type="date"
           min={today}

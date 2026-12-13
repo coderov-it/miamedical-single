@@ -1,4 +1,5 @@
 ---
+import { CHECK, FIELD_ERROR } from '~/styles/fields';
 /**
  * The contract step — rentals only. The customer signs the rental contract
  * here, before the order exists; placement then writes the order and the signed
@@ -29,8 +30,6 @@ interface Props {
 
 const { backHref } = Astro.props;
 
-const FIELD_ERROR =
-  "text-danger m-0 flex items-start gap-1.5 text-[13px] font-medium before:flex-none before:not-italic before:content-['⚠']";
 const SMALL_BUTTON = `${BUTTON_SOFT} ${BUTTON_SM}`;
 /** Until the contract is ready there is nothing to sign — owner's call, 2026-10-07. */
 const MUTED_WHEN_DISABLED =
@@ -142,7 +141,7 @@ const DIALOG =
   <div class="flex flex-col gap-1.5 inert:opacity-45" data-gate="contractConsent">
     <label class="flex cursor-pointer items-start gap-3 text-[14.5px]">
       <input
-        class="relative mt-0.5 size-4.5 min-h-0 min-w-0 flex-none cursor-pointer accent-accent after:absolute after:top-1/2 after:left-1/2 after:size-full after:min-h-12 after:min-w-12 after:-translate-x-1/2 after:-translate-y-1/2 after:content-['']"
+        class={CHECK}
         type="checkbox"
         name="contract-consent"
         data-contract-consent

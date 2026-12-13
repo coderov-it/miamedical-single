@@ -17,6 +17,7 @@
   here looks like an error there.
 -->
 <script lang="ts">
+  import { FIELD_ERROR } from '~/styles/fields';
   interface Props {
     /** Matches the `data-gate` of the block this sits in. */
     key: string;
@@ -27,7 +28,7 @@
 </script>
 
 <p
-  class="text-danger m-0 flex items-start gap-1.5 text-[13px] font-medium before:flex-none before:not-italic before:content-['⚠']"
+  class={FIELD_ERROR}
   data-field-error={key}
   hidden
 >

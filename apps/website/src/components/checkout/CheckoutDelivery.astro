@@ -1,4 +1,6 @@
 ---
+import { FIELD_ERROR } from '~/styles/fields';
+import { FIELD_TEXTAREA } from '~/styles/fields';
 /**
  * Step 2 — how the equipment gets there and comes back.
  *
@@ -40,7 +42,7 @@ import { PICKUP_POINTS } from '~/lib/checkout';
 import { DELIVERY_METHODS, type DeliveryMethodId } from '@mia/pricing';
 import { t } from '~/lib/labels';
 import CheckoutField from './CheckoutField.astro';
-import { EYEBROW, FIELD_INPUT, PANEL } from './styles';
+import { EYEBROW, PANEL } from './styles';
 
 interface Props {
   /**
@@ -199,7 +201,7 @@ function cardName(id: DeliveryMethodId): string {
             */}
           <CheckoutField label={t('deliveryAddress')} gate="address" error={t('errorAddress')}>
             <textarea
-              class={`${FIELD_INPUT} resize-none`}
+              class={`${FIELD_TEXTAREA}`}
               name="delivery-address"
               rows="2"
               autocomplete="street-address"
@@ -255,7 +257,7 @@ function cardName(id: DeliveryMethodId): string {
             ))}
 
             <p
-              class="text-danger m-0 flex items-start gap-1.5 text-[13px] font-medium before:flex-none before:not-italic before:content-['⚠']"
+              class={FIELD_ERROR}
               data-field-error="pickupPoint"
               hidden
             >
@@ -268,7 +270,7 @@ function cardName(id: DeliveryMethodId): string {
   ))}
 
   <p
-    class="text-danger m-0 flex items-start gap-1.5 text-[13px] font-medium before:flex-none before:not-italic before:content-['⚠']"
+    class={FIELD_ERROR}
     data-field-error="deliveryMethod"
     hidden
   >

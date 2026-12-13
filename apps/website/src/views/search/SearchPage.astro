@@ -1,4 +1,5 @@
 ---
+import { FIELD, FIELD_LG } from '~/styles/fields';
 import { BUTTON_PRIMARY } from '~/styles/buttons';
 /**
  * Search — the site's one place for a typed query.
@@ -95,7 +96,7 @@ const title = query.q
         {/* The well itself is the label, so the padding and the icon beside
              the caret focus the field instead of swallowing the click. */}
         <label
-          class="rounded-field min-h-control-sm bg-tint relative flex min-w-0 flex-1 basis-80 cursor-text items-stretch gap-3 border border-transparent px-4 transition-[border-color,box-shadow,background-color] duration-150 after:absolute after:top-1/2 after:left-1/2 after:size-full after:min-h-12 after:min-w-12 after:-translate-x-1/2 after:-translate-y-1/2 after:content-[''] focus-within:border-accent focus-within:bg-white focus-within:shadow-[0_0_0_4px_rgb(56_70_177/0.12)]"
+          class={`${FIELD} ${FIELD_LG} flex min-w-0 flex-1 cursor-text items-center gap-3 focus-within:border-accent focus-within:bg-white focus-within:shadow-[0_0_0_4px_rgb(46_70_153/0.12)]`}
           for="search-q"
         >
           <span class="sr-only">{text('search.label')}</span>
@@ -113,7 +114,7 @@ const title = query.q
           </svg>
           <input
             id="search-q"
-            class="font-display text-body -ms-4 -me-4 min-h-0 min-w-0 flex-1 self-stretch border-0 bg-transparent p-0 ps-4 pe-4 font-semibold"
+            class="font-ui text-[18px] -ms-4 -me-4 min-h-0 min-w-0 flex-1 self-stretch border-0 bg-transparent p-0 ps-4 pe-4 font-semibold"
             data-focus-owner
             type="search"
             name="q"

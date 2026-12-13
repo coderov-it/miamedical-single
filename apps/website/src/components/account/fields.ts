@@ -20,13 +20,7 @@
  * made the sign-in pages read as a different site from the header above them.
  */
 
-export const FIELD =
-  'font-ui text-ui-strong w-full rounded-field border-2 border-hair bg-tint px-3.75 py-2.5 aria-[invalid]:border-danger';
-
-export const LABEL = 'font-ui text-ui mb-2 block font-semibold';
-
-/** A line of help under a field or an action. Body face, one step down. */
-export const HINT = 'text-ink-2 text-[15px]';
+export { FIELD, LABEL, HINT, FIELD_ERROR } from '~/styles/fields';
 
 /**
  * No `disabled:` variant, and that is the point: nothing in this island
@@ -50,10 +44,6 @@ export { BUTTON_PRIMARY as BROWSE } from '~/styles/buttons';
 
 /** An irreversible action — only the profile deletion's final button. */
 export { BUTTON_DANGER as DANGER } from '~/styles/buttons';
-
-/** A gate's server-rendered message. Matches FieldError.svelte, so an error looks like one there. */
-export const FIELD_ERROR =
-  "text-danger m-0 mt-1.5 flex items-start gap-1.5 text-[13px] font-medium before:flex-none before:content-['⚠']";
 
 /** Shown only while the button's request is in flight — the button itself stays live. */
 export const SPINNER =

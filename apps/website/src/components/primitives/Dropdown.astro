@@ -1,4 +1,5 @@
 ---
+import { FIELD_SELECT, FIELD_SM, LABEL } from '~/styles/fields';
 import { BUTTON_ICON } from '~/styles/buttons';
 /**
  * Reusable select with a server-rendered native control and an enhanced
@@ -46,10 +47,8 @@ interface Props {
   placeholder?: string | undefined;
   /**
    * `compact` is the 48px control, for a row of 48px pills rather than a form.
-   * `pill` is the catalogue filter row's control: a white fill on the page's
-   * grey ground, shaped and sized exactly like the pills beside it.
    */
-  variant?: 'default' | 'hero' | 'compact' | 'pill' | undefined;
+  variant?: 'default' | 'compact' | undefined;
   /**
    * Keep the label for assistive tech but take it off the screen. For a row
    * where the placeholder already names the control ("Tutte le categorie") and
@@ -92,46 +91,8 @@ const displayValue = selected?.label ?? placeholder ?? options[0]?.label ?? '';
 const isEmpty = selected === undefined && placeholder !== undefined;
 const hasIcon = Astro.slots.has('icon');
 
-/* `hero` renders no box of its own: the booking bar's grey segment is the
-   consumer's wrapper, the label sits inside it and the control is transparent
-   (owner's hero reference, 2026-08-31). The box states — hover, expanded —
-   belong to that wrapper, which is why they live only in default/compact. */
-const labelVariants = {
-  default: 'mb-2.25 text-ui',
-  compact: 'mb-1.5 text-[14px]',
-  hero: 'mb-0.5 text-[0.6875rem] font-[650] tracking-[0.08em] text-[var(--color-ink-soft)] uppercase',
-  pill: 'mb-1.5 text-[14px]',
-} as const;
-/* Each variant carries its own ink and weight: `pill` is accent-on-white and
-   bold, the rest are the semibold ink the forms have always used. */
-const controlVariants = {
-  default:
-    'min-h-14.5 px-3.5 border border-hair rounded-field bg-tint font-display text-body ' +
-    'text-ink font-semibold hover:border-hair-strong ' +
-    'focus-visible:shadow-[0_0_0_2px_#fff] aria-expanded:border-accent aria-expanded:bg-white',
-  compact:
-    'min-h-12 px-3.5 border border-hair rounded-field bg-tint font-display text-body ' +
-    'text-ink font-semibold hover:border-hair-strong ' +
-    'focus-visible:shadow-[0_0_0_2px_#fff] aria-expanded:border-accent aria-expanded:bg-white',
-  hero:
-    'min-h-7 px-0 border-0 rounded-none bg-transparent font-inherit text-[1rem] ' +
-    'text-ink font-semibold hover:border-hair-strong',
-  /* Shaped and sized like the catalogue pills beside it AT BOTH WIDTHS — 46px
-     above `mid`, 44px below it, and `rounded-field` throughout. The size step
-     used to be injected by the consumer as `[&_button]:…`, which also hit every
-     option in the listbox; it is the control's own shape and lives here.
+const controlClass = FIELD_SELECT;
 
-     The name outlived the shape: `pill` now means "the catalogue filter row's
-     control", which stopped being a pill on 2026-08-31. */
-  pill:
-    'mid:min-h-11.5 max-mid:min-h-11 mid:px-4.75 max-mid:px-3.5 border-0 ' +
-    'rounded-field bg-white font-display text-[0.9688rem] ' +
-    'text-accent font-bold hover:bg-accent-tint aria-expanded:bg-accent-tint',
-} as const;
-const controlClass =
-  `w-full min-w-0 leading-[1.2] ` +
-  `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ` +
-  controlVariants[variant];
 ---
 
 <div
@@ -143,8 +104,8 @@ const controlClass =
       label to the enhanced trigger. Without it enhancement silently bails. */}
   <label
     class:list={[
-      'core-dropdown-label font-display text-ink-2 block font-bold',
-      labelVariants[variant],
+      'core-dropdown-label', LABEL,
+      variant === 'compact' && '!text-[14px] !mb-1.5',
       hideLabel && 'sr-only',
     ]}
     id={labelId}
@@ -164,7 +125,7 @@ const controlClass =
     )}
 
     <select
-      class:list={[controlClass, hasIcon && 'ps-11']}
+      class:list={[controlClass, variant === 'compact' && FIELD_SM, variant === 'compact' && '!pe-10', hasIcon && '!ps-11']}
       {id}
       {name}
       aria-labelledby={labelId}
@@ -186,8 +147,10 @@ const controlClass =
     <button
       class:list={[
         controlClass,
-        'group/trigger flex items-center gap-2.5 text-left',
-        hasIcon && 'ps-11',
+        variant === 'compact' && FIELD_SM,
+        variant === 'compact' && '!pe-10',
+        'group/trigger flex items-center gap-2.5 text-left !bg-none aria-expanded:border-accent aria-expanded:bg-white',
+        hasIcon && '!ps-11',
       ]}
       id={`${id}-trigger`}
       type="button"

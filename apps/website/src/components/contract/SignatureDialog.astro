@@ -1,4 +1,5 @@
 ---
+import { FIELD_ERROR } from '~/styles/fields';
 /**
  * The enlarged signing area: a big canvas in a dialog, for a customer who finds
  * the inline box too small to sign in — a finger on a phone, a shaky hand.
@@ -52,7 +53,7 @@ const SECONDARY = BUTTON_SOFT;
         </button>
       </div>
       <p
-        class="text-danger m-0 flex items-start gap-1.5 text-[13px] font-medium before:flex-none before:not-italic before:content-['⚠']"
+        class={FIELD_ERROR}
         data-field-error="signatureLarge"
         hidden
       >

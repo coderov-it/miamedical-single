@@ -13,8 +13,6 @@
  * glance. Each component appends only its own open state: the package
  * disclosure keys off `peer-checked`, the calendar off `aria-expanded`.
  */
-export const PDP_LABEL = 'text-[13px] font-medium text-ink-2';
+export { LABEL as PDP_LABEL } from '~/styles/fields';
 
-export const PDP_FIELD =
-  'flex min-h-12 w-full items-center gap-2.5 rounded-[10px] border-[1.5px] border-transparent ' +
-  'bg-tint px-3.5 text-left text-[14px] font-semibold hover:bg-tint-2';
+export { FIELD_TRIGGER as PDP_FIELD } from '~/styles/fields';

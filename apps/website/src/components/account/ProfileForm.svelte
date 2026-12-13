@@ -18,6 +18,7 @@
   import { pageLanguage } from '~/scripts/locale';
 
   import FieldError from './FieldError.svelte';
+  import { FIELD_SELECT } from '~/styles/fields';
   import { ANNOUNCE, FIELD, LABEL, PRIMARY } from './fields';
 
   const { copy, session } = accountContext();
@@ -157,7 +158,7 @@
 
   <label class="block">
     <span class={LABEL}>{say(copy, 'account.preferredLanguage')}</span>
-    <select class={FIELD} bind:value={language}>
+    <select class={FIELD_SELECT} bind:value={language}>
       {#each LANGUAGES as option (option.code)}
         <option value={option.code} lang={option.code}>{option.label}</option>
       {/each}

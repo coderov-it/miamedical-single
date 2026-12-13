@@ -1,4 +1,5 @@
 ---
+import { CHECK } from '~/styles/fields';
 /**
  * The contract, read in a dialog and signed on the page. A lighter cousin of the checkout's
  * `CheckoutContract.astro`: no stepper, no "cancel the request" (the order already exists),
@@ -81,7 +82,7 @@ const DIALOG =
     <div class="flex flex-col gap-1.5" data-gate="contractConsent">
       <label class="flex cursor-pointer items-start gap-3 text-[14.5px]">
         <input
-          class="mt-0.5 size-4.5 min-h-0 min-w-0 flex-none cursor-pointer accent-accent"
+          class={CHECK}
           type="checkbox"
           name="contract-consent"
           data-contract-consent

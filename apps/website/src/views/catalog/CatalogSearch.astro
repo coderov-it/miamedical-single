@@ -1,4 +1,5 @@
 ---
+import { FIELD } from '~/styles/fields';
 import { BUTTON_PRIMARY } from '~/styles/buttons';
 /**
  * The catalogue's own search field, and the accent submit beside it.
@@ -57,7 +58,7 @@ const text = (key: string) => translate(locale, key);
   {/* The wrapper owns the focus ring and the field inside it draws nothing —
        see app.css § smooth text-field and the `data-focus-owner` opt-out. */}
   <label
-    class="rounded-field border-hair flex min-h-12 min-w-0 flex-1 cursor-text items-center gap-3 border bg-white px-4 transition-[border-color,box-shadow] duration-150 focus-within:border-accent focus-within:shadow-[0_0_0_4px_rgb(56_70_177/0.12)]"
+    class={`${FIELD} flex min-w-0 flex-1 cursor-text items-center gap-3 focus-within:border-accent focus-within:bg-white focus-within:shadow-[0_0_0_4px_rgb(46_70_153/0.12)]`}
     for="catalog-search"
   >
     <span class="sr-only">{text('catalog.searchLabel')}</span>
@@ -75,7 +76,7 @@ const text = (key: string) => translate(locale, key);
       <path d="m20 20-4.2-4.2"></path>
     </svg>
     <input
-      class="placeholder:text-ink-placeholder font-ui text-ink min-h-0 w-full min-w-0 self-stretch border-0 bg-transparent p-0 text-base font-semibold placeholder:font-normal placeholder:opacity-100"
+      class="placeholder:text-ink-placeholder font-ui text-ink min-h-0 w-full min-w-0 self-stretch border-0 bg-transparent p-0 text-[17px] font-semibold placeholder:font-normal placeholder:opacity-100"
       id="catalog-search"
       name="q"
       type="search"

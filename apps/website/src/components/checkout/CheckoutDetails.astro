@@ -1,4 +1,5 @@
 ---
+import { FIELD_TEXTAREA, LABEL } from '~/styles/fields';
 /**
  * Step 1 — who the customer is. NOT where they are.
  *
@@ -161,11 +162,11 @@ const DEFAULT_TYPE = 'private';
 </div>
 
 <label class={FIELD_LABEL}>
-  <span>
+  <span class={LABEL}>
     {t('comments')} <span class="text-ink-2 font-normal">{t('optionalSuffix')}</span>
   </span>
   <textarea
-    class={`${FIELD_INPUT} resize-y`}
+    class={`${FIELD_TEXTAREA}`}
     name="comments"
     rows="2"
     placeholder={t('placeholderComments')}

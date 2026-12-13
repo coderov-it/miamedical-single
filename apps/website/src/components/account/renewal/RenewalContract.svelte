@@ -17,6 +17,7 @@
   hides its body), so the drawing survives a "Modifica" on step 1 and back.
 -->
 <script lang="ts">
+  import { CHECK } from '~/styles/fields';
   import { BUTTON_SOFT, BUTTON_SM } from '~/styles/buttons';
   import { onMount } from 'svelte';
 
@@ -243,7 +244,7 @@
   <div class={['flex flex-col gap-1.5', !ready && 'opacity-45']} data-gate="contractConsent">
     <label class="flex cursor-pointer items-start gap-3 text-[14.5px]">
       <input
-        class="mt-0.5 size-4.5 min-h-0 min-w-0 flex-none cursor-pointer accent-accent"
+        class={CHECK}
         type="checkbox"
         name="contract-consent"
         disabled={!ready}

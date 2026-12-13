@@ -1,4 +1,5 @@
 ---
+import { FIELD_ERROR, FIELD as FIELD_STYLE } from '~/styles/fields';
 import { BUTTON_PRIMARY } from '~/styles/buttons';
 /**
  * The rental start control of the order panel: a label over a single filled
@@ -70,7 +71,7 @@ const weekdays = Array.from({ length: 7 }, (_, index) =>
 /* The native inputs wear the shared field directly — a date input draws its own
    calendar affordance at the right edge, which is what the enhanced trigger
    below has to imitate with an icon. */
-const nativeField = `${PDP_FIELD} tabular-nums focus-visible:border-accent`;
+const nativeField = `${FIELD_STYLE} tabular-nums`;
 
 /* The calendar is 7 columns of a 48×48 target — the project floor — plus the
    gaps and the popover padding: 7·48 + 6·2 + 2·10 = 368px. The popover is
@@ -162,7 +163,7 @@ const navButton =
       Placed here, under both of them and above the time row, because the message
       belongs to the control it is about. */}
   <p
-    class="text-danger m-0 flex items-start gap-1.5 text-[13px] font-medium before:flex-none before:not-italic before:content-['⚠']"
+    class={FIELD_ERROR}
     data-field-error="startDate"
     hidden
   >
@@ -187,7 +188,7 @@ const navButton =
         data-est-time
       />
       <p
-        class="text-danger m-0 flex items-start gap-1.5 text-[13px] font-medium before:flex-none before:not-italic before:content-['⚠']"
+        class={FIELD_ERROR}
         data-field-error="startTime"
         hidden
       >

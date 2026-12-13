@@ -1,4 +1,5 @@
 ---
+import { FIELD_ERROR } from '~/styles/fields';
 /**
  * The two questions a rental cannot be quoted without: which package, and from
  * when.
@@ -135,7 +136,7 @@ const pkgRow =
     </div>
 
     <p
-      class="text-danger m-0 flex items-start gap-1.5 text-[13px] font-medium before:flex-none before:not-italic before:content-['⚠']"
+      class={FIELD_ERROR}
       data-field-error="package"
       hidden
     >
