@@ -48,6 +48,7 @@
  *    columns two and three so it still gets the width the pill does not need.
  */
 import { perUnitLabel } from '@mia/i18n';
+import { BUTTON_SOFT } from '~/styles/buttons';
 
 import { formatMoney, mediaUrl } from '~/lib/api';
 import type { ProductSummary } from '~/lib/catalog';
@@ -120,7 +121,7 @@ const CARD = {
     'mb-3.5 flex-wrap gap-x-1.5 max-mid:[grid-area:2/2/3/3] max-mid:mt-0 max-mid:mb-0 max-mid:flex-nowrap max-mid:gap-x-1 max-mid:self-center max-mid:justify-self-start max-mid:whitespace-nowrap',
   figure: 'text-[1.25rem]/[1.15] max-mid:text-[1.0625rem]/[1.2]',
   action:
-    'mt-auto min-h-12 rounded-xl max-mid:[grid-area:2/3/3/4] max-mid:mt-0 max-mid:min-h-9 max-mid:w-auto max-mid:justify-self-end max-mid:self-center max-mid:rounded-[10px] max-mid:px-3',
+    'mt-auto max-mid:[grid-area:2/3/3/4] max-mid:mt-0 max-mid:w-auto max-mid:justify-self-end max-mid:self-center',
 };
 
 const ROW = {
@@ -131,7 +132,7 @@ const ROW = {
     '[grid-area:2/2/3/3] mt-0 mb-0 flex-nowrap gap-x-1 self-center justify-self-start whitespace-nowrap',
   figure: 'text-[1.0625rem]/[1.2]',
   action:
-    '[grid-area:2/3/3/4] mt-0 min-h-9 w-auto justify-self-end self-center rounded-[10px] px-3',
+    '[grid-area:2/3/3/4] mt-0 w-auto justify-self-end self-center',
 };
 
 const shape = row ? ROW : CARD;
@@ -141,8 +142,7 @@ const shape = row ? ROW : CARD;
    hugs its own label instead: 40px of paint inside a 122px row whose whole
    surface is the same link, so the project's 48px target rule is met by the
    row, not by the pill. */
-const actionClass =
-  'font-ui inline-flex items-center justify-center text-base font-semibold ' + shape.action;
+const actionClass = BUTTON_SOFT + ' ' + shape.action;
 ---
 
 {/* The row's `align-content:center` centres the text block against the 92px
@@ -210,7 +210,7 @@ const actionClass =
     <span
       class:list={[
         actionClass,
-        'bg-accent-tint text-accent group-hover/product:bg-accent group-hover/product:text-white',
+        'group-hover/product:border-accent',
       ]}
     >
       {text(product.pricing.mode === 'rental' ? 'card.rent' : 'card.buy')}

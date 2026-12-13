@@ -13,6 +13,7 @@
   one `<form>`, so pressing it posts the hidden line fields rendered beside the rows.
 -->
 <script lang="ts">
+  import { BUTTON_PRIMARY } from '~/styles/buttons';
   import type { CartCopy } from '~/lib/cart';
 
   interface Props {
@@ -80,7 +81,7 @@
   {/if}
 
   <button
-    class="font-display text-ui-strong hover:bg-accent-deep inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-accent px-7 font-semibold text-white no-underline"
+    class={BUTTON_PRIMARY + ' w-full'}
     type="submit"
   >
     {copy.goToCheckout}

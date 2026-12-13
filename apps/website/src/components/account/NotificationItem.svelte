@@ -11,6 +11,7 @@
   it, and asking them to tick it off as well is busywork.
 -->
 <script lang="ts">
+  import { BUTTON_PRIMARY } from '~/styles/buttons';
   import { accountContext, say } from '~/lib/account-context';
   import type { CustomerNotification } from '~/lib/customer-session';
   import { formatDate } from '~/lib/customer-session';
@@ -118,7 +119,7 @@
       <!-- Outside the link: a button inside an anchor is two controls in one. -->
       <div class="mid:pl-11 -mt-1.5 pr-5 pb-3.5 pl-10">
         <button
-          class="hover:bg-accent-deep rounded-field inline-flex min-h-10 items-center bg-accent px-4 text-[14.5px] font-semibold text-white"
+          class={BUTTON_PRIMARY}
           type="button"
           onclick={() => renewal.open(orderNumber)}
         >

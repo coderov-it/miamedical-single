@@ -1,4 +1,5 @@
 ---
+import { BUTTON_PRIMARY, BUTTON_SOFT } from '~/styles/buttons';
 /**
  * The buy box's actions, and everything the page says back after one is used.
  *
@@ -60,7 +61,7 @@ const locale = localeForRequest();
     which is the same complete path it always was.
   */}
   <button
-    class="hover:bg-accent-deep min-h-12 cursor-pointer rounded-full border-0 bg-accent px-5 text-[15.5px] font-semibold text-white focus-visible:shadow-[0_0_0_6px_var(--color-ink)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
+    class:list={[BUTTON_PRIMARY]}
     type="submit"
     data-est-submit
   >
@@ -68,7 +69,7 @@ const locale = localeForRequest();
   </button>
 
   <button
-    class="bg-accent-tint flex min-h-12 cursor-pointer items-center justify-center rounded-full px-5 text-[14.5px] font-semibold text-accent hover:bg-accent hover:text-white"
+    class:list={[BUTTON_SOFT]}
     type="submit"
     formaction={routePath(locale, 'cart')}
     formmethod="get"

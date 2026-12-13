@@ -1,4 +1,5 @@
 ---
+import { BUTTON_ICON } from '~/styles/buttons';
 /**
  * The sticky order panel — the one elevated card on the page. Total first,
  * then the packages, the start date, the line items, quantity and the request
@@ -140,7 +141,7 @@ const packages = product.rentalPackages;
         <div class="bg-tint flex items-center overflow-clip rounded-[10px]">
           <button
             type="button"
-            class="hover:bg-tint-2 grid size-11 cursor-pointer place-items-center border-0 bg-transparent text-xl font-bold"
+            class:list={[BUTTON_ICON, 'text-xl']}
             data-qty-dec
             aria-label={t('decreaseQuantity')}
           >
@@ -160,7 +161,7 @@ const packages = product.rentalPackages;
           />
           <button
             type="button"
-            class="hover:bg-tint-2 grid size-11 cursor-pointer place-items-center border-0 bg-transparent text-xl font-bold"
+            class:list={[BUTTON_ICON, 'text-xl']}
             data-qty-inc
             aria-label={t('increaseQuantity')}
           >

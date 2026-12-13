@@ -19,6 +19,7 @@
   interpolated. See `lib/cart-state.svelte.ts`.
 -->
 <script lang="ts">
+  import { BUTTON_DANGER, BUTTON_SM } from '~/styles/buttons';
   import type { CartLineView } from '~/lib/cart';
   import type { CartRowLabels } from '~/lib/cart-state.svelte';
   import CartQuantityStepper from './CartQuantityStepper.svelte';
@@ -199,7 +200,7 @@
       so the label lines up with the product title above it.
     -->
     <button
-      class="text-danger font-display hover:bg-danger-tint -mx-3 -my-1 mt-0.5 inline-flex w-fit cursor-pointer items-center gap-2 rounded-full border-0 bg-transparent px-3 text-[15px] font-semibold whitespace-nowrap"
+      class={BUTTON_DANGER + ' ' + BUTTON_SM + ' mt-0.5 w-fit whitespace-nowrap'}
       type="button"
       aria-label={labels.remove}
       onclick={onRemove}

@@ -34,27 +34,22 @@ export const HINT = 'text-ink-2 text-[15px]';
  * a flag inside the handler, so the button stays clickable and the click
  * always says something. See AGENTS.md § "Never block a customer".
  */
-export const PRIMARY =
-  'font-ui text-ui-strong rounded-field bg-accent min-h-12 px-5 font-semibold text-white transition hover:bg-accent-deep';
+export { BUTTON_PRIMARY as PRIMARY } from '~/styles/buttons';
 
 /** The quiet action beside a primary one — the finder's own quiet button. */
-export const SECONDARY =
-  'font-ui text-ui-strong rounded-field bg-tint min-h-12 px-5 font-semibold text-ink transition hover:bg-tint-2';
+export { BUTTON_SECONDARY as SECONDARY } from '~/styles/buttons';
 
 /** An action that reads as a link: "Forgot password?", "Register Account". */
-export const TEXT_ACTION = 'font-ui text-ui font-semibold text-accent hover:underline';
+export { BUTTON_LINK_ARROW as TEXT_ACTION } from '~/styles/buttons';
 
 /** "Try again" under a failed list: quiet, because the failure is the news. */
-export const RETRY =
-  'bg-tint hover:bg-tint-2 rounded-field text-ink inline-flex min-h-11 items-center px-4 text-[15px] font-semibold transition';
+export { BUTTON_SOFT as RETRY } from '~/styles/buttons';
 
 /** An empty list's way onward — "Browse the catalogue". */
-export const BROWSE =
-  'hover:bg-accent-deep rounded-field inline-flex min-h-11 items-center bg-accent px-4 text-[15px] font-semibold text-white no-underline';
+export { BUTTON_PRIMARY as BROWSE } from '~/styles/buttons';
 
 /** An irreversible action — only the profile deletion's final button. */
-export const DANGER =
-  'font-ui text-ui-strong rounded-field bg-danger min-h-12 px-5 font-semibold text-white transition hover:opacity-90';
+export { BUTTON_DANGER as DANGER } from '~/styles/buttons';
 
 /** A gate's server-rendered message. Matches FieldError.svelte, so an error looks like one there. */
 export const FIELD_ERROR =

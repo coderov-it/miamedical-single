@@ -14,6 +14,7 @@
   placement, never a second copy of anything.
 -->
 <script lang="ts">
+  import { BUTTON_SOFT } from '~/styles/buttons';
   import type { Snippet } from 'svelte';
 
   import { accountContext, say } from '~/lib/account-context';
@@ -66,7 +67,7 @@
         see AGENTS.md § "Never block a customer".
       -->
       <button
-        class="text-ink-2 hover:bg-tint-2 rounded-field bg-tint inline-flex min-h-11 items-center gap-2 px-4 text-[15px] font-medium transition hover:text-accent"
+        class={BUTTON_SOFT}
         type="button"
         onclick={() => void session.signOut()}
       >

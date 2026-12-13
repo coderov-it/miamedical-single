@@ -18,6 +18,7 @@
   row goes, because it is no longer one of their orders.
 -->
 <script lang="ts">
+  import { BUTTON_PRIMARY, BUTTON_SOFT } from '~/styles/buttons';
   import { accountContext, say } from '~/lib/account-context';
   import { errorMessage } from '~/lib/account-state.svelte';
   import { type CustomerOrderSummary, formatDate, formatMoney } from '~/lib/customer-session';
@@ -108,14 +109,14 @@
       <p class="text-[15px]">{say(copy, 'account.orders.verifyPrompt')}</p>
       <div class="mt-3 flex flex-wrap gap-2">
         <button
-          class="hover:bg-accent-deep rounded-field inline-flex min-h-11 items-center bg-accent px-4 text-[15px] font-semibold text-white"
+          class={BUTTON_PRIMARY}
           type="button"
           onclick={() => void answer(true)}
         >
           {say(copy, 'account.orders.confirm')}
         </button>
         <button
-          class="bg-tint-2 hover:bg-hair rounded-field text-ink inline-flex min-h-11 items-center px-4 text-[15px] font-semibold"
+          class={BUTTON_SOFT}
           type="button"
           onclick={() => void answer(false)}
         >

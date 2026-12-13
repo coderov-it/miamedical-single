@@ -12,6 +12,7 @@
   "Rimuovi", which sits on the card.
 -->
 <script lang="ts">
+  import { BUTTON_ICON } from '~/styles/buttons';
   import { MAX_CART_QUANTITY } from '~/lib/cart-store';
   import { requestQuantity } from '~/lib/quantity-cap';
   import { CONTACT } from '~/lib/site';
@@ -52,10 +53,7 @@
   /* Both keys, so the pair cannot drift: 44px painted, 48px to the finger.
      Tailwind's pseudo-element target utilities restore 48px while keeping a
      sub-48 paint — so the size is stated with `size-*`, never `min-h-*`. */
-  const KEY =
-    "relative grid size-11 min-h-0 min-w-0 cursor-pointer text-ink after:absolute after:top-1/2 after:left-1/2 after:size-full after:min-h-12 after:min-w-12 after:-translate-x-1/2 after:-translate-y-1/2 after:content-[''] hover:bg-tint-2 disabled:text-ink-placeholder " +
-    'place-items-center border-0 bg-transparent text-xl font-bold disabled:cursor-not-allowed ' +
-    'disabled:hover:bg-transparent';
+  const KEY = BUTTON_ICON + ' text-xl disabled:cursor-not-allowed disabled:text-ink-placeholder disabled:hover:bg-accent-tint';
 </script>
 
 <div class="flex min-w-0 shrink flex-col items-start">

@@ -12,6 +12,7 @@
   every form gate's messages must survive a look at another step.
 -->
 <script lang="ts">
+  import { BUTTON_SOFT } from '~/styles/buttons';
   import type { Snippet } from 'svelte';
 
   import { accountContext, say } from '~/lib/account-context';
@@ -60,7 +61,7 @@
 
     {#if state === 'done' && onedit}
       <button
-        class="bg-accent-tint relative min-h-0 min-w-0 cursor-pointer rounded-full px-4 py-1.75 text-[14px] font-semibold text-accent after:absolute after:top-1/2 after:left-1/2 after:size-full after:min-h-12 after:min-w-12 after:-translate-x-1/2 after:-translate-y-1/2 after:content-[''] hover:bg-accent hover:text-white"
+        class={BUTTON_SOFT}
         type="button"
         onclick={onedit}
       >

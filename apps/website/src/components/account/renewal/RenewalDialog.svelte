@@ -19,6 +19,7 @@
   page behind is inert.
 -->
 <script lang="ts">
+  import { BUTTON_ICON_ROUND, BUTTON_SOFT, BUTTON_DANGER } from '~/styles/buttons';
   import { onMount, tick } from 'svelte';
 
   import { accountContext, say } from '~/lib/account-context';
@@ -182,7 +183,7 @@
           </p>
         </div>
         <button
-          class="hover:bg-tint text-ink-2 hover:text-ink grid size-11 flex-none place-items-center rounded-full"
+          class={BUTTON_ICON_ROUND}
           type="button"
           aria-label={say(copy, 'checkoutContract.close')}
           onclick={requestClose}
@@ -317,14 +318,14 @@
       </p>
       <div class="mt-2 flex flex-wrap justify-end gap-2.5">
         <button
-          class="bg-tint hover:bg-tint-2 text-ink rounded-full px-5 py-2.5 text-[15px] font-semibold"
+          class={BUTTON_SOFT}
           type="button"
           onclick={() => leaveDialog?.close()}
         >
           {say(copy, 'checkoutContract.cancelKeep')}
         </button>
         <button
-          class="bg-danger hover:bg-danger/90 rounded-full px-5 py-2.5 text-[15px] font-semibold text-white"
+          class={BUTTON_DANGER}
           type="button"
           onclick={() => renewal.close()}
         >

@@ -1,4 +1,5 @@
 ---
+import { BUTTON_PRIMARY } from '~/styles/buttons';
 /**
  * Search — the site's one place for a typed query.
  *
@@ -122,7 +123,7 @@ const title = query.q
         </label>
 
         <button
-          class="rounded-field font-display text-ui mid:w-auto mid:min-w-30 hover:bg-accent-deep min-h-control-sm relative inline-flex w-full flex-none items-center justify-center border-0 bg-accent px-5 font-semibold text-white after:absolute after:top-1/2 after:left-1/2 after:size-full after:min-h-12 after:min-w-12 after:-translate-x-1/2 after:-translate-y-1/2 after:content-['']"
+          class:list={[BUTTON_PRIMARY, 'mid:w-auto mid:min-w-30 w-full flex-none']}
           type="submit"
         >
           {text('search.action')}

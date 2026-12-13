@@ -29,6 +29,7 @@
 import { localeForRequest, translate } from '~/lib/i18n';
 import { routePath } from '~/lib/routes';
 import { CONTACT, CONTACT_HOURS_KEY, whatsappUrl } from '~/lib/site';
+import { BUTTON_FLOATING_WHATSAPP } from '~/styles/buttons';
 
 const locale = localeForRequest();
 const text = (key: string) => translate(locale, key);
@@ -42,7 +43,7 @@ const itemClass =
   data-support-launcher
 >
   <summary
-    class="font-display text-ui-strong hover:bg-accent-deep max-mid:size-13 max-mid:min-w-0 max-mid:justify-center max-mid:rounded-2xl max-mid:px-0 mid:rounded-field mid:px-5 flex min-h-13 cursor-pointer list-none items-center gap-2.5 border-0 bg-accent font-semibold text-white shadow-[0_14px_34px_-14px_rgb(11_18_32/0.55)] [&::-webkit-details-marker]:hidden"
+    class:list={[BUTTON_FLOATING_WHATSAPP, 'max-mid:w-12 max-mid:px-0 cursor-pointer list-none [&::-webkit-details-marker]:hidden']}
     aria-label={text('support.launcher.open')}
   >
     <svg

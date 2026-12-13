@@ -1,4 +1,5 @@
 ---
+import { BUTTON_SOFT } from '~/styles/buttons';
 /**
  * One numbered step of the checkout: the card, the badge, the collapsed summary
  * and the "Modifica" affordance. The body is a slot, so a step's contents never
@@ -74,7 +75,7 @@ const { index, title, editable = true, bodyGap = 'gap-5' } = Astro.props;
 
     {editable && (
       <button
-        class="bg-accent-tint relative hidden min-h-0 min-w-0 cursor-pointer rounded-full px-4 py-1.75 text-[14px] font-semibold text-accent group-data-[state=done]/step:block after:absolute after:top-1/2 after:left-1/2 after:size-full after:min-h-12 after:min-w-12 after:-translate-x-1/2 after:-translate-y-1/2 after:content-[''] hover:bg-accent hover:text-white"
+        class:list={[BUTTON_SOFT, '!hidden group-data-[state=done]/step:!inline-flex']}
         type="button"
         data-step-edit={index}
       >

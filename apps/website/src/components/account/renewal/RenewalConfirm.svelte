@@ -128,7 +128,7 @@
   <p class={NOTICE_ERROR} role="alert">{failure}</p>
 {/if}
 
-<button class={STEP_CTA} type="button" aria-busy={busy} onclick={place}>
+<button class={STEP_CTA + ' group self-end'} type="button" aria-busy={busy} onclick={place}>
   <span class={SPINNER} aria-hidden="true"></span>
   {say(copy, 'payAndConfirm')}
 </button>

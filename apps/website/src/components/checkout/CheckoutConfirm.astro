@@ -25,6 +25,7 @@ import { routePath } from '~/lib/routes';
 import CheckoutRetryForm, { type CheckoutRetry } from './CheckoutRetryForm.astro';
 import { EYEBROW } from './styles';
 import { localeForRequest } from '~/lib/i18n';
+import { BUTTON_PRIMARY, BUTTON_SECONDARY } from '~/styles/buttons';
 
 interface Props {
   /** Why this request cannot be placed, or `null` when it can. */
@@ -76,10 +77,8 @@ const GATE = gateFor(blocked);
 
 const REVIEW_CARD =
   'flex flex-col gap-1.5 rounded-xl border border-hair px-4.5 py-4 text-[13.5px] text-ink-2';
-const PRIMARY_CTA =
-  'hover:bg-accent-deep cursor-pointer rounded-full border-0 bg-accent p-3.75 text-center text-[15.5px] font-semibold text-white no-underline aria-busy:cursor-progress aria-busy:opacity-80';
-const SECONDARY_CTA =
-  'bg-tint text-ink hover:bg-tint-2 hover:text-accent cursor-pointer rounded-full px-5.5 py-2.75 text-center text-[15px] font-semibold no-underline';
+const PRIMARY_CTA = `${BUTTON_PRIMARY} aria-busy:cursor-progress aria-busy:opacity-80`;
+const SECONDARY_CTA = BUTTON_SECONDARY;
 const NOTICE = 'border-hair flex flex-col items-start gap-3 rounded-xl border bg-white px-4.5 py-4';
 ---
 

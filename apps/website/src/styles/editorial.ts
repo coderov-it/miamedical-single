@@ -37,14 +37,9 @@ export const HOME_TITLE =
   'max-mid:text-[1.375rem] max-mid:leading-[1.25] text-[clamp(1.5rem,2.08vw,1.875rem)] font-bold tracking-[-0.01em]';
 export const HOME_LEAD =
   'mt-1.5 max-mid:text-(length:--text-phone-lead) max-mid:leading-[1.4] text-[clamp(1rem,1.28vw,1.15625rem)] leading-[1.55] text-[var(--color-ink-soft)]';
-export const HOME_SEE_ALL =
-  'font-ui max-mid:text-(length:--text-phone-lead) text-[1.0625rem] font-semibold ' +
-  'whitespace-nowrap text-[var(--color-accent)] no-underline hover:underline';
+export { BUTTON_LINK_ARROW as HOME_SEE_ALL } from './buttons';
 
-export const EDITORIAL_BUTTON =
-  'font-ui inline-flex min-h-13.5 items-center justify-center rounded-[var(--radius-control)] ' +
-  'border-0 bg-[var(--color-accent)] px-8 text-[1.0625rem] font-semibold text-white ' +
-  'no-underline hover:bg-[var(--color-accent-deep)]';
+export { BUTTON_PRIMARY as EDITORIAL_BUTTON } from './buttons';
 
 export const INVISIBLE_48 =
   'relative after:absolute after:top-1/2 after:left-1/2 after:size-12 ' +

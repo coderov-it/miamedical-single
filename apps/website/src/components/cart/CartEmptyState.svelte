@@ -4,6 +4,7 @@
   with an empty cart can actually do.
 -->
 <script lang="ts">
+  import { BUTTON_PRIMARY } from '~/styles/buttons';
   import type { CartCopy } from '~/lib/cart';
 
   interface Props {
@@ -22,7 +23,7 @@
   <!-- The accent fill, not the quiet grey the rows' "continua a sfogliare" wears:
        with nothing in the cart this IS the page's primary action. -->
   <a
-    class="font-display hover:bg-accent-deep inline-flex min-h-13 cursor-pointer items-center justify-center gap-2.5 rounded-full bg-accent px-7 text-[16px] font-semibold text-white no-underline"
+    class={BUTTON_PRIMARY}
     href={catalogPath}>{copy.goToCatalog}</a
   >
 </div>

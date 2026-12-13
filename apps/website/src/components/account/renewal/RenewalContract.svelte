@@ -17,6 +17,7 @@
   hides its body), so the drawing survives a "Modifica" on step 1 and back.
 -->
 <script lang="ts">
+  import { BUTTON_SOFT, BUTTON_SM } from '~/styles/buttons';
   import { onMount } from 'svelte';
 
   import { accountContext, say } from '~/lib/account-context';
@@ -147,8 +148,7 @@
   /** Until the contract is ready there is nothing to sign — the checkout's own rule. */
   const MUTED_WHEN_DISABLED =
     'disabled:cursor-not-allowed disabled:bg-tint-2 disabled:text-ink-2 disabled:hover:bg-tint-2';
-  const SMALL_BUTTON =
-    'border-hair min-h-10 rounded-full border bg-white px-4 text-[14px] font-semibold text-ink hover:border-accent hover:text-accent';
+  const SMALL_BUTTON = `${BUTTON_SOFT} ${BUTTON_SM}`;
 </script>
 
 <form
@@ -230,7 +230,7 @@
         </span>
       {/if}
       <button
-        class="text-ink-2 absolute top-2 right-2 rounded-md bg-white/90 px-2.5 py-1 text-xs font-medium shadow-sm hover:bg-white hover:text-accent"
+        class={BUTTON_SOFT + ' absolute top-2 right-2'}
         type="button"
         onclick={() => pad?.clear()}
       >
@@ -255,7 +255,7 @@
   </div>
 
   <div class="flex justify-end">
-    <button class={STEP_CTA + ' ' + MUTED_WHEN_DISABLED} type="submit" disabled={!ready}>
+    <button class={STEP_CTA + ' group self-end ' + MUTED_WHEN_DISABLED} type="submit" disabled={!ready}>
       {say(copy, 'checkoutContract.submit')}
     </button>
   </div>

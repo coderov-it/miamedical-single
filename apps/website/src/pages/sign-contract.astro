@@ -1,4 +1,5 @@
 ---
+import { BUTTON_SOFT, BUTTON_PRIMARY } from '~/styles/buttons';
 /**
  * Customer contract signing page.
  *
@@ -98,7 +99,7 @@ const SCRIPT_KEYS = [
             <button
               data-clear-signature
               type="button"
-              class="text-ink-2 absolute top-2 right-2 rounded-md bg-white/90 px-2.5 py-1 text-xs font-medium shadow-sm transition hover:bg-white"
+              class:list={[BUTTON_SOFT, 'absolute top-2 right-2']}
             >
               {text('contract.clear')}
             </button>
@@ -123,7 +124,7 @@ const SCRIPT_KEYS = [
         <button
           data-submit
           type="button"
-          class="hover:bg-accent-deep mt-6 w-full rounded-xl bg-accent px-6 py-3 text-[15px] font-medium text-white transition aria-busy:opacity-70"
+          class:list={[BUTTON_PRIMARY, 'mt-6 w-full aria-busy:opacity-70']}
         >
           {text('contract.submit')}
         </button>
@@ -163,7 +164,7 @@ const SCRIPT_KEYS = [
       data-scroll-to-sign
       hidden
       type="button"
-      class="hover:bg-accent-deep fixed right-6 bottom-6 z-50 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white shadow-lg transition max-sm:right-6 max-sm:left-6 max-sm:text-center md:right-8 md:bottom-8"
+      class:list={[BUTTON_PRIMARY, 'fixed right-6 bottom-6 z-50 max-sm:right-6 max-sm:left-6 md:right-8 md:bottom-8']}
     >
       {text('contract.goToSignature')}
     </button>

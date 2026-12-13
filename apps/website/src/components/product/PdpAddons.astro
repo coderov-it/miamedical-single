@@ -1,4 +1,5 @@
 ---
+import { BUTTON_ICON } from '~/styles/buttons';
 /**
  * Section 02 — optional extras as one-line checkbox cards: box · icon · name
  * with a one-line description · price, and a quantity stepper on the ones the
@@ -120,7 +121,7 @@ const card =
             <span class="bg-tint flex items-center overflow-clip rounded-[10px]">
               <button
                 type="button"
-                class="hover:bg-tint-2 grid size-9 cursor-pointer place-items-center border-0 bg-transparent text-lg font-bold"
+                class:list={[BUTTON_ICON, 'text-lg']}
                 data-qty-dec
                 aria-label={`Riduci quantità di ${addon.name}`}
               >
@@ -140,7 +141,7 @@ const card =
               />
               <button
                 type="button"
-                class="hover:bg-tint-2 grid size-9 cursor-pointer place-items-center border-0 bg-transparent text-lg font-bold"
+                class:list={[BUTTON_ICON, 'text-lg']}
                 data-qty-inc
                 aria-label={`Aumenta quantità di ${addon.name}`}
               >

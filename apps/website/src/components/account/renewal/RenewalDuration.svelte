@@ -100,7 +100,7 @@
     <FieldError key="days" message={say(copy, 'account.extension.pickError')} />
   </fieldset>
 
-  <button class={STEP_CTA} type="submit">{say(copy, 'account.renewal.continue')}</button>
+  <button class={STEP_CTA + ' group self-end'} type="submit">{say(copy, 'account.renewal.continue')}</button>
 
   <p
     class={ANNOUNCE}

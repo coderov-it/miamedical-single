@@ -41,6 +41,7 @@
  * from `home-content.ts` — editorially featured products first.
  */
 import ProductCard from '~/components/catalog/ProductCard.astro';
+import { BUTTON_ICON_ROUND } from '~/styles/buttons';
 import type { ProductSummary } from '~/lib/catalog';
 import { localeForRequest, translate } from '~/lib/i18n';
 import {
@@ -49,7 +50,6 @@ import {
   HOME_BAND,
   HOME_SEE_ALL,
   HOME_TITLE,
-  INVISIBLE_48,
 } from '~/styles/editorial';
 
 interface Props {
@@ -77,11 +77,7 @@ const browseCount =
     ? text('home.rail.countOver', { count: roundedTotal })
     : text(total === 1 ? 'home.rail.countOne' : 'home.rail.countMany', { count: total ?? 0 });
 
-const arrowClass =
-  `${INVISIBLE_48} grid size-11 min-h-0 min-w-0 place-items-center rounded-full border ` +
-  'border-[var(--color-line)] bg-white text-[var(--color-ink)] ' +
-  'hover:not-disabled:border-[var(--color-accent)] hover:not-disabled:text-[var(--color-accent)] ' +
-  'disabled:cursor-default disabled:opacity-35';
+const arrowClass = `${BUTTON_ICON_ROUND} disabled:cursor-default disabled:opacity-35`;
 ---
 
 {products.length > 0 && (

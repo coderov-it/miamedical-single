@@ -41,8 +41,7 @@ export const PANEL = 'mt-1 border-t border-hair px-4.5 pt-4 pb-4.5';
  * either the step advances or every missing field is marked where it is. See
  * `scripts/checkout/gates.ts` and the "never block silently" rule in AGENTS.md.
  */
-export const CTA =
-  'mt-1.5 cursor-pointer rounded-full border-0 bg-accent p-3.5 text-[15.5px] font-semibold text-white hover:bg-accent-deep';
+export { BUTTON_PRIMARY as CTA } from '~/styles/buttons';
 
 /** One of the three identity chips. Selection is the only thing accent marks. */
 export const CHIP =

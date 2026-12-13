@@ -1,4 +1,5 @@
 ---
+import { BUTTON_PRIMARY } from '~/styles/buttons';
 /**
  * The catalogue's own search field, and the accent submit beside it.
  *
@@ -87,7 +88,7 @@ const text = (key: string) => translate(locale, key);
   </label>
 
   <button
-    class="font-display hover:bg-accent-deep rounded-field max-mid:hidden inline-flex min-h-12 flex-none items-center justify-center border-0 bg-accent px-6 text-base font-semibold text-white"
+    class:list={[BUTTON_PRIMARY, 'max-mid:hidden flex-none']}
     type="submit"
   >
     {text('catalog.search.submit')}

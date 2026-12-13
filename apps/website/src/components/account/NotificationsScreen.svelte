@@ -10,6 +10,7 @@
   can already see the end of.
 -->
 <script lang="ts">
+  import { BUTTON_LINK_ARROW } from '~/styles/buttons';
   import { accountContext, say } from '~/lib/account-context';
   import { errorMessage } from '~/lib/account-state.svelte';
   import { fill } from '~/scripts/account/copy';
@@ -55,7 +56,7 @@
     {#if unread > 0}
       <span class="text-ink-2 text-[14px]">{unreadLabel}</span>
       <button
-        class="rounded-field hover:bg-tint-2 inline-flex min-h-11 items-center px-2 text-[14px] font-semibold text-accent transition"
+        class={BUTTON_LINK_ARROW}
         type="button"
         onclick={() => void notifications.markAllRead()}
       >

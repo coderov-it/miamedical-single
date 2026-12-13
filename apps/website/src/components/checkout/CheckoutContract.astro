@@ -20,6 +20,7 @@ import { whatsappUrl } from '~/lib/site';
 import SignatureDialog from '~/components/contract/SignatureDialog.astro';
 import LoadingState from '~/components/primitives/LoadingState.svelte';
 import { CTA } from './styles';
+import { BUTTON_SOFT, BUTTON_DANGER, BUTTON_SM } from '~/styles/buttons';
 
 interface Props {
   /** Where "Annulla la richiesta" goes — the cart, or the product page. */
@@ -30,14 +31,12 @@ const { backHref } = Astro.props;
 
 const FIELD_ERROR =
   "text-danger m-0 flex items-start gap-1.5 text-[13px] font-medium before:flex-none before:not-italic before:content-['⚠']";
-const SMALL_BUTTON =
-  "relative min-h-0 min-w-0 cursor-pointer rounded-full border border-hair bg-white px-4 py-1.75 text-[14px] font-semibold text-ink after:absolute after:top-1/2 after:left-1/2 after:size-full after:min-h-12 after:min-w-12 after:-translate-x-1/2 after:-translate-y-1/2 after:content-[''] hover:border-accent hover:text-accent";
+const SMALL_BUTTON = `${BUTTON_SOFT} ${BUTTON_SM}`;
 /** Until the contract is ready there is nothing to sign — owner's call, 2026-10-07. */
 const MUTED_WHEN_DISABLED =
   'disabled:cursor-not-allowed disabled:bg-tint-2 disabled:text-ink-2 disabled:hover:bg-tint-2';
 /** "Ingrandisci" and "Cancella", sitting on the sign box's top edge. */
-const BOX_BUTTON =
-  'text-ink-2 flex min-h-0 min-w-0 cursor-pointer items-center gap-1.5 rounded-md bg-white/90 px-2.5 py-1 text-xs font-medium shadow-sm hover:bg-white hover:text-accent';
+const BOX_BUTTON = `${BUTTON_SOFT} ${BUTTON_SM}`;
 const DIALOG =
   'border-hair m-auto w-[min(100%-2rem,var(--dialog-width))] rounded-[14px] border bg-white p-0 text-ink shadow-xl backdrop:bg-black/45';
 ---
@@ -174,7 +173,7 @@ const DIALOG =
     </span>
     <span class="flex flex-wrap gap-2.5">
       <button
-        class="border-danger bg-danger-tint text-danger hover:bg-danger mt-1.5 cursor-pointer rounded-full border px-5.5 py-3.5 text-[15px] font-semibold hover:text-white disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-danger-tint disabled:hover:text-danger"
+        class:list={[BUTTON_DANGER, 'mt-1.5 disabled:cursor-not-allowed disabled:opacity-45']}
         type="button"
         data-contract-cancel
         hidden
@@ -234,14 +233,14 @@ const DIALOG =
       </p>
       <div class="mt-2 flex flex-wrap justify-end gap-2.5">
         <button
-          class="bg-tint text-ink hover:bg-tint-2 cursor-pointer rounded-full px-5 py-2.5 text-[15px] font-semibold"
+          class={BUTTON_SOFT}
           type="button"
           data-contract-cancel-keep
         >
           {t('checkoutContract.cancelKeep')}
         </button>
         <a
-          class="bg-danger hover:bg-danger/90 rounded-full px-5 py-2.5 text-[15px] font-semibold text-white no-underline"
+          class={BUTTON_DANGER}
           href={backHref}
         >
           {t('checkoutContract.cancelConfirm')}

@@ -1,4 +1,5 @@
 ---
+import { BUTTON_PRIMARY } from '~/styles/buttons';
 import PhoneCta from '~/components/global/PhoneCta.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { localeFromLocals, translate } from '~/lib/i18n';
@@ -29,7 +30,7 @@ const locale = localeFromLocals(Astro.locals);
 
       <div class="mt-8 flex flex-wrap gap-3">
         <a
-          class="font-display text-ui-strong hover:bg-accent-deep inline-flex min-h-14 cursor-pointer items-center justify-center gap-2.5 rounded-full bg-accent px-7 font-semibold text-white no-underline"
+          class:list={[BUTTON_PRIMARY]}
           href={routePath(locale, 'catalog')}
         >
           {translate(locale, 'notFound.catalog')}

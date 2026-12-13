@@ -1,4 +1,5 @@
 ---
+import { BUTTON_PRIMARY, BUTTON_WHATSAPP } from '~/styles/buttons';
 /**
  * Home hero — the owner's reference, miamedicalitalia.it (2026-08-31): a white
  * band carrying the copy on the left and the showcase card on the right, then
@@ -159,7 +160,7 @@ const checks = [
           {/* Stacked and full width on a phone, the reference's own pair. */}
           <div class="mid:mt-7 mid:flex-row mid:flex-wrap mid:items-center max-mid:mt-5 max-mid:flex-col flex gap-3">
             <a
-              class="max-mid:w-full inline-flex min-h-13.5 items-center justify-center gap-2.5 rounded-[var(--radius-control)] bg-[var(--color-accent)] px-7 text-[1.0625rem] font-semibold text-white no-underline hover:bg-[var(--color-accent-deep)]"
+              class:list={[BUTTON_PRIMARY, 'max-mid:w-full']}
               href={routePath(locale, 'catalogRental')}
             >
               {text('home.hero.rentNow')}
@@ -178,7 +179,7 @@ const checks = [
               </svg>
             </a>
             <a
-              class="max-mid:w-full inline-flex min-h-13.5 items-center justify-center gap-2.5 rounded-[var(--radius-control)] bg-[var(--color-phone-tint)] px-6 text-[1.0625rem] font-semibold text-[var(--color-phone-ink)] no-underline hover:bg-[#d3ecdd]"
+              class:list={[BUTTON_WHATSAPP, 'max-mid:w-full']}
               href={whatsappUrl()}
               target="_blank"
               rel="noopener"

@@ -1,4 +1,5 @@
 ---
+import { BUTTON_PRIMARY } from '~/styles/buttons';
 /**
  * The row between the filters and the grid: how many answers came back, and the
  * three ways to change what they look like.
@@ -145,7 +146,7 @@ const layouts = [
 
       <noscript>
         <button
-          class="font-display hover:bg-accent-deep rounded-field inline-flex min-h-11.5 flex-none items-center justify-center border-0 bg-accent px-5 font-semibold text-white"
+          class:list={[BUTTON_PRIMARY, 'flex-none']}
           type="submit"
         >
           {text('catalog.apply')}

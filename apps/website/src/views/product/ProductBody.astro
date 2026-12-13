@@ -1,4 +1,5 @@
 ---
+import { BUTTON_PRIMARY } from '~/styles/buttons';
 /**
  * The product page's body: breadcrumbs, the two columns, and the mobile price
  * bar.
@@ -144,7 +145,7 @@ const leftColumn = 'flex min-w-0 flex-[1_1_540px] flex-col gap-13';
       <span class="text-[18px] font-bold tabular-nums">{barPrice?.text ?? ''}</span>
     </p>
     <a
-      class="font-display text-ui-strong hover:bg-accent-deep inline-flex min-h-12 cursor-pointer items-center justify-center gap-2.5 rounded-full bg-accent px-6 font-semibold text-white no-underline"
+      class:list={[BUTTON_PRIMARY]}
       href="#order"
     >
       {barAction}

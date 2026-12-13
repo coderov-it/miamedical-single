@@ -18,6 +18,7 @@
   docs/code/storefront-cart.md
 -->
 <script lang="ts">
+  import { BUTTON_SOFT } from '~/styles/buttons';
   import type { CartCopy, CartView } from '~/lib/cart';
   import { CartState } from '~/lib/cart-state.svelte';
   import type { CartLine } from '~/lib/cart-store';
@@ -160,7 +161,7 @@
         </ul>
 
         <a
-          class="bg-tint font-display text-ink hover:bg-tint-2 inline-flex min-h-12 cursor-pointer items-center justify-center gap-2.5 self-start rounded-full px-5.5 text-[16px] font-semibold no-underline"
+          class={BUTTON_SOFT + ' self-start'}
           href={catalogPath}
         >
           <svg

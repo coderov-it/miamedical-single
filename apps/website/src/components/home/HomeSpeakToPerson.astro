@@ -1,4 +1,5 @@
 ---
+import { BUTTON_INVERSE } from '~/styles/buttons';
 /**
  * The closing "prefer to speak to a person?" band, matched to the reference
  * (miamedicalitalia.it, 2026-08-31): one rounded band on the page's dark
@@ -30,7 +31,7 @@ const text = (key: string) => translate(locale, key);
       </div>
 
       <a
-        class="max-mid:w-full max-mid:justify-center inline-flex min-h-13.5 flex-none items-center gap-2.5 rounded-[14px] bg-white px-6 text-[1.0625rem] font-semibold text-[var(--color-live)] no-underline hover:bg-[var(--color-phone-tint)]"
+        class:list={[BUTTON_INVERSE, 'max-mid:w-full flex-none']}
         href={whatsappUrl()}
         target="_blank"
         rel="noopener"

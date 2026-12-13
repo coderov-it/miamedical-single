@@ -13,11 +13,10 @@ import { CTA } from '~/components/checkout/styles';
 import LoadingState from '~/components/primitives/LoadingState.svelte';
 import { ANNOUNCE, FIELD_ERROR } from '~/components/account/fields';
 import { t } from '~/lib/labels';
+import { BUTTON_SOFT, BUTTON_SM } from '~/styles/buttons';
 
-const SMALL_BUTTON =
-  "relative min-h-0 min-w-0 cursor-pointer rounded-full border border-hair bg-white px-4 py-1.75 text-[14px] font-semibold text-ink after:absolute after:top-1/2 after:left-1/2 after:size-full after:min-h-12 after:min-w-12 after:-translate-x-1/2 after:-translate-y-1/2 after:content-[''] hover:border-accent hover:text-accent";
-const BOX_BUTTON =
-  'text-ink-2 flex min-h-0 min-w-0 cursor-pointer items-center gap-1.5 rounded-md bg-white/90 px-2.5 py-1 text-xs font-medium shadow-sm hover:bg-white hover:text-accent';
+const SMALL_BUTTON = `${BUTTON_SOFT} ${BUTTON_SM}`;
+const BOX_BUTTON = SMALL_BUTTON;
 const DIALOG =
   'border-hair m-auto w-[min(100%-2rem,52rem)] rounded-[14px] border bg-white p-0 text-ink shadow-xl backdrop:bg-black/45';
 ---

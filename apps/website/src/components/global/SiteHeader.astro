@@ -26,7 +26,8 @@ import LanguageSwitcher from '~/components/global/LanguageSwitcher.astro';
 import { publicPathForRequest, translate, type SiteLocale } from '~/lib/i18n';
 import { routePath } from '~/lib/routes';
 import { CONTACT } from '~/lib/site';
-import { EDITORIAL_CONTAINER, EDITORIAL_THEME, INVISIBLE_48 } from '~/styles/editorial';
+import { EDITORIAL_CONTAINER, EDITORIAL_THEME } from '~/styles/editorial';
+import { BUTTON_ICON, BUTTON_PILL_WHATSAPP } from '~/styles/buttons';
 
 interface Props {
   locale: SiteLocale;
@@ -144,9 +145,7 @@ const navLinkClass =
   'hover:text-[var(--color-accent)] aria-[current=page]:bg-accent-tint ' +
   'aria-[current=page]:text-[var(--color-accent)]';
 
-const headerIconClass =
-  `${INVISIBLE_48} grid size-11 place-items-center rounded-xl bg-[rgb(11_18_32_/_0.05)] ` +
-  'text-[var(--color-ink)] hover:bg-[rgb(11_18_32_/_0.09)] hover:text-[var(--color-accent)]';
+const headerIconClass = `${BUTTON_ICON} relative`;
 ---
 
 {/* `font-ui` because the chrome is not prose: the reference site sets its nav
@@ -229,7 +228,7 @@ const headerIconClass =
       <LanguageSwitcher {locale} {languagePaths} />
 
       <a
-        class="mid:max-wide:w-11 mid:max-wide:justify-center mid:max-wide:px-0 max-mid:hidden relative inline-flex min-h-11 items-center gap-2.25 rounded-xl bg-[var(--color-phone-tint)] px-3.75 text-base font-[650] whitespace-nowrap text-[var(--color-phone-ink)] tabular-nums no-underline hover:bg-[#d3ecdd]"
+        class:list={[BUTTON_PILL_WHATSAPP, 'mid:max-wide:w-11 mid:max-wide:px-0 max-mid:hidden relative whitespace-nowrap tabular-nums']}
         href={`tel:${CONTACT.phoneE164}`}
         aria-label={text('header.call', { phone: CONTACT.phoneDisplay })}
         data-analytics="phone-call"
