@@ -1,16 +1,11 @@
 /** Shared Tailwind utilities for the editorial home page and site chrome. */
-/*
- * `--color-ink` is the reference site's own measured ink (rgb(27,36,55)) since
- * 2026-08-31, not the near-black #0b1220 this scope used to invent: at 700
- * weight that black made every card name and section title read heavier than
- * theirs. `--color-ink-soft` is their secondary, rgb(94,104,120)-ish.
- */
+/* 2026-12-13: adopt the miamedicalitalia.it palette. */
 export const EDITORIAL_THEME =
-  '[--color-ink:#1b2437] [--color-ink-soft:#5e6878] [--color-surface:#f0f2fa] ' +
-  '[--color-surface-2:#f5f6fb] [--color-line:#e7e9ef] [--color-accent:#3846b1] ' +
-  '[--color-accent-deep:#262d97] [--color-live:#12924f] [--color-phone-tint:#e1f3e8] ' +
+  '[--color-ink:#1b2437] [--color-ink-soft:#49536b] [--color-surface:#edf1fa] ' +
+  '[--color-surface-2:#f6f7fa] [--color-line:#e4e8f0] [--color-accent:#2e4699] ' +
+  '[--color-accent-deep:#253a80] [--color-live:#12924f] [--color-phone-tint:#e1f3e8] ' +
   '[--color-phone-ink:#0b5c39] [--radius-stage:32px] [--radius-bar:24px] ' +
-  '[--radius-control:16px] [--shadow-whisper:0_18px_44px_rgb(11_18_32_/_0.06)] ' +
+  '[--radius-control:14px] [--shadow-whisper:0_18px_44px_rgb(11_18_32_/_0.06)] ' +
   '[--band-1:clamp(48px,calc(4.29vw+17px),72px)] ' +
   '[--band-2:clamp(56px,calc(5vw+20px),84px)] ' +
   '[--band-3:clamp(64px,calc(5.71vw+23px),96px)] ' +

@@ -5,25 +5,12 @@
  * of them generates utilities (`bg-tint`, `border-hair`, `rounded-card`,
  * `text-ui`, …).
  *
- * The layout language is still "Variante B — Sereno"
- * (docs/visual/examples/home/variant-b-sereno.html) — alternating bands, one
- * hairline, one radius, figure/ground inversion. Its PALETTE and its TYPEFACES
- * are not: on 2026-08-10 the owner took the whole site to the reference designs'
- * near-neutral grey with a single blue accent, and to Instrument Sans as the one
- * face.
- *
- * What did NOT move, and is not up for taste: the two-paint focus ring, the 48px
- * target rule, and every AAA contrast ratio. The recolour was done in OKLCh with
- * lightness preserved precisely so it cost none of them.
- *
- * The 16px type floor used to be on that list and no longer is. On 2026-08-31
- * the owner took the phone to 14/16; above `mid` 16px still holds. The step,
- * what it costs and the mitigations that keep it safe are on `--text-phone-body`
- * in theme.css, and the one declaration that applies it is in the base layer
- * below. Everything else on the list is unchanged and still not up for taste.
+ * 2026-12-13: adopt the miamedicalitalia.it palette; theme.css records
+ * the current contrast ratios. Focus and target-size rules remain below.
  */
 
 @import 'tailwindcss';
+@import './fonts.css';
 @import './theme.css';
 
 /* app.css lives two levels below `src/`, which is where every template is. */
@@ -129,10 +116,7 @@
       background-color 150ms ease;
   }
 
-  /* A placeholder is a hint, never a label: it disappears exactly when the user
-     needs it most — which is why it must also LOOK like a hint. Its own tier, one
-     step below the muted ink and still AA; see `--color-ink-placeholder`. The
-     prototype's #8A93A8 fails 1.4.3 and is not the answer here either. */
+  /* Examples only, never labels; see the contrast in theme.css. */
   ::placeholder {
     color: var(--color-ink-placeholder);
     opacity: 1; /* Firefox dims placeholders by default */
@@ -146,24 +130,8 @@
 
   /* ---------------------------------------------------------------- focus */
 
-  /* The highest-leverage accessibility fix in the design. The prototypes' single
-     brand-blue ring is 1.0:1 against a brand-blue button — literally invisible
-     on every primary CTA (SC 2.4.13 / 1.4.11). So it stays TWO paints, because
-     neither colour survives every surface on its own.
-
-     What each paint is for, measured:
-
-       white 2px, hugging the control   16.3:1 on --color-footer
-                                         7.84:1 on an accent button
-                                        11.03:1 on the accent-deep band
-       accent 2px, just outside it       7.84:1 on white
-                                        ~7.4:1 on a tint band
-
-     It used to be a 3px white band under a 6px `--color-ink` shadow: 9px of
-     near-black around every focused control, which on a white card reads as a
-     hard slab rather than a ring. Same obligation, less than half the footprint,
-     and the heavy paint is now the brand blue instead of ink. Both paints follow
-     `border-radius` on their own, so the ring keeps the control's shape. */
+  /* Two paints keep focus visible on light and dark surfaces. White on footer:
+     15.51:1; white on accent: 8.56:1; accent on tint: 8.12:1. */
   *:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
@@ -258,7 +226,7 @@
   outline: none;
   border-color: var(--color-accent);
   background-color: #fff;
-  box-shadow: 0 0 0 4px rgb(56 70 177 / 0.12);
+  box-shadow: 0 0 0 4px rgb(46 70 153 / 0.12);
 }
 
 /*

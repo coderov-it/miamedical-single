@@ -20,23 +20,23 @@ export const BRAND = {
 /**
  * The palette, as hex.
  *
- * ⚠️ Mirrors the tokens in `apps/website/src/styles/app.css` — `page` is
+ * ⚠️ Mirrors the tokens in `apps/website/src/styles/theme.css` — `page` is
  * `--color-tint`, `ink` is `--color-ink`, `hair` is `--color-hair`, and so on. It has to
  * be written out rather than referenced because email clients strip `<style>` blocks and
  * do not resolve CSS custom properties: every colour in a message is an inline literal
  * or it is nothing. Change a token on the site and change it here.
  *
  * `button` is the one deliberate divergence. The storefront's primary CTA is
- * `--color-accent` (#3846b1); in email it is black, which is what makes the single
+ * `--color-accent` (#2e4699); in email it is black, which is what makes the single
  * action unmistakable in a message with no other colour in it.
  */
 export const COLORS = {
-  page: '#f5f6f7',
+  page: '#f7f9fc',
   card: '#ffffff',
-  ink: '#303137',
-  inkSoft: '#525358',
-  inkFaint: '#929397',
-  hair: '#e7e8ea',
+  ink: '#1b2437',
+  inkSoft: '#49536b',
+  inkFaint: '#8a93a8',
+  hair: '#e4e8f0',
   button: '#000000',
   buttonText: '#ffffff',
 } as const;

@@ -1,87 +1,5 @@
-/* Tailwind v4 CSS-first theme tokens and local font faces. */
-/* ---------------------------------------------------------------- fonts --- */
-/*
- * TWO faces, the way the reference site actually pairs them: Lexend for
- * display and chrome, Atkinson Hyperlegible for prose.
- *
- * MEASURED, not guessed (2026-08-31, computed styles off miamedicalitalia.it's
- * own catalogue DOM):
- *
- *   Lexend    34/800 page title · 17.5/700 card name · 17/700 price ·
- *             16.5/700 card action · 16/700 nav · 15.5/700 filter pills
- *   Atkinson  18.5/400 page lede · 16/400 card blurb · 16/700 "Disponibile" ·
- *             17.5/400 running prose
- *
- * That supersedes the "Lexend for everything" reading of 2026-08-31: the site
- * sets Lexend on its headings and controls only. Using a display face for
- * prose was what made our catalogue cards read as a wall of text — at the same
- * 16px, Lexend runs ~10% wider per line and carries a much larger x-height
- * than Atkinson, so a two-line blurb had the presence of a heading.
- *
- * Atkinson is also the Braille Institute's low-vision face, which is the
- * audience this shop serves, and it ships a real italic — so prose <em> stops
- * being a synthesised oblique.
- *
- * The change is the seams alone: `--font-display` and `--font-ui` are Lexend,
- * `--font-body` is Atkinson, `--font-card` / `--font-pdp` follow them. Inter's
- * @font-face stays below on the usual terms — an unreferenced face downloads
- * nothing, and a face change is re-pointing a seam.
- */
-@font-face {
-  font-family: 'Lexend';
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('/fonts/lexend-variable-latin.woff2') format('woff2');
-}
+/* Tailwind v4 CSS-first theme tokens. */
 
-@font-face {
-  font-family: 'Atkinson Hyperlegible';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/atkinson-hyperlegible-400-latin.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Atkinson Hyperlegible';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('/fonts/atkinson-hyperlegible-700-latin.woff2') format('woff2');
-}
-
-/* The real italic. Its absence was the one legibility cost the single-face
-   override carried, and it is what makes this a revert rather than a swap. */
-@font-face {
-  font-family: 'Atkinson Hyperlegible';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/atkinson-hyperlegible-400-italic-latin.woff2') format('woff2');
-}
-
-/*
- * Inter is the editorial design system's face (the 2026-08 blueprint): the site
- * chrome and the home page select it directly, and it dresses the product and
- * blog cards — the one surface the locked card design names by hand. The full
- * 100–900 range is declared because the blueprint uses mid weights
- * (550/650/750/780) that a 400–800 clamp would still cover but the spec file
- * declares in full.
- *
- * instrument-sans-variable-latin.woff2 is still in public/fonts/ but no longer
- * referenced or preloaded, on the same terms the Lexend and Atkinson files were
- * kept under: so the 2026-08-10 override could be restored without a download.
- */
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('/fonts/inter-variable-latin.woff2') format('woff2');
-}
-
-/* ---------------------------------------------------------------- theme --- */
 
 @theme {
   /* -- typefaces ---------------------------------------------------------- */
@@ -98,110 +16,38 @@
 
   /* -- colour ------------------------------------------------------------- */
 
-  /*
-   * NEUTRAL GREY + ONE BLUE ACCENT. Owner decision, 2026-08-10.
-   *
-   * The greys used to be a dilution of the brand blue — same hue direction, a
-   * little saturation — which made every surface on the site read faintly blue.
-   * They are now near-neutral: hue 275 held at chroma 0.002–0.011, which is
-   * where the reference designs put them. Blue survives in exactly one place,
-   * the accent, and it got MORE saturated rather than less. That contrast
-   * between neutral ground and one vivid accent is the whole look.
-   *
-   * Every value was re-derived in OKLCh with its LIGHTNESS PRESERVED, so the
-   * recolour cost nothing in contrast — the ratios in the comments below are
-   * measured, and each is within 0.01 of what the blue-tinted token measured.
-   * If you add a grey, add it at hue 275 and chroma <= 0.012, and check it.
-   */
-
-  /* Never 100% black (stings on a bright screen) and never navy. 12.96:1. */
-  --color-ink: #303137;
-
-  /* STILL CORRECTED, and still the reason this tier exists. The prototype's
-     secondary ink is #5d6470 (5.96:1) — AA but not AAA. This project holds the
-     muted tier at AAA because magnified and low-vision reading is the norm
-     here, not the exception. 7.67:1 — do not lighten it. */
-  --color-ink-2: #525358;
-
-  /* PLACEHOLDER TEXT ONLY. 3.58:1 on white — AA for large text and UI, under the
-     4.5:1 that 1.4.3 asks of body copy, and chosen deliberately.
-
-     THE NUMBER THAT MATTERS HERE IS THE OTHER ONE. A placeholder is not read
-     against the background, it is read against the answer that replaces it, and
-     that separation is 3.62:1 against `--color-ink`. The two earlier attempts both
-     failed on exactly that axis while looking fine on paper: `--color-ink-2` scores
-     a comfortable 7.67:1 on white but only 2.59:1 against body text, and so does
-     anything darker — the hint and the answer come out the same colour, and a
-     customer cannot tell a filled field from an empty one at a glance.
-
-     Both figures clear 3:1 here, which is the most muting available before the
-     white contrast drops below that floor too. Two things make the AA shortfall
-     safe rather than sloppy, and both must stay true: every field carries a
-     PERMANENTLY VISIBLE <label> (see FIELD_LABEL), and a placeholder holds an
-     example only — never a label, a unit, or anything the customer needs after they
-     start typing. Put essential wording in one and this value becomes a bug. */
-  --color-ink-placeholder: #86878d;
-
-  /* Non-text, aria-hidden ONLY. Never put a readable word in this colour. */
-  --color-ink-decorative: #929397;
-
-  /* The page ground on every surface but the home page: content is raised in
-     white on a muted field, so a card separates by its own fill rather than by
-     a hairline against white-on-white (owner, 2026-08-30, matching
-     miamedicalitalia.it). The home page keeps white — its editorial bands paint
-     their own grounds and stack against each other. */
+  /* 2026-12-13: adopt the miamedicalitalia.it palette.
+     On white: ink 15.51:1, ink-2 7.68:1, placeholder 3.89:1 (3.68:1 on a field).
+     The live site's placeholder #8a93a8 is 2.92:1 on a field, so ours is one
+     step darker on the same hue. Placeholders are examples, not labels. */
+  --color-ink: #1b2437;
+  --color-ink-2: #49536b;
+  --color-ink-placeholder: #78819a;
+  --color-ink-decorative: #8a93a8;
   --color-page: #f6f7fa;
-
-  --color-tint: #f5f6f7; /* section bands, wells, soft fills */
-  --color-tint-2: #f0f0f1; /* pressed / hover state of a tint fill */
-
-  /* The hairline. One step below --tint, so it reads on white AND on a band
-     without ever hardening into a frame. --hair-strong is hover only: the line
-     darkens, it does not change.
-
-     --hair-strong alone did NOT get the reference's lighter value. It draws
-     form-control boundaries, where the line is the only
-     thing saying where to type — lightening it weakens an edge that is already
-     only 1.52:1. Lightness kept, chroma dropped. */
-  --color-hair: #e7e8ea;
-  --color-hair-strong: #d1d1d4;
-
-  /* The one blue, from the reference designs. More saturated than the old
-     #2e4699 and slightly lighter, so it still clears AAA as text and as a
-     button fill — but only just. Do not lighten either of these. */
-  --color-accent: #3846b1; /* 7.84:1 — safe as text and as a button fill */
-  --color-accent-deep: #262d97; /* 11.03:1 with white — the closing CTA band */
-
-  /* The accent's palest step (7:1 with the accent as text on it). Fills quiet
-     accent-labelled actions and SELECTED chips/pills — the fill-based selection
-     marker that replaced accent borders (owner rule 2026-08-19: controls are
-     fills, never borders). The home product-card action uses the same value. */
-  --color-accent-tint: #eef0fb;
-
-  /* The page still closes by descending, but the two steps are no longer the
-     same colour: the CTA band is the blue accent's dark step, and the footer
-     below it is neutral near-black. Blue is the accent and the footer is
-     ground, which is the point of the recolour — the old navy-on-navy descent
-     was the single largest source of the blue cast. */
-  --color-footer: #1f2023;
-  --color-on-dark: #a9aaae; /* 7.02:1 on --color-footer */
-  --color-on-deep: #cdced2; /* 7.01:1 on the LIGHTER --color-accent-deep */
-
-  /* Semantic colours keep their chroma. Neutralising these would be the one
-     recolour that costs something real: a desaturated "Disponibile" or a grey
-     error stops being identifiable as status at all (SC 1.4.1). */
-  --color-ok: #0e6b41; /* 6.57:1 — "Disponibile", "incluso" */
-  --color-danger: #c2402a; /* 5.17:1 — errors */
-  --color-star: #d99a2b; /* the page's only warm tone, aria-hidden stars */
-
-  /* The danger tier's palest step — `--color-accent-tint`'s counterpart, and used
-     the same way: a DESTRUCTIVE action fills it and labels itself in
-     `--color-danger`, so "Rimuovi" reads as a delete before anyone hovers it
-     (owner, 2026-08-20). Danger on this is 4.8:1 — AA, and the same tier
-     concession `--color-danger` itself already documents; red cannot reach the
-     7:1 the neutral text tiers hold without going brown. Hover inverts to the
-     solid fill with white (5.17:1). */
+  --color-tint: #f7f9fc;
+  --color-tint-2: #e9edf4;
+  --color-hair: #e4e8f0;
+  --color-hair-strong: #cbd3e4;
+  /* On white: accent 8.56:1, accent-deep 10.52:1. */
+  --color-accent: #2e4699;
+  --color-accent-deep: #253a80;
+  --color-accent-tint: #edf1fa;
+  --color-accent-border: #c9d4ee;
+  --color-accent-edge: #d9e1f2;
+  --color-footer: #1b2437;
+  --color-on-dark: #b9c2d6; /* 8.68:1 on footer */
+  --color-on-deep: #ffffff; /* 10.52:1 on accent-deep */
+  --color-ok: #0e6b41;
+  --color-ok-tint: #e8f5ee;
+  --color-ok-border: #bfe3cf;
+  --color-ok-dot: #1fa855;
+  --color-danger: #c2402a;
   --color-danger-tint: #fdf2ef;
+  --color-star: #e8a013;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-hover: #1ebe5d;
+  --color-warning: #8a6b00;
 
   /* -- type scale ---------------------------------------------------------- */
 
@@ -223,7 +69,7 @@
    * who needs 200% still gets it. What it does cost is the readers who never
    * change a setting and would have been served by the larger default. The
    * mitigations that make that survivable are all still in force and must stay:
-   * the AAA contrast tiers, the 48px targets, and Atkinson Hyperlegible — which
+   * the text contrast tiers, the 48px targets, and Atkinson Hyperlegible — which
    * holds a larger x-height at 14px than most faces do at 16.
    *
    * The base metric is 16px/1.5, the reference designs' own. `--text-body` and
@@ -273,49 +119,21 @@
 
   /* -- shape --------------------------------------------------------------- */
 
-  /* One generous radius plus the pill for buttons. --radius-field is the only
-     smaller step, for controls and wells inside a card.
-
-     THE PILL WAS A DESKTOP SHAPE FOR ONE DAY. On 2026-08-31 the owner took
-     every control that wore `rounded-full` below `mid` to `--radius-field`, and
-     then, the same day, took the catalogue's filter row and pager there at
-     EVERY width: they sit under a header whose own buttons are 12px, and one
-     page carrying both shapes reads as two unrelated decisions.
-
-     So the rule is now the simpler one — a control is `--radius-field`, and the
-     two shorter than 40px (the tab bar's active marker, the product row's
-     action) are 10px. Write it plainly as `rounded-field`; a surviving
-     `mid:rounded-full max-mid:rounded-field` pair is a control that has not
-     been swept yet, not a decision.
-
-     Circles stay circles only where the shape IS the meaning: the carousel
-     dots, the cart badge, the review avatars and the source chips. */
+  /* 2026-12-13: adopt the miamedicalitalia.it palette and control radius. */
+  --radius-control: 14px;
   --radius-field: 12px;
   --radius-card: 18px;
   --radius-panel: 22px;
   --radius-spot: 28px;
 
-  /* The marketing pages' one shadow, under the home search panel: wide and
-     almost invisible. Everything else there is defined by the hairline. */
-  --shadow-soft: 0 2px 4px rgb(31 32 35 / 0.04), 0 12px 34px rgb(31 32 35 / 0.07);
-
-  /*
-   * The commerce elevation set, from the reference designs — used by the product
-   * page, the checkout and the cart. (Named `pdp` because the product page was
-   * the first to need them; they are the whole site's now.)
-   *
-   * The tint is a dark NEUTRAL — chroma 0.012, down from 0.06 with the recolour —
-   * and must never be the accent `#3846b1`. At a 30px blur a saturated blue
-   * stops reading as a shadow and becomes a coloured halo ringing the card: same
-   * geometry, wrong colour, and the whole panel looks like it is glowing. The
-   * old 0.06 was a mild case of exactly that, which is why it went down rather
-   * than merely sideways.
-   */
-  --shadow-pdp-card: 0 1px 3px oklch(0.35 0.012 275 / 0.06);
-  --shadow-pdp-panel:
-    0 1px 2px oklch(0.35 0.012 275 / 0.05), 0 10px 30px oklch(0.35 0.012 275 / 0.08);
-  --shadow-pdp-pop: 0 12px 32px oklch(0.35 0.012 275 / 0.16);
-  --shadow-pdp-cal: 0 16px 40px oklch(0.35 0.012 275 / 0.18);
+  --shadow-raised: 0 4px 14px rgb(46 70 153 / 0.28);
+  --shadow-card: 0 1px 2px rgb(27 36 55 / 0.04);
+  --shadow-chip: 0 2px 8px rgb(27 36 55 / 0.08);
+  --shadow-soft: 0 2px 4px rgb(27 36 55 / 0.04), 0 12px 34px rgb(27 36 55 / 0.07);
+  --shadow-pdp-card: 0 1px 3px rgb(27 36 55 / 0.06);
+  --shadow-pdp-panel: 0 1px 2px rgb(27 36 55 / 0.05), 0 10px 30px rgb(27 36 55 / 0.08);
+  --shadow-pdp-pop: 0 12px 32px rgb(27 36 55 / 0.16);
+  --shadow-pdp-cal: 0 16px 40px rgb(27 36 55 / 0.18);
 
   /* -- layout -------------------------------------------------------------- */
 
@@ -430,7 +248,7 @@
   /* The tab bar lifts off the page rather than ruling itself off it — the
      reference's own shadow, and the one place on the site a shadow says
      "this floats above the document" rather than "this is a card". */
-  --shadow-tabbar: 0 -4px 16px rgb(31 32 35 / 0.07);
+  --shadow-tabbar: 0 -4px 16px rgb(27 36 55 / 0.07);
 
   /* -- breakpoints --------------------------------------------------------- */
 
