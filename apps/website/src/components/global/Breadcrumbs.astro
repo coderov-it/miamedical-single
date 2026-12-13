@@ -35,21 +35,12 @@ const jsonLd = {
 };
 ---
 
-<nav class="mid:pb-4 max-mid:pb-2" aria-label={translate(locale, 'breadcrumbs.label')}>
-  {/* 14px, regular, muted — a trail kept for structured data and orientation,
-       not a second heading. It used to render 16px/600 with a bold near-black
-       current item, so a category page opened with the same word twice: once in
-       the trail and once as the h1 under it (owner, 2026-08-30).
-       
-       11px AND LIGHT ON A PHONE (owner, 2026-08-31). This is the one place on
-       the site that deliberately sits under the phone's 14px step, and the
-       reason is what the trail is FOR here: nobody navigates by it on a 390px
-       screen — it is kept for the BreadcrumbList structured data below and for
-       orientation at a glance. It is not body copy, and the JSON-LD carries the
-       same strings at full fidelity whatever this renders at, so search engines
-       and assistive technology lose nothing. It stays a real, focusable link
-       with the full 48px hit area; only the paint shrinks. */}
-  <ol class="mid:gap-2 mid:text-[14px] max-mid:gap-1.5 max-mid:text-[11px] max-mid:font-light flex flex-wrap items-center">
+<nav class="mid:pb-3 max-mid:pb-2" aria-label={translate(locale, 'breadcrumbs.label')}>
+  {/* The client requires a 1:1 match with miamedicalitalia.it on desktop
+       (2026-12-13): blue links, muted current item and 16px Lexend; type weights
+       stay one step lighter (owner, 2026-12-13). On phones the 11px trail keeps
+       orientation compact; its links retain 48px targets and JSON-LD full text. */}
+  <ol class="mid:gap-2 mid:font-display mid:text-[16px] mid:font-bold max-mid:gap-1.5 max-mid:text-[11px] max-mid:font-light flex flex-wrap items-center">
     {items.map((crumb, index) => (
       <li class="flex items-center gap-2">
         {/*
@@ -62,7 +53,7 @@ const jsonLd = {
           */}
         {crumb.href ? (
           <a
-            class="text-ink-2 relative inline-flex items-center font-normal after:absolute after:top-1/2 after:left-1/2 after:size-full after:min-h-12 after:min-w-12 after:-translate-x-1/2 after:-translate-y-1/2 after:content-['']"
+            class="text-accent relative inline-flex items-center mid:py-1 max-mid:font-normal after:absolute after:top-1/2 after:left-1/2 after:size-full after:min-h-12 after:min-w-12 after:-translate-x-1/2 after:-translate-y-1/2 after:content-['']"
             href={crumb.href}
           >
             {crumb.label}
@@ -77,7 +68,7 @@ const jsonLd = {
             assistive technology, so the lighter tone is acceptable here.
           */}
         {index < items.length - 1 && (
-          <span class="text-ink-decorative" aria-hidden="true">
+          <span class="text-ink-2" aria-hidden="true">
             ›
           </span>
         )}

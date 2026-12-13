@@ -12,8 +12,8 @@
  * The selected segment is the accent fill; the rest are the white well. Fills,
  * never borders (CLAUDE.md § controls) — the hairlines here divide, they do not
  * mark selection. The weight does not mark it either: every segment is
- * `font-semibold`, the weight this project gives a control (see the dropdown
- * trigger and the editorial CTA). Bold is for headings and prices.
+ * `font-bold`, matching the reference at the owner’s one-step-lighter weight
+ * (2026-12-13).
  *
  * The 48px target rule is met by the segment itself, so there is no overlay
  * pseudo-element as the pills carry: nothing here is smaller than it looks.
@@ -30,7 +30,7 @@ const locale = localeForRequest();
 ---
 
 <div
-  class="border-hair max-mid:w-full mid:w-auto rounded-field inline-flex flex-none overflow-hidden border bg-white"
+  class="border-accent-border max-mid:w-full mid:w-auto rounded-field inline-flex flex-none overflow-hidden border-2 bg-white"
   role="group"
   aria-label={translate(locale, 'catalog.viewFilter')}
 >
@@ -40,8 +40,8 @@ const locale = localeForRequest();
         /* The padding halves on a phone. Four segments at the desktop 20px
              ran 40px past a 390px screen and clipped "Usato" — a control that
              hides one of its four answers. */
-        'font-display max-mid:flex-[1_1_auto] max-mid:min-w-0 max-mid:px-1 mid:px-5 inline-flex min-h-12 items-center justify-center text-center text-base whitespace-nowrap font-semibold no-underline',
-        index > 0 && 'border-hair border-s',
+        'font-display max-mid:flex-[1_1_auto] max-mid:min-w-0 max-mid:px-1 mid:px-5 inline-flex min-h-12 items-center justify-center text-center text-base whitespace-nowrap font-bold no-underline',
+        index < pills.length - 1 && 'border-accent-border border-e',
         pill.isActive
           ? 'hover:bg-accent-deep bg-accent text-white'
           : 'hover:bg-accent-tint text-ink-2 bg-white',

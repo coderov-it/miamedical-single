@@ -42,8 +42,8 @@ tab bar       sticky bottom · pad 6/8/8+safe · 5 tabs flex-1
               icon pill 52×30 r999 · active fill #edf1fa
               shadow 0 -4px 16px rgb(27 36 55 / .07)
 FAB           WhatsApp 52×52 circle · bottom 92px (tab bar + 16)
-product row   flex gap14 pad14 r16 · img 92×92 r12 pad6 tint
-              name 700 16.5/1.3 · sub muted · price 700 16 accent
+product row   grid: 94px photo + text · gap12 pad12 · img r12 pad6
+              badge, name, excerpt, price + availability, blue action
 filter row    flex gap8 overflow-x:auto · margin 0 -20px · padding 0 20px 4px
               pill h44 pad 0 18 r999 700/15
 search        h56 r14 · pad 0 52 0 46 · 500 18px
@@ -61,8 +61,8 @@ catalogue was 12286px and is now ~6900px.
 | --------------- | ------------------------ | --------------------- | ---------------------------------------------------------------------------------------------------- |
 | tab labels      | 13.3px                   | 16px                  | the tab bar keeps 16px; the phone step is for prose, not chrome                                      |
 | tab count       | 5                        | 4                     | four 16px labels fit 390px, five clip; their fifth is "Aiuto", which the support launcher already is |
-| row photo       | 92px                     | 84px                  | our row carries an action column theirs does not; at 92 the price wrapped                            |
-| row content     | name / blurb / price     | name / price / action | the action is the owner's, and it is the only word on the row that says what happens next            |
+| row photo       | 92px                     | 94px                  | the phone row retains a clear image beside the content |
+| row content     | name / blurb / price     | badge / name / excerpt / price / stock / action | desktop card content stays available on phones |
 | secondary CTA   | white + 2px green border | green tint fill       | controls are fills, never borders                                                                    |
 | control shape   | pills (`999px`)          | `rounded-field` 12px  | the pill is a desktop shape; on a phone it reads wrong (owner, 2026-08-31)                           |
 | unselected pill | outlined                 | white fill            | same rule                                                                                            |
@@ -83,14 +83,11 @@ Four tabs, server-rendered active state, no JavaScript.
 labelled pill above it. The wide pill covered a category tile, a product tile
 and a review card on the three screens it was checked against.
 
-**`components/catalog/ProductCard.astro`** — the biggest single win. A card
-above `mid`, a list row below it, **same four children**, placed by explicit
-`grid-area` coordinates on a three-column grid (photo · text · action). The name
-spans columns two and three; the price and the action pill take one each, which
-is what stops them overlapping. 336px → ~120px per product.
-
-Keep those four children flat. Wrap the text in a div to "tidy it up" and the
-row becomes impossible without a second copy of the card.
+**`components/catalog/ProductCard.astro`** — below `mid`, a two-column grid
+keeps a 94px photo on the left and the badge, title, excerpt, offer, stock and
+blue action on the right. The body and action have their own rows, so long
+translations wrap without overlapping. Desktop uses the reference grid card or
+its wider list layout; both use the same markup.
 
 **`components/home/HomeHero.astro`** — three direct children rather than two, so
 `order` can put the search card first on a phone. `order` only sorts siblings; a

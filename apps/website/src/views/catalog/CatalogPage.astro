@@ -30,7 +30,6 @@
  * recenti" rank on columns the product summaries do not carry.
  */
 import Breadcrumbs from '~/components/global/Breadcrumbs.astro';
-import FinderEntry from '~/components/global/FinderEntry.astro';
 import ProductTypeStrip from '~/components/catalog/ProductTypeStrip.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { cached, CATALOG_POLICY } from '~/lib/cache';
@@ -202,7 +201,7 @@ const trail: { label: string; href?: string }[] = [
   { label: translate(locale, 'home'), href: routePath(locale, 'home') },
   /* "Catalogo", not the h1's "Catalogo prodotti" — a trail names the place, and
      the reference's own crumb is the short form. */
-  { label: translate(locale, 'catalog.breadcrumb'), href: routePath(locale, 'catalog') },
+  { label: translate(locale, 'catalog.breadcrumb'), ...(query.type || activeCategory ? { href: routePath(locale, 'catalog') } : {}) },
 ];
 if (query.type) {
   const label = productTypeLabel(query.type, locale);
@@ -274,25 +273,19 @@ const nextUrl = meta.page < meta.pageCount ? pageLink(meta.page + 1) : null;
        reads as a card, not as chrome. */}
   <div class="bg-page">
     <div class="max-mid:border-hair max-mid:border-b max-mid:bg-white">
-      <div class="max-w-page px-gutter max-mid:pt-3 mx-auto w-full pt-[clamp(22px,2.4vw,34px)]">
+      <div class="max-w-page px-gutter max-mid:pt-3 mx-auto w-full mid:pt-[20px]">
         <Breadcrumbs items={trail} />
 
-        {/* THE MODE SEGMENT SITS ON THE TITLE'S LINE, hard right and bottom-
-             aligned to it (owner, 2026-09-05, and the reference's own
-             arrangement). "Which half of the shop" is a statement about the
-             page, so it belongs beside the page's name; the row below it is
-             for narrowing what is already on screen.
-             
-             What made this masthead unclean the first time was not the
-             position — it was a `bg-tint` search field with no edges on a grey
-             ground and a 149px caption repeating its own placeholder. Both are
-             fixed in CatalogSearch; this is the layout back where it belongs. */}
+        {/* The mode segment sits on the title line, hard right and bottom-aligned:
+             it names the shop mode while the next row narrows the results. The
+             client requires a 1:1 desktop match (2026-12-13), including the
+             search caption; type weights stay one step lighter (owner, 2026-12-13). */}
         <div class="mid:flex-row mid:items-end mid:justify-between mid:gap-8 mid:pb-5 max-mid:gap-3 max-mid:pb-3.5 flex flex-col">
           <CatalogHead heading={copy.heading} lede={copy.lede} />
           <CatalogViews {pills} />
         </div>
 
-        <div class="mid:pb-6.5 max-mid:pb-3">
+        <div class="mid:pb-5 max-mid:pb-3">
           <CatalogSearch {query} />
         </div>
 
@@ -306,15 +299,13 @@ const nextUrl = meta.page < meta.pageCount ? pageLink(meta.page + 1) : null;
 
     <div class="max-w-page px-gutter max-mid:pt-5 mx-auto w-full pb-[clamp(40px,4.2vw,60px)]">
       {showDirectory && <CategoryDirectory {tiles} />}
-      {showDirectory && <FinderEntry class="mb-8.5" />}
-
-      {!showDirectory && <CatalogToolbar {query} {total} {subject} />}
+      {showDirectory && <h2 class="mb-3.5 text-[1.375rem]/[1.28] font-bold">{translate(locale, 'catalog.allProducts')}</h2>}
+      <CatalogToolbar {query} {total} {subject} />
 
       <CatalogListing
         {products}
         {meta}
         layout={query.layout}
-        heading={showDirectory ? translate(locale, 'catalog.allProducts') : undefined}
         context={query.context}
         pageHref={pageLink}
       />

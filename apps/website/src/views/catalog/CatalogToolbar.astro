@@ -27,12 +27,8 @@ import { BUTTON_PRIMARY } from '~/styles/buttons';
  * Every control carries the whole browse state and drops the page number,
  * because narrowing or re-sorting a list invalidates where you were in it.
  *
- * WEIGHT IS HIERARCHY, NOT DECORATION. The count leads at `font-semibold`, the
- * layout switch and the sort control are `font-semibold` like every other
- * control on the site, and the two labels — "Solo disponibili", "Ordina per:" —
- * are `font-medium`, because a label naming a control is not competing with it.
- * This whole row used to be bold, which is how a page ends up looking as though
- * bold were its body weight (owner, 2026-09-05).
+ * WEIGHT IS HIERARCHY, NOT DECORATION. The count, stock label and controls use the reference’s 700 mapped to
+ * `font-bold`, one step lighter (owner, 2026-12-13).
  */
 import Dropdown from '~/components/primitives/Dropdown.astro';
 import { sortOptions, type CatalogQuery } from '~/lib/catalog-page';
@@ -65,33 +61,33 @@ const state = {
 const countKey = total === 1 ? 'one' : 'many';
 const countLabel = subject
   ? text(`catalog.countIn.${countKey}`, { count: total, name: subject })
-  : text(`catalog.count.${countKey}`, { count: total });
+  : text(`catalog.found.${countKey}`, { count: total });
 
 const stockHref = catalogPath({ ...state, inStock: !query.inStock, layout: query.layout }, locale);
 
 const layoutClass =
-  'font-display inline-flex min-h-11 items-center gap-2 px-3.5 text-base font-semibold no-underline';
+  'font-display inline-flex min-h-11 items-center gap-2 px-3.5 text-base font-bold no-underline';
 const layouts = [
   { id: 'grid', label: text('catalog.layout.grid') },
   { id: 'list', label: text('catalog.layout.list') },
 ] as const;
 ---
 
-<div class="mid:flex-row mid:items-center mid:justify-between mid:gap-4 mid:pb-5 max-mid:gap-2.5 max-mid:pb-4 flex flex-col">
-  <p class="font-ui text-ink text-[1.0625rem] font-semibold tabular-nums">{countLabel}</p>
+<div class="mid:flex-row mid:items-center mid:justify-between mid:gap-4 mid:pb-4 max-mid:gap-2.5 max-mid:pb-4 flex flex-col">
+  <p class="font-ui text-ink text-[1.0625rem] font-bold tabular-nums">{countLabel}</p>
 
   <div class="mid:justify-end flex flex-wrap items-center gap-2.5">
     {/* A real checkbox glyph, drawn rather than native, because the control is
          a link — the tick has to follow the URL, not a form value. */}
     <a
-      class="font-display text-ink inline-flex min-h-12 items-center gap-2.25 px-1.5 text-base font-medium no-underline"
+      class="font-display text-ink inline-flex min-h-12 wide:min-w-[168.6px] items-center gap-2.25 px-1.5 text-base font-bold no-underline"
       href={stockHref}
       aria-pressed={query.inStock ? 'true' : 'false'}
       role="switch"
     >
       <span
         class:list={[
-          'grid size-5.5 flex-none place-items-center rounded-[6px] border',
+          'grid size-5.5 flex-none place-items-center rounded-[6px] border-2',
           query.inStock ? 'border-accent bg-accent text-white' : 'border-hair-strong bg-white',
         ]}
         aria-hidden="true"
@@ -114,7 +110,7 @@ const layouts = [
     </a>
 
     <form
-      class="flex flex-none items-center gap-2.25"
+      class="flex flex-none items-center gap-3"
       method="get"
       action={catalogRoot(query.view, locale)}
       data-catalog-sort-form
@@ -130,7 +126,7 @@ const layouts = [
       {query.context.from && <input type="hidden" name="from" value={query.context.from} />}
       {query.context.for && <input type="hidden" name="for" value={query.context.for} />}
 
-      <span class="font-ui text-ink-2 max-mid:hidden flex-none text-base font-medium">
+      <span class="font-display text-ink-2 max-mid:hidden flex-none text-base font-bold">
         {text('catalog.sortBy')}
       </span>
       <Dropdown
@@ -141,7 +137,7 @@ const layouts = [
         value={query.sort}
         hideLabel
         variant="compact"
-        class="min-w-0 flex-none"
+        class="min-w-0 flex-none mid:w-[217px] [&_select]:!px-4 [&_[data-dropdown-trigger]]:!px-4"
       />
 
       <noscript>
@@ -158,7 +154,7 @@ const layouts = [
          question, same answer, one step quieter because it changes nothing
          about WHAT is listed. */}
     <div
-      class="border-hair max-wide:hidden rounded-field inline-flex flex-none overflow-hidden border bg-white"
+      class="border-hair max-wide:hidden wide:ml-1 rounded-field inline-flex flex-none overflow-hidden border-2 bg-white"
       role="group"
       aria-label={text('catalog.layoutFilter')}
     >
@@ -166,7 +162,7 @@ const layouts = [
         <a
           class:list={[
             layoutClass,
-            index > 0 && 'border-hair border-s',
+            index < layouts.length - 1 && 'border-hair border-e',
             query.layout === option.id
               ? 'bg-accent-tint text-accent'
               : 'hover:bg-accent-tint text-ink-2 bg-white',
@@ -178,10 +174,7 @@ const layouts = [
             <svg
               class="size-4.5"
               viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
+              fill="currentColor"
               aria-hidden="true"
             >
               <rect x="3" y="3" width="7" height="7" rx="1" />
@@ -193,13 +186,12 @@ const layouts = [
             <svg
               class="size-4.5"
               viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
+              fill="currentColor"
               aria-hidden="true"
             >
-              <path d="M4 6h16M4 12h16M4 18h16" />
+              <rect x="3" y="4" width="18" height="4" rx="1" />
+              <rect x="3" y="10" width="18" height="4" rx="1" />
+              <rect x="3" y="16" width="18" height="4" rx="1" />
             </svg>
           )}
           {option.label}

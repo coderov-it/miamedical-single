@@ -7,12 +7,10 @@
  * and a page file is a route declaration first — see the file-size and
  * page-file rules in CLAUDE.md.
  */
-import { unitLabel } from '@mia/i18n';
-
-import { formatMoney } from './api.ts';
 import type { Category } from './catalog.ts';
-import { localeTag, type SiteLocale } from './i18n.ts';
+import type { SiteLocale } from './i18n.ts';
 import { t } from './labels.ts';
+import { offerText } from './offer-text.ts';
 import {
   findProductGroup,
   findProductType,
@@ -33,19 +31,17 @@ export const MODE_FOR_VIEW: Record<CatalogView, 'rental' | 'fixed' | undefined> 
   sale: 'fixed',
 };
 
-export type CatalogSort = 'newest' | 'popular' | 'price_asc' | 'price_desc' | 'title';
+export type CatalogSort = 'popular' | 'price_asc' | 'price_desc';
 
 /** How the results are drawn. The reference's own two, and its default. */
 export type CatalogLayout = 'grid' | 'list';
 
-const SORTS: CatalogSort[] = ['popular', 'newest', 'price_asc', 'price_desc', 'title'];
+const SORTS: CatalogSort[] = ['popular', 'price_asc', 'price_desc'];
 
 const SORT_LABEL_KEY: Record<CatalogSort, Parameters<typeof t>[0]> = {
   popular: 'catalog.sort.popular',
-  newest: 'catalog.sort.newest',
   price_asc: 'catalog.sort.priceAsc',
   price_desc: 'catalog.sort.priceDesc',
-  title: 'catalog.sort.title',
 };
 
 export function sortOptions(locale: SiteLocale): { value: CatalogSort; label: string }[] {
@@ -216,20 +212,9 @@ function tileDetail(
     };
   }
 
-  const money = formatMoney(fromPrice, currency, localeTag(locale));
-  if (pricingMode !== 'rental' || rentalUnit === null) {
-    return { detail: t('catalog.tile.from', { price: money }, locale), isPriced: true };
-  }
-  /* "da 1,11 €/giorno" — the compact rate the cards and the reference tiles
-     both print, not the sentence form ("al giorno") a body of text would use. */
-  return {
-    detail: t(
-      'catalog.tile.fromRate',
-      { price: money, unit: unitLabel(rentalUnit, locale, 'one') },
-      locale,
-    ),
-    isPriced: true,
-  };
+  let unit: typeof rentalUnit = null;
+  if (pricingMode === 'rental') unit = rentalUnit;
+  return { detail: offerText(fromPrice, currency, unit, locale), isPriced: true };
 }
 
 /**

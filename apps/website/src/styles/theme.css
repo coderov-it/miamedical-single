@@ -51,6 +51,9 @@
   --color-ok-tint: #e8f5ee;
   --color-ok-border: #bfe3cf;
   --color-ok-dot: #1fa855;
+  /* Reference unavailable stock label and dot on catalogue cards. */
+  --color-stock-unavailable: #5a6478;
+  --color-stock-unavailable-dot: #c2c8d4;
   --color-danger: #c2402a;
   --color-danger-tint: #fdf2ef;
   --color-star: #e8a013;
@@ -235,24 +238,10 @@
 
   /* -- the phone's app surface ---------------------------------------------- */
 
-  /*
-   * THE MOBILE ROW CARD, measured off the reference site at 390px (2026-08-31).
-   *
-   * Below `mid` the product card stops being a card and becomes a list row —
-   * square photo, a column of title/price/state, a chevron — which is what
-   * takes the catalogue from 336px per product to ~120px. The numbers live
-   * here because the row is drawn in three places (the two home rails and
-   * every listing) and they have to agree; the mechanism is in
-   * ProductCard.astro and docs/code/storefront-mobile.md.
-   */
-  /* 84px, not the reference's measured 92px, and the 8px is bought deliberately:
-     their row carries name/blurb/price and ours carries name/price/ACTION, so
-     ours needs a third column theirs does not have. At 92px the price and the
-     action pill left 105px between them and "15,00 € al giorno" broke onto two
-     lines; at 84px it fits on one. The photo is the only thing in the row that
-     loses nothing by being 8px smaller. */
-  --spacing-row-photo: 84px; /* the square photo well */
-  --spacing-row-pad: 14px; /* row padding AND the gap to the text column */
+  /* The phone row card's square photo (ProductCard.astro below `mid`), 94px
+     as measured off miamedicalitalia.it's row (2026-12-13). The row's content
+     and grid are documented in docs/code/storefront-mobile.md. */
+  --spacing-row-photo: 94px;
 
   /* The tab bar lifts off the page rather than ruling itself off it — the
      reference's own shadow, and the one place on the site a shadow says

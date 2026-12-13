@@ -5,7 +5,7 @@
  * Shared by the home grid and the catalogue directory so the two can never
  * drift, in the reference's two sizes (miamedicalitalia.it, measured
  * 2026-08-31): the home tile is 18px of padding around 104px of art, the
- * catalogue's `compact` tile 14px around 82px, and both centre a bold name over
+ * catalogue's `compact` tile 14px around 96px, and both centre a bold name over
  * the accent offer line.
  */
 import { mediaUrl } from '~/lib/api';
@@ -24,10 +24,13 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
 ---
 
 {/* Centered composition since 2026-08-31, matching the reference tiles:
-    the art on top, the name and the offer centered under it. */}
+    the art on top, the name and the offer centered under it.
+    A column with the offer on its floor (`mt-auto`): tiles in a row share a
+    height, so a two-line name no longer drops its price below its neighbours'
+    (owner, 2026-12-13: every row levels). */}
 <a
   class:list={[
-    'group/category border-hair hover:border-hair-strong block h-full w-full border bg-white text-center no-underline',
+    'group/category border-hair hover:border-hair-strong flex h-full w-full min-w-0 flex-col border bg-white text-center no-underline',
     compact
       ? 'rounded-2xl px-3 pt-3.5 pb-3.5'
       : 'rounded-card mid:pt-4.5 mid:pb-4.5 max-mid:pt-3.5 max-mid:pb-3.5 px-3.5',
@@ -40,7 +43,7 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
        makes that ground disappear into the card instead. */}
   {/* The art is a desktop 104px; a phone grid of eight of these paid 1047px
       for it, so it comes down a step below `mid`. */}
-  <span class:list={['block', compact ? 'mb-2 h-20.5' : 'mid:h-26 max-mid:h-20 mb-2.25']}>
+  <span class:list={['block flex-none', compact ? 'mx-auto mb-2 size-24' : 'mid:h-26 max-mid:h-20 mb-2.25']}>
     {tile.imagePath && (
       <img
         class="block size-full object-contain mix-blend-multiply"
@@ -50,11 +53,14 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
       />
     )}
   </span>
-  {/* Lexend on the name, Atkinson on the offer — the reference's own split. */}
+  {/* The directory uses Lexend for both lines; the home tile keeps body type for its offer. */}
   <Heading
     class:list={[
-      'font-ui font-bold group-hover/category:text-accent',
-      compact ? 'text-base/[1.28]' : 'text-[1.0313rem]/[1.28]',
+      /* Hyphenation only on a phone too narrow for a word like
+         "Criomagnetoterapia"; names are partly translated, so the page's own
+         `lang` picks the rules. */
+      'font-ui font-bold break-words group-hover/category:text-accent max-[400px]:hyphens-auto max-[400px]:[hyphenate-limit-chars:10_4_4]',
+      compact ? 'text-base/[1.25]' : 'text-[1.0313rem]/[1.28]',
     ]}
   >
     {tile.name}
@@ -64,8 +70,9 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
        is a coin toss decided by the stylesheet's order, not by this file. */}
   <p
     class:list={[
-      'font-body text-base/[1.25] tabular-nums',
-      compact ? 'mt-2' : 'mt-2.25',
+      'text-base/[1.25] tabular-nums',
+      compact ? 'font-ui' : 'font-body',
+      compact ? 'mt-auto pt-2' : 'mt-auto pt-2.25',
       tile.isPriced ? 'font-bold text-accent' : 'text-ink-2',
     ]}
   >

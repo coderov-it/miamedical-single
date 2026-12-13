@@ -2,35 +2,15 @@
 import { FIELD } from '~/styles/fields';
 import { BUTTON_PRIMARY } from '~/styles/buttons';
 /**
- * The catalogue's own search field, and the accent submit beside it.
- *
- * THE LABEL IS `sr-only` AND THE FIELD IS A WHITE FILL. The reference site sets
- * a 149px "Cerca un prodotto" caption on the row and leaves the field the same
- * grey as the page; both were copied here first and both were wrong for this
- * project (owner, 2026-09-05). A caption beside a field whose placeholder says
- * the same words is a duplicate, and a `bg-tint` field on the catalogue's grey
- * ground has no edges at all — it read as a stray glyph floating in the
- * masthead. On grey the resting fill is WHITE, which is the rule the filter
- * pills already follow, read from the other side.
- *
- * The shape is the home search bar's, because that is this project's search:
- * one field with the glyph inside it, one accent button, both 48px, no caption.
- *
- * It narrows THIS surface rather than bouncing to /cerca/: same GET form,
- * pointed at the page it sits on, and `q` is already part of the catalogue
- * query (see readCatalogQuery). So typing "carrozzina" on /catalogo-noleggio/
- * keeps you in the rental catalogue, which is what the segment beside it just
- * promised.
- *
- * A TYPED QUERY REPLACES THE TYPE, which is why no type or group rides along as
- * a hidden field: `readCatalogQuery` gives `q` precedence over both, because
- * search is answered by Postgres over the whole catalogue and there is no
- * honest way to run it inside a set of categories. Carrying them here would put
- * a lie in the URL. The browse context rides along because it is not a filter.
- *
- * The submit stands down on a phone, as it does on the home bar: `q` is the
- * form's only submittable field, so Enter submits and the OS labels that key
- * "Search". Two magnifiers on one 350px row is one too many.
+ * Search narrows this catalogue with a GET form, preserving the browse context.
+ * The client requires a 1:1 match with miamedicalitalia.it on desktop
+ * (2026-12-13): a visible label, 44px input and 48px submit; type weights stay
+ * one step lighter (owner, 2026-12-13).
+ * A typed query replaces the type and group: Postgres searches the whole catalogue
+ * and cannot honestly restrict that search to those categories, so neither rides
+ * along as a hidden field. Context is not a filter and does ride along.
+ * On phones the submit stands down: Enter submits the only field and the OS
+ * labels the key Search, avoiding a second magnifier in the narrow row.
  */
 import { localeForRequest, translate } from '~/lib/i18n';
 import type { CatalogQuery } from '~/lib/catalog-page';
@@ -55,10 +35,12 @@ const text = (key: string) => translate(locale, key);
   {query.context.from && <input type="hidden" name="from" value={query.context.from} />}
   {query.context.for && <input type="hidden" name="for" value={query.context.for} />}
 
+  <label for="catalog-search" class="font-display text-ink-2 hidden mid:block flex-none text-base font-bold">{text('catalog.searchLabel')}</label>
+
   {/* The wrapper owns the focus ring and the field inside it draws nothing —
        see app.css § smooth text-field and the `data-focus-owner` opt-out. */}
   <label
-    class={`${FIELD} flex min-w-0 flex-1 cursor-text items-center gap-3 focus-within:border-accent focus-within:bg-white focus-within:shadow-[0_0_0_4px_rgb(46_70_153/0.12)]`}
+    class={`${FIELD} !min-h-11 mid:!min-h-11 !bg-white flex min-w-0 flex-1 cursor-text items-center gap-3 focus-within:border-accent focus-within:bg-white focus-within:shadow-[0_0_0_4px_rgb(46_70_153/0.12)]`}
     for="catalog-search"
   >
     <span class="sr-only">{text('catalog.searchLabel')}</span>
@@ -76,7 +58,7 @@ const text = (key: string) => translate(locale, key);
       <path d="m20 20-4.2-4.2"></path>
     </svg>
     <input
-      class="placeholder:text-ink-placeholder font-ui text-ink min-h-0 w-full min-w-0 self-stretch border-0 bg-transparent p-0 text-[17px] font-semibold placeholder:font-normal placeholder:opacity-100"
+      class="placeholder:text-ink-placeholder font-ui text-ink min-h-0 w-full min-w-0 self-stretch border-0 bg-transparent p-0 text-[17px] font-semibold placeholder:font-bold placeholder:opacity-100"
       id="catalog-search"
       name="q"
       type="search"
@@ -89,7 +71,7 @@ const text = (key: string) => translate(locale, key);
   </label>
 
   <button
-    class:list={[BUTTON_PRIMARY, 'max-mid:hidden flex-none']}
+    class:list={[BUTTON_PRIMARY, 'max-mid:hidden flex-none !shadow-none !min-h-12 mid:!min-h-12 !px-[26px] !text-[17px] mid:!text-[17px]']}
     type="submit"
   >
     {text('catalog.search.submit')}
