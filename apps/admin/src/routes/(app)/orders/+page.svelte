@@ -94,7 +94,7 @@
   function openDrawer(id: string) {
     const params = new URLSearchParams(page.url.search);
     params.set('order', id);
-    void goto(`${page.url.pathname}?${params}`, { noScroll: true, keepFocus: true });
+    void goto(`${page.url.pathname}?${params}`, { reset: false });
   }
 
   function closeDrawer() {
@@ -102,8 +102,7 @@
     params.delete('order');
     const search = params.toString();
     void goto(`${page.url.pathname}${search ? `?${search}` : ''}`, {
-      noScroll: true,
-      keepFocus: true,
+      reset: false,
     });
   }
 

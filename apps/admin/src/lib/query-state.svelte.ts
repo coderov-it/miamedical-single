@@ -49,7 +49,7 @@ export class QueryState<S extends QueryShape> {
         : (('page' in defaults ? 'page' : null) as (keyof S & string) | null);
   }
 
-  #parse(params: URLSearchParams): S {
+  #parse(params: Pick<URLSearchParams, 'get'>): S {
     const result = { ...this.#defaults };
 
     for (const key of Object.keys(this.#defaults) as (keyof S & string)[]) {
@@ -113,11 +113,10 @@ export class QueryState<S extends QueryShape> {
 
     const query = params.toString();
     void goto(`${pageState.url.pathname}${query ? `?${query}` : ''}`, {
-      replaceState: this.#replace,
+      replace: this.#replace,
       // A same-page state change, not a navigation: do not throw the reader
       // back to the top, and do not drop focus out of the filter form.
-      noScroll: true,
-      keepFocus: true,
+      reset: false,
     });
   }
 }

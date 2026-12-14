@@ -18,7 +18,7 @@
   $effect(() => {
     if (!session.loading && !session.isAuthenticated) {
       const next = encodeURIComponent(page.url.pathname + page.url.search);
-      void goto(`${routes.login}?next=${next}`, { replaceState: true });
+      void goto(`${routes.login}?next=${next}`, { replace: true });
     }
   });
 </script>

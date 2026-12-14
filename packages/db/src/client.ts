@@ -63,6 +63,8 @@ export function createDatabase(options: DatabaseOptions = {}) {
     // Drizzle handles its own prepared statements; disabling avoids issues
     // behind connection poolers such as PgBouncer in transaction mode.
     prepare: false,
+    // Preserve v3 parameter inference and local timestamp/date handling.
+    infer: true,
   });
 
   return drizzle(sql, {

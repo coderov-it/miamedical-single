@@ -97,7 +97,8 @@ function mountDatePicker(picker: HTMLElement): void {
   picker.querySelector('[data-date-close]')?.addEventListener('click', () => close(true));
   input.addEventListener('change', sync);
   input.form?.addEventListener('reset', () => window.setTimeout(sync));
-  calendar.addEventListener('change', () => {
+  calendar.addEventListener('change', (event) => {
+    event.stopPropagation();
     input.value = calendar.value;
     input.dispatchEvent(new Event('change', { bubbles: true }));
     sync();

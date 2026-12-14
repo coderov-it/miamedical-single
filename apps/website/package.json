@@ -22,7 +22,7 @@
     "@mia/server": "workspace:*",
     "@mia/validators": "workspace:*",
     "astro": "catalog:",
-    "cally": "^0.9.2",
+    "cally": "^0.10.1",
     "embla-carousel": "catalog:",
     "embla-carousel-autoplay": "catalog:",
     "hono": "catalog:",

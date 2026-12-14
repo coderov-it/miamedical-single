@@ -5,8 +5,6 @@ import svelte from 'eslint-plugin-svelte';
 import globals from 'globals';
 import ts from 'typescript-eslint';
 
-import svelteConfig from './svelte.config.js';
-
 /**
  * ESLint owns correctness; Prettier owns formatting. The two `prettier` configs
  * below are rule *disablers* — they switch off everything stylistic so
@@ -42,7 +40,7 @@ export default defineConfig(
 
   {
     // Config files are the exception: they run in Node, at build time.
-    files: ['*.config.{js,ts}', 'svelte.config.js'],
+    files: ['*.config.{js,ts}'],
     languageOptions: { globals: { ...globals.node } },
   },
 
@@ -52,7 +50,6 @@ export default defineConfig(
       parserOptions: {
         parser: ts.parser,
         extraFileExtensions: ['.svelte'],
-        svelteConfig,
       },
     },
   },

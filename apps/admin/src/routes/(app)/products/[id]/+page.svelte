@@ -91,12 +91,11 @@
   function openTab(key: string) {
     const params = new URLSearchParams(page.url.search);
     params.set('tab', key);
-    // `replaceState` — ten tabs would otherwise bury the page you arrived from
+    // `replace` — ten tabs would otherwise bury the page you arrived from
     // under ten history entries on the way back out.
     void goto(`${page.url.pathname}?${params}`, {
-      replaceState: true,
-      noScroll: true,
-      keepFocus: true,
+      replace: true,
+      reset: false,
     });
   }
 

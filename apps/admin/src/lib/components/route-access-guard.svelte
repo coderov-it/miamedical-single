@@ -37,7 +37,7 @@
     if (allowed || page.url.pathname !== routes.dashboard) return;
     void goto(
       homePath((code) => session.can(code)),
-      { replaceState: true },
+      { replace: true },
     );
   });
 

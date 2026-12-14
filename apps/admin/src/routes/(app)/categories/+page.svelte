@@ -67,7 +67,7 @@
   function openEditor(value: string) {
     const params = new URLSearchParams(page.url.search);
     params.set('edit', value);
-    void goto(`${page.url.pathname}?${params}`, { noScroll: true, keepFocus: true });
+    void goto(`${page.url.pathname}?${params}`, { reset: false });
   }
 
   function closeEditor() {
@@ -75,8 +75,7 @@
     params.delete('edit');
     const search = params.toString();
     void goto(`${page.url.pathname}${search ? `?${search}` : ''}`, {
-      noScroll: true,
-      keepFocus: true,
+      reset: false,
     });
   }
 

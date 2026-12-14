@@ -30,7 +30,7 @@
   // Nobody signed in should be looking at a sign-in form.
   $effect(() => {
     if (!session.loading && session.isAuthenticated) {
-      void goto(destination(), { replaceState: true });
+      void goto(destination(), { replace: true });
     }
   });
 

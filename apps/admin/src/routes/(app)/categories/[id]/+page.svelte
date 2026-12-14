@@ -12,7 +12,7 @@
   import { t } from '~/lib/ui-text';
 
   $effect(() => {
-    void goto(`${routes.categories}?edit=${page.params.id}`, { replaceState: true });
+    void goto(`${routes.categories}?edit=${page.params.id}`, { replace: true });
   });
 </script>
 
