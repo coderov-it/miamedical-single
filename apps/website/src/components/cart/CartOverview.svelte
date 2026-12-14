@@ -38,7 +38,7 @@
 </script>
 
 <aside
-  class="bg-tint rounded-panel wide:sticky wide:top-24 mid:p-7 flex max-w-90 min-w-0 flex-[1_1_19rem] flex-col gap-5 p-6"
+  class="border-hair rounded-card wide:sticky wide:top-24 wide:max-w-98 flex min-w-0 flex-[1_1_20rem] flex-col gap-4 border bg-white p-5.5"
   aria-labelledby="cart-summary-title"
 >
   <h2 class="m-0 text-[19px] font-bold tracking-[-0.01em]" id="cart-summary-title">
@@ -47,19 +47,19 @@
 
   <div class="flex flex-col gap-3.5 text-[16px]">
     <div class="flex items-baseline justify-between gap-3">
-      <span class="text-ink-2">{copy.subtotal}</span>
+      <span class="text-ink-2">{hasRental ? copy.subtotal : copy.saleSubtotal}</span>
       <span class="flex flex-col items-end gap-0.5">
-        <strong class="font-ui text-[26px]/[1.1] tracking-[-0.015em] tabular-nums">{total}</strong>
-        <span class="text-ink-2 text-[14px]">
-          {noPackage ? copy.noPackageNote : copy.vatIncluded}
-        </span>
+        <strong class="font-ui text-[16px] tabular-nums">{total}</strong>
+        {#if noPackage}<span class="text-ink-2 text-[14px]">{copy.noPackageNote}</span>{/if}
       </span>
     </div>
     <div class="flex justify-between gap-3">
       <span class="text-ink-2">{copy.deliveryLabel}</span>
-      <span class="text-ink-2 font-semibold">{deliveryFee ?? copy.deliveryPending}</span>
+      <span class="text-ink-2 text-right">{deliveryFee ?? copy.deliveryPending}</span>
     </div>
   </div>
+
+  {#if hasRental}<p class="text-ink-2 m-0 text-[15px] leading-[1.5]">{copy.deliveryNote}</p>{/if}
 
   <!-- The one figure on this page that is not provisional. It is `--color-ok`
        rather than the accent because it is reassurance, not a call to act. -->
@@ -70,7 +70,7 @@
     >
   </div>
 
-  <p class="text-ink-2 m-0 text-[14px] leading-[1.5]">{hasRental ? copy.dueTodayNote : copy.dueTodayNoteSale}</p>
+  <p class="text-ink-2 m-0 text-[15px] leading-[1.5]">{hasRental ? copy.dueTodayNote : copy.dueTodayNoteSale}</p>
 
   <!-- Above the button, so it is read where the press happened. The lines
        themselves carry the detail; this only says why nothing moved. -->

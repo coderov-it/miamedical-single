@@ -1,3 +1,4 @@
+import { moneyFormatter } from '../../lib/money.ts';
 /**
  * Everything the checkout's modules share: the customer's in-progress answers,
  * the DOM they live in, and the words the server resolved for them.
@@ -79,7 +80,7 @@ export interface CheckoutContext {
   itemsTotal: number;
   /** A priced home delivery's fee, or NULL while it is unpriced (paid to the carrier). */
   homeDeliveryFee: number | null;
-  money: Intl.NumberFormat;
+  money: { format: (amount: number) => string };
   /** The order body's line items, priced and resolved on the server. */
   orderItems: unknown[];
   /** Each line's `lineKey()` in the browser cart, to clear once it is ordered. */
@@ -166,10 +167,7 @@ export function createContext(): CheckoutContext | null {
        and a delivery fee must not be folded into one. Nothing is added to it now,
        so the total is the items figure whichever kind it is, and the qualifier
        rendered underneath still says which. */
-    money: new Intl.NumberFormat(documentLocale(), {
-      style: 'currency',
-      currency: overview.dataset.currency || 'EUR',
-    }),
+    money: moneyFormatter(documentLocale(), overview.dataset.currency || 'EUR'),
     orderItems: parseIsland<unknown[]>('[data-checkout-items]', []),
     cartKeys: parseIsland<string[]>('[data-checkout-cart-keys]', []),
     apiBase: root.dataset.apiBase ?? '',

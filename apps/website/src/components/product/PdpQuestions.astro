@@ -51,7 +51,7 @@ const promptLabel = LABEL;
 const textInput = FIELD;
 
 const segPill =
-  'flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-[9px] bg-tint px-4 text-[14px] font-semibold text-ink-2 hover:bg-tint-2 ' +
+  'flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-full border border-accent-border bg-white px-4 text-[14px] font-semibold text-ink-2 hover:bg-tint-2 ' +
   'peer-checked:bg-accent-tint peer-checked:text-accent peer-checked:hover:bg-accent-tint ' +
   'peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white ' +
   'peer-focus-visible:shadow-[0_0_0_6px_var(--color-ink)]';
@@ -60,7 +60,7 @@ const segPill =
 <section>
   <PdpSectionHead n="02" title={t('pdp.deliverySection')} hint={sectionHint} />
 
-  <div class="border-hair shadow-pdp-card rounded-[14px] border bg-white p-6">
+  <div class="border-hair shadow-card rounded-card border bg-white p-6">
     <div class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-x-3.5 gap-y-4">
       {questions.map((question) => {
         const name = `${QUESTION_PREFIX}${question.key}`;

@@ -7,20 +7,14 @@ type RentalUnit = ProductSummary['pricing']['rentalUnit'];
 
 /** Format a card or category offer; package totals have no rental unit. */
 export function offerText(amount: string, currency: string, unit: RentalUnit, locale: SiteLocale, showFrom = true): string {
-  let money = formatMoney(amount, currency, localeTag(locale));
-  /* Italian cards print the euro sign first ("da €1,33/giorno"), as
-     miamedicalitalia.it does; Intl's it-IT puts it after ("1,33 €"). Cards and
-     tiles only: cart and checkout keep Intl's format. */
-  if (locale === 'it' && currency === 'EUR') {
-    money = `€${Number(amount).toLocaleString(localeTag(locale), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-  }
+  const money = formatMoney(amount, currency, localeTag(locale));
   if (!showFrom) return money;
   if (unit) return translate(locale, 'catalog.tile.fromRate', { price: money, unit: unitLabel(unit, locale) });
   return translate(locale, 'catalog.tile.from', { price: money });
 }
 
 /** The marketing rate is per unit; the fallback package is a total. */
-export function productOfferText(product: ProductSummary, locale: SiteLocale): string | null {
+export function productOfferText(product: Pick<ProductSummary, 'pricing'>, locale: SiteLocale): string | null {
   const amount = product.pricing.marketingRate ?? product.pricing.fromPrice;
   if (amount === null) return null;
   let unit: RentalUnit = null;

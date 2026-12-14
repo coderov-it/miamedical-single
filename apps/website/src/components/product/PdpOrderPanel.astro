@@ -11,8 +11,8 @@ import { BUTTON_ICON } from '~/styles/buttons';
  *
  * A PACKAGE IS THE PRICE, and that shapes this whole panel. There is no
  * "no package" option and no standard rate to fall back to, so nothing shows a
- * total until one is picked — the headline reads "scegli un pacchetto" and the
- * estimate a dash. A variant modifier is added flat on top of the package; a
+ * total until one is picked — the estimate reads "Scegli il pacchetto per vedere
+ * il totale" in place of a figure. A variant modifier is added flat on top of the package; a
  * rental-mode add-on multiplies by the package's duration.
  *
  * THE CTA IS NOT DISABLED WHILE THAT IS TRUE, and used to be. A dead button
@@ -83,16 +83,22 @@ const packages = product.rentalPackages;
   id="order"
   class="wide:sticky wide:top-6 flex max-w-100 min-w-0 flex-[1_1_320px] scroll-mt-24 flex-col gap-4"
 >
-  <div class="border-hair shadow-pdp-panel flex flex-col gap-6 rounded-2xl border bg-white px-7 py-[30px]">
+  <div class="border-hair shadow-card flex flex-col gap-6 rounded-card border bg-white px-7 py-[30px]">
     <div>
       <div class="text-ink-2 text-[11.5px] font-bold tracking-[0.1em] uppercase">
         {t('pdp.estimatedTotal')}
       </div>
-      <div class="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-        <span class="font-ui text-[32px] font-bold tracking-[-0.02em] tabular-nums" data-est-total>
-          {initialTotal === null ? '—' : money(initialTotal)}
+      {/* With no package there is no figure to print, so the note stands alone at
+          body size rather than as a caption beside a dash (owner, 2026-12-14). */}
+      <div
+        class="group mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5"
+        data-est-figure
+        data-empty={initialTotal === null ? '' : undefined}
+      >
+        <span class="font-ui text-[32px] font-bold tracking-[-0.02em] tabular-nums group-data-empty:hidden" data-est-total>
+          {initialTotal === null ? '' : money(initialTotal)}
         </span>
-        <span class="text-ink-2 text-[13.5px]" data-est-note>
+        <span class="text-ink-2 text-[13.5px] group-data-empty:pt-1 group-data-empty:text-base" data-est-note>
           {initialNote}
         </span>
       </div>
@@ -138,7 +144,7 @@ const packages = product.rentalPackages;
         <label class="text-[14px] font-semibold" for={`qta-${product.id}`}>
           {t('quantity')}
         </label>
-        <div class="bg-tint flex items-center overflow-clip rounded-[10px]">
+        <div class="bg-tint flex items-center overflow-clip rounded-field">
           <button
             type="button"
             class:list={[BUTTON_ICON, 'text-xl']}

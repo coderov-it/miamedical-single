@@ -47,7 +47,7 @@ const priceLabel = (addon: Props['addons'][number]) =>
       );
 
 const card =
-  'flex h-full cursor-pointer items-center gap-3.5 rounded-field border-[1.5px] border-transparent bg-tint px-4 py-3.5 hover:bg-tint-2 ' +
+  'flex h-full cursor-pointer items-center gap-3.5 rounded-field border-[1.5px] border-hair bg-white px-4 py-3.5 hover:bg-tint-2 ' +
   'peer-checked:border-accent peer-checked:bg-white peer-checked:hover:bg-white ' +
   'peer-checked:[&_[data-box]]:bg-accent peer-checked:[&_[data-box]_svg]:opacity-100 ' +
   'peer-disabled:cursor-default ' +
@@ -81,10 +81,10 @@ const card =
             aria-hidden="true"
           >
             <svg
-              class="size-3.5 opacity-0"
+              class="size-3.5 text-white opacity-0"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#fff"
+              stroke="currentColor"
               stroke-width="3.5"
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -94,7 +94,7 @@ const card =
           </span>
           {addon.icon && (
             <img
-              class="size-11 flex-none rounded-[9px] bg-white object-contain p-0.5"
+              class="size-11 flex-none rounded-field bg-white object-contain p-0.5"
               src={mediaUrl(addon.icon)}
               alt=""
               loading="lazy"
@@ -118,7 +118,7 @@ const card =
             hidden
           >
             <span class="text-ink-2">{text('quantity')}</span>
-            <span class="bg-tint flex items-center overflow-clip rounded-[10px]">
+            <span class="bg-tint flex items-center overflow-clip rounded-field">
               <button
                 type="button"
                 class:list={[BUTTON_ICON, 'text-lg']}

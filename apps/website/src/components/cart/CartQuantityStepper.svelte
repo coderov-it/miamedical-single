@@ -1,6 +1,6 @@
 <!--
-  How many of one line. One tint group, transparent keys inside it — the product
-  page's stepper, down to the 44px keys.
+  How many of one line. Bordered individual keys match miamedicalitalia.it's
+  cart, 2026-12-14; their 44px paint keeps the existing larger targets.
 
   It used to need `relative z-1` to sit above the card's stretched toggle overlay.
   The card no longer has one — nothing on it opens — so the stepper is an ordinary
@@ -53,11 +53,11 @@
   /* Both keys, so the pair cannot drift: 44px painted, 48px to the finger.
      Tailwind's pseudo-element target utilities restore 48px while keeping a
      sub-48 paint — so the size is stated with `size-*`, never `min-h-*`. */
-  const KEY = BUTTON_ICON + ' text-xl disabled:cursor-not-allowed disabled:text-ink-placeholder disabled:hover:bg-accent-tint';
+  const KEY = BUTTON_ICON + ' border-2 border-accent-border bg-accent-tint text-accent rounded-[10px] text-xl font-bold disabled:text-accent';
 </script>
 
 <div class="flex min-w-0 shrink flex-col items-start">
-  <div class="bg-tint flex flex-none items-center overflow-hidden rounded-[10px]">
+  <div class="flex flex-none items-center">
     <button
       class={KEY}
       type="button"

@@ -1,3 +1,4 @@
+import { moneyFormatter } from './money.ts';
 /// <reference types="svelte" />
 /**
  * The cart's client state, as one class.
@@ -137,10 +138,7 @@ export class CartState {
 
   /** Formats an amount in the cart's currency. Re-made when the currency moves. */
   money = $derived.by(() => {
-    const format = new Intl.NumberFormat(this.#locale, {
-      style: 'currency',
-      currency: this.view.currency || 'EUR',
-    });
+    const format = moneyFormatter(this.#locale, this.view.currency || 'EUR');
     return (amount: number) => format.format(amount);
   });
 

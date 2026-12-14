@@ -1,3 +1,4 @@
+import { formatMoney as sharedFormatMoney } from './money.ts';
 import { safeRedirectPath } from '@mia/validators/redirect';
 import type { InferResponseType } from 'hono/client';
 
@@ -386,9 +387,7 @@ export function tokenFromQuery(): string | null {
  * shipped to these scripts by `<AccountCopy>` (lib/account-page.ts).
  */
 export function formatMoney(amount: string, currency = 'EUR'): string {
-  return new Intl.NumberFormat(documentLocale(), { style: 'currency', currency }).format(
-    Number(amount),
-  );
+  return sharedFormatMoney(amount, currency, documentLocale());
 }
 
 export function formatDate(iso: string): string {

@@ -16,7 +16,7 @@
 </script>
 
 <div
-  class="border-hair shadow-pdp-card flex max-w-150 flex-col items-start gap-4 rounded-[14px] border bg-white p-7"
+  class="border-hair flex max-w-150 flex-col items-start gap-4 rounded-[14px] border bg-white p-7"
 >
   <h2 class="m-0 text-[19px] font-bold">{copy.emptyTitle}</h2>
   <p class="text-ink-2 m-0 text-[16px] leading-[1.55]">{copy.emptyDetail}</p>

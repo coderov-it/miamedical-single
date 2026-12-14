@@ -13,43 +13,41 @@
  * comparable specs when it did not. Written chips are one phrase, derived ones a
  * label with the value in bold.
  */
-import { cardPrice, mediaUrl } from '~/lib/api';
+import { mediaUrl } from '~/lib/api';
+import { productOfferText } from '~/lib/offer-text';
 import type { ProductDetail } from '~/lib/catalog';
 import { localeForRequest, translate } from '~/lib/i18n';
-import { contentLang, contentLocale } from '~/lib/product-page';
+import { contentLang } from '~/lib/product-page';
 
 interface Props {
   product: ProductDetail;
+  inStock: boolean;
   /** Deduped media list, hero first. Empty when the product has no images. */
   images: { path: string; alt: string | null }[];
 }
 
-const { product, images } = Astro.props;
+const { product, images, inStock } = Astro.props;
 const locale = localeForRequest();
 const text = (key: string, params?: Record<string, string | number>) =>
   translate(locale, key, params);
 
 /*
- * The product's words may not be in the page's language — see `contentLocale`.
- * `productText` resolves a label in whatever language the CONTENT turned out to
- * be, so the kicker cannot glue an English word onto an Italian category name,
- * and `productLang` marks the parts that are not in the page's language.
+ * The product's words may not be in the page's language; `productLang` marks
+ * content while the separate mode badge follows the page locale.
  */
-const wordsLocale = contentLocale(product, locale);
-const productText = (key: string) => translate(wordsLocale, key);
 const productLang = contentLang(product, locale);
 
 /**
- * The line under the title. On a rental this is the MARKETING rate — "da 35,00 €
- * al giorno" — which is copy the back office typed and not what anything will
- * cost: the packages in the buy box are the price. It sits here precisely
+ * The line under the title is the product card's own offer text (2026-12-14):
+ * on a rental the MARKETING rate — copy the back office typed, not what
+ * anything will cost; the packages in the buy box are the price. It sits here
  * because nothing has been chosen yet and there is no total to show.
  */
-const price = cardPrice(product.pricing, locale);
+const price = productOfferText(product, locale);
 const isRental = product.pricing.mode === 'rental';
 const main = images[0];
 const chipClass =
-  'bg-tint text-ink-2 inline-flex items-baseline gap-1.5 rounded-lg px-3 py-1.5 text-[13px]';
+  'bg-white border border-accent-border text-ink-2 inline-flex items-baseline gap-1.5 rounded-full px-3 py-1.5 text-[13px]';
 const specChips =
   product.chips.length > 0
     ? []
@@ -70,7 +68,7 @@ const hasChips = product.chips.length > 0 || specChips.length > 0;
         `mid` up the ratio is dropped for `flex-1`, so the well takes the band's
         height — floored at `min-h`, capped at `--pdp-well`.
       */}
-    <div class="bg-tint rounded-field mid:aspect-auto mid:min-h-72 mid:max-h-(--pdp-well) mid:flex-1 relative grid aspect-4/3 w-full place-items-center">
+    <div class="bg-page rounded-field mid:aspect-auto mid:min-h-72 mid:max-h-(--pdp-well) mid:flex-1 relative grid aspect-4/3 w-full place-items-center">
       {main && (
         <img
           class="absolute inset-0 size-full object-contain p-4 mix-blend-multiply"
@@ -121,33 +119,35 @@ const hasChips = product.chips.length > 0 || specChips.length > 0;
        is in the prose row below, which is what lets this cell and the well end
        on the same line. */}
   <div class="flex min-w-0 flex-col gap-4">
-    {/*
-        BOTH halves come from the same language. The category name is data and the
-        suffix is a label, and resolving the label in the PAGE's locale produced
-        "MATERASSI ANTIDECUBITO AD ALTO RISCHIO · RENTAL" on `/en/` — an Italian
-        category with an English word bolted on (owner, 2026-09-01).
-      */}
-    <span class="text-[12px] font-bold tracking-[0.12em] text-accent uppercase" lang={productLang}>
-      {product.category.name} · {productText(isRental ? 'product.rental' : 'product.sale')}
-    </span>
+    {/* The category stays beside the mode badge, aligned with the catalogue card, 2026-12-14. */}
+    <div class="flex flex-wrap items-center gap-2">
+      <span class:list={[
+        'font-ui w-fit rounded-full border px-[11px] py-1 text-base/[20px] font-bold',
+        isRental ? 'border-accent-border bg-accent-tint text-accent' : 'border-hair bg-tint text-ink-2',
+      ]}>{text(isRental ? 'catalog.pill.rental' : 'product.sale')}</span>
+      <span class="text-ink-2" lang={productLang}>{product.category.name}</span>
+    </div>
 
+    {/* Lexend is wider than the body face, and between `mid` and `wide` this
+         cell is ~230px beside the gallery and the order panel: a word like
+         "Criomagnetoterapia" ran under the panel. Hyphenation (the content's
+         own `lang`) and a 28px step only there, plus hyphenation on the narrowest
+         phones; elsewhere words fit. */}
     <h1
-      class="m-0 text-[clamp(1.75rem,3.4vw,2.125rem)]/[1.15] font-bold tracking-[-0.015em] text-balance"
+      class="font-ui m-0 min-w-0 text-[clamp(1.75rem,3.4vw,2.125rem)]/[1.15] mid:max-wide:text-[1.75rem] font-bold tracking-[-0.015em] text-balance break-words mid:max-wide:hyphens-auto max-[400px]:hyphens-auto [hyphenate-limit-chars:10_4_4]"
       lang={productLang}
     >
       {product.title}
     </h1>
 
-    {price && (
-      <p class="m-0 flex flex-wrap items-baseline gap-2">
-        {price.prefix && <span class="text-ink-2 text-[14px]">{price.prefix}</span>}
-        {/* Money is display type, like every price on the reference site. */}
-        <span class="font-ui text-[24px] font-bold tracking-[-0.01em] text-accent tabular-nums">
-          {price.text}
-        </span>
-        <span class="text-ink-2 text-[14px]">{text('vatIncluded')}</span>
-      </p>
-    )}
+    <p class="font-ui m-0 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-bold">
+      {/* The card's text at display size: on this page the offer is the headline. */}
+      {price && <span class="text-accent text-[24px] tracking-[-0.01em] whitespace-nowrap tabular-nums">{price}</span>}
+      <span class:list={['inline-flex items-center gap-1.5 text-base', inStock ? 'text-ok' : 'text-stock-unavailable']}>
+        <span class:list={['size-[9px] shrink-0 rounded-full', inStock ? 'bg-ok-dot' : 'bg-stock-unavailable-dot']} aria-hidden="true"></span>{text(inStock ? 'card.available' : 'card.unavailable')}
+      </span>
+      {price && <span class="text-ink-2 text-[14px] font-normal">{text('vatIncluded')}</span>}
+    </p>
   </div>
 
   {/* ------------------------------------------------- the prose row

@@ -1,10 +1,12 @@
+import { moneyFormatter } from '../../lib/money.ts';
 /**
  * The order panel's DISPLAY ESTIMATE: the form, mirrored into the panel.
  *
  * It mirrors `priceRequest` in `@mia/pricing` and is authoritative over nothing.
  * A RENTAL IS ITS PACKAGE — the package price is the whole rate, and a
  * rental-mode add-on multiplies by the package's duration read in the add-on's
- * own unit. With no package there is nothing to price, so the panel shows a dash.
+ * own unit. With no package there is nothing to price, so the panel shows
+ * the pick-a-package line in place of a figure.
  *
  * It also owns the two reveals that follow from the chosen package: the start-time
  * row, which only an hourly package needs, and each add-on's quantity stepper.
@@ -60,10 +62,7 @@ export function createEstimate(form: HTMLFormElement, labels: PdpLabels): Estima
   const config = form.dataset;
   const base = Number(config.estBase ?? '0');
   const isRental = config.estMode === 'rental';
-  const money = new Intl.NumberFormat(documentLocale(), {
-    style: 'currency',
-    currency: config.estCurrency || 'EUR',
-  });
+  const money = moneyFormatter(documentLocale(), config.estCurrency || 'EUR');
   /* Shared with the calendar, which prints the same dates in its own trigger —
      two formats for one date would read as two dates. */
   const dateFormat = new Intl.DateTimeFormat(documentLocale(), {
@@ -74,6 +73,7 @@ export function createEstimate(form: HTMLFormElement, labels: PdpLabels): Estima
 
   const totalSlot = document.querySelector('[data-est-total]');
   const noteSlot = document.querySelector('[data-est-note]');
+  const figure = document.querySelector('[data-est-figure]');
   const linesSlot = document.querySelector('[data-est-lines]');
   const packageTitle = document.querySelector('[data-pkg-title]');
   const periodRow = document.querySelector<HTMLElement>('[data-period-row]');
@@ -187,7 +187,8 @@ export function createEstimate(form: HTMLFormElement, labels: PdpLabels): Estima
       if (quantity > 1) lines.push({ label: labels.quantity, amount: `× ${quantity}` });
     }
 
-    if (totalSlot) totalSlot.textContent = incomplete ? '—' : money.format(total);
+    figure?.toggleAttribute('data-empty', incomplete);
+    if (totalSlot) totalSlot.textContent = incomplete ? '' : money.format(total);
     if (noteSlot) noteSlot.textContent = noteFor(pkg);
     // The disclosure is collapsed most of the time, so the field has to say what
     // is chosen.

@@ -1,5 +1,5 @@
 ---
-import { FIELD_ERROR } from '~/styles/fields';
+import { FIELD as FIELD_STYLE, FIELD_ERROR } from '~/styles/fields';
 /**
  * The two questions a rental cannot be quoted without: which package, and from
  * when.
@@ -18,7 +18,7 @@ import { FIELD_ERROR } from '~/styles/fields';
  * the start and no period at all.
  */
 import PdpDatePicker from '~/components/product/PdpDatePicker.astro';
-import { PDP_FIELD, PDP_LABEL } from '~/components/product/pdp-chooser.ts';
+import { PDP_LABEL } from '~/components/product/pdp-chooser.ts';
 import { formatMoney } from '~/lib/api';
 import type { ProductDetail } from '~/lib/catalog';
 import { localeForRequest, localeTag } from '~/lib/i18n';
@@ -85,7 +85,7 @@ const pkgRow =
       data-gate-ignore
     />
     <label
-      class={`${PDP_FIELD} cursor-pointer select-none peer-checked:border-accent peer-focus-visible:border-accent peer-checked:[&_[data-chev]]:rotate-180`}
+      class={`${FIELD_STYLE} !min-h-[67px] mid:!min-h-[67px] flex items-center gap-2.5 text-left cursor-pointer select-none peer-checked:border-accent peer-focus-visible:border-accent peer-checked:[&_[data-chev]]:rotate-180`}
       for="pdp-pkg-open"
       data-pkg-trigger
     >

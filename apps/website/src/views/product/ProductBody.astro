@@ -31,7 +31,7 @@ import PdpInfoTabs from '~/components/product/PdpInfoTabs.astro';
 import PdpOrderPanel from '~/components/product/PdpOrderPanel.astro';
 import PdpQuestions from '~/components/product/PdpQuestions.astro';
 import PdpSpecs from '~/components/product/PdpSpecs.astro';
-import { cardPrice } from '~/lib/api';
+import { productOfferText } from '~/lib/offer-text';
 import { PUBLIC_API_URL } from '~/lib/api-base';
 import type { ProductDetail } from '~/lib/catalog';
 import { localeForRequest, translate } from '~/lib/i18n';
@@ -53,7 +53,7 @@ const isRental = product.pricing.mode === 'rental';
 
 /* The mobile bar carries the same line as the hero: on a rental that is the
    marketing rate, which advertises rather than quotes. */
-const barPrice = cardPrice(product.pricing, locale);
+const barPrice = productOfferText(product, locale);
 const barAction = translate(locale, barActionKey());
 
 function barActionKey(): string {
@@ -97,7 +97,7 @@ const leftColumn = 'flex min-w-0 flex-[1_1_540px] flex-col gap-13';
       <input type="hidden" name={FIELD.product} value={product.slug} />
 
       <main class={leftColumn}>
-        <PdpHero {product} {images} />
+        <PdpHero {product} {images} {inStock} />
         {product.addons.length > 0 && <PdpAddons addons={product.addons} />}
         {product.questions.length > 0 && <PdpQuestions questions={product.questions} />}
         {product.specifications.length > 0 && <PdpSpecs specifications={product.specifications} />}
@@ -114,7 +114,7 @@ const leftColumn = 'flex min-w-0 flex-[1_1_540px] flex-col gap-13';
   ) : (
     <div class={columns}>
       <main class={leftColumn}>
-        <PdpHero {product} {images} />
+        <PdpHero {product} {images} {inStock} />
         {product.specifications.length > 0 && <PdpSpecs specifications={product.specifications} />}
         <PdpInfoTabs {product} />
       </main>
@@ -141,8 +141,7 @@ const leftColumn = 'flex min-w-0 flex-[1_1_540px] flex-col gap-13';
 >
   <div class="max-w-page mx-auto flex items-center justify-between gap-4">
     <p class="m-0 flex min-w-0 flex-wrap items-baseline gap-x-2 text-white">
-      {barPrice?.prefix && <span class="text-[14px] opacity-70">{barPrice.prefix}</span>}
-      <span class="text-[18px] font-bold tabular-nums">{barPrice?.text ?? ''}</span>
+      <span class="text-[18px] font-bold tabular-nums">{barPrice ?? ''}</span>
     </p>
     <a
       class:list={[BUTTON_PRIMARY, "shrink-0 whitespace-nowrap max-mid:!px-4 max-mid:!text-base"]}

@@ -24,9 +24,16 @@ export interface CartCopy {
   countOne: string;
   countMany: string;
   heading: string;
+  /** Heading for a cart holding only items for sale, where "noleggio" would be wrong. */
+  saleHeading: string;
   lead: string;
   summary: string;
   subtotal: string;
+  saleSubtotal: string;
+  deliveryNote: string;
+  duration: string;
+  rangeFrom: string;
+  rangeTo: string;
   deliveryLabel: string;
   deliveryPending: string;
   total: string;
@@ -67,10 +74,16 @@ export function cartCopy(): CartCopy {
     countOne: t('cartCountOne'),
     countMany: t('cartCountMany'),
     heading: t('cart'),
+    saleHeading: t('cartSaleHeading'),
     lead: t('cartLead'),
     summary: t('cartSummary'),
     subtotal: t('cartSubtotal'),
-    deliveryLabel: t('delivery'),
+    saleSubtotal: t('cartSaleSubtotal'),
+    deliveryNote: t('cartDeliveryNote'),
+    duration: t('cartDuration'),
+    rangeFrom: t('cartRangeFrom'),
+    rangeTo: t('cartRangeTo'),
+    deliveryLabel: t('cartDeliveryLabel'),
     deliveryPending: t('cartDeliveryPending'),
     total: t('total'),
     vatIncluded: t('vatIncluded'),

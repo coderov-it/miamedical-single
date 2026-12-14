@@ -18,7 +18,6 @@
   docs/code/storefront-cart.md
 -->
 <script lang="ts">
-  import { BUTTON_SOFT } from '~/styles/buttons';
   import type { CartCopy, CartView } from '~/lib/cart';
   import { CartState } from '~/lib/cart-state.svelte';
   import type { CartLine } from '~/lib/cart-store';
@@ -80,7 +79,11 @@
     cart.mount();
   });
 
-  const ARROW_LEFT = 'M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18';
+  /** "Il tuo noleggio" unless the cart is known to hold only sale items. While
+      booting it keeps the rental heading, the common case, so it does not flip. */
+  const heading = $derived(
+    cart.booting || cart.empty || cart.view.hasRental ? copy.heading : copy.saleHeading,
+  );
 </script>
 
 <!--
@@ -97,15 +100,9 @@
     <input type="hidden" name={field.name} value={field.value} />
   {/each}
 
-  <!--
-    The page title is PAINTED again (owner, 2026-08-31). It was `sr-only` on the
-    reasoning that the breadcrumb directly above already reads "Home › La tua
-    richiesta"; the reference site opens its cart on a title and a line of
-    reassurance, and without them the first thing on the page was a product card
-    hanging off a breadcrumb.
-  -->
-  <header class="mid:pt-7 flex flex-col gap-1.5 pt-5">
-    <h1 class="mid:text-[34px]/[1.1] m-0 text-[26px]/[1.15]">{copy.heading}</h1>
+  <!-- Matches miamedicalitalia.it’s cart, 2026-12-14. -->
+  <header class="mid:pt-9 flex flex-col gap-1 pt-6">
+    <h1 class="mid:text-[34px]/[1.1] m-0 text-[26px]/[1.15] font-extrabold">{heading}</h1>
     <!-- "Controlla gli ausili e vai avanti" is an instruction, and an empty cart
          has nothing to check and nowhere to go. It holds while `booting`, when the
          page does not yet know which of the two states it is in. -->
@@ -114,9 +111,9 @@
     {/if}
   </header>
 
-  <div class="mid:gap-8 mid:pt-8 flex flex-wrap items-start gap-8 pt-6">
+  <div class="wide:gap-7 wide:flex-nowrap flex flex-wrap items-start gap-6 pt-6">
     <!-- ------------------------------------------------------ the rows -->
-    <main class="mid:gap-5.5 flex min-w-0 flex-[1_1_34rem] flex-col gap-4">
+    <main class="flex min-w-0 flex-[1_1_34rem] flex-col gap-4">
       <!-- The count is announced, not printed: the rows themselves are the count. -->
       {#if !cart.empty}
         <span class="sr-only" aria-live="polite">{cart.countLabel}</span>
@@ -146,7 +143,10 @@
               view={row.view}
               quantity={row.line.quantity}
               amount={cart.rowAmount(row)}
-              unitPrice={cart.rowUnitPrice(row)}
+              durationLabel={copy.duration}
+              rangeFrom={copy.rangeFrom}
+              rangeTo={copy.rangeTo}
+              {locale}
               labels={cart.rowLabels(row.view)}
               removeText={copy.remove}
               pastStart={cart.pastStartIds.includes(row.line.id)}
@@ -160,23 +160,8 @@
           {/each}
         </ul>
 
-        <a
-          class={BUTTON_SOFT + ' self-start'}
-          href={catalogPath}
-        >
-          <svg
-            class="size-4.5 flex-none"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d={ARROW_LEFT} />
-          </svg>
-          {copy.continueBrowsing}
+        <a class="border-accent-border text-accent flex min-h-14 w-full items-center justify-center rounded-card border-2 border-dashed bg-white px-4 text-center font-ui font-bold no-underline hover:bg-accent-tint" href={catalogPath}>
+          + {copy.continueBrowsing}
         </a>
       {/if}
     </main>

@@ -29,7 +29,7 @@ import { BUTTON_PRIMARY } from '~/styles/buttons';
  * The start-TIME row sits outside both, because it is needed in both: an hour
  * package cannot be ordered without one, and the calendar has no cell for it.
  */
-import { PDP_FIELD, PDP_LABEL } from '~/components/product/pdp-chooser.ts';
+import { PDP_LABEL } from '~/components/product/pdp-chooser.ts';
 import { localeForRequest, localeTag, translate } from '~/lib/i18n';
 import { FIELD } from '~/lib/request-config';
 
@@ -129,7 +129,7 @@ const navButton =
       {text('pdp.startDate')}
     </span>
     <button
-      class={`${PDP_FIELD} cursor-pointer aria-expanded:border-accent focus-visible:border-accent`}
+      class={`${FIELD_STYLE} !min-h-[67px] mid:!min-h-[67px] flex items-center gap-2.5 text-left cursor-pointer aria-expanded:border-accent focus-visible:border-accent`}
       type="button"
       aria-expanded="false"
       aria-labelledby="pdp-cal-label pdp-cal-value"

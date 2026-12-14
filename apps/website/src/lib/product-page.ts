@@ -170,7 +170,7 @@ export function pdpScriptLabels(locale: SiteLocale = localeForRequest()): PdpLab
   return {
     baseRate: t('baseRate', undefined, locale),
     choosePackage: t('pickPackage', undefined, locale),
-    choosePackageNote: t('pickPackage', undefined, locale).toLocaleLowerCase(locale),
+    choosePackageNote: t('pdp.pickPackageNote', undefined, locale),
     productPrice: t('pdp.productPrice', undefined, locale),
     packageNote: t('pdp.packageNote', undefined, locale),
     included: t('included', undefined, locale),

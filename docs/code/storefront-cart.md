@@ -63,11 +63,11 @@ about what a line is.
 | Module                 | Runs   | Imports                                   |
 | ---------------------- | ------ | ----------------------------------------- |
 | `cart-store.ts`        | both   | **nothing, ever**                         |
-| `cart-state.svelte.ts` | client | `cart-store.ts` — and `cart.ts` for TYPES |
+| `cart-state.svelte.ts` | client | `cart-store.ts`, `money.ts` — and `cart.ts` for TYPES |
 | `cart.ts`              | server | `api.ts`, `checkout.ts`, `labels.ts`      |
 
-`cart-store.ts` importing nothing is load-bearing, not tidiness. It is the only cart
-code the browser downloads; one runtime import from `cart.ts` would drag the Hono
+`cart-store.ts` importing nothing is load-bearing, not tidiness. It is the dependency-free cart-store
+module the browser downloads; one runtime import from `cart.ts` would drag the Hono
 client and `@mia/i18n` into the bundle for a page that needs neither. The island may
 import `cart.ts` for **types only** — those erase.
 
@@ -407,3 +407,14 @@ avanti"), so it is suppressed when the cart is empty — there is nothing to che
   real submit on that form. Consistent with the primary CTA, and arguably right —
   the answer belongs to the line — but it is a choice, not an accident.
 - **The quantity ceiling is 10** (`MAX_CART_QUANTITY`), per line, not per cart.
+
+## Reference cart update (2026-12-14)
+
+The cart matches miamedicalitalia.it's cart: a page-coloured background, no breadcrumb
+or visible phone-help strip (the no-JavaScript fallback retains it), flat white rows with bordered steppers, and a white summary.
+The rental range is displayed with month names while the underlying checkout dates
+remain unchanged. The summary keeps the actual configured delivery estimate rather
+than the example amount in the reference. Prices share `lib/money.ts`; Italian euro
+amounts lead with the symbol across server and browser. Earlier visual descriptions
+above record the superseded layout. The storage, validation and no-JavaScript paths
+remain as described above.

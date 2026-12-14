@@ -3,9 +3,10 @@ import type { AppType } from '@mia/server/types';
 import type { LanguageCode } from '@mia/validators';
 import { hc } from 'hono/client';
 
+import { formatMoney as sharedFormatMoney } from './money.ts';
 import { API_BASE, apiUrl } from './api-base.ts';
 import type { SiteLocale } from './i18n.ts';
-import { DEFAULT_LOCALE, localeTag, translate } from '~/lib/i18n';
+import { DEFAULT_LOCALE, translate } from '~/lib/i18n';
 
 /**
  * The API origin lives in `api-base.ts`, which imports nothing, and is
@@ -40,13 +41,14 @@ export type IntlLocale = string;
  *
  * `locale` is REQUIRED, and every money helper below follows it. It used to
  * default to `it-IT`, which meant a caller that simply forgot it printed
- * "1843,00 €" — correct on the Italian storefront, and silently wrong on the
+ * "1843,00 €" — correct on the Italian storefront at the time, and silently wrong on the
  * English one, where it sat next to "€1,843.00" from a caller that remembered.
+ * Italian euro amounts now lead with € through `lib/money.ts`.
  * A default that is right on the default locale hides the bug on exactly the
  * pages nobody is looking at (owner, 2026-08-30).
  */
 export function formatMoney(amount: string, currency: string, locale: IntlLocale) {
-  return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(Number(amount));
+  return sharedFormatMoney(amount, currency, locale);
 }
 
 export interface Pricing {
@@ -78,50 +80,6 @@ export function formatRate(
   if (!rentalUnit) return money;
   const unit = perUnitLabel(rentalUnit, language);
   return unit ? `${money} ${unit}` : money;
-}
-
-/**
- * The product's price line — "35,00 € al giorno" or "289,00 €".
- *
- * On a rental the figure is `marketingRate`, which is COPY: the back office typed
- * it and no total is computed from it. That is exactly why it can sit under a
- * title where no package has been chosen — it advertises, it does not quote.
- * `null` when a rental advertises no rate; callers fall back to `fromPrice`.
- */
-export function formatPricing(
-  pricing: Pricing,
-  locale: IntlLocale,
-  language: LanguageCode,
-): string | null {
-  if (pricing.mode !== 'rental') {
-    return pricing.price === null ? null : formatMoney(pricing.price, pricing.currency, locale);
-  }
-  if (pricing.marketingRate === null) return null;
-  return formatRate(pricing.marketingRate, pricing.currency, pricing.rentalUnit, locale, language);
-}
-
-/**
- * The price line for a card or a hero badge.
- *
- * Rentals read "da 35,00 € al giorno" — the rate is a starting point, and on a
- * rental it is the marketing rate rather than anything the customer will be
- * charged. A fixed-price product shows its price with no qualifier, where "da"
- * would be wrong.
- *
- * With no rate typed it falls back to `fromPrice`, the cheapest package: "da
- * 89,00 €" still tells the customer where the product sits, and a listing that
- * shows no price at all tells them nothing.
- */
-export function cardPrice(
-  pricing: Pricing,
-  locale: SiteLocale,
-): { prefix: string; text: string } | null {
-  const prefix = pricing.mode === 'rental' ? translate(locale, 'card.priceFrom') : '';
-  const intl: IntlLocale = localeTag(locale);
-  const text = formatPricing(pricing, intl, locale);
-  if (text) return { prefix, text };
-  if (pricing.fromPrice === null) return null;
-  return { prefix, text: formatMoney(pricing.fromPrice, pricing.currency, intl) };
 }
 
 /** Major-unit decimal string for schema.org `Offer.price`, always dot-separated. */
