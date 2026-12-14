@@ -14,7 +14,9 @@
   placement, never a second copy of anything.
 -->
 <script lang="ts">
-  import { BUTTON_SOFT } from '~/styles/buttons';
+  import ButtonIcon from './ButtonIcon.svelte';
+  import { QUIET } from './actions';
+  import ConfirmDialog from './ConfirmDialog.svelte';
   import type { Snippet } from 'svelte';
 
   import { accountContext, say } from '~/lib/account-context';
@@ -30,6 +32,8 @@
   const { children }: Props = $props();
 
   const { copy, router, session } = accountContext();
+
+  let signOutDialog: ConfirmDialog;
 
   const screen = $derived(router.screen);
   const trail = $derived(crumbTrail(copy, screen));
@@ -67,27 +71,11 @@
         see AGENTS.md § "Never block a customer".
       -->
       <button
-        class={BUTTON_SOFT}
+        class={QUIET}
         type="button"
-        onclick={() => void session.signOut()}
+        onclick={() => signOutDialog.open()}
       >
-        <svg
-          class="flex-none"
-          width="19"
-          height="19"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path
-            d="M15 5.2V4a1.8 1.8 0 0 0-1.8-1.8H5.8A1.8 1.8 0 0 0 4 4v16a1.8 1.8 0 0 0 1.8 1.8h7.4A1.8 1.8 0 0 0 15 20v-1.2"
-          ></path>
-          <path d="M9.6 12h10.6m-3.2-3.2L20.2 12l-3.2 3.2"></path>
-        </svg>
+        <ButtonIcon name="sign-out" />
         {say(copy, 'account.signOut')}
       </button>
     </div>
@@ -120,3 +108,12 @@
     </div>
   </div>
 </div>
+
+<ConfirmDialog
+  bind:this={signOutDialog}
+  title={say(copy, 'account.signOutConfirm.title')}
+  cancelLabel={say(copy, 'account.signOutConfirm.cancel')}
+  confirmLabel={say(copy, 'account.signOutConfirm.confirm')}
+  confirmIcon="sign-out"
+  onconfirm={() => void session.signOut()}
+/>

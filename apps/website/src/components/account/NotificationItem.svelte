@@ -11,7 +11,8 @@
   it, and asking them to tick it off as well is busywork.
 -->
 <script lang="ts">
-  import { BUTTON_PRIMARY } from '~/styles/buttons';
+  import ButtonIcon from './ButtonIcon.svelte';
+  import { PRIMARY } from './actions';
   import { accountContext, say } from '~/lib/account-context';
   import type { CustomerNotification } from '~/lib/customer-session';
   import { formatDate } from '~/lib/customer-session';
@@ -119,10 +120,11 @@
       <!-- Outside the link: a button inside an anchor is two controls in one. -->
       <div class="mid:pl-11 -mt-1.5 pr-5 pb-3.5 pl-10">
         <button
-          class={BUTTON_PRIMARY}
+          class={PRIMARY}
           type="button"
           onclick={() => renewal.open(orderNumber)}
         >
+          <ButtonIcon name="calendar-plus" />
           {say(copy, 'account.extension.extend')}
         </button>
       </div>

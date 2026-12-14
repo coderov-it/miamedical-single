@@ -16,6 +16,7 @@
     anything else          → said above the button, nothing moves
 -->
 <script lang="ts">
+  import ButtonIcon from '../ButtonIcon.svelte';
   import { accountContext, say } from '~/lib/account-context';
   import { errorMessage } from '~/lib/account-state.svelte';
   import { API_BASE } from '~/lib/api-base';
@@ -130,5 +131,6 @@
 
 <button class={STEP_CTA + ' group self-end'} type="button" aria-busy={busy} onclick={place}>
   <span class={SPINNER} aria-hidden="true"></span>
+  <ButtonIcon name="card" class="group-aria-busy:hidden" />
   {say(copy, 'payAndConfirm')}
 </button>

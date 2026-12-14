@@ -11,6 +11,8 @@
  * Nothing here is ever `disabled`. A request in flight marks its button
  * `aria-busy` and a second click is ignored by the flag, not by the control.
  */
+import '~/scripts/account/password-reveal';
+
 import { isPlausibleEmail } from '@mia/validators/contact';
 
 import {
@@ -273,29 +275,12 @@ function resend() {
   });
 }
 
-/** The eye beside a password field; `data-reveal` names the field's id. */
-function toggleReveal(button: HTMLButtonElement) {
-  const input = document.getElementById(button.dataset.reveal ?? '');
-  if (!(input instanceof HTMLInputElement)) return;
-  const shown = input.type === 'text';
-  input.type = shown ? 'password' : 'text';
-  button.setAttribute('aria-pressed', String(!shown));
-  button.setAttribute(
-    'aria-label',
-    say(shown ? 'account.signIn.showPassword' : 'account.signIn.hidePassword'),
-  );
-  input.focus();
-}
-
 // --- wiring --------------------------------------------------------------------
 
 setMode(mode, { focus: false });
 
 form?.addEventListener('submit', submit);
 form?.addEventListener('input', () => gate?.refresh());
-for (const button of root?.querySelectorAll<HTMLButtonElement>('[data-reveal]') ?? []) {
-  button.addEventListener('click', () => toggleReveal(button));
-}
 resendButton?.addEventListener('click', resend);
 root?.querySelector('[data-change-email]')?.addEventListener('click', showForm);
 root?.querySelector('[data-mode-toggle]')?.addEventListener('click', () => {

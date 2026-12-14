@@ -12,7 +12,8 @@
   every form gate's messages must survive a look at another step.
 -->
 <script lang="ts">
-  import { BUTTON_SOFT } from '~/styles/buttons';
+  import ButtonIcon from '../ButtonIcon.svelte';
+  import { SOFT } from '../actions';
   import type { Snippet } from 'svelte';
 
   import { accountContext, say } from '~/lib/account-context';
@@ -61,10 +62,11 @@
 
     {#if state === 'done' && onedit}
       <button
-        class={BUTTON_SOFT}
+        class={SOFT}
         type="button"
         onclick={onedit}
       >
+        <ButtonIcon name="pencil" />
         {say(copy, 'edit')}
       </button>
     {/if}

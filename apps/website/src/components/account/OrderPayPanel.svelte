@@ -9,6 +9,7 @@
   cancelled, or past its deadline. Flow: docs/code/online-payments.md.
 -->
 <script lang="ts">
+  import ButtonIcon from './ButtonIcon.svelte';
   import { accountContext, say } from '~/lib/account-context';
   import { API_BASE } from '~/lib/api-base';
   import type { CustomerOrderDetail } from '~/lib/customer-session';
@@ -16,7 +17,8 @@
   import { documentLocale } from '~/scripts/locale';
   import { goToPayment, payOrder } from '~/scripts/payment/client';
 
-  import { NOTICE_ERROR, PRIMARY, SPINNER } from './fields';
+  import { PRIMARY } from './actions';
+  import { NOTICE_ERROR, SPINNER } from './fields';
 
   interface Props {
     order: CustomerOrderDetail;
@@ -63,8 +65,9 @@
     {#if failed}
       <p class={NOTICE_ERROR} role="alert">{say(copy, 'payment.openFailed')}</p>
     {/if}
-    <button class={PRIMARY} type="button" aria-busy={busy} onclick={pay}>
+    <button class={PRIMARY + ' group'} type="button" aria-busy={busy} onclick={pay}>
       <span class={SPINNER} aria-hidden="true"></span>
+      <ButtonIcon name="card" class="group-aria-busy:hidden" />
       {say(copy, payLabel)}
     </button>
   </div>

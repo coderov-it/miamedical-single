@@ -14,6 +14,7 @@
   and never moved focus. The gate now says it at the field.
 -->
 <script lang="ts">
+  import ButtonIcon from './ButtonIcon.svelte';
   import { CUSTOMER_PASSWORD_MIN_LENGTH } from '@mia/validators/password-policy';
 
   import { accountContext, say } from '~/lib/account-context';
@@ -24,7 +25,9 @@
 
   import AccountSection from './AccountSection.svelte';
   import FieldError from './FieldError.svelte';
-  import { ANNOUNCE, FIELD, LABEL, PRIMARY } from './fields';
+  import PasswordInput from './PasswordInput.svelte';
+  import { PRIMARY } from './actions';
+  import { ANNOUNCE, LABEL } from './fields';
 
   const { copy, session } = accountContext();
 
@@ -130,33 +133,21 @@
     use:formGate={{ gates, announce: () => announceEl ?? null, ready: (g) => (gate = g) }}
   >
     {#if hasPassword}
-      <label class="block" data-gate="currentPassword">
-        <span class={LABEL}>{say(copy, 'account.currentPassword')}</span>
-        <input
-          class={FIELD}
-          type="password"
-          autocomplete="current-password"
-          bind:this={currentEl}
-          bind:value={current}
-        />
+      <div data-gate="currentPassword">
+        <label class={LABEL} for="currentPassword">{say(copy, 'account.currentPassword')}</label>
+        <PasswordInput id="currentPassword" name="currentPassword" autocomplete="current-password" showLabel={say(copy, 'account.signIn.showPassword')} hideLabel={say(copy, 'account.signIn.hidePassword')} bind:input={currentEl} bind:value={current} />
         <FieldError key="currentPassword" message={currentPasswordMessage} />
-      </label>
+      </div>
     {/if}
 
-    <label class="block" data-gate="newPassword">
-      <span class={LABEL}>{say(copy, 'account.newPassword')}</span>
-      <input
-        class={FIELD}
-        type="password"
-        autocomplete="new-password"
-        bind:this={nextEl}
-        bind:value={next}
-      />
+    <div data-gate="newPassword">
+      <label class={LABEL} for="newPassword">{say(copy, 'account.newPassword')}</label>
+      <PasswordInput id="newPassword" name="newPassword" autocomplete="new-password" showLabel={say(copy, 'account.signIn.showPassword')} hideLabel={say(copy, 'account.signIn.hidePassword')} bind:input={nextEl} bind:value={next} />
       <p class="text-ink-2 mt-1.5 text-xs">{say(copy, 'account.minChars')}</p>
       <FieldError key="newPassword" message={say(copy, 'account.passwordTooShort')} />
-    </label>
+    </div>
 
-    <button class={PRIMARY} type="submit">{say(copy, 'account.savePassword')}</button>
+    <button class={PRIMARY} type="submit"><ButtonIcon name="check" />{say(copy, 'account.savePassword')}</button>
 
     <p
       class={ANNOUNCE}

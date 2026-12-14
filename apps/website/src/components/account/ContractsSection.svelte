@@ -4,6 +4,7 @@
   renewals'). Nothing signed, nothing shown: a sale has no contract to miss.
 -->
 <script lang="ts">
+  import ButtonIcon from './ButtonIcon.svelte';
   import { accountContext, say } from '~/lib/account-context';
   import { errorMessage } from '~/lib/account-state.svelte';
   import { type CustomerContract, contractPdfUrl, listContracts } from '~/lib/customer-contracts';
@@ -11,7 +12,7 @@
   import { fill } from '~/scripts/account/copy';
 
   import AccountSection from './AccountSection.svelte';
-  import { RETRY } from './fields';
+  import { RETRY } from './actions';
 
   interface Props {
     orderNumber?: string;
@@ -58,6 +59,7 @@
       {errorMessage(failure, say(copy, 'account.retry'))}
     </p>
     <button class="{RETRY} mt-3" type="button" onclick={() => void load()}>
+      <ButtonIcon name="refresh" />
       {say(copy, 'retry')}
     </button>
   </AccountSection>
@@ -78,6 +80,7 @@
             data-astro-prefetch="false"
             aria-label="{say(copy, 'account.contracts.openPdf')} {contract.number}"
           >
+            <ButtonIcon name="document" />
             {say(copy, 'account.contracts.openPdf')}
           </a>
         </li>

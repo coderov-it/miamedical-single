@@ -14,12 +14,12 @@
 import { CUSTOMER_PASSWORD_MIN_LENGTH } from '@mia/validators/password-policy';
 
 import AccountCopy from '~/components/account/AccountCopy.astro';
+import PasswordField from '~/components/account/PasswordField.astro';
 import {
   ANNOUNCE,
   AUTH_CARD,
   AUTH_LEDE,
   AUTH_TITLE,
-  FIELD,
   FIELD_ERROR,
   HINT,
   LABEL,
@@ -44,6 +44,8 @@ const text = (key: string) => translate(locale, key);
 
 /** What the script writes into the DOM. See lib/account-page.ts. */
 const SCRIPT_KEYS = [
+  'account.signIn.showPassword',
+  'account.signIn.hidePassword',
   'account.activate.linkIncomplete',
   'account.activate.linkUnverifiable',
   'account.activate.requestNewLink',
@@ -129,14 +131,7 @@ const initialState = passwordRequired ? 'ready' : 'checking';
         <label class={LABEL} for="password">
           {text('account.newPassword')}
         </label>
-        <input
-          class={FIELD}
-          id="password"
-          name="password"
-          type="password"
-          autocomplete="new-password"
-          minlength={CUSTOMER_PASSWORD_MIN_LENGTH}
-        />
+        <PasswordField id="password" name="password" autocomplete="new-password" minlength={CUSTOMER_PASSWORD_MIN_LENGTH} />
         <p class={`${HINT} mt-2`}>{text('account.minChars')}</p>
         <p class={FIELD_ERROR} data-field-error="password" hidden>
           {text('account.passwordTooShort')}
@@ -172,6 +167,7 @@ const initialState = passwordRequired ? 'ready' : 'checking';
 
 <script>
   import '~/scripts/account/activate-account';
+  import '~/scripts/account/password-reveal';
 </script>
 
 <style>

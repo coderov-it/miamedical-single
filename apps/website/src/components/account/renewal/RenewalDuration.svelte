@@ -9,6 +9,7 @@
   click with nothing chosen marks the list, per the form gate.
 -->
 <script lang="ts">
+  import ButtonIcon from '../ButtonIcon.svelte';
   import { accountContext, say } from '~/lib/account-context';
   import { formatDate, formatMoney } from '~/lib/customer-session';
   import { formGate } from '~/lib/form-gate-action';
@@ -100,7 +101,7 @@
     <FieldError key="days" message={say(copy, 'account.extension.pickError')} />
   </fieldset>
 
-  <button class={STEP_CTA + ' group self-end'} type="submit">{say(copy, 'account.renewal.continue')}</button>
+  <button class={STEP_CTA + ' group self-end'} type="submit"><ButtonIcon name="arrow-right" />{say(copy, 'account.renewal.continue')}</button>
 
   <p
     class={ANNOUNCE}

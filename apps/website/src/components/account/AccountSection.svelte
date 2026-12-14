@@ -34,7 +34,7 @@
 
 <section class="border-hair rounded-card overflow-hidden border bg-white {className}">
   <header
-    class="border-hair mid:px-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b px-5 py-4"
+    class="border-hair mid:px-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b px-5 py-4"
   >
     <h2 class={HEADING}>{title}</h2>
     {#if action}

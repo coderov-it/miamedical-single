@@ -10,15 +10,16 @@
   can already see the end of.
 -->
 <script lang="ts">
-  import { BUTTON_LINK_ARROW } from '~/styles/buttons';
+  import ButtonIcon from './ButtonIcon.svelte';
   import { accountContext, say } from '~/lib/account-context';
   import { errorMessage } from '~/lib/account-state.svelte';
   import { fill } from '~/scripts/account/copy';
 
   import AccountSection from './AccountSection.svelte';
   import NotificationItem from './NotificationItem.svelte';
+  import MarkAllConfirm from './MarkAllConfirm.svelte';
   import NotificationPreferences from './NotificationPreferences.svelte';
-  import { RETRY } from './fields';
+  import { RETRY } from './actions';
   import LoadingState from '../primitives/LoadingState.svelte';
 
   const { copy, notifications } = accountContext();
@@ -54,14 +55,11 @@
   -->
   {#snippet action()}
     {#if unread > 0}
-      <span class="text-ink-2 text-[14px]">{unreadLabel}</span>
-      <button
-        class={BUTTON_LINK_ARROW}
-        type="button"
-        onclick={() => void notifications.markAllRead()}
-      >
-        {say(copy, 'account.notifications.markAllRead')}
-      </button>
+      <!-- The count is spoken, not printed: the sidebar badge and the "Nuova"
+           tags already show it, and a grey count beside the button read as stray
+           text (owner, 2026-12-14). -->
+      <span class="sr-only" aria-live="polite">{unreadLabel}</span>
+      <MarkAllConfirm count={unread} />
     {/if}
   {/snippet}
 
@@ -73,6 +71,7 @@
         {errorMessage(notifications.error, say(copy, 'account.retry'))}
       </p>
       <button class={RETRY + ' mt-4'} type="button" onclick={() => void notifications.refresh()}>
+        <ButtonIcon name="refresh" />
         {say(copy, 'retry')}
       </button>
     </div>
@@ -93,6 +92,7 @@
     {#if notifications.hasMore}
       <div class="border-hair border-t p-3 text-center">
         <button class={RETRY} type="button" onclick={() => void notifications.loadMore()}>
+          <ButtonIcon name="chevron-down" />
           {say(copy, 'account.notifications.loadMore')}
         </button>
       </div>

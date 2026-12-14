@@ -7,12 +7,13 @@
   What is left here is one section — the list — and its four states.
 -->
 <script lang="ts">
+  import ButtonIcon from './ButtonIcon.svelte';
   import { accountContext, say } from '~/lib/account-context';
   import { errorMessage } from '~/lib/account-state.svelte';
 
   import AccountSection from './AccountSection.svelte';
   import OrderCard from './OrderCard.svelte';
-  import { BROWSE, RETRY } from './fields';
+  import { BROWSE, RETRY } from './actions';
   import LoadingState from '../primitives/LoadingState.svelte';
 
   const { copy, orders } = accountContext();
@@ -41,6 +42,7 @@
         {errorMessage(orders.listError, say(copy, 'account.retry'))}
       </p>
       <button class={RETRY + ' mt-4'} type="button" onclick={() => void orders.ensureOrders()}>
+        <ButtonIcon name="refresh" />
         {say(copy, 'retry')}
       </button>
     </div>
@@ -48,6 +50,7 @@
     <div class="text-center">
       <p class="text-ink-2 text-[15px]">{say(copy, 'account.orders.empty')}</p>
       <a class={BROWSE + ' mt-4'} href={copy.routes.catalog}>
+        <ButtonIcon name="catalog" />
         {say(copy, 'account.orders.browse')}
       </a>
     </div>

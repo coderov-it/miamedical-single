@@ -13,6 +13,7 @@
   instead of two.
 -->
 <script lang="ts">
+  import ButtonIcon from './ButtonIcon.svelte';
   import { accountContext, say } from '~/lib/account-context';
   import { errorMessage } from '~/lib/account-state.svelte';
   import { formatDate } from '~/lib/customer-session';
@@ -23,7 +24,8 @@
   import OrderCard from './OrderCard.svelte';
   import PasswordForm from './PasswordForm.svelte';
   import ProfileForm from './ProfileForm.svelte';
-  import { BROWSE, CARD, TILE_LABEL } from './fields';
+  import { BROWSE } from './actions';
+  import { CARD, TILE_LABEL } from './fields';
   import LoadingState from '../primitives/LoadingState.svelte';
 
   const { copy, orders, session } = accountContext();
@@ -75,6 +77,7 @@
   {:else if recent.length === 0}
     <p class="text-ink-2 text-[15px]">{say(copy, 'account.orders.empty')}</p>
     <a class={BROWSE + ' mt-4'} href={copy.routes.catalog}>
+      <ButtonIcon name="catalog" />
       {say(copy, 'account.orders.browse')}
     </a>
   {:else}

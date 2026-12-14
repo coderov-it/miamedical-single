@@ -1,5 +1,4 @@
 ---
-import { BUTTON_ICON } from '~/styles/buttons';
 /**
  * The sign-in card: one email field, three modes over it.
  *
@@ -20,6 +19,7 @@ import { BUTTON_ICON } from '~/styles/buttons';
 import { CUSTOMER_PASSWORD_MIN_LENGTH } from '@mia/validators/password-policy';
 
 import AccountCopy from '~/components/account/AccountCopy.astro';
+import PasswordField from '~/components/account/PasswordField.astro';
 import {
   ANNOUNCE,
   AUTH_CARD,
@@ -54,10 +54,7 @@ const SCRIPT_KEYS = [
   'account.genericError',
 ] as const;
 
-/* The show/hide eye, shared by both password fields. */
-const EYE =
-  '<svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
-const REVEAL = `${BUTTON_ICON} absolute top-1/2 right-0 -translate-y-1/2`;
+
 ---
 
 <AccountCopy keys={SCRIPT_KEYS} />
@@ -106,23 +103,7 @@ const REVEAL = `${BUTTON_ICON} absolute top-1/2 right-0 -translate-y-1/2`;
             {text('account.signIn.forgot')}
           </button>
         </div>
-        <div class="relative">
-          <input
-            class={`${FIELD} pr-12`}
-            id="password"
-            name="password"
-            type="password"
-            autocomplete="current-password"
-          />
-          <button
-            class={REVEAL}
-            type="button"
-            aria-pressed="false"
-            aria-label={text('account.signIn.showPassword')}
-            data-reveal="password"
-            set:html={EYE}
-          />
-        </div>
+        <PasswordField id="password" name="password" autocomplete="current-password" />
         <p class={FIELD_ERROR} data-field-error="password" hidden>
           {text('account.signIn.errorPassword')}
         </p>
@@ -132,24 +113,7 @@ const REVEAL = `${BUTTON_ICON} absolute top-1/2 right-0 -translate-y-1/2`;
         <label class={LABEL} for="new-password">
           {text('account.password')}
         </label>
-        <div class="relative">
-          <input
-            class={`${FIELD} pr-12`}
-            id="new-password"
-            name="new-password"
-            type="password"
-            autocomplete="new-password"
-            minlength={CUSTOMER_PASSWORD_MIN_LENGTH}
-          />
-          <button
-            class={REVEAL}
-            type="button"
-            aria-pressed="false"
-            aria-label={text('account.signIn.showPassword')}
-            data-reveal="new-password"
-            set:html={EYE}
-          />
-        </div>
+        <PasswordField id="new-password" name="new-password" autocomplete="new-password" minlength={CUSTOMER_PASSWORD_MIN_LENGTH} />
         <p class={`${HINT} mt-2`}>{text('account.minChars')}</p>
         <p class={FIELD_ERROR} data-field-error="newPassword" hidden>
           {text('account.passwordTooShort')}

@@ -7,6 +7,7 @@
   message in a box above the fields. It is now gated at the control.
 -->
 <script lang="ts">
+  import ButtonIcon from './ButtonIcon.svelte';
   import { isPlausiblePhone } from '@mia/validators/contact';
   import { LANGUAGES } from '@mia/validators/language';
 
@@ -19,7 +20,8 @@
 
   import FieldError from './FieldError.svelte';
   import { FIELD_SELECT } from '~/styles/fields';
-  import { ANNOUNCE, FIELD, LABEL, PRIMARY } from './fields';
+  import { PRIMARY } from './actions';
+  import { ANNOUNCE, FIELD, LABEL } from './fields';
 
   const { copy, session } = accountContext();
 
@@ -165,7 +167,7 @@
     </select>
   </label>
 
-  <button class={PRIMARY} type="submit">{say(copy, 'account.save')}</button>
+  <button class={PRIMARY} type="submit"><ButtonIcon name="check" />{say(copy, 'account.save')}</button>
 
   <p
     class={ANNOUNCE}

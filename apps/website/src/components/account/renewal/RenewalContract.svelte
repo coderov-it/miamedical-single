@@ -17,8 +17,9 @@
   hides its body), so the drawing survives a "Modifica" on step 1 and back.
 -->
 <script lang="ts">
+  import ButtonIcon from '../ButtonIcon.svelte';
   import { CHECK } from '~/styles/fields';
-  import { BUTTON_SOFT, BUTTON_SM } from '~/styles/buttons';
+  import { SOFT } from '../actions';
   import { onMount } from 'svelte';
 
   import { accountContext, say } from '~/lib/account-context';
@@ -149,7 +150,7 @@
   /** Until the contract is ready there is nothing to sign — the checkout's own rule. */
   const MUTED_WHEN_DISABLED =
     'disabled:cursor-not-allowed disabled:bg-tint-2 disabled:text-ink-2 disabled:hover:bg-tint-2';
-  const SMALL_BUTTON = `${BUTTON_SOFT} ${BUTTON_SM}`;
+  const SMALL_BUTTON = SOFT;
 </script>
 
 <form
@@ -189,10 +190,12 @@
     </span>
     {#if ready}
       <button class={SMALL_BUTTON} type="button" onclick={view}>
+        <ButtonIcon name="document" />
         {say(copy, 'checkoutContract.view')}
       </button>
     {:else if preview?.status === 'failed'}
       <button class={SMALL_BUTTON} type="button" onclick={() => void load(days)}>
+        <ButtonIcon name="refresh" />
         {say(copy, 'retry')}
       </button>
     {/if}
@@ -231,10 +234,11 @@
         </span>
       {/if}
       <button
-        class={BUTTON_SOFT + ' absolute top-2 right-2'}
+        class={SOFT + ' absolute top-2 right-2'}
         type="button"
         onclick={() => pad?.clear()}
       >
+        <ButtonIcon name="trash" />
         {say(copy, 'contract.clear')}
       </button>
     </div>
@@ -257,6 +261,7 @@
 
   <div class="flex justify-end">
     <button class={STEP_CTA + ' group self-end ' + MUTED_WHEN_DISABLED} type="submit" disabled={!ready}>
+      <ButtonIcon name="arrow-right" />
       {say(copy, 'checkoutContract.submit')}
     </button>
   </div>
@@ -285,6 +290,7 @@
         {title || say(copy, 'checkoutContract.document')}
       </h4>
       <button class={SMALL_BUTTON} type="button" onclick={() => viewer?.close()}>
+        <ButtonIcon name="x" />
         {say(copy, 'checkoutContract.close')}
       </button>
     </header>

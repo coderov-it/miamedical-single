@@ -19,7 +19,8 @@
   page behind is inert.
 -->
 <script lang="ts">
-  import { BUTTON_ICON_ROUND, BUTTON_SOFT, BUTTON_DANGER } from '~/styles/buttons';
+  import ButtonIcon from '../ButtonIcon.svelte';
+  import { BUTTON_ICON_ROUND } from '~/styles/buttons';
   import { onMount, tick } from 'svelte';
 
   import { accountContext, say } from '~/lib/account-context';
@@ -29,7 +30,8 @@
   import { fill } from '~/scripts/account/copy';
 
   import LoadingState from '../../primitives/LoadingState.svelte';
-  import { CARD, HINT, NOTICE_ERROR, PRIMARY, RETRY } from '../fields';
+  import { DANGER, PRIMARY, RETRY, SOFT } from '../actions';
+  import { CARD, HINT, NOTICE_ERROR } from '../fields';
   import RenewalConfirm from './RenewalConfirm.svelte';
   import RenewalContract from './RenewalContract.svelte';
   import RenewalDuration from './RenewalDuration.svelte';
@@ -210,6 +212,7 @@
             <div class={CARD + ' mx-auto max-w-[560px]'}>
               <p class={NOTICE_ERROR} role="alert">{failure}</p>
               <button class={RETRY + ' mt-4'} type="button" onclick={() => void load()}>
+                <ButtonIcon name="refresh" />
                 {say(copy, 'retry')}
               </button>
             </div>
@@ -227,6 +230,7 @@
               {fill(say(copy, 'account.renewal.doneDetail'), { date: formatDate(option.toDate) })}
             </p>
             <button class={PRIMARY + ' mt-6'} type="button" onclick={() => renewal.close()}>
+              <ButtonIcon name="x" />
               {say(copy, 'checkoutContract.close')}
             </button>
           </div>
@@ -234,6 +238,7 @@
           <div class={CARD + ' mx-auto max-w-[560px]'}>
             <p class="text-[15px]">{blocked}</p>
             <button class={PRIMARY + ' mt-5'} type="button" onclick={() => renewal.close()}>
+              <ButtonIcon name="x" />
               {say(copy, 'checkoutContract.close')}
             </button>
           </div>
@@ -318,17 +323,19 @@
       </p>
       <div class="mt-2 flex flex-wrap justify-end gap-2.5">
         <button
-          class={BUTTON_SOFT}
+          class={SOFT}
           type="button"
           onclick={() => leaveDialog?.close()}
         >
+          <ButtonIcon name="arrow-right" />
           {say(copy, 'checkoutContract.cancelKeep')}
         </button>
         <button
-          class={BUTTON_DANGER}
+          class={DANGER}
           type="button"
           onclick={() => renewal.close()}
         >
+          <ButtonIcon name="trash" />
           {say(copy, 'checkoutContract.cancelConfirm')}
         </button>
       </div>

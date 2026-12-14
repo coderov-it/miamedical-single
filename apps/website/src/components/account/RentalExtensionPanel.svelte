@@ -13,6 +13,7 @@
   Flow and worked example: docs/code/rental-extensions.md.
 -->
 <script lang="ts">
+  import ButtonIcon from './ButtonIcon.svelte';
   import { accountContext, say } from '~/lib/account-context';
   import { errorMessage } from '~/lib/account-state.svelte';
   import { type CustomerOrderDetail, formatDate, formatMoney } from '~/lib/customer-session';
@@ -23,7 +24,8 @@
 
   import LoadingState from '../primitives/LoadingState.svelte';
   import AccountSection from './AccountSection.svelte';
-  import { HINT, NOTICE_ERROR, PRIMARY, TEXT_ACTION } from './fields';
+  import { PRIMARY } from './actions';
+  import { HINT, NOTICE_ERROR, SPINNER, TEXT_ACTION } from './fields';
 
   interface Props {
     order: CustomerOrderDetail;
@@ -142,6 +144,7 @@
         <div class="mt-4 flex flex-wrap gap-3">
           {#each reorderLinks as link (link.href)}
             <a class={PRIMARY + ' inline-flex items-center'} href={link.href}>
+              <ButtonIcon name="refresh" />
               {#if reorderLinks.length > 1}
                 {fill(say(copy, 'account.extension.orderAgainItem'), { product: link.title })}
               {:else}
@@ -170,7 +173,9 @@
             {#if payFailed}
               <p class={NOTICE_ERROR + ' mt-3'} role="alert">{say(copy, 'payment.openFailed')}</p>
             {/if}
-            <button class={PRIMARY + ' mt-4'} type="button" aria-busy={paying} onclick={pay}>
+            <button class={PRIMARY + ' group mt-4'} type="button" aria-busy={paying} onclick={pay}>
+              <span class={SPINNER} aria-hidden="true"></span>
+              <ButtonIcon name="card" class="group-aria-busy:hidden" />
               {say(copy, payLabel)}
             </button>
           {/if}
@@ -193,6 +198,7 @@
             type="button"
             onclick={() => renewal.open(order.number)}
           >
+            <ButtonIcon name="calendar-plus" />
             {say(copy, 'account.extension.extend')}
           </button>
         {/if}

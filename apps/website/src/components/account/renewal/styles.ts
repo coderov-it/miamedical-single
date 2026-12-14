@@ -3,4 +3,4 @@
  *
  * The forward action uses the same appearance as checkout.
  */
-export { BUTTON_PRIMARY as STEP_CTA } from '~/styles/buttons';
+export { PRIMARY as STEP_CTA } from '../actions';
