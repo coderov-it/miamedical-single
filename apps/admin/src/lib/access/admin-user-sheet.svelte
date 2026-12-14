@@ -17,6 +17,7 @@
   import { untrack } from 'svelte';
   import { toast } from 'svelte-sonner';
 
+  import PasswordInput from '$lib/components/password-input.svelte';
   import { Input } from '$lib/components/ui/input/index.js';
   import { Label } from '$lib/components/ui/label/index.js';
   import * as Sheet from '$lib/components/ui/sheet/index.js';
@@ -305,9 +306,8 @@
         {:else}
           <div>
             <Label class="mb-1.5" for="operator-password">{t('auth.password')}</Label>
-            <Input
+            <PasswordInput
               id="operator-password"
-              type="password"
               bind:value={password}
               autocomplete="new-password"
               placeholder={t('access.passwordPlaceholder')}

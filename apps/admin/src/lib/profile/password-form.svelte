@@ -23,7 +23,7 @@
   import { goto } from '$app/navigation';
 
   import * as Card from '$lib/components/ui/card/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
+  import PasswordInput from '$lib/components/password-input.svelte';
   import { Label } from '$lib/components/ui/label/index.js';
   import { api } from '~/lib/api';
   import { focusFirstIssue, type GateField } from '~/lib/form-gate';
@@ -155,9 +155,8 @@
         <Label class="mb-1.5" for="profile-current-password"
           >{t('profile.currentPasswordLabel')}</Label
         >
-        <Input
+        <PasswordInput
           id="profile-current-password"
-          type="password"
           autocomplete="current-password"
           bind:value={currentPassword}
           aria-invalid={fields.currentPassword ? 'true' : undefined}
@@ -170,9 +169,8 @@
 
     <div>
       <Label class="mb-1.5" for="profile-new-password">{t('profile.newPasswordLabel')}</Label>
-      <Input
+      <PasswordInput
         id="profile-new-password"
-        type="password"
         autocomplete="new-password"
         bind:value={newPassword}
         placeholder={t('profile.passwordPlaceholder')}
@@ -186,9 +184,8 @@
     <div>
       <Label class="mb-1.5" for="profile-confirm-password">{t('profile.repeatPasswordLabel')}</Label
       >
-      <Input
+      <PasswordInput
         id="profile-confirm-password"
-        type="password"
         autocomplete="new-password"
         bind:value={confirmPassword}
         aria-invalid={fields.confirmPassword ? 'true' : undefined}

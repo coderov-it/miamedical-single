@@ -17,7 +17,7 @@
 
   import { Button } from '$lib/components/ui/button/index.js';
   import * as Dialog from '$lib/components/ui/dialog/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
+  import PasswordInput from '$lib/components/password-input.svelte';
   import { Label } from '$lib/components/ui/label/index.js';
   import { api } from '~/lib/api';
   import { focusFirstIssue, type GateField } from '~/lib/form-gate';
@@ -125,9 +125,8 @@
 
       <div>
         <Label class="mb-1.5" for="set-password">{t('access.newPasswordLabel')}</Label>
-        <Input
+        <PasswordInput
           id="set-password"
-          type="password"
           autocomplete="new-password"
           bind:value={password}
           placeholder={t('access.passwordPlaceholder')}
@@ -140,9 +139,8 @@
 
       <div>
         <Label class="mb-1.5" for="set-password-confirm">{t('access.repeatPasswordLabel')}</Label>
-        <Input
+        <PasswordInput
           id="set-password-confirm"
-          type="password"
           autocomplete="new-password"
           bind:value={confirm}
           aria-invalid={fields.confirm ? 'true' : undefined}

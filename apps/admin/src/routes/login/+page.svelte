@@ -9,6 +9,7 @@
 
   import * as Alert from '$lib/components/ui/alert/index.js';
   import * as Field from '$lib/components/ui/field/index.js';
+  import PasswordInput from '$lib/components/password-input.svelte';
   import { Input } from '$lib/components/ui/input/index.js';
   import { routes } from '~/lib/routes';
   import { session } from '~/lib/session.svelte';
@@ -91,9 +92,8 @@
 
         <Field.Field>
           <Field.Label for="password">{t('auth.password')}</Field.Label>
-          <Input
+          <PasswordInput
             id="password"
-            type="password"
             bind:value={password}
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? 'login-error' : undefined}
