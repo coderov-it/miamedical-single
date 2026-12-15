@@ -19,7 +19,7 @@ release:
     preflight:
       requires: [node, pm2]
     build:
-      local: pnpm run deploy:build:dev
+      local: node deploy/build.mjs dev
     backup:
       keep: { open: 3, compressed: 3 }
     health:
@@ -27,12 +27,13 @@ release:
 
 apps:
   api:
-    # pnpm deploy output: dist/ + production node_modules (assembled by `pnpm deploy:assemble`).
+    # pnpm deploy output: dist/ + production node_modules + drizzle/ (assembled by deploy/build.mjs).
     source: deploy/.build/server
     files:
       - deploy/.build/server/dist
       - deploy/.build/server/node_modules
       - deploy/.build/server/package.json
+      - deploy/.build/server/drizzle
     exclude: ['deploy/.build/server/dist/**/*.map']
     # The runtime .env lives in shared/apps/api/env/ and survives releases.
     shared: [env]
@@ -42,12 +43,16 @@ apps:
       env_file: env/.env
       pm2: {}
     steps:
+      # setup runs before the switch: a failed migration keeps the old release live.
+      # So every migration must work with the release still serving (expand first, drop later).
+      setup:
+        server: [node dist/migrate.js]
       health:
         # Readiness runs select 1, so a bad DATABASE_URL fails the deploy.
         url: http://127.0.0.1:8788/health/ready
 
   website:
-    # `pnpm deploy:assemble` builds dist/ (copied from apps/website/dist) and node_modules/hono.
+    # deploy/build.mjs builds dist/ (copied from apps/website/dist) and node_modules/hono.
     source: deploy/.build/website
     files: [deploy/.build/website/dist, deploy/.build/website/node_modules]
     # Same .env as the API: in shared/apps/website/env/ it is a symlink to the API's.

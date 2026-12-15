@@ -20,16 +20,16 @@ shipdeck: it keeps serving static files and proxying; only its roots change.
 
 ```
 server address   DEPLOY_HOST in deploy/.env.<env>, passed with -E (or export it)
-build-time PUBLIC_*   same file, loaded by `node --env-file` in the deploy:build:<env> script
+build-time PUBLIC_*   same file, loaded by `node deploy/build.mjs <env>` (shipdeck's build step)
 runtime app .env      on the server, in shipdeck's shared area (never in the repo)
 ```
 
 `deploy/.env.<env>` is gitignored (`deploy/.env.example` is the template). The
 admin and the website bake `PUBLIC_API_URL`, `PUBLIC_SITE_URL` and
 `PUBLIC_MEDIA_BASE_URL` into the build, so each deploy builds with its own values:
-`node --env-file` puts them in the process environment, which beats the repo-root
+`deploy/build.mjs` puts them in the process environment (`process.loadEnvFile`; a variable already exported in the shell wins over the file), which beats the repo-root
 `.env` in Vite, Astro and SvelteKit, and turbo lists them as build env, so the cache
-is per value set. A missing env file stops the build; an empty value is not checked.
+is per value set. A missing env file or an empty `PUBLIC_*` value stops the build.
 Deploy one environment per run, since both write `apps/*/dist`.
 
 ## First time
@@ -68,7 +68,8 @@ Back out before step 4: `pm2 start` the old apps, point the roots back.
 ## Day to day
 
 ```
-just deploy dev                                   # = shipdeck deploy dev -E deploy/.env.dev
+pnpm deploy:dev                                   # = shipdeck deploy dev -E deploy/.env.dev
+pnpm deploy:prod                                  # = shipdeck deploy production -E deploy/.env.production
 shipdeck releases dev -E deploy/.env.dev          # list
 shipdeck rollback dev <release> -E deploy/.env.dev
 ```
@@ -76,15 +77,55 @@ shipdeck rollback dev <release> -E deploy/.env.dev
 A deploy whose content is identical exits with code 6 (`--allow-unchanged` to force).
 A failed health check rolls back on its own (`release.steps.rollback.mode`).
 
+## The build
+
+`node deploy/build.mjs <production|dev>` (no shell commands, no dependencies, so it
+runs the same on Linux and macOS) is shipdeck's `build.local` step:
+
+```
+1. load deploy/.env.<env>, fail on a missing file or empty PUBLIC_*
+2. turbo run build                      admin, website, API bundle
+3. deploy/.build/server                 pnpm deploy --prod --legacy output + drizzle/
+4. deploy/.build/website                dist/ + node_modules/hono
+```
+
+Native modules (`sharp`, argon2) come from this machine's `node_modules`, so the
+build must run on linux x86_64 like the server (a macOS build would ship darwin binaries).
+
+## Migrations
+
+The API app's `steps.setup.server` runs `node dist/migrate.js` on the server, in
+`releases/<id>/apps/api` with `env/.env` loaded (so `DATABASE_URL` is there), before
+the switch to the new release:
+
+```
+deploy 42                                 result
+1. build + assemble, upload               artifact holds dist/migrate.js + drizzle/ (SQL + meta)
+2. setup: node dist/migrate.js            [migrate] applied 1: 0012_add_x
+   (old release still serves)             drizzle.__drizzle_migrations gets the row
+3. switch current -> 42, restart, health  new code runs on the migrated schema
+
+deploy 43 (nothing new)                   [migrate] 0 pending migrations, database is up to date.
+deploy 44 (0013 has a SQL error)          exit 1 -> step fails, nothing switches, old release stays live
+```
+
+- Source: `apps/server/src/migrate.ts` (CLI, reads only `DATABASE_URL`) calling
+  `runMigrations` in `packages/db/src/migrate.ts`. It finds the SQL at `../drizzle`
+  relative to `dist/migrate.js`, which `deploy:assemble` copies from `packages/db/drizzle`.
+- Same bookkeeping table as `pnpm db:migrate` (`drizzle.__drizzle_migrations`), so a
+  database migrated by hand has nothing pending here. All pending migrations of a run
+  apply in one transaction: a failure leaves none of them applied.
+- The old release keeps serving during setup, so a migration must be backward-compatible
+  with it: expand first (add columns/tables, nullable or defaulted), ship the code that
+  uses them, and drop or tighten in a later deploy. A rollback does not undo migrations.
+- Migrations stay repeat-safe (project rule), so a re-run after a failed deploy is fine.
+
 ## Notes
 
-- `pnpm deploy:assemble` builds `deploy/.build/` (gitignored): the API via
-  `pnpm deploy --prod --legacy` (see the README on `--legacy`) and the website's
-  `dist` plus `hono`, the only package its bundle still imports. Native modules
-  (`sharp`, argon2) are built on this PC, so it must be linux x86_64 like the server.
-- Database migrations are not run by the deploy: `drizzle-kit` is a dev dependency
-  and is not in the API artifact. Run `pnpm db:migrate` from a checkout before
-  deploying a release that adds one.
+- `deploy/build.mjs` writes `deploy/.build/` (gitignored); see "The build" above: the API
+  via `pnpm deploy --prod --legacy` (see the README on `--legacy`) and the website's
+  `dist` plus `hono`, the only package its bundle still imports.
+- Database migrations run in the API's `setup` step; see the next section.
 - shipdeck 0.10 rejects `{ path, to }` for an app file outside its `source`, which is
   why the website app is assembled under `deploy/.build/website` and named `website`
   (its folder `apps/website` is what `scripts/start-web.mjs` imports).
