@@ -27,8 +27,8 @@ export default defineConfig({
     codeSplitting: {
       minSize: 0,
       groups: [
-        { name: workspaceChunk, priority: 10 },
-        { name: moduleChunk, priority: 0 },
+        { name: workspaceChunk, debugName: 'workspace packages', priority: 10 },
+        { name: moduleChunk, debugName: 'api modules', priority: 0 },
       ],
     },
   },
