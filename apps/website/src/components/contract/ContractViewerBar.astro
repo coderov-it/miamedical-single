@@ -1,0 +1,52 @@
+---
+/**
+ * The title strip of a contract viewer dialog (checkout and complete-order).
+ *
+ * The dialog exists to read the document, so the strip stays thin: one
+ * truncating line of title and a plain × icon button whose accessible name is the
+ * localized "Chiudi". The `data-*` hooks differ per page script, so each caller
+ * passes its own.
+ */
+import { t } from '~/lib/labels';
+
+interface Props {
+  /** `id` of the heading, for the dialog's `aria-labelledby`. */
+  titleId: string;
+  /** The page script's hook on the heading (it writes the document's own title). */
+  titleAttr: string;
+  /** The page script's hook on the close button. */
+  closeAttr: string;
+}
+
+const { titleId, titleAttr, closeAttr } = Astro.props;
+const closeLabel = t('checkoutContract.close');
+---
+
+<header class="border-hair flex items-center gap-2 border-b py-0.75 pr-1 pl-3.5">
+  <h3
+    class="font-ui text-ink-2 m-0 min-w-0 flex-1 truncate text-[13px] font-medium"
+    id={titleId}
+    {...{ [titleAttr]: '' }}
+  >
+    {t('checkoutContract.document')}
+  </h3>
+  <button
+    class="text-ink-2 hover:bg-tint hover:text-ink focus-visible:outline-accent grid size-7 flex-none cursor-pointer place-items-center rounded-md border-0 bg-transparent focus-visible:outline-2"
+    type="button"
+    aria-label={closeLabel}
+    title={closeLabel}
+    {...{ [closeAttr]: '' }}
+  >
+    <svg
+      class="size-4"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path d="M6 6l12 12M18 6L6 18"></path>
+    </svg>
+  </button>
+</header>

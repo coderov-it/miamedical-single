@@ -18,6 +18,7 @@ import { CHECK, FIELD_ERROR } from '~/styles/fields';
  */
 import { t } from '~/lib/labels';
 import { whatsappUrl } from '~/lib/site';
+import ContractViewerBar from '~/components/contract/ContractViewerBar.astro';
 import SignatureDialog from '~/components/contract/SignatureDialog.astro';
 import LoadingState from '~/components/primitives/LoadingState.svelte';
 import { CTA } from './styles';
@@ -37,7 +38,7 @@ const MUTED_WHEN_DISABLED =
 /** "Ingrandisci" and "Cancella", sitting on the sign box's top edge. */
 const BOX_BUTTON = `${BUTTON_SOFT} ${BUTTON_SM}`;
 const DIALOG =
-  'border-hair m-auto w-[min(100%-2rem,var(--dialog-width))] rounded-[14px] border bg-white p-0 text-ink shadow-xl backdrop:bg-black/45';
+  'border-hair m-auto w-[min(100%-2rem,var(--dialog-width))] rounded-[14px] border bg-white p-0 text-ink shadow-xl backdrop:bg-black/60 backdrop:backdrop-blur-sm';
 ---
 
 <div class="flex flex-col gap-4" data-contract-step>
@@ -192,18 +193,11 @@ const DIALOG =
     data-contract-viewer
   >
     <div class="flex max-h-[85vh] flex-col">
-      <header class="border-hair flex items-center gap-3 border-b px-5 py-3.5">
-        <h3
-          class="m-0 flex-1 text-[16px] font-bold"
-          id="contract-viewer-title"
-          data-contract-viewer-title
-        >
-          {t('checkoutContract.document')}
-        </h3>
-        <button class={SMALL_BUTTON} type="button" data-contract-viewer-close>
-          {t('checkoutContract.close')}
-        </button>
-      </header>
+      <ContractViewerBar
+        titleId="contract-viewer-title"
+        titleAttr="data-contract-viewer-title"
+        closeAttr="data-contract-viewer-close"
+      />
       <div class="overflow-y-auto" data-contract-viewer-body></div>
     </div>
   </dialog>

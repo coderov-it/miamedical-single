@@ -159,7 +159,7 @@
 </script>
 
 <dialog
-  class="bg-page text-ink m-0 h-dvh max-h-none w-full max-w-none p-0 backdrop:bg-black/45"
+  class="bg-page text-ink m-0 h-dvh max-h-none w-full max-w-none p-0 backdrop:bg-black/60 backdrop:backdrop-blur-sm"
   aria-labelledby="renewal-title"
   bind:this={dialog}
   oncancel={(event) => {
@@ -310,7 +310,7 @@
   </div>
 
   <dialog
-    class="border-hair text-ink m-auto w-[min(100%-2rem,28rem)] rounded-[14px] border bg-white p-0 shadow-xl backdrop:bg-black/45"
+    class="border-hair text-ink m-auto w-[min(100%-2rem,28rem)] rounded-[14px] border bg-white p-0 shadow-xl backdrop:bg-black/60 backdrop:backdrop-blur-sm"
     aria-labelledby="renewal-leave-title"
     bind:this={leaveDialog}
   >

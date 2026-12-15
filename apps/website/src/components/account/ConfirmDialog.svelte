@@ -29,7 +29,7 @@
 <dialog
   bind:this={dialog}
   aria-labelledby="{id}-title"
-  class="border-hair text-ink rounded-card m-auto w-[min(100%-2rem,28rem)] border bg-white p-0 shadow-xl backdrop:bg-black/45"
+  class="border-hair text-ink rounded-card m-auto w-[min(100%-2rem,28rem)] border bg-white p-0 shadow-xl backdrop:bg-black/60 backdrop:backdrop-blur-sm"
 >
   <div class="flex flex-col gap-3 p-6">
     <h2 class="m-0 text-[17px] font-bold" id="{id}-title">{title}</h2>

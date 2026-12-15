@@ -9,6 +9,7 @@ import { CHECK } from '~/styles/fields';
  * Three panels, one visible at a time: waiting for details, the signing form, and signed.
  * The sign button is never disabled: a click with something missing marks it where it is.
  */
+import ContractViewerBar from '~/components/contract/ContractViewerBar.astro';
 import SignatureDialog from '~/components/contract/SignatureDialog.astro';
 import { CTA } from '~/components/checkout/styles';
 import LoadingState from '~/components/primitives/LoadingState.svelte';
@@ -19,7 +20,7 @@ import { BUTTON_SOFT, BUTTON_SM } from '~/styles/buttons';
 const SMALL_BUTTON = `${BUTTON_SOFT} ${BUTTON_SM}`;
 const BOX_BUTTON = SMALL_BUTTON;
 const DIALOG =
-  'border-hair m-auto w-[min(100%-2rem,52rem)] rounded-[14px] border bg-white p-0 text-ink shadow-xl backdrop:bg-black/45';
+  'border-hair m-auto w-[min(100%-2rem,52rem)] rounded-[14px] border bg-white p-0 text-ink shadow-xl backdrop:bg-black/60 backdrop:backdrop-blur-sm';
 ---
 
 <p class="text-ink-2 m-0 text-[15px]" data-co-contract-panel="wait" hidden>
@@ -126,14 +127,11 @@ const DIALOG =
 
 <dialog class={DIALOG} aria-labelledby="co-viewer-title" data-co-viewer>
   <div class="flex max-h-[85vh] flex-col">
-    <header class="border-hair flex items-center gap-3 border-b px-5 py-3.5">
-      <h3 class="m-0 flex-1 text-[16px] font-bold" id="co-viewer-title" data-co-viewer-title>
-        {t('checkoutContract.document')}
-      </h3>
-      <button class={SMALL_BUTTON} type="button" data-co-viewer-close>
-        {t('checkoutContract.close')}
-      </button>
-    </header>
+    <ContractViewerBar
+      titleId="co-viewer-title"
+      titleAttr="data-co-viewer-title"
+      closeAttr="data-co-viewer-close"
+    />
     <div class="overflow-y-auto" data-co-viewer-body></div>
   </div>
 </dialog>

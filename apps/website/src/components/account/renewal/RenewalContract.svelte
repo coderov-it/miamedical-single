@@ -277,7 +277,7 @@
 </form>
 
 <dialog
-  class="border-hair text-ink m-auto w-[min(100%-2rem,52rem)] rounded-[14px] border bg-white p-0 shadow-xl backdrop:bg-black/45"
+  class="border-hair text-ink m-auto w-[min(100%-2rem,52rem)] rounded-[14px] border bg-white p-0 shadow-xl backdrop:bg-black/60 backdrop:backdrop-blur-sm"
   aria-label={title || say(copy, 'checkoutContract.document')}
   bind:this={viewer}
   onclick={(event) => {
@@ -285,13 +285,29 @@
   }}
 >
   <div class="flex max-h-[85vh] flex-col">
-    <header class="border-hair flex items-center gap-3 border-b px-5 py-3.5">
-      <h4 class="m-0 flex-1 text-[16px] font-bold">
+    <!-- The same thin strip as components/contract/ContractViewerBar.astro. -->
+    <header class="border-hair flex items-center gap-2 border-b py-0.75 pr-1 pl-3.5">
+      <h4 class="font-ui text-ink-2 m-0 min-w-0 flex-1 truncate text-[13px] font-medium">
         {title || say(copy, 'checkoutContract.document')}
       </h4>
-      <button class={SMALL_BUTTON} type="button" onclick={() => viewer?.close()}>
-        <ButtonIcon name="x" />
-        {say(copy, 'checkoutContract.close')}
+      <button
+        class="text-ink-2 hover:bg-tint hover:text-ink focus-visible:outline-accent grid size-7 flex-none cursor-pointer place-items-center rounded-md border-0 bg-transparent focus-visible:outline-2"
+        type="button"
+        aria-label={say(copy, 'checkoutContract.close')}
+        title={say(copy, 'checkoutContract.close')}
+        onclick={() => viewer?.close()}
+      >
+        <svg
+          class="size-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
       </button>
     </header>
     <div class="overflow-y-auto" bind:this={viewerBody}></div>
