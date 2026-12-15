@@ -17,7 +17,7 @@
     "build:web": "pnpm --filter @mia/website build",
     "preview": "turbo run preview",
     "start:api": "pnpm --filter @mia/server run start",
-    "start:web": "node --env-file-if-exists=.env scripts/start-web.mjs",
+    "start:web": "node --env-file-if-exists=.env apps/website/start.mjs",
     "check": "turbo run check",
     "lint": "turbo run lint",
     "test": "turbo run test",

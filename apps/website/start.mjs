@@ -17,4 +17,4 @@ if (missing.length > 0) {
 process.env.PORT = process.env.WEB_PORT;
 process.env.HOST = process.env.WEB_HOST;
 
-await import('../apps/website/dist/server/entry.mjs');
+await import('./dist/server/entry.mjs');

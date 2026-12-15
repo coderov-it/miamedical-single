@@ -1,0 +1,25 @@
+{
+  "name": "miamedical-release",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start:server": "node --env-file=.env apps/server/dist/index.js",
+    "start:website": "node --env-file=.env apps/website/start.mjs",
+    "migrate": "node --env-file=.env apps/server/dist/migrate.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1189.0",
+    "@aws-sdk/client-sesv2": "3.1189.0",
+    "@hono/node-server": "2.1.12",
+    "@hono/valibot-validator": "0.6.2",
+    "@node-rs/argon2": "2.2.2",
+    "drizzle-orm": "0.45.4",
+    "hono": "5.0.3",
+    "htmlparser2": "12.0.0",
+    "pdfmake": "0.3.16",
+    "postgres": "4.3.0",
+    "sanitize-html": "2.18.2",
+    "sharp": "0.35.6",
+    "valibot": "1.6.0"
+  }
+}

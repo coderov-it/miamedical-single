@@ -1,7 +1,10 @@
 # shipdeck deploy: production environment. Full how-to: docs/code/deploy.md
 #
-# Run:  shipdeck deploy production -E deploy/.env.production
-# The server comes from DEPLOY_HOST in that env file (or the shell); no host is committed.
+# Run:  pnpm deploy:prod     (= shipdeck deploy production -E deploy/.env.production)
+# One release holds the three apps under apps/, plus .env and package.json at its root:
+#   .env          the complete runtime env, shipped from deploy/.env.production
+#   package.json  shipped from deploy/package.json; `pnpm install --prod` runs on the server,
+#                 so native modules (sharp, argon2) match the server's OS, not the build PC's
 # nginx is NOT managed here: it serves current/apps/website/dist/client and
 # current/apps/admin/dist and proxies to the ports below. Repoint it by hand.
 name: miamedical
@@ -12,55 +15,47 @@ server:
   dir: /opt/miamedical
 
 release:
-  # start-web.mjs maps WEB_PORT/WEB_HOST onto the Node adapter's PORT/HOST.
-  # It sits at current/scripts/, so its ../apps/website/dist import resolves.
-  files: [scripts/start-web.mjs]
+  files:
+    - { path: deploy/.env.production, to: .env }
+    - { path: deploy/package.json, to: package.json }
   steps:
     preflight:
-      requires: [node, pm2]
+      requires: [node, pm2, pnpm]
     build:
       local: node deploy/build.mjs production
+    # setup runs before the switch: a failed install or migration keeps the old release live.
+    # So every migration must work with the release still serving (expand first, drop later).
+    setup:
+      server: [pnpm install --prod, pnpm run migrate]
     backup:
       keep: { open: 3, compressed: 3 }
     health:
       timeout_secs: 40
 
 apps:
-  api:
-    # pnpm deploy output: dist/ + production node_modules + drizzle/ (assembled by deploy/build.mjs).
-    source: deploy/.build/server
-    files:
-      - deploy/.build/server/dist
-      - deploy/.build/server/node_modules
-      - deploy/.build/server/package.json
-      - deploy/.build/server/drizzle
-    exclude: ['deploy/.build/server/dist/**/*.map']
-    # The runtime .env lives in shared/apps/api/env/ and survives releases.
-    shared: [env]
+  server:
+    source: apps/server
+    # dist/ holds the bundle, migrate.js and drizzle/ (copied there by deploy/build.mjs).
+    files: [apps/server/dist]
+    exclude: ['apps/server/dist/**/*.map']
     process:
       name: mia-prod-api
-      start: node dist/index.js
-      env_file: env/.env
+      # Runs from apps/server; pnpm finds the release's package.json, whose script loads ../../.env.
+      start: pnpm run start:server
       pm2: {}
     steps:
-      # setup runs before the switch: a failed migration keeps the old release live.
-      # So every migration must work with the release still serving (expand first, drop later).
-      setup:
-        server: [node dist/migrate.js]
       health:
         # Readiness runs select 1, so a bad DATABASE_URL fails the deploy.
         url: http://127.0.0.1:8787/health/ready
 
   website:
-    # deploy/build.mjs builds dist/ (copied from apps/website/dist) and node_modules/hono.
-    source: deploy/.build/website
-    files: [deploy/.build/website/dist, deploy/.build/website/node_modules]
-    # Same .env as the API: in shared/apps/website/env/ it is a symlink to the API's.
-    shared: [env]
+    source: apps/website
+    # start.mjs maps WEB_PORT/WEB_HOST onto the Node adapter's PORT/HOST.
+    files: [apps/website/dist, apps/website/start.mjs]
+    exclude: ['apps/website/dist/**/*.map']
     process:
       name: mia-prod-web
-      start: node ../../scripts/start-web.mjs
-      env_file: env/.env
+      start: pnpm run start:website
       pm2: {}
     steps:
       health:
@@ -71,4 +66,5 @@ apps:
     # Static SPA: files only. nginx serves current/apps/admin/dist.
     source: apps/admin
     files: [apps/admin/dist]
+    exclude: ['apps/admin/dist/**/*.map']
     static: true
