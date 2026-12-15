@@ -806,13 +806,13 @@
   "card.unavailable": "Unavailable",
   "payAndConfirm": "Pay and Confirm",
   "paymentMethodTitle": "Card payment",
-  "paymentMethodDetail": "You pay securely on the Nexi page: Visa, Mastercard and other cards.",
+  "paymentMethodDetail": "Visa, Mastercard · secure Nexi page",
   "payNowFootnote": "You pay {amount} now by card.",
   "payNowFootnoteCarrier": "You pay {amount} now by card. Delivery is paid to the carrier on delivery.",
   "paymentMethodChoice": "How do you want to pay",
   "onDeliveryTitle": "Pay on delivery",
-  "onDeliveryDetailHome": "You pay the courier at the door, in cash or by card.",
-  "onDeliveryDetailPickup": "You pay at the shop when you collect.",
+  "onDeliveryDetailHome": "Cash or card, to the courier",
+  "onDeliveryDetailPickup": "In store, at collection",
   "onDeliveryFootnote": "You pay {amount} at the shop when you collect. Nothing is charged now.",
   "onDeliveryFootnoteCarrier": "You pay {amount} to the courier on delivery, together with the transport. Nothing is charged now.",
   "confirmOrder": "Confirm order",
@@ -916,8 +916,6 @@
   "checkoutSummary.range": "From {from} to {to}",
   "checkoutSummary.rentalTotal": "Rental total",
   "checkoutSummary.payToday": "To pay today",
-  "checkoutReview.deliveryTo": "Delivery to",
-  "checkoutReview.callYou": "We will call you",
   "checkoutReview.nextTitle": "What happens next",
   "checkoutReview.cardPay": "You pay now by card, on Nexi’s secure page.",
   "checkoutReview.call": "We call you within 2 working hours to confirm delivery or collection.",
@@ -953,5 +951,6 @@
   "checkoutDelivery.placeholderCity": "E.g. Roma",
   "checkoutDelivery.placeholderPostalCode": "E.g. 00100",
   "checkoutDelivery.placeholderProvinceOther": "E.g. NA",
-  "checkoutDelivery.optionalSuffix": "(optional)"
+  "checkoutDelivery.optionalSuffix": "(optional)",
+  "checkoutReview.title": "Summary"
 }

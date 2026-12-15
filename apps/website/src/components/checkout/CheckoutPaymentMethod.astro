@@ -1,33 +1,39 @@
 ---
 /**
- * How the customer pays, chosen on the last step. Two cards with radio semantics
- * (the same `role="radio"` pattern as the delivery cards, so the arrow keys in
- * `scripts/checkout/index.ts` move between them):
+ * How the customer pays, chosen on the last step. Two CARDS (see the rule in
+ * `styles.ts`) with radio semantics — the same `role="radio"` pattern as the
+ * delivery cards, so the arrow keys in `scripts/checkout/index.ts` move between
+ * them:
  *
  *   card         pay now on Nexi's page — preselected
  *   on_delivery  pay the courier at the door, or the shop at collection
  *
- * The script (`scripts/checkout/payment-method.ts`) keeps `aria-checked`, the
- * selected look, the on-delivery detail line and the button label in step with
- * the choice. Flow: docs/code/storefront-checkout.md.
+ * Each is an illustrated tile, a title and ONE short line. Side by side from `mid`,
+ * equal height; stacked below. The script (`scripts/checkout/payment-method.ts`)
+ * keeps `aria-checked`, `data-selected`, the on-delivery line and the button label
+ * in step with the choice. Flow: docs/code/storefront-checkout.md.
  */
 import { t } from '~/lib/labels';
-import { SECTION_LABEL } from './styles';
+import PaymentIllustration from './PaymentIllustration.astro';
+import { CARD, CARD_SELECTED, SECTION_HEADING } from './styles';
 
-const OPTION = 'group/payment rounded-xl border-2 border-hair bg-white data-selected:border-accent';
+const OPTION = `group/payment ${CARD} ${CARD_SELECTED} rounded-2xl`;
 const BUTTON =
-  'flex w-full cursor-pointer items-center gap-3.5 border-0 bg-transparent px-4.5 py-4 text-left';
+  'flex h-full w-full cursor-pointer items-start gap-3.5 border-0 bg-transparent p-4 text-left';
+const TILE =
+  'bg-accent-tint grid size-12 flex-none place-items-center rounded-field group-data-selected/payment:bg-white';
 const DOT =
-  'box-border size-5 flex-none rounded-full border-2 border-hair bg-white group-data-selected/payment:border-[6px] group-data-selected/payment:border-accent';
-const ICON = 'size-6 flex-none text-ink-2 group-data-selected/payment:text-accent';
+  'mt-0.5 box-border size-5 flex-none rounded-full border-2 border-hair-strong bg-white group-data-selected/payment:border-[6px] group-data-selected/payment:border-accent';
+const TITLE = 'font-ui text-[16px] leading-snug font-bold';
+const LINE = 'text-ink-2 text-[14px] leading-snug';
 ---
 
-<div class="flex flex-col gap-2.5">
-  <span class={SECTION_LABEL} id="payment-method-label">
+<section class="flex flex-col gap-4" aria-labelledby="payment-method-label">
+  <h2 class={SECTION_HEADING} id="payment-method-label">
     {t('paymentMethodChoice')}
-  </span>
+  </h2>
   <div
-    class="flex flex-col gap-3"
+    class="mid:grid-cols-2 grid grid-cols-1 gap-3.5"
     role="radiogroup"
     aria-labelledby="payment-method-label"
     data-payment-group
@@ -40,24 +46,14 @@ const ICON = 'size-6 flex-none text-ink-2 group-data-selected/payment:text-accen
         aria-checked="true"
         data-payment-select="card"
       >
-        <span class={DOT} aria-hidden="true"></span>
-        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
-          <strong class="font-ui text-[15px] font-bold">{t('paymentMethodTitle')}</strong>
-          <span class="text-ink-2 text-[14px] leading-normal">{t('paymentMethodDetail')}</span>
+        <span class={TILE}>
+          <PaymentIllustration kind="card" />
         </span>
-        <svg
-          class={ICON}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <rect x="2.5" y="5" width="19" height="14" rx="2"></rect>
-          <path d="M2.5 10h19M6.5 15h4"></path>
-        </svg>
+        <span class="flex min-w-0 flex-1 flex-col gap-1">
+          <strong class={TITLE}>{t('paymentMethodTitle')}</strong>
+          <span class={LINE}>{t('paymentMethodDetail')}</span>
+        </span>
+        <span class={DOT} aria-hidden="true"></span>
       </button>
     </div>
 
@@ -69,28 +65,17 @@ const ICON = 'size-6 flex-none text-ink-2 group-data-selected/payment:text-accen
         aria-checked="false"
         data-payment-select="on_delivery"
       >
-        <span class={DOT} aria-hidden="true"></span>
-        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
-          <strong class="font-ui text-[15px] font-bold">{t('onDeliveryTitle')}</strong>
-          <span class="text-ink-2 text-[14px] leading-normal" data-on-delivery-detail>
+        <span class={TILE}>
+          <PaymentIllustration kind="cash" />
+        </span>
+        <span class="flex min-w-0 flex-1 flex-col gap-1">
+          <strong class={TITLE}>{t('onDeliveryTitle')}</strong>
+          <span class={LINE} data-on-delivery-detail>
             {t('onDeliveryDetailHome')}
           </span>
         </span>
-        <svg
-          class={ICON}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <rect x="2.5" y="7" width="19" height="10" rx="2"></rect>
-          <circle cx="12" cy="12" r="2.5"></circle>
-          <path d="M6 12h.01M18 12h.01"></path>
-        </svg>
+        <span class={DOT} aria-hidden="true"></span>
       </button>
     </div>
   </div>
-</div>
+</section>

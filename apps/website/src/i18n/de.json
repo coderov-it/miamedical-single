@@ -806,13 +806,13 @@
   "card.unavailable": "Nicht verfügbar",
   "payAndConfirm": "Bezahlen und bestätigen",
   "paymentMethodTitle": "Kartenzahlung",
-  "paymentMethodDetail": "Sie zahlen sicher auf der Nexi-Seite: Visa, Mastercard und weitere Karten.",
+  "paymentMethodDetail": "Visa, Mastercard · sichere Nexi-Seite",
   "payNowFootnote": "Sie zahlen jetzt {amount} per Karte.",
   "payNowFootnoteCarrier": "Sie zahlen jetzt {amount} per Karte. Die Lieferung zahlen Sie bei Zustellung an den Kurier.",
   "paymentMethodChoice": "Wie möchten Sie bezahlen",
   "onDeliveryTitle": "Zahlung bei Lieferung",
-  "onDeliveryDetailHome": "Sie zahlen den Kurier direkt an der Haustür, bar oder mit Karte.",
-  "onDeliveryDetailPickup": "Sie zahlen bei der Abholung im Geschäft.",
+  "onDeliveryDetailHome": "Bar oder Karte, an den Kurier",
+  "onDeliveryDetailPickup": "Im Geschäft, bei Abholung",
   "onDeliveryFootnote": "Sie zahlen {amount} bei der Abholung im Geschäft. Jetzt wird nichts abgebucht.",
   "onDeliveryFootnoteCarrier": "Sie zahlen {amount} bei der Lieferung an den Kurier, zusammen mit dem Transport. Jetzt wird nichts abgebucht.",
   "confirmOrder": "Bestellung bestätigen",
@@ -916,8 +916,6 @@
   "checkoutSummary.range": "Vom {from} bis {to}",
   "checkoutSummary.rentalTotal": "Mietsumme",
   "checkoutSummary.payToday": "Heute zu zahlen",
-  "checkoutReview.deliveryTo": "Lieferung an",
-  "checkoutReview.callYou": "Wir rufen Sie an",
   "checkoutReview.nextTitle": "Wie es weitergeht",
   "checkoutReview.cardPay": "Sie zahlen jetzt per Karte, auf der sicheren Seite von Nexi.",
   "checkoutReview.call": "Wir rufen Sie innerhalb von 2 Arbeitsstunden an, um Lieferung oder Abholung zu bestätigen.",
@@ -953,5 +951,6 @@
   "checkoutDelivery.placeholderCity": "Z. B. Roma",
   "checkoutDelivery.placeholderPostalCode": "Z. B. 00100",
   "checkoutDelivery.placeholderProvinceOther": "Z. B. NA",
-  "checkoutDelivery.optionalSuffix": "(optional)"
+  "checkoutDelivery.optionalSuffix": "(optional)",
+  "checkoutReview.title": "Zusammenfassung"
 }

@@ -111,6 +111,13 @@ export function createSummary(context: CheckoutContext): Summary {
     fill('email', value('email'));
     fill('phone', value('phone'));
     fill('delivery', context.deliveryName(state.delivery));
+    /* The summary row's icon follows the method: a truck, or the shop. */
+    for (const icon of root.querySelectorAll<HTMLElement>('[data-review-icon]')) {
+      icon.toggleAttribute(
+        'hidden',
+        icon.dataset.reviewIcon !== (state.delivery || 'homeDelivery'),
+      );
+    }
     fill(
       'deliveryDetail',
       returnDetail ? `${detail} · ${label('returnStage')}: ${returnDetail}` : detail,

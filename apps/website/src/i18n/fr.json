@@ -806,13 +806,13 @@
   "card.unavailable": "Non disponible",
   "payAndConfirm": "Payer et confirmer",
   "paymentMethodTitle": "Paiement par carte",
-  "paymentMethodDetail": "Vous payez en toute sécurité sur la page Nexi : Visa, Mastercard et autres cartes.",
+  "paymentMethodDetail": "Visa, Mastercard · page sécurisée Nexi",
   "payNowFootnote": "Vous payez {amount} maintenant par carte.",
   "payNowFootnoteCarrier": "Vous payez {amount} maintenant par carte. La livraison se paie au transporteur à la réception.",
   "paymentMethodChoice": "Comment souhaitez-vous payer",
   "onDeliveryTitle": "Paiement à la livraison",
-  "onDeliveryDetailHome": "Vous payez le livreur à la porte, en espèces ou par carte.",
-  "onDeliveryDetailPickup": "Vous payez en magasin lors du retrait.",
+  "onDeliveryDetailHome": "Espèces ou carte, au livreur",
+  "onDeliveryDetailPickup": "En magasin, au retrait",
   "onDeliveryFootnote": "Vous payez {amount} en magasin lors du retrait. Rien n’est débité maintenant.",
   "onDeliveryFootnoteCarrier": "Vous payez {amount} au livreur à la livraison, avec le transport. Rien n’est débité maintenant.",
   "confirmOrder": "Confirmer la commande",
@@ -916,8 +916,6 @@
   "checkoutSummary.range": "Du {from} au {to}",
   "checkoutSummary.rentalTotal": "Total de la location",
   "checkoutSummary.payToday": "À payer aujourd’hui",
-  "checkoutReview.deliveryTo": "Livraison à",
-  "checkoutReview.callYou": "Nous vous appelons",
   "checkoutReview.nextTitle": "Et ensuite",
   "checkoutReview.cardPay": "Vous payez maintenant par carte, sur la page sécurisée de Nexi.",
   "checkoutReview.call": "Nous vous appelons sous 2 heures ouvrées pour confirmer la livraison ou le retrait.",
@@ -953,5 +951,6 @@
   "checkoutDelivery.placeholderCity": "Ex. Roma",
   "checkoutDelivery.placeholderPostalCode": "Ex. 00100",
   "checkoutDelivery.placeholderProvinceOther": "Ex. NA",
-  "checkoutDelivery.optionalSuffix": "(facultatif)"
+  "checkoutDelivery.optionalSuffix": "(facultatif)",
+  "checkoutReview.title": "Récapitulatif"
 }

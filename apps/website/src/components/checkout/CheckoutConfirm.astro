@@ -28,7 +28,7 @@ import type { CheckoutBlocked, CheckoutItem } from '~/lib/checkout';
 import { routePath } from '~/lib/routes';
 import CheckoutPaymentMethod from './CheckoutPaymentMethod.astro';
 import CheckoutRetryForm, { type CheckoutRetry } from './CheckoutRetryForm.astro';
-import { EYEBROW } from './styles';
+import { EYEBROW, SECTION_HEADING } from './styles';
 import { localeForRequest } from '~/lib/i18n';
 import { BUTTON_PRIMARY, BUTTON_SECONDARY } from '~/styles/buttons';
 
@@ -80,66 +80,93 @@ function gateFor(reason: CheckoutBlocked) {
 
 const GATE = gateFor(blocked);
 
-const REVIEW_CARD = 'flex flex-col gap-1 rounded-xl border border-hair bg-white px-5 py-4';
-const REVIEW_TITLE = 'flex items-center justify-between gap-3';
-/** "Modifica" — a button the stepper wires (`data-step-edit`), dressed as a link. */
+/* INFORMATION, not a card (rule in styles.ts): flat rows between hairlines. */
+const ROW =
+  'grid grid-cols-[1.25rem_1fr_auto] mid:grid-cols-[1.25rem_7.5rem_1fr_auto] items-start gap-x-3 gap-y-1 py-4';
+const ROW_ICON = 'col-start-1 row-start-1 mt-0.5 grid size-5 text-ink-2';
+const ROW_LABEL = 'col-start-2 row-start-1 m-0 font-ui text-[14px] font-bold text-ink-2';
+const ROW_VALUE =
+  'col-start-2 row-start-2 mid:col-start-3 mid:row-start-1 m-0 flex min-w-0 flex-col text-[15px] text-ink [overflow-wrap:anywhere]';
+/** "Modifica" — a button the stepper wires (`data-step-edit`), dressed as a quiet link. */
 const EDIT_LINK =
-  'font-ui -my-2 -mr-2 inline-flex min-h-12 cursor-pointer items-center border-0 bg-transparent px-2 text-[15px] font-semibold text-accent hover:underline';
+  'col-start-3 row-start-1 mid:col-start-4 font-ui -my-3.5 -mr-2 inline-flex min-h-12 cursor-pointer items-center border-0 bg-transparent px-2 text-[14.5px] font-semibold text-accent hover:underline';
+const ICON_SVG = {
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  'stroke-width': '1.7',
+  'stroke-linecap': 'round',
+  'stroke-linejoin': 'round',
+  'aria-hidden': 'true',
+} as const;
 const NEXT_LIST =
-  'm-0 flex list-decimal flex-col gap-1.5 pl-5 text-[14.5px] leading-normal marker:font-semibold';
+  'm-0 flex list-none flex-col gap-3 p-0 [counter-reset:step] ' +
+  '[&>li]:flex [&>li]:items-start [&>li]:gap-3 [&>li]:text-[14.5px] [&>li]:leading-normal [&>li]:[counter-increment:step] ' +
+  '[&>li]:before:grid [&>li]:before:size-6 [&>li]:before:flex-none [&>li]:before:place-items-center [&>li]:before:rounded-full [&>li]:before:bg-accent [&>li]:before:text-[12.5px] [&>li]:before:font-bold [&>li]:before:text-white [&>li]:before:content-[counter(step)]';
 const PRIMARY_CTA = `${BUTTON_PRIMARY} aria-busy:cursor-progress aria-busy:opacity-80`;
 const SECONDARY_CTA = BUTTON_SECONDARY;
 const NOTICE = 'border-hair flex flex-col items-start gap-3 rounded-xl border bg-white px-4.5 py-4';
 ---
 
 <div data-confirm-pending>
-  <div class="flex flex-col gap-5">
-    <div class="flex flex-col gap-3.5">
-      <div class={REVIEW_CARD}>
-        <div class={REVIEW_TITLE}>
-          <strong class="font-ui text-[17px] font-bold">{t('checkoutReview.deliveryTo')}</strong>
+  <div class="flex flex-col gap-8">
+    <section class="flex flex-col gap-4" aria-labelledby="checkout-summary-title">
+      <h2 class={SECTION_HEADING} id="checkout-summary-title">
+        {t('checkoutReview.title')}
+      </h2>
+      <dl class="border-hair divide-hair m-0 divide-y border-y">
+        <div class={ROW}>
+          {/* The icon follows the method: `summary.ts` shows one of the two. */}
+          <span class={ROW_ICON} data-review-icon="homeDelivery">
+            <svg class="size-5" {...ICON_SVG}>
+              <path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3.5v2.5h-7" />
+              <circle cx="7" cy="17.5" r="1.8" />
+              <circle cx="17" cy="17.5" r="1.8" />
+            </svg>
+          </span>
+          <span class={ROW_ICON} data-review-icon="storePickup" hidden>
+            <svg class="size-5" {...ICON_SVG}>
+              <path d="M4 9.5 5.5 4h13L20 9.5M4 9.5V20h16V9.5M4 9.5h16" />
+              <path d="M9 20v-5h6v5" />
+            </svg>
+          </span>
+          <dt class={ROW_LABEL}>{t('delivery')}</dt>
+          <dd class={ROW_VALUE}>
+            <span class="font-semibold" data-review="delivery">
+              —
+            </span>
+            <span data-review="deliveryDetail">—</span>
+          </dd>
           <button class={EDIT_LINK} type="button" data-step-edit="2">
             {t('edit')}
           </button>
         </div>
-        <span class="font-ui text-ink text-[15px] font-semibold" data-review="delivery">
-          —
-        </span>
-        <span
-          class="text-ink-2 text-[14.5px] [overflow-wrap:anywhere]"
-          data-review="deliveryDetail"
-        >
-          —
-        </span>
-      </div>
 
-      <div class={REVIEW_CARD}>
-        <div class={REVIEW_TITLE}>
-          <strong class="font-ui text-[17px] font-bold">{t('checkoutReview.callYou')}</strong>
+        <div class={ROW}>
+          <span class={ROW_ICON}>
+            <svg class="size-5" {...ICON_SVG}>
+              <path d="M6.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 4.7 4.7l1.3-2 4 1.5v3a2 2 0 0 1-2 2A14.5 14.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z" />
+            </svg>
+          </span>
+          <dt class={ROW_LABEL}>{t('contact')}</dt>
+          <dd class={ROW_VALUE}>
+            <span class="font-semibold" data-review="name">
+              —
+            </span>
+            <span data-review="phone">—</span>
+            <span data-review="email">—</span>
+          </dd>
           <button class={EDIT_LINK} type="button" data-step-edit="1">
             {t('edit')}
           </button>
         </div>
-        <p class="text-ink m-0 flex flex-wrap gap-x-2 text-[15px] [overflow-wrap:anywhere]">
-          <span class="font-ui font-semibold" data-review="name">
-            —
-          </span>
-          <span class="text-ink-2" aria-hidden="true">
-            ·
-          </span>
-          <span data-review="phone">—</span>
-          <span class="text-ink-2" aria-hidden="true">
-            ·
-          </span>
-          <span data-review="email">—</span>
-        </p>
-      </div>
-    </div>
+      </dl>
+    </section>
 
     <CheckoutPaymentMethod />
 
-    {/* Two lists, one shown: `payment-method.ts` swaps them with the choice. */}
-    <div class="border-accent-edge bg-accent-tint flex flex-col gap-2.5 rounded-xl border px-5 py-4">
+    {/* INFORMATION: flat, a hairline above. Two lists, one shown: `payment-method.ts` swaps them. */}
+    <section class="border-hair flex flex-col gap-3.5 border-t pt-6">
       <strong class="font-ui text-[16px] font-bold">{t('checkoutReview.nextTitle')}</strong>
       <ol class={NEXT_LIST} data-next-steps="card">
         <li>{t('checkoutReview.cardPay')}</li>
@@ -151,7 +178,7 @@ const NOTICE = 'border-hair flex flex-col items-start gap-3 rounded-xl border bg
         <li>{t('checkoutReview.call')}</li>
         <li>{t('checkoutReview.deliveryPay')}</li>
       </ol>
-    </div>
+    </section>
 
     {GATE ? (
       <div class={NOTICE}>
@@ -174,7 +201,7 @@ const NOTICE = 'border-hair flex flex-col items-start gap-3 rounded-xl border bg
           <p class="text-danger m-0 text-center text-[14px]">{t('javascriptToPay')}</p>
         </noscript>
 
-        <div class="text-ink-2 -mt-1.5 text-center text-[12.5px]">
+        <div class="text-ink-2 -mt-3 text-center text-[12.5px]">
           <span data-terms-lead>{t('termsNoticePay')}</span>{' '}
           <a class="underline" href={routePath(locale, 'terms')}>
             {t('termsLink')}

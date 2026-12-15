@@ -190,9 +190,28 @@ rental), the transport row once a delivery is chosen, "Da pagare oggi" (the item
 total for card, €0,00 for pay on delivery — `data-overview-pay-now`) and the footnote
 in a green box.
 
-**Last step.** Review cards, the payment choice, then "Cosa succede dopo" — two
-server-rendered lists, one per payment method, swapped by `payment-method.ts`
-(`data-next-steps`) — then the CTA.
+**Card or information — one rule** (written in `components/checkout/styles.ts` too).
+A CARD is something you _choose_: white, hair border, a hover border, selected =
+accent border on an accent-tint background. Delivery options, branches and payment
+options are cards. INFORMATION is not a card: flat on the page tint, no white box, no
+border, no shadow; structure comes from hairlines and type. The review summary and
+"Cosa succede dopo" are information. Notices (a placed order, an error) are a state
+and keep their box.
+
+**Last step.** Under the 26px page heading, two ~20px sections (`SECTION_HEADING`):
+
+- **Riepilogo** — a flat definition list between hairlines: Consegna (an icon that
+  follows the method, truck or shop; the method and the joined address or branch) and
+  Contatto (name, phone, email), each with a quiet "Modifica" text link
+  (`data-step-edit`). Below `mid` the label sits above the value, Modifica top-right.
+  `summary.ts` fills the `data-review` fields and swaps the icon.
+- **Come vuoi pagare** — two payment cards side by side from `mid` (stacked below),
+  each a 48px accent-tint tile holding a two-tone illustration
+  (`PaymentIllustration.astro`: bank card / banknote and coin), a title and ONE short
+  line ("Visa, Mastercard · pagina sicura Nexi"; "Contanti o carta, al corriere" or
+  "In negozio, al ritiro" by delivery). Radio semantics and hooks unchanged.
+- then "Cosa succede dopo" — two server-rendered numbered lists, one per payment
+  method, swapped by `payment-method.ts` (`data-next-steps`) — and the CTA.
 
 ### Without JavaScript it is still a complete path
 

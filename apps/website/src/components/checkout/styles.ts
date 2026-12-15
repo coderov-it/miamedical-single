@@ -56,8 +56,25 @@ export const CHIP =
   'min-h-12 @min-[21rem]:min-h-14 min-w-0 w-full cursor-pointer rounded-field border-2 border-hair bg-white px-1 font-ui text-[13px] mid:text-[15px] font-bold text-ink hyphens-auto hover:border-hair-strong ' +
   'aria-pressed:border-accent aria-pressed:bg-accent-tint aria-pressed:text-accent aria-pressed:hover:border-accent';
 
-/** The plain label above a block of a step that is not a field: "Come vuoi pagare". */
-export const SECTION_LABEL = 'font-ui text-[15px] font-bold text-ink';
+/**
+ * CARD OR INFORMATION — one rule for the whole checkout.
+ *
+ * A CARD is something you CHOOSE: white, hair border, a hover border, and when
+ * selected an accent border on an accent-tint background (`CARD`, `CARD_SELECTED`).
+ * The delivery options, the branches and the payment options are cards.
+ *
+ * INFORMATION is not a card: it sits flat on the page tint — no white box, no
+ * border, no shadow. Structure comes from hairline dividers and type. The review
+ * summary and "Cosa succede dopo" are information.
+ *
+ * Notices (a placed order, an error) are neither: they are a state, and keep a box.
+ */
+export const CARD = 'border-2 border-hair bg-white hover:border-hair-strong';
+export const CARD_SELECTED = 'data-selected:border-accent data-selected:bg-accent-tint';
+
+/** A major section of the last step ("Riepilogo", "Come vuoi pagare") — one level below the step heading. */
+export const SECTION_HEADING =
+  'font-display m-0 text-[20px] leading-tight font-extrabold tracking-[-0.01em]';
 
 /** The uppercase micro-label above a review block and the overview. */
 export const EYEBROW = 'text-[11.5px] font-bold tracking-[0.1em] text-ink-2 uppercase';

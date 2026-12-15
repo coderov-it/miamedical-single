@@ -806,13 +806,13 @@
   "card.unavailable": "Non disponibile",
   "payAndConfirm": "Paga e conferma",
   "paymentMethodTitle": "Pagamento con carta",
-  "paymentMethodDetail": "Paghi in modo sicuro sulla pagina di Nexi: Visa, Mastercard e altre carte.",
+  "paymentMethodDetail": "Visa, Mastercard · pagina sicura Nexi",
   "payNowFootnote": "Paghi ora {amount} con carta.",
   "payNowFootnoteCarrier": "Paghi ora {amount} con carta. Il trasporto si paga al corriere alla consegna.",
   "paymentMethodChoice": "Come vuoi pagare",
   "onDeliveryTitle": "Pagamento alla consegna",
-  "onDeliveryDetailHome": "Paghi al corriere direttamente alla porta, in contanti o con carta.",
-  "onDeliveryDetailPickup": "Paghi in negozio quando ritiri.",
+  "onDeliveryDetailHome": "Contanti o carta, al corriere",
+  "onDeliveryDetailPickup": "In negozio, al ritiro",
   "onDeliveryFootnote": "Paghi {amount} in negozio al ritiro. Nessun pagamento adesso.",
   "onDeliveryFootnoteCarrier": "Paghi {amount} al corriere alla consegna, insieme al trasporto. Nessun pagamento adesso.",
   "confirmOrder": "Conferma ordine",
@@ -916,8 +916,6 @@
   "checkoutSummary.range": "Dal {from} al {to}",
   "checkoutSummary.rentalTotal": "Totale noleggio",
   "checkoutSummary.payToday": "Da pagare oggi",
-  "checkoutReview.deliveryTo": "Consegna a",
-  "checkoutReview.callYou": "Ti chiamiamo",
   "checkoutReview.nextTitle": "Cosa succede dopo",
   "checkoutReview.cardPay": "Paghi ora con carta, sulla pagina sicura di Nexi.",
   "checkoutReview.call": "Ti chiamiamo entro 2 ore lavorative per confermare consegna o ritiro.",
@@ -953,5 +951,6 @@
   "checkoutDelivery.placeholderCity": "Es. Roma",
   "checkoutDelivery.placeholderPostalCode": "Es. 00100",
   "checkoutDelivery.placeholderProvinceOther": "Es. NA",
-  "checkoutDelivery.optionalSuffix": "(facoltativo)"
+  "checkoutDelivery.optionalSuffix": "(facoltativo)",
+  "checkoutReview.title": "Riepilogo"
 }
