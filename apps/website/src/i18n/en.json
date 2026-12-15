@@ -910,5 +910,22 @@
   "footer.category.rehab": "Rehabilitation at home",
   "footer.category.stairs": "Overcoming stairs and barriers",
   "footer.category.daily": "Hygiene and daily living",
-  "footer.category.used": "Used and special offers"
+  "footer.category.used": "Used and special offers",
+  "checkoutFrame.back": "Back",
+  "checkoutFrame.steps": "Order steps",
+  "checkoutFrame.detailsSubtitle": "We only need these to call you and confirm your request.",
+  "checkoutFrame.deliverySubtitle": "Choose the option you prefer.",
+  "checkoutFrame.confirmSubtitle": "Check your details, choose how to pay and confirm.",
+  "checkoutSummary.title": "Your order",
+  "checkoutSummary.range": "From {from} to {to}",
+  "checkoutSummary.rentalTotal": "Rental total",
+  "checkoutSummary.payToday": "To pay today",
+  "checkoutReview.deliveryTo": "Delivery to",
+  "checkoutReview.callYou": "We will call you",
+  "checkoutReview.nextTitle": "What happens next",
+  "checkoutReview.cardPay": "You pay now by card, on Nexi’s secure page.",
+  "checkoutReview.call": "We call you within 2 working hours to confirm delivery or collection.",
+  "checkoutReview.cardReceive": "You receive the aid on the agreed day.",
+  "checkoutReview.deliverySend": "You send the order: you pay nothing now.",
+  "checkoutReview.deliveryPay": "You pay on delivery or collection."
 }

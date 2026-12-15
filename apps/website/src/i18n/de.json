@@ -910,5 +910,22 @@
   "footer.category.rehab": "Rehabilitation zu Hause",
   "footer.category.stairs": "Treppen und Hindernisse überwinden",
   "footer.category.daily": "Hygiene und Alltag",
-  "footer.category.used": "Gebraucht und Angebote"
+  "footer.category.used": "Gebraucht und Angebote",
+  "checkoutFrame.back": "Zurück",
+  "checkoutFrame.steps": "Bestellschritte",
+  "checkoutFrame.detailsSubtitle": "Wir brauchen sie nur, um Sie anzurufen und Ihre Anfrage zu bestätigen.",
+  "checkoutFrame.deliverySubtitle": "Wählen Sie die Variante, die Ihnen passt.",
+  "checkoutFrame.confirmSubtitle": "Prüfen Sie Ihre Angaben, wählen Sie die Zahlungsart und bestätigen Sie.",
+  "checkoutSummary.title": "Ihre Bestellung",
+  "checkoutSummary.range": "Vom {from} bis {to}",
+  "checkoutSummary.rentalTotal": "Mietsumme",
+  "checkoutSummary.payToday": "Heute zu zahlen",
+  "checkoutReview.deliveryTo": "Lieferung an",
+  "checkoutReview.callYou": "Wir rufen Sie an",
+  "checkoutReview.nextTitle": "Wie es weitergeht",
+  "checkoutReview.cardPay": "Sie zahlen jetzt per Karte, auf der sicheren Seite von Nexi.",
+  "checkoutReview.call": "Wir rufen Sie innerhalb von 2 Arbeitsstunden an, um Lieferung oder Abholung zu bestätigen.",
+  "checkoutReview.cardReceive": "Sie erhalten das Hilfsmittel am vereinbarten Tag.",
+  "checkoutReview.deliverySend": "Sie senden die Bestellung ab: Jetzt zahlen Sie nichts.",
+  "checkoutReview.deliveryPay": "Sie zahlen bei Lieferung oder Abholung."
 }

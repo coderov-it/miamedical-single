@@ -910,5 +910,22 @@
   "footer.category.rehab": "Riabilitazione a casa",
   "footer.category.stairs": "Superare scale e barriere",
   "footer.category.daily": "Igiene e vita quotidiana",
-  "footer.category.used": "Usato e occasioni"
+  "footer.category.used": "Usato e occasioni",
+  "checkoutFrame.back": "Indietro",
+  "checkoutFrame.steps": "Passaggi dell’ordine",
+  "checkoutFrame.detailsSubtitle": "Ci servono solo per chiamarti e confermare la richiesta.",
+  "checkoutFrame.deliverySubtitle": "Scegli la modalità che preferisci.",
+  "checkoutFrame.confirmSubtitle": "Controlla i dati, scegli come pagare e conferma.",
+  "checkoutSummary.title": "Il tuo ordine",
+  "checkoutSummary.range": "Dal {from} al {to}",
+  "checkoutSummary.rentalTotal": "Totale noleggio",
+  "checkoutSummary.payToday": "Da pagare oggi",
+  "checkoutReview.deliveryTo": "Consegna a",
+  "checkoutReview.callYou": "Ti chiamiamo",
+  "checkoutReview.nextTitle": "Cosa succede dopo",
+  "checkoutReview.cardPay": "Paghi ora con carta, sulla pagina sicura di Nexi.",
+  "checkoutReview.call": "Ti chiamiamo entro 2 ore lavorative per confermare consegna o ritiro.",
+  "checkoutReview.cardReceive": "Ricevi l’ausilio nel giorno concordato.",
+  "checkoutReview.deliverySend": "Invii l’ordine: adesso non paghi nulla.",
+  "checkoutReview.deliveryPay": "Paghi alla consegna o al ritiro."
 }

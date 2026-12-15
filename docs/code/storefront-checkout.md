@@ -151,7 +151,14 @@ that same computation onto the order. A start of 10 September on a 3-day package
 returns on 13 September. An hour package additionally asks for a start time and
 can roll past midnight.
 
-## The stepper
+## The frame and the stepper
+
+The page follows the miamedicalitalia.it checkout, with its faults fixed. No
+breadcrumb, no "Checkout" H1: on the `bg-page` tint, a "← Indietro" link, the step
+row (`CheckoutProgress.astro`), then ONE step at a time with its title as the page
+heading plus a one-line subtitle (`CheckoutStep.astro`). The review of what was typed
+is the last step's job ("Consegna a" / "Ti chiamiamo" cards with a "Modifica" that
+goes to that step), not a collapsed header per step.
 
 Three steps for a sale — details, delivery, confirm. A rental adds **Contratto**
 as step 3 and confirmation moves to 4 (`context.contractStep` /
@@ -159,20 +166,37 @@ as step 3 and confirmation moves to 4 (`context.contractStep` /
 [contracts.md](./contracts.md) § Signed at checkout.
 
 `data-state` on each `<section data-step>` — `todo` / `active` / `done` — is the
-only thing the page script writes. **What each state looks like is CSS**, in the
-checkout block of `src/styles/app.css`. Same for `data-selected` on a delivery or
-pickup card. The reference design rebuilds every style string in JavaScript on
-every render; doing that here would mean the server-rendered page is wrong until
-a script runs.
+switch the page script writes; the step row's items get the same value from the same
+rule (`steps.ts`), and `hidden` is set on every section but the open one. What a
+state looks like is CSS (data variants). A done step in the row is pressable and goes
+to that step (going forward past the open step runs its gate first); todo and active
+are indicators only.
 
-Visibility is the `hidden` **attribute** alone, never a utility class —
-preflight makes `[hidden]` `display: none !important`, which beats any class, so
-the CSS only has to name the open geometry (`display: flex`). Same trick, and
-same reason, as the PDP's calendar popover.
+"Indietro" is the link to where the request came from on step 1 (the cart after a
+POST, else the product page) and the previous step afterwards — never gated. A step
+change scrolls the frame top (`data-checkout-top`) into view and focuses the heading.
+
+**Layout.** From `wide`: the form column (max 40rem) and the sticky summary card
+(24rem) at the right. Below: header, then the summary as a closed bar ("Il tuo ordine
+· €80,00 ▾") that opens the same card, then the step. It is ONE DOM
+(`CheckoutOverview.astro`): `data-collapsed` on the aside hides the body below `wide`
+only, and the inline script in `pages/checkout.astro` sets it before first paint. The
+bar's figure is the constant items total; everything `summary.ts` repaints exists
+once, in the body.
+
+**Summary card.** Item rows (thumbnail, name, "Dal 16 dicembre al 31 dicembre · ×1" or
+just "×qty" for a sale, price), "Totale noleggio" ("Totale" unless every item is a
+rental), the transport row once a delivery is chosen, "Da pagare oggi" (the items
+total for card, €0,00 for pay on delivery — `data-overview-pay-now`) and the footnote
+in a green box.
+
+**Last step.** Review cards, the payment choice, then "Cosa succede dopo" — two
+server-rendered lists, one per payment method, swapped by `payment-method.ts`
+(`data-next-steps`) — then the CTA.
 
 ### Without JavaScript it is still a complete path
 
-The step bodies are server-rendered **open** and the "Continua" buttons
+The steps are server-rendered **open** and the "Continua" buttons
 server-rendered **hidden**. A small synchronous `is:inline` script flips that
 during parse, before first paint — which is what keeps the enhanced page from
 flashing every step open, and what leaves the no-JS page as one long readable

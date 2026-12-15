@@ -76,22 +76,30 @@ const cartKeys = checkout.items.map((item) => item.cartKey);
     set:html={JSON.stringify(cartKeys)}
   ></script>
   {/*
-      Synchronous and inline on purpose. The step bodies are server-rendered OPEN
-      and the stepper's forward buttons server-rendered hidden, so that a browser
-      with no JavaScript gets one long readable form. This flips that arrangement
-      during parse, before first paint, which is what keeps the enhanced page from
-      flashing every step open.
+      Synchronous and inline on purpose. The steps are server-rendered OPEN and the
+      stepper's forward buttons server-rendered hidden, so that a browser with no
+      JavaScript gets one long readable form and the full order card. This flips
+      that arrangement during parse, before first paint, which is what keeps the
+      enhanced page from flashing every step open: only step 1 shows, the forward
+      buttons appear, and the order card becomes a closed bar below `wide`.
     */}
   <script is:inline>
     (function () {
       var root = document.querySelector('[data-checkout]');
       if (!root) return;
-      var bodies = root.querySelectorAll('[data-step-body]');
-      for (var i = 0; i < bodies.length; i++) {
-        if (bodies[i].getAttribute('data-step-body') !== '1') bodies[i].hidden = true;
+      var steps = root.querySelectorAll('[data-step]');
+      for (var i = 0; i < steps.length; i++) {
+        if (steps[i].getAttribute('data-step') !== '1') steps[i].hidden = true;
       }
       var ctas = root.querySelectorAll('[data-step-continue]');
       for (var j = 0; j < ctas.length; j++) ctas[j].hidden = false;
+      var overview = root.querySelector('[data-overview]');
+      var toggle = overview && overview.querySelector('[data-overview-toggle]');
+      if (toggle) {
+        toggle.hidden = false;
+        toggle.setAttribute('aria-expanded', 'false');
+        overview.setAttribute('data-collapsed', '');
+      }
     })();
   </script>
 </BaseLayout>

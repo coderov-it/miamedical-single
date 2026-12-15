@@ -910,5 +910,22 @@
   "footer.category.rehab": "Rééducation à domicile",
   "footer.category.stairs": "Franchir escaliers et obstacles",
   "footer.category.daily": "Hygiène et vie quotidienne",
-  "footer.category.used": "Occasions"
+  "footer.category.used": "Occasions",
+  "checkoutFrame.back": "Retour",
+  "checkoutFrame.steps": "Étapes de la commande",
+  "checkoutFrame.detailsSubtitle": "Nous en avons seulement besoin pour vous appeler et confirmer votre demande.",
+  "checkoutFrame.deliverySubtitle": "Choisissez le mode que vous préférez.",
+  "checkoutFrame.confirmSubtitle": "Vérifiez vos informations, choisissez comment payer et confirmez.",
+  "checkoutSummary.title": "Votre commande",
+  "checkoutSummary.range": "Du {from} au {to}",
+  "checkoutSummary.rentalTotal": "Total de la location",
+  "checkoutSummary.payToday": "À payer aujourd’hui",
+  "checkoutReview.deliveryTo": "Livraison à",
+  "checkoutReview.callYou": "Nous vous appelons",
+  "checkoutReview.nextTitle": "Et ensuite",
+  "checkoutReview.cardPay": "Vous payez maintenant par carte, sur la page sécurisée de Nexi.",
+  "checkoutReview.call": "Nous vous appelons sous 2 heures ouvrées pour confirmer la livraison ou le retrait.",
+  "checkoutReview.cardReceive": "Vous recevez l’aide technique le jour convenu.",
+  "checkoutReview.deliverySend": "Vous envoyez la commande : vous ne payez rien maintenant.",
+  "checkoutReview.deliveryPay": "Vous payez à la livraison ou au retrait."
 }

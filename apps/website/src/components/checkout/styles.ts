@@ -37,6 +37,9 @@ export const CHIP =
   "relative min-h-0 min-w-0 cursor-pointer rounded-full bg-tint px-5.5 py-2.75 text-[15.5px] font-semibold text-ink-2 after:absolute after:top-1/2 after:left-1/2 after:size-full after:min-h-12 after:min-w-12 after:-translate-x-1/2 after:-translate-y-1/2 after:content-[''] hover:bg-tint-2 " +
   'aria-pressed:bg-accent-tint aria-pressed:text-accent aria-pressed:hover:bg-accent-tint';
 
+/** The plain label above a block of a step that is not a field: "Come vuoi pagare". */
+export const SECTION_LABEL = 'font-ui text-[15px] font-bold text-ink';
+
 /** The uppercase micro-label above a review block and the overview. */
 export const EYEBROW = 'text-[11.5px] font-bold tracking-[0.1em] text-ink-2 uppercase';
 

@@ -1,90 +1,45 @@
 ---
-import { BUTTON_SOFT } from '~/styles/buttons';
 /**
- * One numbered step of the checkout: the card, the badge, the collapsed summary
- * and the "Modifica" affordance. The body is a slot, so a step's contents never
- * has to know how the accordion works.
+ * One step of the checkout: a page-level heading with its one-line subtitle, then
+ * the step's body as a slot. Only the open step shows — `steps.ts` sets `hidden`
+ * on the others — so the heading names the whole page, and a step change moves
+ * focus to it.
  *
- * `data-state` on the <section> is the single switch — `todo`, `active`, `done`.
- * The page script only ever writes that one attribute; Tailwind data variants
- * define what each state looks like. The reference design builds
- * those style strings in JavaScript instead, which would put the page's whole
- * visual state in a script that has to run before anything looks right.
+ * `data-state` on the <section> (`todo` / `active` / `done`) is the single switch
+ * the page script writes; the step row (`CheckoutProgress.astro`) reads the same
+ * value. Nothing here is styled by it. The review of what was typed lives in the
+ * last step, not in a collapsed header per step.
  */
-import { t } from '~/lib/labels';
-
 interface Props {
-  /** 1-based; also the badge's label until the step is done. */
+  /** 1-based; the number the step row, the gates and the script know it by. */
   index: number;
   title: string;
-  /** The confirm step is terminal: there is nothing to go back and edit. */
-  editable?: boolean;
-  /** Gap between the body's children. The design gives step 2 a tighter one. */
+  subtitle: string;
+  /** Gap between the body's children. */
   bodyGap?: string;
 }
 
-const { index, title, editable = true, bodyGap = 'gap-5' } = Astro.props;
+const { index, title, subtitle, bodyGap = 'gap-5' } = Astro.props;
 ---
 
-{/*
-    `scroll-mt-24` clears the sticky site header when the script scrolls a step
-    into view; without it a forward step's badge lands behind the bar.
-  */}
-<section
-  class="group/step border-hair shadow-pdp-card scroll-mt-24 overflow-hidden rounded-[14px] border bg-white"
-  data-step={index}
-  data-state={index === 1 ? 'active' : 'todo'}
->
-  <header class="flex items-center gap-3.5 px-7 py-5">
+<section data-step={index} data-state={index === 1 ? 'active' : 'todo'}>
+  <header class="mb-6 flex flex-col gap-1.5">
     {/*
-        Both glyphs stay in the DOM and CSS picks one, so the page's visible
-        numbering is never something a script has to write.
+        A heading the script can focus: a step change moves focus here, so a
+        keyboard or screen-reader customer hears which step just opened
+        instead of being dropped on <body> with the button they pressed.
       */}
-    <span
-      class="bg-tint text-ink-2 grid size-7.5 flex-none place-items-center rounded-full text-[13.5px] font-bold group-data-[state=active]/step:bg-accent group-data-[state=active]/step:text-white group-data-[state=done]/step:bg-accent group-data-[state=done]/step:text-[15px] group-data-[state=done]/step:text-white"
-      data-step-badge
-      aria-hidden="true"
+    <h1
+      class="font-display m-0 text-[26px] leading-tight font-extrabold tracking-[-0.015em] outline-none"
+      tabindex="-1"
+      data-step-heading
     >
-      <span class="group-data-[state=done]/step:hidden" data-badge-number>
-        {index}
-      </span>
-      <span class="hidden group-data-[state=done]/step:block" data-badge-tick>
-        ✓
-      </span>
-    </span>
-
-    <div class="flex flex-1 flex-col gap-px">
-      {/*
-          A heading the script can focus: a step change moves focus here, so a
-          keyboard or screen-reader customer hears which step just opened
-          instead of being dropped on <body> with the button they pressed.
-        */}
-      <h2 class="text-[17px] font-bold outline-none" tabindex="-1" data-step-heading>
-        {title}
-      </h2>
-      {/*
-          Filled only with values the customer typed on this page, and shown only
-          while the step is collapsed: it is the receipt for a section they can no
-          longer see.
-        */}
-      <span
-        class="text-ink-2 hidden text-[13.5px] group-data-[state=done]/step:block"
-        data-step-summary
-      ></span>
-    </div>
-
-    {editable && (
-      <button
-        class:list={[BUTTON_SOFT, '!hidden group-data-[state=done]/step:!inline-flex']}
-        type="button"
-        data-step-edit={index}
-      >
-        {t('edit')}
-      </button>
-    )}
+      {title}
+    </h1>
+    <p class="text-ink-2 m-0 text-[15px] leading-normal">{subtitle}</p>
   </header>
 
-  <div class:list={['flex flex-col px-7 pt-2 pb-7', bodyGap]} data-step-body={index}>
+  <div class:list={['flex flex-col', bodyGap]} data-step-body={index}>
     <slot />
   </div>
 </section>

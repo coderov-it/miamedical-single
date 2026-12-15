@@ -80,8 +80,13 @@ function gateFor(reason: CheckoutBlocked) {
 
 const GATE = gateFor(blocked);
 
-const REVIEW_CARD =
-  'flex flex-col gap-1.5 rounded-xl border border-hair px-4.5 py-4 text-[13.5px] text-ink-2';
+const REVIEW_CARD = 'flex flex-col gap-1 rounded-xl border border-hair bg-white px-5 py-4';
+const REVIEW_TITLE = 'flex items-center justify-between gap-3';
+/** "Modifica" — a button the stepper wires (`data-step-edit`), dressed as a link. */
+const EDIT_LINK =
+  'font-ui -my-2 -mr-2 inline-flex min-h-12 cursor-pointer items-center border-0 bg-transparent px-2 text-[15px] font-semibold text-accent hover:underline';
+const NEXT_LIST =
+  'm-0 flex list-decimal flex-col gap-1.5 pl-5 text-[14.5px] leading-normal marker:font-semibold';
 const PRIMARY_CTA = `${BUTTON_PRIMARY} aria-busy:cursor-progress aria-busy:opacity-80`;
 const SECONDARY_CTA = BUTTON_SECONDARY;
 const NOTICE = 'border-hair flex flex-col items-start gap-3 rounded-xl border bg-white px-4.5 py-4';
@@ -89,31 +94,68 @@ const NOTICE = 'border-hair flex flex-col items-start gap-3 rounded-xl border bg
 
 <div data-confirm-pending>
   <div class="flex flex-col gap-5">
-    <div class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3.5">
+    <div class="flex flex-col gap-3.5">
       <div class={REVIEW_CARD}>
-        <div class={`${EYEBROW} mb-1`}>{t('contact')}</div>
-        <strong class="text-ink text-[15px]" data-review="name">
+        <div class={REVIEW_TITLE}>
+          <strong class="font-ui text-[17px] font-bold">{t('checkoutReview.deliveryTo')}</strong>
+          <button class={EDIT_LINK} type="button" data-step-edit="2">
+            {t('edit')}
+          </button>
+        </div>
+        <span class="font-ui text-ink text-[15px] font-semibold" data-review="delivery">
           —
-        </strong>
-        <span data-review="email">—</span>
-        <span data-review="phone">—</span>
-        <span data-review="type">—</span>
+        </span>
+        <span
+          class="text-ink-2 text-[14.5px] [overflow-wrap:anywhere]"
+          data-review="deliveryDetail"
+        >
+          —
+        </span>
       </div>
 
       <div class={REVIEW_CARD}>
-        <div class={`${EYEBROW} mb-1`}>{t('delivery')}</div>
-        <strong class="text-ink text-[15px]" data-review="delivery">
-          —
-        </strong>
-        <span data-review="deliveryDetail">—</span>
+        <div class={REVIEW_TITLE}>
+          <strong class="font-ui text-[17px] font-bold">{t('checkoutReview.callYou')}</strong>
+          <button class={EDIT_LINK} type="button" data-step-edit="1">
+            {t('edit')}
+          </button>
+        </div>
+        <p class="text-ink m-0 flex flex-wrap gap-x-2 text-[15px] [overflow-wrap:anywhere]">
+          <span class="font-ui font-semibold" data-review="name">
+            —
+          </span>
+          <span class="text-ink-2" aria-hidden="true">
+            ·
+          </span>
+          <span data-review="phone">—</span>
+          <span class="text-ink-2" aria-hidden="true">
+            ·
+          </span>
+          <span data-review="email">—</span>
+        </p>
       </div>
     </div>
 
     <CheckoutPaymentMethod />
 
+    {/* Two lists, one shown: `payment-method.ts` swaps them with the choice. */}
+    <div class="border-accent-edge bg-accent-tint flex flex-col gap-2.5 rounded-xl border px-5 py-4">
+      <strong class="font-ui text-[16px] font-bold">{t('checkoutReview.nextTitle')}</strong>
+      <ol class={NEXT_LIST} data-next-steps="card">
+        <li>{t('checkoutReview.cardPay')}</li>
+        <li>{t('checkoutReview.call')}</li>
+        <li>{t('checkoutReview.cardReceive')}</li>
+      </ol>
+      <ol class={NEXT_LIST} data-next-steps="on_delivery" hidden>
+        <li>{t('checkoutReview.deliverySend')}</li>
+        <li>{t('checkoutReview.call')}</li>
+        <li>{t('checkoutReview.deliveryPay')}</li>
+      </ol>
+    </div>
+
     {GATE ? (
       <div class={NOTICE}>
-        <strong class="text-[15.5px]">{GATE.title}</strong>
+        <strong class="font-ui text-[15.5px] font-bold">{GATE.title}</strong>
         <p class="text-ink-2 m-0 text-[14px] leading-[1.55]">{GATE.detail}</p>
         {blocked === 'unavailable' ? (
           <CheckoutRetryForm {retry} label={GATE.cta} class={SECONDARY_CTA} />
@@ -149,7 +191,7 @@ const NOTICE = 'border-hair flex flex-col items-start gap-3 rounded-xl border bg
     API wrote; the number is the one the server issued.
   */}
 <div class={NOTICE} data-confirm-awaiting role="status" hidden>
-  <strong class="text-[16px]">{t('orderAwaitingPayment')}</strong>
+  <strong class="font-ui text-[16px] font-bold">{t('orderAwaitingPayment')}</strong>
   <div class="border-hair bg-tint flex flex-col gap-0.5 rounded-xl border px-5 py-3">
     <span class={EYEBROW}>{t('payment.orderNumber')}</span>
     <strong class="font-ui text-[19px] tracking-[0.01em] tabular-nums" data-awaiting-number>
@@ -174,7 +216,7 @@ const NOTICE = 'border-hair flex flex-col items-start gap-3 rounded-xl border bg
     number is the one the server issued.
   */}
 <div class={NOTICE} data-confirm-received role="status" hidden>
-  <strong class="text-[16px]">{t('orderReceived')}</strong>
+  <strong class="font-ui text-[16px] font-bold">{t('orderReceived')}</strong>
   <div class="border-hair bg-tint flex flex-col gap-0.5 rounded-xl border px-5 py-3">
     <span class={EYEBROW}>{t('payment.orderNumber')}</span>
     <strong class="font-ui text-[19px] tracking-[0.01em] tabular-nums" data-received-number>
@@ -191,7 +233,7 @@ const NOTICE = 'border-hair flex flex-col items-start gap-3 rounded-xl border bg
 </div>
 
 <div class={NOTICE} data-confirm-error role="alert" hidden>
-  <strong class="text-[15.5px]">{t('requestFailed')}</strong>
+  <strong class="font-ui text-[15.5px] font-bold">{t('requestFailed')}</strong>
   <p
     class="text-ink-2 m-0 text-[14px] leading-[1.55]"
     data-error-detail
@@ -205,7 +247,7 @@ const NOTICE = 'border-hair flex flex-col items-start gap-3 rounded-xl border bg
 </div>
 
 <div class={NOTICE} data-confirm-uncertain role="alert" hidden>
-  <strong class="text-[15.5px]">{t('requestUncertain')}</strong>
+  <strong class="font-ui text-[15.5px] font-bold">{t('requestUncertain')}</strong>
   <p class="text-ink-2 m-0 text-[14px] leading-[1.55]">{t('orderUncertainDetail')}</p>
   <div class="flex flex-wrap gap-2.5">
     <a class={SECONDARY_CTA} href={routePath(locale, 'accountOrders')}>

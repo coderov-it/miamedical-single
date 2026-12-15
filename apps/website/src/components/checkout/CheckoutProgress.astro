@@ -1,0 +1,65 @@
+---
+/**
+ * The step row at the top of the checkout: one numbered circle per step, with its
+ * label under it. Three for a sale, four for a rental (the contract is step 3).
+ *
+ * `data-state` on each item (`todo` / `active` / `done`) is written by
+ * `scripts/checkout/steps.ts` from the same rule that paints the step sections,
+ * and CSS draws the colours. Every item holds a plain face (the number; the open
+ * step carries `aria-current`) and a button face (a ✓); the script shows the button
+ * only for a done step, the one that can be pressed to go to that step. Server-
+ * rendered, step 1 is the open one.
+ *
+ * It is an indicator, not a gate: moving forward is always the step's own
+ * "Continua", which validates (`scripts/checkout/gates.ts`).
+ *
+ * Labels centre under the circle and may wrap onto two lines, so four of them
+ * still fit 320px: the column is a quarter of the width and `hyphens-auto` breaks
+ * the long German words.
+ */
+import { t } from '~/lib/labels';
+
+interface Props {
+  steps: { index: number; label: string }[];
+}
+
+const { steps } = Astro.props;
+
+const CIRCLE =
+  'grid size-9 place-items-center rounded-full border-2 border-hair-strong bg-white text-[15px] font-bold text-ink-2 ' +
+  'group-data-[state=active]/progress:border-accent group-data-[state=active]/progress:bg-accent group-data-[state=active]/progress:text-white group-data-[state=active]/progress:ring-4 group-data-[state=active]/progress:ring-accent-tint ' +
+  'group-data-[state=done]/progress:border-accent group-data-[state=done]/progress:bg-accent group-data-[state=done]/progress:text-[17px] group-data-[state=done]/progress:text-white';
+const FACE =
+  'relative flex min-h-12 w-full flex-col items-center gap-2 border-0 bg-transparent px-0.5 pb-1';
+const LABEL =
+  'font-ui text-ink-2 [overflow-wrap:anywhere] hyphens-auto text-center text-[12.5px] leading-tight font-bold group-data-[state=active]/progress:text-ink group-data-[state=done]/progress:text-ink mid:text-[14px]';
+const LINE =
+  'absolute top-[17px] right-[calc(50%+26px)] left-[calc(-50%+26px)] h-0.5 bg-hair-strong group-data-[state=active]/progress:bg-accent group-data-[state=done]/progress:bg-accent';
+---
+
+<nav aria-label={t('checkoutFrame.steps')}>
+  <ol class="m-0 grid list-none auto-cols-fr grid-flow-col p-0">
+    {steps.map((step) => (
+      <li
+        class="group/progress relative flex justify-center"
+        data-progress-step={step.index}
+        data-state={step.index === 1 ? 'active' : 'todo'}
+      >
+        {step.index > 1 && <span class={LINE} aria-hidden="true" />}
+        {/* Active and todo are plain; only a done step is a button (steps.ts swaps them). */}
+        <div class={FACE} data-progress-plain aria-current={step.index === 1 ? 'step' : undefined}>
+          <span class={CIRCLE} aria-hidden="true">
+            {step.index}
+          </span>
+          <span class={LABEL}>{step.label}</span>
+        </div>
+        <button class={`${FACE} cursor-pointer`} type="button" data-progress-go={step.index} hidden>
+          <span class={CIRCLE} aria-hidden="true">
+            ✓
+          </span>
+          <span class={LABEL}>{step.label}</span>
+        </button>
+      </li>
+    ))}
+  </ol>
+</nav>

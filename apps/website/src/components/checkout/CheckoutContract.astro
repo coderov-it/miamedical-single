@@ -41,8 +41,6 @@ const DIALOG =
 ---
 
 <div class="flex flex-col gap-4" data-contract-step>
-  <p class="text-ink-2 m-0 text-[15px] leading-normal">{t('checkoutContract.intro')}</p>
-
   <div class="flex flex-col gap-1.5">
     <div class="border-hair flex flex-wrap items-center gap-3.5 rounded-xl border px-4 py-3.5">
       <span
@@ -140,12 +138,7 @@ const DIALOG =
 
   <div class="flex flex-col gap-1.5 inert:opacity-45" data-gate="contractConsent">
     <label class="flex cursor-pointer items-start gap-3 text-[14.5px]">
-      <input
-        class={CHECK}
-        type="checkbox"
-        name="contract-consent"
-        data-contract-consent
-      />
+      <input class={CHECK} type="checkbox" name="contract-consent" data-contract-consent />
       <span class="text-ink-2">{t('contract.consent')}</span>
     </label>
     <p class={FIELD_ERROR} data-field-error="contractConsent" hidden>
@@ -231,17 +224,10 @@ const DIALOG =
         {t('checkoutContract.cancelDetail')}
       </p>
       <div class="mt-2 flex flex-wrap justify-end gap-2.5">
-        <button
-          class={BUTTON_SOFT}
-          type="button"
-          data-contract-cancel-keep
-        >
+        <button class={BUTTON_SOFT} type="button" data-contract-cancel-keep>
           {t('checkoutContract.cancelKeep')}
         </button>
-        <a
-          class={BUTTON_DANGER}
-          href={backHref}
-        >
+        <a class={BUTTON_DANGER} href={backHref}>
           {t('checkoutContract.cancelConfirm')}
         </a>
       </div>

@@ -1,25 +1,25 @@
 ---
 import { BUTTON_SOFT } from '~/styles/buttons';
 /**
- * The checkout's body: the steps, the order overview, and the empty state.
- * Three steps for a sale; a rental adds the contract as step 3, before
- * confirmation — a rental is placed already signed (docs/code/contracts.md).
+ * The checkout's body: the frame (back link, step row), the open step, the order
+ * overview, and the empty state. Three steps for a sale; a rental adds the
+ * contract as step 3, before confirmation — a rental is placed already signed
+ * (docs/code/contracts.md).
  *
- * Its spec is the Claude Design file "Checkout.dc.html" from the same project as
- * the product detail page, and like the PDP it is deliberately released from
- * Variante B: Instrument Sans, sub-16px secondary text, the reference's own radii
- * and spacing. Layout, rationale and every deliberate deviation:
- * docs/code/storefront-checkout.md
+ * It follows the miamedicalitalia.it checkout: one step at a time on the page
+ * tint, a step row, and the order summary beside it (a bar on top below `wide`).
+ * Layout, rationale and every deliberate deviation: docs/code/storefront-checkout.md
  *
  * ONE BODY SERVES BOTH ENTRY POINTS. `resolveCheckout()` reads the single-item
  * form a product page writes and the `i<n>.`-indexed form a cart writes into the
  * same list, so the body branches on how many items came with it — and on where
- * they came from only for the breadcrumb's way back.
+ * they came from only for the way back.
  */
 import CheckoutConfirm from '~/components/checkout/CheckoutConfirm.astro';
 import CheckoutContract from '~/components/checkout/CheckoutContract.astro';
 import CheckoutDelivery from '~/components/checkout/CheckoutDelivery.astro';
 import CheckoutDetails from '~/components/checkout/CheckoutDetails.astro';
+import CheckoutProgress from '~/components/checkout/CheckoutProgress.astro';
 import CheckoutOverview from '~/components/checkout/CheckoutOverview.astro';
 import CheckoutRetryForm, {
   type CheckoutRetry,
@@ -27,7 +27,6 @@ import CheckoutRetryForm, {
 import CheckoutReturn from '~/components/checkout/CheckoutReturn.astro';
 import CheckoutStep from '~/components/checkout/CheckoutStep.astro';
 import { CTA } from '~/components/checkout/styles';
-import Breadcrumbs from '~/components/global/Breadcrumbs.astro';
 import PhoneCta from '~/components/global/PhoneCta.astro';
 import { formatMoney } from '~/lib/api';
 import { PUBLIC_API_URL } from '~/lib/api-base';
@@ -35,7 +34,7 @@ import type { Checkout } from '~/lib/checkout';
 import { localeForRequest, localeTag, translate } from '~/lib/i18n';
 import { t } from '~/lib/labels';
 import { productPath, routePath } from '~/lib/routes';
-import { CONTACT, CONTACT_HOURS_KEY } from '~/lib/site';
+import { CONTACT_HOURS_KEY } from '~/lib/site';
 
 interface Props {
   checkout: Checkout;
@@ -77,7 +76,15 @@ function bodyFor(): 'items' | 'unavailable' | 'empty' {
 }
 const body = bodyFor();
 
-/* The trail names where the request came from. A cart arrives by POST — even a
+/* The step row: the same steps the sections below are, in the same order. */
+const steps = [
+  { index: 1, label: t('yourDetails') },
+  { index: 2, label: t('delivery') },
+  ...(hasRental ? [{ index: 3, label: t('checkoutContract.step') }] : []),
+  { index: confirmStep, label: t('payAndConfirm') },
+];
+
+/* "Indietro" on the first step names where the request came from. A cart arrives by POST — even a
    one-line cart, whose way back is the cart, not the bare product page with its
    configuration dropped. Only a product page's own GET of a single item points
    back to that product. */
@@ -106,111 +113,129 @@ function gateHref(): string {
 ---
 
 {/*
-    The bottom padding clears the persistent bottom navigation on phones; the
-    reference design's own 96px takes over from `mid` up.
+    The page tint, full width. The bottom padding clears the persistent bottom
+    navigation on phones; `mid:pb-24` takes over from `mid` up.
   */}
-<div
-  class="checkout px-gutter mid:pb-24 max-w-page mx-auto w-full pb-[calc(var(--spacing-mobile-nav)+1.25rem)]"
-  data-checkout
-  data-api-base={PUBLIC_API_URL}
-  data-payment-result={routePath(locale, 'paymentResult')}
->
-  <Breadcrumbs
-    items={[
-      { label: t('home'), href: routePath(locale, 'home') },
-      originCrumb,
-      { label: t('checkout') },
-    ]}
-  />
+<div class="bg-page">
+  <div
+    class="checkout px-gutter mid:pb-24 mid:pt-8 max-w-page mx-auto w-full pt-5 pb-[calc(var(--spacing-mobile-nav)+1.25rem)]"
+    data-checkout
+    data-api-base={PUBLIC_API_URL}
+    data-payment-result={routePath(locale, 'paymentResult')}
+  >
+    {body === 'items' && (
+      /* Below `wide` the order is: header, summary bar, step. From `wide` the
+       summary takes the right column across both rows. */
+      <div class="wide:grid-cols-[minmax(0,1fr)_24rem] grid gap-x-12 gap-y-6">
+        <header
+          class="wide:col-start-1 wide:row-start-1 max-wide:order-1 flex max-w-160 scroll-mt-24 flex-col gap-5"
+          data-checkout-top
+        >
+          <a
+            class="font-ui -my-2 inline-flex min-h-12 items-center gap-2 self-start py-2 text-[15px] font-semibold text-accent no-underline hover:underline"
+            href={originCrumb.href}
+            data-checkout-back
+          >
+            <span aria-hidden="true">←</span>
+            {t('checkoutFrame.back')}
+          </a>
+          <CheckoutProgress steps={steps} />
+        </header>
 
-  <h1 class="mb-7 text-[30px] font-bold tracking-[-0.015em]">{t('checkout')}</h1>
+        <main class="wide:col-start-1 wide:row-start-2 max-wide:order-3 min-w-0 max-w-160">
+          <CheckoutStep
+            index={1}
+            title={t('yourDetails')}
+            subtitle={t('checkoutFrame.detailsSubtitle')}
+          >
+            <CheckoutDetails />
+          </CheckoutStep>
 
-  {body === 'items' && (
-    <div class="flex flex-wrap items-start gap-12">
-      <main class="flex min-w-0 flex-[1_1_540px] flex-col gap-4">
-        <CheckoutStep index={1} title={t('yourDetails')}>
-          <CheckoutDetails />
-        </CheckoutStep>
-
-        <CheckoutStep index={2} title={t('delivery')} bodyGap="gap-3.5">
-          {/*
+          <CheckoutStep
+            index={2}
+            title={t('delivery')}
+            subtitle={t('checkoutFrame.deliverySubtitle')}
+            bodyGap="gap-3.5"
+          >
+            {/*
                 Two questions, in the order they happen: where it goes, then where
                 it comes back from. The second only exists for a rental, and the
                 forward button sits after BOTH — a "Continua" rendered above an
                 unanswered question invites the customer to skip it.
               */}
-          <CheckoutDelivery labelStage={hasRental} {hasRental} homeFee={homeFeeLabel} />
-          {hasRental && <CheckoutReturn />}
-          <button class={CTA} type="button" data-step-continue="2" hidden>
-            {hasRental ? t('continueToContract') : t('continueToConfirmation')}
-          </button>
-        </CheckoutStep>
-
-        {hasRental && (
-          <CheckoutStep index={3} title={t('checkoutContract.step')}>
-            <CheckoutContract backHref={originCrumb.href} />
+            <CheckoutDelivery labelStage={hasRental} {hasRental} homeFee={homeFeeLabel} />
+            {hasRental && <CheckoutReturn />}
+            <button class={CTA} type="button" data-step-continue="2" hidden>
+              {hasRental ? t('continueToContract') : t('continueToConfirmation')}
+            </button>
           </CheckoutStep>
-        )}
 
-        <CheckoutStep index={confirmStep} title={t('payAndConfirm')} editable={false}>
-          <CheckoutConfirm
-            blocked={checkout.blocked}
-            blockedItem={checkout.blockedItem}
-            {retry}
-            backHref={gateHref()}
-          />
-        </CheckoutStep>
-      </main>
+          {hasRental && (
+            <CheckoutStep
+              index={3}
+              title={t('checkoutContract.step')}
+              subtitle={t('checkoutContract.intro')}
+            >
+              <CheckoutContract backHref={originCrumb.href} />
+            </CheckoutStep>
+          )}
 
-      <CheckoutOverview {checkout} />
-    </div>
-  )}
+          <CheckoutStep
+            index={confirmStep}
+            title={t('payAndConfirm')}
+            subtitle={t('checkoutFrame.confirmSubtitle')}
+          >
+            <CheckoutConfirm
+              blocked={checkout.blocked}
+              blockedItem={checkout.blockedItem}
+              {retry}
+              backHref={gateHref()}
+            />
+          </CheckoutStep>
+        </main>
 
-  {body === 'unavailable' && (
-    /*
+        <CheckoutOverview {checkout} />
+      </div>
+    )}
+
+    {body === 'unavailable' && (
+      /*
         Nothing could be READ — an outage, not an empty request. Same plate as the
         empty state below, but it must not say "nothing to confirm": the lines are
         still in the request, and "Riprova" re-sends exactly that request.
       */
-    <div class="border-hair shadow-pdp-card flex max-w-150 flex-col items-start gap-4 rounded-[14px] border bg-white p-7">
-      <h2 class="text-[17px] font-bold">{t('checkoutUnavailable')}</h2>
-      <p class="text-ink-2 m-0 text-[15px] leading-[1.55]">{t('checkoutUnavailableDetail')}</p>
-      <CheckoutRetryForm
-        {retry}
-        label={t('retry')}
-        class={BUTTON_SOFT}
-      />
-      <PhoneCta variant="primary" />
-    </div>
-  )}
+      <div class="border-hair shadow-pdp-card flex max-w-150 flex-col items-start gap-4 rounded-[14px] border bg-white p-7">
+        <h1 class="font-display text-[22px] font-extrabold">{t('checkoutUnavailable')}</h1>
+        <p class="text-ink-2 m-0 text-[15px] leading-[1.55]">{t('checkoutUnavailableDetail')}</p>
+        <CheckoutRetryForm {retry} label={t('retry')} class={BUTTON_SOFT} />
+        <PhoneCta variant="primary" />
+      </div>
+    )}
 
-  {body === 'empty' && (
-    /*
+    {body === 'empty' && (
+      /*
         The reference design has no empty state — it always has a cart behind it.
         Arriving here with nothing resolvable is normal all the same (a shared
         link, a product since unpublished), and it must not be a dead end.
       */
-    <div class="border-hair shadow-pdp-card flex max-w-150 flex-col items-start gap-4 rounded-[14px] border bg-white p-7">
-      <h2 class="text-[17px] font-bold">{t('nothingToConfirm')}</h2>
-      <p class="text-ink-2 m-0 text-[15px] leading-[1.55]">{t('nothingToConfirmDetail')}</p>
-      <a
-        class:list={[BUTTON_SOFT]}
-        href={routePath(locale, 'catalog')}
-      >
-        {t('goToCatalog')}
-      </a>
-      <p class="text-ink-2 m-0 text-[13.5px]">{translate(locale, CONTACT_HOURS_KEY)}</p>
-      <PhoneCta variant="primary" />
-      {/* Arrived by GET, not from the cart's post: a cart in this browser is
+      <div class="border-hair shadow-pdp-card flex max-w-150 flex-col items-start gap-4 rounded-[14px] border bg-white p-7">
+        <h1 class="font-display text-[22px] font-extrabold">{t('nothingToConfirm')}</h1>
+        <p class="text-ink-2 m-0 text-[15px] leading-[1.55]">{t('nothingToConfirmDetail')}</p>
+        <a class:list={[BUTTON_SOFT]} href={routePath(locale, 'catalog')}>
+          {t('goToCatalog')}
+        </a>
+        <p class="text-ink-2 m-0 text-[13.5px]">{translate(locale, CONTACT_HOURS_KEY)}</p>
+        <PhoneCta variant="primary" />
+        {/* Arrived by GET, not from the cart's post: a cart in this browser is
           posted from here (scripts/checkout/resume.ts). Never on a POST, so
           an empty cart post cannot loop. */}
-      {retry.method === 'get' && (
-        <form method="post" action={routePath(locale, 'checkout')} data-resume-cart hidden />
-      )}
-    </div>
-  )}
+        {retry.method === 'get' && (
+          <form method="post" action={routePath(locale, 'checkout')} data-resume-cart hidden />
+        )}
+      </div>
+    )}
 
-  {/*
+    {/*
       The spoken half of the form gate, for BOTH steps — only one is ever open, so
       a shared region cannot be overwritten by the other.
 
@@ -218,12 +243,13 @@ function gateHref(): string {
       fields, and a count is what changes between two failed attempts. A live
       region whose text did not change announces nothing the second time.
     */}
-  <p
-    class="sr-only"
-    role="status"
-    aria-live="assertive"
-    data-checkout-gate-announce
-    data-message-one={t('errorCountOne')}
-    data-message-many={t('errorCountMany')}
-  ></p>
+    <p
+      class="sr-only"
+      role="status"
+      aria-live="assertive"
+      data-checkout-gate-announce
+      data-message-one={t('errorCountOne')}
+      data-message-many={t('errorCountMany')}
+    ></p>
+  </div>
 </div>

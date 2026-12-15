@@ -1,22 +1,24 @@
 ---
 /**
- * The sticky order overview — the one elevated card on the page.
+ * The order overview, in the miamedicalitalia.it layout: "Il tuo ordine", one row
+ * per item (thumbnail, name, "Dal 16 dicembre al 31 dicembre · ×1", price), then
+ * the total, the transport row, what is paid today, and the footnote.
  *
- * It has the reference design's two shapes and picks between them on the item
- * count, which is the whole of "direct product or cart" as far as this component
- * is concerned: one item renders expanded, because there is nothing to compare it
- * against and hiding its dates behind a disclosure would be hiding the entire
- * order; several render as collapsible rows with their own subtotals.
+ * ONE DOM, TWO SHAPES. From `wide` up it is the sticky card at the right. Below,
+ * it is a bar at the top ("Il tuo ordine · €80,00 ▾") that opens the same card:
+ * `data-collapsed` on the <aside> hides the body below `wide` only, and the page's
+ * inline script sets it before first paint (so no-JS shows the card open). The
+ * bar's figure is the items total, which never changes while the page is open;
+ * every figure the script repaints exists once, in the body.
  *
- * Money here is a DISPLAY ESTIMATE, exactly as in the product detail page's
- * order panel: no payment is taken online and the phone call settles the real
- * amount. See docs/code/storefront-checkout.md.
+ * Money here is a DISPLAY ESTIMATE, as on the product detail page's order panel.
+ * See docs/code/storefront-checkout.md.
  */
 import { formatMoney, mediaUrl } from '~/lib/api';
-import type { Checkout } from '~/lib/checkout';
+import type { Checkout, CheckoutItem } from '~/lib/checkout';
 import { localeForRequest, localeTag } from '~/lib/i18n';
 import { t } from '~/lib/labels';
-import { EYEBROW, LINE_AMOUNT, LINE_LABEL, LINE_ROW } from './styles';
+import { LINE_AMOUNT } from './styles';
 
 interface Props {
   checkout: Checkout;
@@ -24,182 +26,163 @@ interface Props {
 
 const { checkout } = Astro.props;
 const { items, itemsTotal, homeDeliveryFee, noPackage, currency } = checkout;
-const single = items.length === 1;
 const intl = localeTag(localeForRequest());
+const total = formatMoney(itemsTotal, currency, intl);
+const allRental = items.every((item) => item.product.pricing.mode === 'rental');
 
-/*
- * The reference file draws a diagonal-stripe pattern in these thumbnails because
- * it has no catalogue behind it. This does, so the real image goes in — and the
- * fallback is the site's own empty media well rather than the stripes, which is
- * what every other product thumbnail on the storefront falls back to.
- */
-const THUMB_FALLBACK = 'bg-tint';
+const DAY = new Intl.DateTimeFormat(intl, { day: 'numeric', month: 'long', timeZone: 'UTC' });
+function dayLabel(isoDate: string): string {
+  return DAY.format(new Date(`${isoDate}T00:00:00Z`));
+}
+
+/** "Dal 16 dicembre al 31 dicembre · ×1" for a rental, "×2" for a sale. */
+function leadFor(item: CheckoutItem): string {
+  const parts: string[] = [];
+  const { period, startDate } = item.request;
+  if (startDate && period) {
+    parts.push(
+      t('checkoutSummary.range', { from: dayLabel(startDate), to: dayLabel(period.endDate) }),
+    );
+  } else if (item.summary) {
+    parts.push(item.summary);
+  }
+  return parts.join(' · ');
+}
+
+/** "+ Materasso ×2" — the add-ons the price includes; their amounts are in the total. */
+function addonsFor(item: CheckoutItem): string {
+  return item.request.addons
+    .map((entry) => {
+      if (entry.quantity > 1) return `${entry.addon.name} ×${entry.quantity}`;
+      return entry.addon.name;
+    })
+    .join(', ');
+}
 ---
 
 {/*
-    `wide:` on both, and 24 rather than the reference's 6: the reference page has
-    no site chrome, but this one has a sticky 83px header, so a 24px offset parks
-    the panel underneath it. 96px clears the header and keeps the reference's own
-    gap below it. Sticky only from `wide` up, because below that the panel wraps
-    to full width and pinning it would cover the step it belongs to.
+    Placement is part of this card: the page's grid puts it in the right column
+    from `wide` and, below, between the step row and the step. Sticky at 96px, not
+    24: the site's own header is 83px tall and 24px parks the card under it.
   */}
 <aside
-  class="border-hair shadow-pdp-panel wide:sticky wide:top-24 flex max-w-100 min-w-0 flex-[1_1_320px] flex-col gap-4.5 rounded-2xl border bg-white p-7"
+  class="border-hair shadow-pdp-panel group/overview wide:sticky wide:top-24 wide:col-start-2 wide:row-span-2 wide:row-start-1 wide:self-start max-wide:order-2 min-w-0 rounded-2xl border bg-white"
   aria-labelledby="checkout-overview-title"
   data-overview
   data-items-total={itemsTotal}
   data-home-delivery-fee={homeDeliveryFee ?? undefined}
   data-currency={currency}
 >
-  <h2 class={EYEBROW} id="checkout-overview-title">
-    {t('orderSummary')}
-  </h2>
-
-  {single && items[0] && (
-    <div class="flex flex-col gap-4">
-      <div class="flex items-center gap-3.5">
-        {items[0].product.media.thumbnail ? (
-          <img
-            class="bg-tint size-16 flex-none rounded-[10px] object-contain p-1 mix-blend-multiply"
-            src={mediaUrl(items[0].product.media.thumbnail.path)}
-            alt={items[0].product.media.thumbnail.alt ?? items[0].product.title}
-            loading="lazy"
-          />
-        ) : (
-          <span class={`size-16 flex-none rounded-[10px] ${THUMB_FALLBACK}`} aria-hidden="true" />
-        )}
-        <div class="flex min-w-0 flex-col gap-0.75">
-          <strong class="text-[14.5px]">{items[0].product.title}</strong>
-          {items[0].summary && <span class="text-ink-2 text-[12.5px]">{items[0].summary}</span>}
-        </div>
-      </div>
-
-      {items[0].facts.length > 0 && (
-        <dl class="bg-tint flex flex-col gap-1 rounded-[11px] px-3.5 py-3 text-[13px]">
-          {items[0].facts.map((fact) => (
-            <div class="flex justify-between gap-3">
-              <dt class="text-ink-2">{fact.label}</dt>
-              <dd class="font-semibold tabular-nums">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-
-      <ul class="border-hair -mt-0.5 flex list-none flex-col gap-2.25 border-t pt-3.5 text-[13.5px]">
-        {items[0].lines.map((line) => (
-          <li class={LINE_ROW}>
-            <span class={LINE_LABEL}>{line.label}</span>
-            <span class={LINE_AMOUNT}>{line.amount}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )}
-
-  {!single && items.length > 0 && (
-    <div class="flex flex-col gap-2.5">
-      {items.map((item, index) => (
-        <div class="border-hair overflow-hidden rounded-xl border">
-          <button
-            class="group/item flex w-full cursor-pointer items-center gap-3 border-0 bg-white px-3.5 py-3 text-left"
-            type="button"
-            aria-expanded="false"
-            aria-controls={`checkout-item-${index}`}
-            data-item-toggle={index}
-          >
-            {item.product.media.thumbnail ? (
-              <img
-                class="bg-tint size-11.5 flex-none rounded-[9px] object-contain p-0.5 mix-blend-multiply"
-                src={mediaUrl(item.product.media.thumbnail.path)}
-                alt=""
-                loading="lazy"
-              />
-            ) : (
-              <span
-                class={`size-11.5 flex-none rounded-[9px] ${THUMB_FALLBACK}`}
-                aria-hidden="true"
-              />
-            )}
-            <span class="flex min-w-0 flex-1 flex-col gap-0.5">
-              <strong class="text-[13.5px] leading-[1.3]">{item.product.title}</strong>
-              {item.summary && <span class="text-ink-2 text-[12px]">{item.summary}</span>}
-            </span>
-            <span class="flex flex-none flex-col items-end gap-0.5">
-              <strong class="text-[14px] tabular-nums">{item.subtotal}</strong>
-              <span
-                class="text-ink-2 text-[12px] transition-transform duration-150 group-aria-expanded/item:rotate-180"
-                data-item-chevron
-                aria-hidden="true"
-              >
-                ▾
-              </span>
-            </span>
-          </button>
-
-          <div
-            class="flex flex-col gap-3 px-3.5 pt-0.5 pb-4"
-            id={`checkout-item-${index}`}
-            data-item-panel={index}
-            hidden
-          >
-            {item.facts.length > 0 && (
-              <div class="border-hair text-ink-2 border-t pt-3 text-[12.5px]">
-                {item.facts.map((fact, factIndex) => (
-                  <>
-                    {factIndex > 0 && <span aria-hidden="true"> · </span>}
-                    {fact.label} {fact.value}
-                  </>
-                ))}
-              </div>
-            )}
-            <ul class="flex list-none flex-col gap-2 text-[12.5px]">
-              {item.lines.map((line) => (
-                <li class={LINE_ROW}>
-                  <span class={LINE_LABEL}>{line.label}</span>
-                  <span class={LINE_AMOUNT}>{line.amount}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      ))}
-    </div>
-  )}
-
-  {/* Revealed by the script once a delivery option is chosen. */}
-  <div
-    class="border-hair flex justify-between gap-3 border-t pt-4 text-[13.5px]"
-    data-overview-delivery
+  {/* Shown by the inline script below `wide` only; its label is the bar. */}
+  <button
+    class="font-ui wide:hidden flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 border-0 bg-transparent px-4 text-left text-[16px] font-bold"
+    type="button"
+    aria-expanded="true"
+    aria-controls="checkout-overview-body"
+    data-overview-toggle
     hidden
   >
-    <span class="text-ink-2" data-overview-delivery-label>
-      {t('delivery')}
+    <span>
+      {t('checkoutSummary.title')} · {total}
     </span>
-    <span class={LINE_AMOUNT} data-overview-delivery-fee>
-      —
+    <span
+      class="text-ink-2 text-[14px] transition-transform duration-150 group-data-[collapsed]/overview:rotate-180"
+      aria-hidden="true"
+    >
+      ▴
     </span>
-  </div>
+  </button>
 
-  <div class="border-hair flex items-baseline justify-between border-t pt-4">
-    <span class="text-[13.5px] font-semibold">{t('total')}</span>
-    <span class="flex flex-col items-end">
-      <strong class="font-ui text-[24px] tracking-[-0.01em] tabular-nums" data-overview-total>
-        {formatMoney(itemsTotal, currency, intl)}
-      </strong>
+  <div
+    class="max-wide:group-data-[collapsed]/overview:hidden flex flex-col gap-4.5 px-4 pt-1 pb-5 mid:px-6 wide:p-7"
+    id="checkout-overview-body"
+  >
+    <h2
+      class="font-display max-wide:hidden m-0 text-[20px] font-extrabold tracking-[-0.01em]"
+      id="checkout-overview-title"
+    >
+      {t('checkoutSummary.title')}
+    </h2>
+
+    <ul class="m-0 flex list-none flex-col gap-4 p-0">
+      {items.map((item) => (
+        <li class="flex items-start gap-3">
+          {item.product.media.thumbnail ? (
+            <img
+              class="bg-tint size-14 flex-none rounded-[10px] object-contain p-1 mix-blend-multiply"
+              src={mediaUrl(item.product.media.thumbnail.path)}
+              alt={item.product.media.thumbnail.alt ?? item.product.title}
+              loading="lazy"
+            />
+          ) : (
+            <span class="bg-tint size-14 flex-none rounded-[10px]" aria-hidden="true" />
+          )}
+          <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <strong class="font-ui text-[14.5px] leading-snug font-bold [overflow-wrap:anywhere]">
+              {item.product.title}
+            </strong>
+            <span class="text-ink-2 text-[13px] leading-snug">
+              {leadFor(item)} {/* The quantity travels with its separator as one piece. */}
+              <span class="whitespace-nowrap">
+                {leadFor(item) ? '· ' : ''}×{item.request.quantity}
+              </span>
+            </span>
+            {item.request.addons.length > 0 && (
+              <span class="text-ink-2 text-[13px] leading-snug [overflow-wrap:anywhere]">
+                + {addonsFor(item)}
+              </span>
+            )}
+          </div>
+          <span class="font-ui text-[14.5px] font-bold whitespace-nowrap tabular-nums">
+            {item.subtotal}
+          </span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="border-hair flex flex-col gap-2.5 border-t pt-4">
+      <div class="flex items-baseline justify-between gap-3">
+        <span class="font-ui text-[15px] font-bold">
+          {allRental ? t('checkoutSummary.rentalTotal') : t('total')}
+        </span>
+        <strong class="font-ui text-[20px] font-bold tabular-nums" data-overview-total>
+          {total}
+        </strong>
+      </div>
       {/*
           An open-ended rental is normal here, and its figure is a per-unit rate,
-          not a sum — so the qualifier under the number has to say which one this
-          is rather than always claiming a tax-inclusive total.
+          not a sum — so the qualifier has to say which one this is rather than
+          always claiming a tax-inclusive total.
         */}
-      <span class="text-ink-2 text-[12px]" data-overview-note>
+      <span class="text-ink-2 -mt-1.5 text-[12.5px]" data-overview-note>
         {noPackage ? t('estimateNoPackage') : t('vatIncluded')}
       </span>
-    </span>
-  </div>
 
-  {/* Repainted by the script when the delivery choice changes: a home delivery is
-      paid to the carrier on the doorstep, never part of the amount paid now. */}
-  <p class="text-ink-2 m-0 text-center text-[12.5px] leading-normal" data-overview-footnote>
-    {t('payNowFootnote', { amount: formatMoney(itemsTotal, currency, intl) })}
-  </p>
+      {/* Revealed by the script once a delivery option is chosen. */}
+      <div class="flex justify-between gap-3 text-[13.5px]" data-overview-delivery hidden>
+        <span class="text-ink-2" data-overview-delivery-label>
+          {t('delivery')}
+        </span>
+        <span class={`${LINE_AMOUNT} text-right`} data-overview-delivery-fee>
+          {' '}
+          —{' '}
+        </span>
+      </div>
+
+      <div class="text-ok flex items-baseline justify-between gap-3 font-bold">
+        <span class="text-[15px]">{t('checkoutSummary.payToday')}</span>
+        <strong class="font-ui text-[18px] font-bold tabular-nums" data-overview-pay-now>
+          {total}
+        </strong>
+      </div>
+    </div>
+
+    {/* Repainted by the script with the payment method and the delivery choice. */}
+    <p
+      class="font-ui border-ok-border bg-ok-tint text-ok m-0 rounded-xl border px-3.5 py-3 text-[13px] leading-normal font-medium"
+      data-overview-footnote
+    >
+      {t('payNowFootnote', { amount: total })}
+    </p>
+  </div>
 </aside>

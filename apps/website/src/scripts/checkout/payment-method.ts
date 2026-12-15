@@ -31,6 +31,11 @@ export function wirePaymentMethod(
       option.querySelector('[data-payment-select]')?.setAttribute('aria-checked', String(on));
     }
 
+    /* "What happens next": the list that matches the choice. */
+    for (const list of root.querySelectorAll<HTMLElement>('[data-next-steps]')) {
+      list.hidden = list.dataset.nextSteps !== state.paymentMethod;
+    }
+
     const detail = root.querySelector('[data-on-delivery-detail]');
     if (detail) {
       const pickup = state.delivery === 'storePickup';

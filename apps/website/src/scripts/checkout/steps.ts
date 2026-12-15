@@ -1,18 +1,19 @@
 /**
- * The step accordion — three steps, or four when a rental adds the contract: which one is open, what the closed ones say about
- * themselves, and the identity chips that change what step 1 asks for.
+ * The step flow — three steps, or four when a rental adds the contract: which one
+ * is open, the step row and the "Indietro" link that follow it, and the identity
+ * chips that change what step 1 asks for.
  *
  * `data-state` on the `<section>` is the SINGLE switch — `todo`, `active`,
- * `done`. This module only ever writes that one attribute; what each state looks
- * like is declared by Tailwind data variants in CheckoutStep. The reference design builds
- * those style strings in JavaScript instead, which would put the page's whole
- * visual state in a script that has to run before anything looks right.
+ * `done` — and the step row's items carry the same value. Only the open section is
+ * shown: this module sets `hidden` on the others. What each state looks like is
+ * declared by Tailwind data variants in CheckoutStep / CheckoutProgress, never
+ * written as style strings here.
  */
 import type { CheckoutContext, StepIndex } from './context.ts';
 
 export interface Stepper {
   goTo: (step: StepIndex) => void;
-  /** Repaints the accordion from the current state, without moving. */
+  /** Repaints the steps and the step row from the current state, without moving. */
   paint: () => void;
   /** Repaints the chips and whichever fiscal block the chosen identity implies. */
   selectType: (id: string) => void;
@@ -31,35 +32,34 @@ export interface StepperOptions {
 }
 
 export function createStepper(context: CheckoutContext, options: StepperOptions): Stepper {
-  const { root, state, value, label, customerTypeLabel, deliveryName, confirmStep } = context;
+  const { root, state } = context;
   const sections = [...root.querySelectorAll<HTMLElement>('[data-step]')];
+  const progress = [...root.querySelectorAll<HTMLElement>('[data-progress-step]')];
+  const frameTop = root.querySelector<HTMLElement>('[data-checkout-top]');
 
-  /** The receipt a collapsed step shows for the answers it is hiding. */
-  function summarise(index: StepIndex): string {
-    if (index === 1) {
-      return [
-        `${value('firstName')} ${value('lastName')}`.trim(),
-        value('email'),
-        customerTypeLabel(state.type),
-      ]
-        .filter(Boolean)
-        .join(' · ');
-    }
-    if (index === 2) return deliveryName(state.delivery);
-    return label('contractSigned');
+  function stateOf(index: StepIndex): 'todo' | 'active' | 'done' {
+    if (state.step === index) return 'active';
+    if (state.done[index] === true) return 'done';
+    return 'todo';
   }
 
   function paintSteps(): void {
     for (const section of sections) {
       const index = Number(section.dataset.step) as StepIndex;
-      const done = state.done[index] === true && state.step !== index;
-      section.dataset.state = done ? 'done' : state.step === index ? 'active' : 'todo';
-
-      const body = section.querySelector<HTMLElement>('[data-step-body]');
-      if (body) body.hidden = state.step !== index;
-
-      const summary = section.querySelector<HTMLElement>('[data-step-summary]');
-      if (summary) summary.textContent = index === confirmStep ? '' : summarise(index);
+      section.dataset.state = stateOf(index);
+      section.hidden = state.step !== index;
+    }
+    for (const item of progress) {
+      const index = Number(item.dataset.progressStep) as StepIndex;
+      const itemState = stateOf(index);
+      const button = item.querySelector<HTMLElement>('[data-progress-go]');
+      const plain = item.querySelector<HTMLElement>('[data-progress-plain]');
+      item.dataset.state = itemState;
+      /* Only a done step is a control; the others are plain text. */
+      if (button) button.hidden = itemState !== 'done';
+      if (plain) plain.hidden = itemState === 'done';
+      if (itemState === 'active') plain?.setAttribute('aria-current', 'step');
+      else plain?.removeAttribute('aria-current');
     }
   }
 
@@ -67,16 +67,12 @@ export function createStepper(context: CheckoutContext, options: StepperOptions)
     state.step = step;
     paintSteps();
     options.onOpen(step);
-    sections
-      .find((section) => Number(section.dataset.step) === step)
-      ?.scrollIntoView({
-        block: 'nearest',
-      });
+    frameTop?.scrollIntoView({ block: 'start' });
   }
 
   /**
    * A step change the customer asked for. The button they pressed is now inside
-   * a hidden body, so focus would fall to <body>; the opened step's heading takes
+   * a hidden step, so focus would fall to <body>; the opened step's heading takes
    * it instead. Server-driven moves (a 422, an adopted placement) call `goTo`
    * alone — the reveal focuses a field, and a page load must not steal focus.
    */
@@ -89,12 +85,31 @@ export function createStepper(context: CheckoutContext, options: StepperOptions)
   }
 
   /*
-   * Going BACK is never gated. "Modifica" on a completed step is how a customer
-   * fixes what the gate just complained about, so refusing it while the form is
+   * Going BACK is never gated. "Modifica" on the review is how a customer fixes
+   * what the gate just complained about, so refusing it while the form is
    * incomplete would lock them out of the only thing that could help.
    */
   for (const button of root.querySelectorAll<HTMLButtonElement>('[data-step-edit]')) {
     button.addEventListener('click', () => open(Number(button.dataset.stepEdit) as StepIndex));
+  }
+
+  /* "Indietro": the previous step, and on the first step the link's own href. */
+  root.querySelector('[data-checkout-back]')?.addEventListener('click', (event) => {
+    if (state.step === 1) return;
+    event.preventDefault();
+    open((state.step - 1) as StepIndex);
+  });
+
+  /*
+   * A done step in the row (the only one that is a button): back is free; a done step AHEAD of this one is only
+   * reached through this step's gate, like the "Continua" it stands in for.
+   */
+  for (const button of root.querySelectorAll<HTMLElement>('[data-progress-go]')) {
+    button.addEventListener('click', () => {
+      const target = Number(button.dataset.progressGo) as StepIndex;
+      if (target > state.step && !options.canLeave(state.step)) return;
+      open(target);
+    });
   }
 
   /*

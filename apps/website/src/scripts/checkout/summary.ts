@@ -1,6 +1,6 @@
 /**
- * What the page says back: the order overview's delivery row, total and
- * pay-now (or pay-on-delivery) line, the confirm step's review, and the per-item accordion.
+ * What the page says back: the order overview's delivery row, "to pay today" and
+ * footnote, the last step's review cards, and the overview's open/close below `wide`.
  *
  * All display, no decisions. Money here is the SERVER'S figure — the items total
  * arrives in `data-items-total` and a priced home delivery's fee in
@@ -22,7 +22,8 @@ export function createSummary(context: CheckoutContext): Summary {
   /**
    * The overview's delivery row, running total and what is paid now.
    *
-   * The total and what is paid now are ALWAYS the goods alone; only the row differs:
+   * The total and what is paid now are ALWAYS the goods alone — except that an order
+   * paid on delivery owes nothing today. Only the transport row differs:
    *   - home delivery, PRICED   → "from" its fee, paid to the carrier on the doorstep.
    *   - home delivery, UNPRICED → paid to the carrier, amount confirmed by phone.
    *   - collection / nothing chosen → free.
@@ -44,6 +45,12 @@ export function createSummary(context: CheckoutContext): Summary {
 
     const total = overview.querySelector('[data-overview-total]');
     if (total) total.textContent = money.format(payNow);
+
+    const today = overview.querySelector('[data-overview-pay-now]');
+    if (today) {
+      const nothing = state.paymentMethod === 'on_delivery';
+      today.textContent = money.format(nothing ? 0 : payNow);
+    }
 
     const footnote = overview.querySelector('[data-overview-footnote]');
     if (footnote) {
@@ -68,13 +75,6 @@ export function createSummary(context: CheckoutContext): Summary {
     return label('deliveryFrom').replace('{amount}', money.format(fee));
   }
 
-  /** Whichever fiscal identifier the chosen identity carries, if any. */
-  function fiscalValue(): string {
-    if (state.type === 'private') return value('codiceFiscale');
-    if (state.type === 'company') return value('partitaIva');
-    return '';
-  }
-
   /** The delivery in one line — a home address flattened, or the branch. */
   function deliveryDetail(): string {
     if (state.delivery === 'homeDelivery') {
@@ -95,8 +95,6 @@ export function createSummary(context: CheckoutContext): Summary {
   }
 
   function paintReview(): void {
-    const typeLabel = context.customerTypeLabel(state.type);
-    const fiscal = fiscalValue();
     const detail = deliveryDetail();
 
     /* Only when it differs. "Collected from the delivery address" is what the
@@ -112,7 +110,6 @@ export function createSummary(context: CheckoutContext): Summary {
     fill('name', `${value('firstName')} ${value('lastName')}`.trim());
     fill('email', value('email'));
     fill('phone', value('phone'));
-    fill('type', fiscal ? `${typeLabel} · ${fiscal}` : typeLabel);
     fill('delivery', context.deliveryName(state.delivery));
     fill(
       'deliveryDetail',
@@ -120,19 +117,16 @@ export function createSummary(context: CheckoutContext): Summary {
     );
   }
 
-  // --- line-item accordion ---------------------------------------------------
+  // --- the bar below `wide` ---------------------------------------------------
 
-  for (const toggle of overview.querySelectorAll<HTMLButtonElement>('[data-item-toggle]')) {
-    toggle.addEventListener('click', () => {
-      const panel = overview.querySelector<HTMLElement>(
-        `[data-item-panel="${toggle.dataset.itemToggle}"]`,
-      );
-      if (!panel) return;
-      const open = panel.hidden;
-      panel.hidden = !open;
-      toggle.setAttribute('aria-expanded', String(open));
-    });
-  }
+  /* The inline script in checkout.astro collapses the overview and reveals this
+     button before first paint; here it only has to flip the one attribute. */
+  const toggle = overview.querySelector<HTMLButtonElement>('[data-overview-toggle]');
+  toggle?.addEventListener('click', () => {
+    const open = overview.hasAttribute('data-collapsed');
+    overview.toggleAttribute('data-collapsed', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+  });
 
   return { paintTotal, paintReview };
 }
