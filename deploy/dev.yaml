@@ -1,0 +1,69 @@
+# shipdeck deploy: dev environment. Full how-to: docs/code/deploy.md
+#
+# Run:  shipdeck deploy dev -E deploy/.env.dev
+# The server comes from DEPLOY_HOST in that env file (or the shell); no host is committed.
+# nginx is NOT managed here: it serves current/apps/website/dist/client and
+# current/apps/admin/dist and proxies to the ports below. Repoint it by hand.
+name: miamedical-dev
+server:
+  ssh:
+    host: ${DEPLOY_HOST}
+    user: root
+  dir: /opt/miamedical-dev
+
+release:
+  # start-web.mjs maps WEB_PORT/WEB_HOST onto the Node adapter's PORT/HOST.
+  # It sits at current/scripts/, so its ../apps/website/dist import resolves.
+  files: [scripts/start-web.mjs]
+  steps:
+    preflight:
+      requires: [node, pm2]
+    build:
+      local: pnpm run deploy:build:dev
+    backup:
+      keep: { open: 3, compressed: 3 }
+    health:
+      timeout_secs: 40
+
+apps:
+  api:
+    # pnpm deploy output: dist/ + production node_modules (assembled by `pnpm deploy:assemble`).
+    source: deploy/.build/server
+    files:
+      - deploy/.build/server/dist
+      - deploy/.build/server/node_modules
+      - deploy/.build/server/package.json
+    exclude: ['deploy/.build/server/dist/**/*.map']
+    # The runtime .env lives in shared/apps/api/env/ and survives releases.
+    shared: [env]
+    process:
+      name: mia-dev-api
+      start: node dist/index.js
+      env_file: env/.env
+      pm2: {}
+    steps:
+      health:
+        # Readiness runs select 1, so a bad DATABASE_URL fails the deploy.
+        url: http://127.0.0.1:8788/health/ready
+
+  website:
+    # `pnpm deploy:assemble` builds dist/ (copied from apps/website/dist) and node_modules/hono.
+    source: deploy/.build/website
+    files: [deploy/.build/website/dist, deploy/.build/website/node_modules]
+    # Same .env as the API: in shared/apps/website/env/ it is a symlink to the API's.
+    shared: [env]
+    process:
+      name: mia-dev-web
+      start: node ../../scripts/start-web.mjs
+      env_file: env/.env
+      pm2: {}
+    steps:
+      health:
+        # robots.txt is a tiny server-rendered route; it does not call the API.
+        url: http://127.0.0.1:4289/robots.txt
+
+  admin:
+    # Static SPA: files only. nginx serves current/apps/admin/dist.
+    source: apps/admin
+    files: [apps/admin/dist]
+    static: true

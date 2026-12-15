@@ -1,0 +1,6 @@
+# shipdeck root file. `shipdeck deploy production -E deploy/.env.production`
+# Full how-to: docs/code/deploy.md
+root: true
+deploys:
+  production: deploy/production.yaml
+  dev: deploy/dev.yaml

@@ -170,47 +170,12 @@ there even though nothing under `src/` imports them by name — they arrive via
 `@mia/db`. pnpm's strict layout will not resolve them otherwise, and `start`
 fails immediately and loudly if one is missing.
 
-### Deploying the server
+### Deploying
 
-```bash
-pnpm --filter @mia/server build
-pnpm --filter @mia/server deploy --prod --legacy ./out   # dist/ + prod node_modules
-node dist/index.js                                       # from ./out
-```
-
-`--legacy` is required because pnpm ≥10 otherwise expects
-`inject-workspace-packages=true`; that setting is deliberately off here, since it
-replaces workspace symlinks with copies and breaks watch-mode edits to
-`packages/*`. Nothing is lost — the workspace code is already inside the bundle.
-
-### Deploying the admin
-
-The admin is a SvelteKit app but **not** a SvelteKit server. `adapter-static`
-plus `ssr = false` in [`src/routes/+layout.ts`](apps/admin/src/routes/+layout.ts)
-emits `apps/admin/dist/` as plain files — an `index.html` and `_app/`, with no
-Node entry point. There is nothing to run.
-
-Because routing uses the History API rather than hashes, the host must serve
-`index.html` for paths that don't exist on disk, or a refresh on `/orders` 404s:
-
-```nginx
-location / {
-  root /srv/mia/admin/dist;
-  try_files $uri $uri/ /index.html;
-}
-```
-
-That is the whole deployment. The admin does **not** need `/api` proxied onto
-its own origin: `API_BASE` in [`src/lib/api.ts`](apps/admin/src/lib/api.ts) is
-`PUBLIC_API_URL`, absolute, so the built files call the API wherever it
-actually lives. Set that origin at build time and list it in `CORS_ORIGINS`.
-
-The session is an httpOnly `SameSite=lax` cookie, which survives the
-cross-origin call as long as both ends are the same _site_ — SameSite compares
-registrable domain and scheme, and ports are not part of a site. So
-`admin.example.com` → `api.example.com` works, and so does `:5173` → `:8787` in
-dev. Only a genuinely different domain (a `*.pages.dev` admin against your own
-API domain, say) needs `AUTH_COOKIE_SAMESITE="none"` and HTTPS on both ends.
+Server, website and admin ship together with shipdeck (`shipdeck.yaml`, `deploy/`):
+`shipdeck deploy production -E deploy/.env.production`. First-time setup, cutover
+from the old checkout, rollback and the admin's static-hosting notes are in
+[`docs/code/deploy.md`](docs/code/deploy.md).
 
 **Money is `numeric(12,2)`,** carried as a two-decimal string (`"35.00"`) — never a JS
 number, never a float. Server arithmetic goes through `modules/products/money.ts`

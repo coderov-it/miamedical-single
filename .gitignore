@@ -141,3 +141,12 @@ packages/i18n/generated/
 
 # Regenerable local component explorer.
 /docs/generated/
+
+# ---------------------------------------------------------------------------
+# Deploy (docs/code/deploy.md)
+#
+# deploy/.build/ is what `pnpm deploy:assemble` builds for shipdeck. deploy/.env.*
+# holds the server address and the PUBLIC_* build values per environment; the
+# `.env.*` rule above already ignores them, only the example is committed.
+# ---------------------------------------------------------------------------
+deploy/.build/
