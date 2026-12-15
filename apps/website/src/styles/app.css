@@ -30,6 +30,26 @@
        which this audience is more likely than most to have changed. */
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    /* Always reserved, so the page width never changes when a dialog locks the
+       scroll (below), whatever kind of scrollbar the system draws. */
+    scrollbar-gutter: stable;
+  }
+
+  /*
+   * A modal dialog (contract viewer, signature pad, confirmations) freezes the
+   * page under it: the wheel and touch scroll the dialog, never the page behind
+   * the backdrop. Pure CSS, so it ends the moment the dialog closes — however it
+   * closes (button, Esc, backdrop click) — with no lock to forget. The gutter
+   * reserved on `html` above keeps the page from jumping sideways.
+   *
+   * The backdrop does not reach into that reserved gutter, which would leave a
+   * light strip down the right edge; the root background paints it instead, in
+   * the page tint under the backdrop's black/60. Overlay scrollbars (macOS,
+   * phones) reserve no gutter, so there it changes nothing.
+   */
+  html:has(dialog:modal) {
+    overflow: hidden;
+    background-color: color-mix(in srgb, var(--color-page) 40%, black);
   }
 
   /*
