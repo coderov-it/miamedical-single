@@ -257,10 +257,16 @@ const headerIconClass = `${BUTTON_ICON} relative max-[360px]:!size-[42px]`;
       }
     };
     fit();
+    // `fit()` changes the header's own layout, so it runs on the next frame rather
+    // than inside the observer callback: resizing an observed element during
+    // delivery is the "ResizeObserver loop completed with undelivered
+    // notifications" error. One pending frame at a time.
+    let frame = 0;
     new ResizeObserver(([entry]) => {
       if (entry.contentRect.width === lastWidth) return;
       lastWidth = entry.contentRect.width;
-      fit();
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(fit);
     }).observe(header); // the full-width header, not the `w-fit` row, tracks the viewport
     // `fonts.ready` resolves before the web font is even requested, so re-fit
     // when any font finishes loading and once the page has loaded.
