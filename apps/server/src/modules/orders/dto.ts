@@ -6,7 +6,7 @@
  * throw away exactness for no reason, and the client only ever formats it.
  */
 
-import type { CustomerType, DeliveryMethod } from '@mia/validators';
+import type { CustomerType, DeliveryMethod, OrderPaymentMethod } from '@mia/validators';
 
 import type { PageMetaDto } from '../products/dto.ts';
 import type { OrderItemConfiguration } from './resolve.ts';
@@ -195,6 +195,8 @@ export interface AdminOrderDetailDto {
   createdByName: string | null;
   status: OrderStatus;
   paymentStatus: PaymentStatus;
+  /** How the customer chose to pay at checkout; `card` for every manual order. */
+  paymentMethod: OrderPaymentMethod;
   totals: OrderTotalsDto;
   extensionTotal: string;
   refundedTotal: string;
@@ -242,10 +244,13 @@ export interface PlacedOrderDto {
   placedAt: string;
   /** See `AccountInvite`. Drives the one line the panel adds about the account. */
   accountInvite: AccountInvite;
+  /** What the customer chose. `on_delivery` orders never carry a `payment`. */
+  paymentMethod: OrderPaymentMethod;
   /**
    * Where the customer goes next. `redirectUrl` is the gateway's page, or null
    * when it could not be reached (the result page at `token` offers a retry).
-   * The whole field is null only when no gateway is configured (development).
+   * The whole field is null when the order is `on_delivery` (nothing to pay online)
+   * or when no gateway is configured (development); `paymentMethod` tells them apart.
    */
   payment: { token: string; redirectUrl: string | null } | null;
 }

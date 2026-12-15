@@ -112,7 +112,8 @@ export async function findOverdueOrders(db: Database, now: Date) {
       and(
         eq(orders.status, 'pending'),
         eq(orders.paymentStatus, 'unpaid'),
-        /* A manual order has no deadline; the filter keeps it out even if one were set. */
+        /* A manual order has no deadline; the filter keeps it out even if one were set. An
+           on_delivery order has none either: NULL < now is never true, so it is skipped. */
         eq(orders.source, 'online'),
         lt(orders.paymentDueAt, now),
       ),

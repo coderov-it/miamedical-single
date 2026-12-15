@@ -38,7 +38,10 @@ export function isPayable(order: {
   status: string;
   paymentStatus: string;
   paymentDueAt: Date | null;
+  paymentMethod: string;
 }): boolean {
+  /* Paid to the courier or at the shop: staff record it, the gateway never opens. */
+  if (order.paymentMethod === 'on_delivery') return false;
   if (order.status !== 'pending' || order.paymentStatus !== 'unpaid') return false;
   return order.paymentDueAt === null || order.paymentDueAt.getTime() > Date.now();
 }

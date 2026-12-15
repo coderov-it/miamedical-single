@@ -70,6 +70,26 @@ mattress, and confirms. What each step gets:
 
 Step 1 and step 7 print the same figure because they run the same function.
 
+## Payment method
+
+`paymentMethod` is optional in the body (`PlaceOrderSchema`) and defaults to
+`card`; the values are `ORDER_PAYMENT_METHODS` in `packages/validators/src/order.ts`.
+It is stored as `orders.payment_method` (check `orders_payment_method_check`).
+
+```text
+paymentMethod       payment_due_at         gateway opened   response `payment`
+card (or absent)    now + 60 min / 24 h    yes              { token, redirectUrl | null }
+                    (null if no gateway)                    (null if no gateway)
+on_delivery         NULL                   no               null, `paymentMethod: 'on_delivery'`
+```
+
+Both start `pending` / `unpaid` with stock taken. The rule lives in
+`orders/payment-method.ts` (`paymentDeadline`, `startsGatewayPayment`). The
+response always echoes `paymentMethod`, so the storefront tells "on delivery, no
+payment" from "card, no gateway configured" without guessing. The placement email
+says nothing about paying online, so it is the same for both. See
+`online-payments.md` for the walk-through.
+
 ## An hour package
 
 Only the period differs — the same pricing walk, and the customer is asked for a

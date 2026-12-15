@@ -7,6 +7,7 @@
 import type { Database, DatabaseWriter, Transaction } from '@mia/db';
 import { eq, inArray, sql } from '@mia/db';
 import { orderItems, orders, orderStatusEvents, products } from '@mia/db/schema';
+import type { OrderPaymentMethod } from '@mia/validators';
 
 import { emitToAdmins } from '../notifications/write.ts';
 import { applyStockMoves } from './stock.ts';
@@ -65,8 +66,10 @@ export interface NewOrderData {
   billingAddress: Record<string, unknown> | null;
   delivery: Record<string, unknown>;
   notes: string | null;
-  /** When it is cancelled if still unpaid; null for no deadline. */
+  /** When it is cancelled if still unpaid; null for no deadline, always so for `on_delivery`. */
   paymentDueAt: Date | null;
+  /** Absent means `card`. */
+  paymentMethod?: OrderPaymentMethod;
   items: NewOrderItemData[];
 }
 
@@ -131,6 +134,7 @@ export async function insertOrder(
         delivery: data.delivery,
         notes: data.notes,
         paymentDueAt: data.paymentDueAt,
+        paymentMethod: data.paymentMethod ?? 'card',
         stockTaken: true,
       })
       .returning({ id: orders.id, number: orders.number, placedAt: orders.placedAt });

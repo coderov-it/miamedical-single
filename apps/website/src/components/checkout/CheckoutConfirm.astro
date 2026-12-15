@@ -1,14 +1,18 @@
 ---
 /**
- * The last step — read it back, then pay. Flow: docs/code/online-payments.md.
+ * The last step — read it back, choose how to pay, confirm. Flow:
+ * docs/code/online-payments.md, docs/code/storefront-checkout.md.
  *
- *   "Pay and Confirm"  → POST /api/orders → order placed, stock held
- *                      → the browser goes to the gateway's page (Nexi)
- *                      → back on /payment/?token=…, which says how it went
+ *   card         "Pay and Confirm"  → POST /api/orders → order placed, stock held
+ *                                   → the browser goes to the gateway's page (Nexi)
+ *                                   → back on /payment/?token=…, which says how it went
+ *   on_delivery  "Confirm order"    → POST /api/orders → order placed, stock held
+ *                                   → "Order received" here, nothing to pay online
  *
  * The panels below the button are for when the browser never leaves:
  *
- *   awaiting   the order exists and is unpaid — the back button from the
+ *   received   an on_delivery order exists; it is paid at delivery or collection.
+ *   awaiting   a card order exists and is unpaid — the back button from the
  *              gateway, a reload, or a gateway that could not be reached.
  *              "Pay now" opens the result page, which starts a new payment.
  *   error      refused before anything was written; nothing was charged.
@@ -22,6 +26,7 @@ import PhoneCta from '~/components/global/PhoneCta.astro';
 import { t } from '~/lib/labels';
 import type { CheckoutBlocked, CheckoutItem } from '~/lib/checkout';
 import { routePath } from '~/lib/routes';
+import CheckoutPaymentMethod from './CheckoutPaymentMethod.astro';
 import CheckoutRetryForm, { type CheckoutRetry } from './CheckoutRetryForm.astro';
 import { EYEBROW } from './styles';
 import { localeForRequest } from '~/lib/i18n';
@@ -104,39 +109,7 @@ const NOTICE = 'border-hair flex flex-col items-start gap-3 rounded-xl border bg
       </div>
     </div>
 
-    {/*
-        The payment option card. One option today — the card gateway — drawn as
-        a chosen option rather than a bare paragraph, so a second method later
-        is a second card here, not a redesign.
-      */}
-    <div
-      class="border-accent bg-tint flex items-center gap-3.5 rounded-xl border-2 px-4.5 py-4"
-      data-payment-option="card"
-    >
-      <span
-        class="grid size-5 flex-none place-items-center rounded-full border-2 border-accent"
-        aria-hidden="true"
-      >
-        <span class="size-2.5 rounded-full bg-accent"></span>
-      </span>
-      <span class="flex min-w-0 flex-1 flex-col gap-0.5">
-        <strong class="text-[14.5px]">{t('paymentMethodTitle')}</strong>
-        <span class="text-ink-2 text-[14px] leading-normal">{t('paymentMethodDetail')}</span>
-      </span>
-      <svg
-        class="size-6 flex-none text-accent"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <rect x="2.5" y="5" width="19" height="14" rx="2"></rect>
-        <path d="M2.5 10h19M6.5 15h4"></path>
-      </svg>
-    </div>
+    <CheckoutPaymentMethod />
 
     {GATE ? (
       <div class={NOTICE}>
@@ -160,7 +133,7 @@ const NOTICE = 'border-hair flex flex-col items-start gap-3 rounded-xl border bg
         </noscript>
 
         <div class="text-ink-2 -mt-1.5 text-center text-[12.5px]">
-          {t('termsNoticePay')}{' '}
+          <span data-terms-lead>{t('termsNoticePay')}</span>{' '}
           <a class="underline" href={routePath(locale, 'terms')}>
             {t('termsLink')}
           </a>
@@ -193,6 +166,27 @@ const NOTICE = 'border-hair flex flex-col items-start gap-3 rounded-xl border bg
   </p>
   <a class={PRIMARY_CTA + ' self-stretch'} href="#" hidden data-awaiting-pay>
     {t('payNow')}
+  </a>
+</div>
+
+{/*
+    An on_delivery order exists. Nothing is owed online, so no "Pay now" — the
+    number is the one the server issued.
+  */}
+<div class={NOTICE} data-confirm-received role="status" hidden>
+  <strong class="text-[16px]">{t('orderReceived')}</strong>
+  <div class="border-hair bg-tint flex flex-col gap-0.5 rounded-xl border px-5 py-3">
+    <span class={EYEBROW}>{t('payment.orderNumber')}</span>
+    <strong class="font-ui text-[19px] tracking-[0.01em] tabular-nums" data-received-number>
+      —
+    </strong>
+  </div>
+  <p class="text-ink-2 m-0 text-[14px] leading-[1.55]">{t('orderReceivedDetail')}</p>
+  <p class="text-ink-2 m-0 text-[14px] leading-[1.55]" hidden data-received-account>
+    {t('requestSentActivate')}
+  </p>
+  <a class={SECONDARY_CTA} href={routePath(locale, 'accountOrders')}>
+    {t('account.myOrders')}
   </a>
 </div>
 

@@ -105,7 +105,11 @@ unpaid order puts them back, and so does `cancelled`/`refunded` from `paid` or
 returned rental unit is put back by its own inspection. An old order that holds
 nothing takes its units at `paid`. A take the shelf cannot cover is a 409 and the status does not move.
 See `orders-stock.md`. Online payment moves `pending → paid` itself, with no
-operator (`online-payments.md`).
+operator (`online-payments.md`). An `on_delivery` order (`orders.payment_method`)
+has no `payment_due_at` and no gateway, so nothing moves it by itself: it stays
+`pending` / `unpaid` until staff record the money through `POST /:id/record-payment`
+(the same `pending → paid` move, with the note "Payment recorded: cash."), or cancel
+it, which returns its stock.
 
 ## The audit trail is not optional
 

@@ -180,5 +180,9 @@
   "inspectionNoteLabel": "Note pour {unit}",
   "inspectionSaved": "Décision enregistrée pour la commande {number}.",
   "inspectionClosed": "Toutes les unités sont décidées : la commande {number} est traitée.",
-  "fieldInspection": "Contrôle"
+  "fieldInspection": "Contrôle",
+  "paymentMethodTitle": "Mode de paiement",
+  "paymentMethodCard": "Carte en ligne",
+  "paymentMethodOnDelivery": "À la livraison",
+  "paymentOnDeliveryHint": "Le client paie le livreur ou le magasin. Enregistrez le paiement une fois l’argent encaissé."
 }

@@ -354,7 +354,18 @@ what matters on this page:
   lives in step 2's home-delivery panel, as one free-text box. Asking in step 1
   meant everyone typed a delivery address, including the customers collecting from a
   branch. A collected order stores no address at all.
-- **The CTA is "Pay and Confirm".** The POST answers with the order number and
+- **Step 4 offers two payment cards** (`CheckoutPaymentMethod.astro`, radio
+  semantics like the delivery cards; `scripts/checkout/payment-method.ts` owns
+  `state.paymentMethod`): card (preselected) or "Pagamento alla consegna". The
+  on-delivery detail follows the delivery (home: pay the courier at the door, cash
+  or card; pickup: pay at the shop). The CTA reads "Confirm order" instead of
+  "Pay and Confirm", the overview footnote becomes `onDeliveryFootnote[Carrier]`,
+  and `paymentMethod` is sent with the order (`placementBody()` in `order-body.ts`;
+  not in `draftBody`, which the contract preview shares). The answer to an
+  `on_delivery` order has `payment: null`: no redirect, the "Order received" panel
+  (`data-confirm-received`) shows the number, the lock record keeps `method`, and a
+  reload shows the same panel — never the form, never "Pay now".
+- **With the card, the CTA is "Pay and Confirm".** The POST answers with the order number and
   where to pay; the browser goes to the gateway's page at once. The order is
   written first and holds its stock until paid or expired
   (`docs/code/online-payments.md`). The overview's footnote says what is paid now.
@@ -376,13 +387,15 @@ sent again?
 
 ```text
                                           phase        record (localStorage, 30 min)
-1. click "Pay and Confirm"                sending      { sending }   CTA "Opening the payment page…"
+1. click "Pay and Confirm" / "Confirm order" sending      { sending }   CTA "Opening the payment page…"
    double-click / Enter / 2nd tab         ignored — the CTA already says it is sending;
                                           a 2nd tab shows the "uncertain" panel
 2a. 201                                   placed       { placed, order }
     → this order's lines leave the cart (`lineKey` match), browser → gateway
     → Back from the gateway / reload      "waiting for payment" panel, same number,
                                           "Pay now" (a new attempt), no POST
+    on_delivery: { placed, order, method: 'on_delivery' } → no redirect;
+                                          "Order received" panel, now and after a reload
 2b. 422 naming fields                     idle         (cleared)
     customer.email, delivery.address.line1
     → step 1 opens, email AND address marked, focus on email; "Continua"

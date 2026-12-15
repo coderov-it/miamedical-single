@@ -9,6 +9,8 @@ import type {
   returnInspections,
 } from '@mia/db/schema';
 
+import type { OrderPaymentMethod } from '@mia/validators';
+
 import type { ResolvedLine } from './resolve.ts';
 
 export type OrderRow = typeof orders.$inferSelect;
@@ -141,6 +143,7 @@ export interface PlacedOrder {
   currency: string;
   items: ResolvedLine[];
   accountInvite: AccountInvite;
+  paymentMethod: OrderPaymentMethod;
 }
 
 /** Totals for the list header. Money stays a string all the way to the client. */

@@ -211,6 +211,13 @@
       "when": 1796106136263,
       "tag": "0029_add_rental_terminations",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1797330237997,
+      "tag": "0030_add_order_payment_method",
+      "breakpoints": true
     }
   ]
 }

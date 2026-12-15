@@ -4,6 +4,10 @@ The customer pays 100% of the goods online, by card, before the order counts.
 Delivery is not charged online: a home delivery is paid to the carrier on the
 doorstep. Gateway: Nexi XPay, hosted payment page.
 
+Step 4 of the checkout offers a second choice, **payment on delivery**
+(`orders.payment_method = 'on_delivery'`, see below); everything else in this file
+is the `card` path.
+
 Code: `apps/server/src/modules/payments/{start,settle,result,sweep,online-routes,attempt-repo}.ts`,
 the gateway port and Nexi adapter in `apps/server/src/infra/payments/`, the
 storefront in `apps/website/src/scripts/payment/` and `views/payment/`.
@@ -29,6 +33,32 @@ storefront in `apps/website/src/scripts/payment/` and `views/payment/`.
 Steps 4 and 6 race. Whichever reaches `settle.ts` first settles the attempt
 (`attempt-repo.finish` only moves a `pending` row); the other finds it final.
 In development Nexi cannot reach `localhost`, so step 6 does the settling.
+
+## Payment on delivery
+
+The customer picks it at step 4 for any order: rental or sale, home delivery or
+store pickup. Nothing is paid online and the gateway is never opened.
+
+```text
+ 1. Step 4 "Confirm order"        → POST /api/orders { items, customer, delivery, paymentMethod: 'on_delivery' }
+                                     order MIA-2026-001043 pending/unpaid, payment_method on_delivery
+                                     stock 3 → 2 (held, as for a card order)
+                                     payment_due_at = NULL
+ 2. orders/routes.ts              → startsGatewayPayment('on_delivery') is false: no attempt, no Nexi
+ 3. 201 { number, paymentMethod: 'on_delivery', payment: null, ... }
+                                   → "Order received" panel, no redirect, cart lines cleared;
+                                     placement-lock remembers it, so a reload shows the same panel
+ 4. We call the customer           confirm delivery or pickup
+ 5. Courier / shop takes the money admin order page → "Record payment" (cash | card_pos | bank_transfer)
+                                   → POST /api/admin/orders/:id/record-payment → pending → paid
+                                     timeline "Payment recorded: cash."
+```
+
+The sweep never touches it: it cancels only rows with `payment_due_at < now`, and
+`NULL < now` is never true (`attempt-repo.findOverdueOrders`). `isPayable()` is
+false for it, so "Pay now" and the result page's retry are refused. The customer
+account shows "Pagamento alla consegna" instead of "Pay by …". An order nobody ever
+collects money for stays pending until staff cancel it, which returns its stock.
 
 ## When it does not go through
 
@@ -63,8 +93,8 @@ Unpaid renewals have no deadline; the customer can "Pay now" or withdraw.
 `PAYMENT_PROVIDER=nexi`, `NEXI_API_KEY`, `NEXI_ENVIRONMENT=sandbox|production`,
 `PAYMENT_WEBHOOK_RECEIVER` (origin Nexi posts to; unset → `PUBLIC_API_URL`). Parsed in `config/payment-env.ts`, resolved
 once in `config/features.ts` (`FEATURES.payments`). `PAYMENT_PROVIDER=none` is
-development only: orders are placed unpaid with no deadline and nobody is sent
-anywhere. Production refuses to start with it. The sandbox accepts Nexi's
+development only: card orders are placed unpaid with no deadline and nobody is sent
+anywhere. Payment on delivery does not depend on the gateway at all. Production refuses to start with it. The sandbox accepts Nexi's
 public test keys and test cards (developer.nexi.it → Test area).
 
 ## Not built yet

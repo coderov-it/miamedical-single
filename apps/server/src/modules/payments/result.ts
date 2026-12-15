@@ -45,7 +45,7 @@ async function stillPayable(db: Database, orderId: string, extensionId: string |
   }
   const order = await db.query.orders.findFirst({
     where: eq(orders.id, orderId),
-    columns: { status: true, paymentStatus: true, paymentDueAt: true },
+    columns: { status: true, paymentStatus: true, paymentDueAt: true, paymentMethod: true },
   });
   if (!order) return { payable: false, dueAt: null };
   return { payable: isPayable(order), dueAt: order.paymentDueAt };

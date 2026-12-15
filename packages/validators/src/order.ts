@@ -345,8 +345,19 @@ export const CheckoutDraftSchema = v.strictObject({
   notes: v.optional(v.pipe(v.string(), v.trim(), v.maxLength(1000))),
 });
 
+/**
+ * How the customer pays for an order placed at checkout: `card` is paid online at
+ * the gateway before the stock hold lapses, `on_delivery` is paid to the courier
+ * or at the shop and never touches the gateway. Stored as `orders.payment_method`.
+ */
+export const ORDER_PAYMENT_METHODS = ['card', 'on_delivery'] as const;
+export const OrderPaymentMethodSchema = v.picklist(ORDER_PAYMENT_METHODS);
+export type OrderPaymentMethod = v.InferOutput<typeof OrderPaymentMethodSchema>;
+
 export const PlaceOrderSchema = v.strictObject({
   ...CheckoutDraftSchema.entries,
+  /** Absent means `card`, which is what every client before this field sent. */
+  paymentMethod: v.optional(OrderPaymentMethodSchema, 'card'),
   contractSignature: v.optional(ContractSignatureSchema),
   /** The storefront language: the payment page and the page after it speak it. */
   language: v.optional(LanguageCodeSchema),

@@ -17,6 +17,9 @@ import { moneyFormatter } from '../../lib/money.ts';
  */
 import { documentLocale } from '../locale';
 
+/** `ORDER_PAYMENT_METHODS` in `@mia/validators`; not imported, see the note above. */
+export type PaymentMethod = 'card' | 'on_delivery';
+
 export type StepIndex = 1 | 2 | 3 | 4;
 
 /** A control the customer types into. All of them carry `data-field`. */
@@ -31,6 +34,8 @@ export interface CheckoutState {
   delivery: string;
   /** The chosen branch's city, when collecting. */
   pickup: string;
+  /** How the order is paid: online by card, or at the door / in the shop. */
+  paymentMethod: PaymentMethod;
   /**
    * Where this page's one placement stands. Only `idle` may send; the others
    * are the lock — see `placement-lock.ts` for the whole state machine.
@@ -146,6 +151,7 @@ export function createContext(): CheckoutContext | null {
       type: 'private',
       delivery: '',
       pickup: '',
+      paymentMethod: 'card',
       placement: 'idle',
     },
     /* A missing key is a build-time bug, not a runtime one — but an empty string

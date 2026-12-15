@@ -1,13 +1,17 @@
 /**
- * The last step: place the order, then go and pay for it.
+ * The last step: place the order, then go and pay for it — or not, when the
+ * customer chose to pay on delivery.
  *
- *   "Pay and Confirm" → POST /api/orders → 201 { number, payment }
- *                     → "Opening the payment page…" → the gateway's page
+ *   card         "Pay and Confirm" → POST /api/orders → 201 { number, payment }
+ *                                  → "Opening the payment page…" → the gateway's page
+ *   on_delivery  "Confirm order"   → POST /api/orders → 201 { number, payment: null }
+ *                                  → "Order received" panel, no redirect
  *
  * The order is written BEFORE the customer pays, holding its stock, so the
  * page remembers it (placement-lock.ts): a back button from the gateway, a
- * reload, or a second tab finds "waiting for payment" with a "Pay now" — never
- * a form that would place it twice. Flow: docs/code/online-payments.md.
+ * reload, or a second tab finds "waiting for payment" with a "Pay now" — or, for
+ * on_delivery, "Order received" — never a form that would place it twice.
+ * Flow: docs/code/online-payments.md, docs/code/storefront-checkout.md.
  *
  * NOT ONE PRICE IS SENT. The body carries choices only; the API prices them
  * again from the catalogue and would ignore any figure from here.
@@ -20,7 +24,7 @@ import {
   createPlacementLock,
   type PlacementRecord,
 } from './placement-lock.ts';
-import { draftBody } from './order-body.ts';
+import { placementBody } from './order-body.ts';
 import { type PlacedOrder, submitOrder } from './submit-order.ts';
 
 export interface PlaceOrder {
@@ -55,10 +59,13 @@ export function wirePlaceOrder(context: CheckoutContext, options: PlaceOrderOpti
   const cta = root.querySelector<HTMLButtonElement>('[data-place-order]');
   const pending = root.querySelector<HTMLElement>('[data-confirm-pending]');
   const awaitingPanel = root.querySelector<HTMLElement>('[data-confirm-awaiting]');
+  const receivedPanel = root.querySelector<HTMLElement>('[data-confirm-received]');
   const errorPanel = root.querySelector<HTMLElement>('[data-confirm-error]');
   const uncertainPanel = root.querySelector<HTMLElement>('[data-confirm-uncertain]');
   const resultPath = root.dataset.paymentResult ?? routes.paymentResult;
-  const idleLabel = cta?.textContent ?? '';
+  const onDelivery = () => state.paymentMethod === 'on_delivery';
+  const idleLabel = () => label(onDelivery() ? 'confirmOrder' : 'payAndConfirm');
+  const busyLabel = () => label(onDelivery() ? 'placingOrder' : 'openingPayment');
   const lock = createPlacementLock(context.orderItems);
 
   function setIdle(): void {
@@ -66,7 +73,7 @@ export function wirePlaceOrder(context: CheckoutContext, options: PlaceOrderOpti
     if (uncertainPanel) uncertainPanel.hidden = true;
     if (!cta) return;
     cta.removeAttribute('aria-busy');
-    cta.textContent = idleLabel;
+    cta.textContent = idleLabel();
   }
 
   function setBusy(text: string): void {
@@ -121,6 +128,25 @@ export function wirePlaceOrder(context: CheckoutContext, options: PlaceOrderOpti
     }
   }
 
+  /**
+   * An `on_delivery` order exists: nothing is owed online, so there is no "Pay now" —
+   * only the number and what happens next. Final for this form, like `showAwaiting`.
+   */
+  function showReceived(order: PlacedOrder | null): void {
+    state.placement = 'placed';
+    if (pending) pending.hidden = true;
+    if (errorPanel) errorPanel.hidden = true;
+    if (uncertainPanel) uncertainPanel.hidden = true;
+    if (!receivedPanel) return;
+    receivedPanel.hidden = false;
+    if (!order) return;
+
+    const number = receivedPanel.querySelector<HTMLElement>('[data-received-number]');
+    if (number) number.textContent = order.number;
+    const account = receivedPanel.querySelector<HTMLElement>('[data-received-account]');
+    if (account && order.accountInvite === 'activate') account.hidden = false;
+  }
+
   /** Refused before anything was written: say so — naming a sold-out product — and offer the retry. */
   function showError(outOfStock: string | null = null): void {
     if (!errorPanel) return;
@@ -140,7 +166,7 @@ export function wirePlaceOrder(context: CheckoutContext, options: PlaceOrderOpti
     if (errorPanel) errorPanel.hidden = true;
     if (cta) {
       cta.removeAttribute('aria-busy');
-      cta.textContent = idleLabel;
+      cta.textContent = idleLabel();
     }
     if (!uncertainPanel) return;
     uncertainPanel.hidden = false;
@@ -149,14 +175,22 @@ export function wirePlaceOrder(context: CheckoutContext, options: PlaceOrderOpti
 
   function adopt(record: PlacementRecord): void {
     if (record.status === 'placed') {
-      showAwaiting((record.order as PlacedOrder | null) ?? null);
+      const order = (record.order as PlacedOrder | null) ?? null;
+      /* The record's own method wins: an order whose body could not be read has none. */
+      const method = record.method ?? order?.paymentMethod;
+      if (method === 'on_delivery') showReceived(order);
+      else showAwaiting(order);
       return;
     }
     showUncertain();
   }
 
-  /** Placed: off to the gateway, or — with no gateway configured — the waiting panel. */
+  /** Placed: off to the gateway, the waiting panel when none is configured, or "received" on delivery. */
   function leaveForPayment(order: PlacedOrder | null): void {
+    if (onDelivery()) {
+      showReceived(order);
+      return;
+    }
     if (!order?.payment) {
       showAwaiting(order);
       return;
@@ -188,13 +222,13 @@ export function wirePlaceOrder(context: CheckoutContext, options: PlaceOrderOpti
     }
 
     state.placement = 'sending';
-    setBusy(label('openingPayment'));
+    setBusy(busyLabel());
     const outcome = await lock.exclusive(async () => {
       const raced = lock.read();
       if (raced) return { kind: 'adopt' as const, record: raced };
       lock.write({ status: 'sending', at: Date.now() });
       return submitOrder(context.apiBase, {
-        ...draftBody(context),
+        ...placementBody(context),
         ...options.contractBody(),
         language: pageLanguage(),
       });
@@ -211,7 +245,12 @@ export function wirePlaceOrder(context: CheckoutContext, options: PlaceOrderOpti
     if (outcome.kind === 'placed') {
       /* Remembered and cleared BEFORE leaving, so the back button from the
          gateway finds "waiting for payment", not a cart to send again. */
-      lock.write({ status: 'placed', at: Date.now(), order: outcome.order });
+      lock.write({
+        status: 'placed',
+        at: Date.now(),
+        order: outcome.order,
+        method: state.paymentMethod,
+      });
       clearOrderedCartLines(context.cartKeys);
       state.placement = 'placed';
       leaveForPayment(outcome.order);

@@ -38,6 +38,7 @@ export function toCustomerOrderDetail(row: OrderAggregate): CustomerOrderDetailD
     number: row.number,
     status: row.status,
     paymentStatus: row.paymentStatus,
+    paymentMethod: row.paymentMethod,
     totals: {
       subtotal: row.subtotal,
       shippingTotal: row.shippingTotal,

@@ -7,6 +7,10 @@
 
   Shown only while `payBy` is set: the server clears it once the order is paid,
   cancelled, or past its deadline. Flow: docs/code/online-payments.md.
+
+  An `on_delivery` order never has a `payBy` and no "Pay now": while it is unpaid
+  the panel says "Pay on delivery" instead, and the order shows paid once staff
+  record the money.
 -->
 <script lang="ts">
   import ButtonIcon from './ButtonIcon.svelte';
@@ -40,6 +44,11 @@
   }
 
   const due = $derived(formatDue(order.payBy));
+  const owedOnDelivery = $derived(
+    order.paymentMethod === 'on_delivery' &&
+      order.paymentStatus === 'unpaid' &&
+      order.status !== 'cancelled',
+  );
   const payLabel = $derived(busy ? 'openingPayment' : 'payNow');
 
   async function pay() {
@@ -56,7 +65,14 @@
   }
 </script>
 
-{#if order.payBy}
+{#if owedOnDelivery}
+  <div
+    class="bg-tint border-hair mt-5 flex flex-col items-start gap-1.5 rounded-xl border px-5 py-4"
+  >
+    <strong class="text-[16px]">{say(copy, 'onDeliveryTitle')}</strong>
+    <p class="text-ink-2 text-[15px]">{say(copy, 'account.order.onDeliveryDetail')}</p>
+  </div>
+{:else if order.payBy}
   <div
     class="bg-tint mt-5 flex flex-col items-start gap-3 rounded-xl border-2 border-accent px-5 py-4"
   >

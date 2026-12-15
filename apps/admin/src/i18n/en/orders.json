@@ -180,5 +180,9 @@
   "inspectionNoteLabel": "Note for {unit}",
   "inspectionSaved": "Decision saved for order {number}.",
   "inspectionClosed": "Every unit decided: order {number} is now fulfilled.",
-  "fieldInspection": "Inspection"
+  "fieldInspection": "Inspection",
+  "paymentMethodTitle": "Payment method",
+  "paymentMethodCard": "Card online",
+  "paymentMethodOnDelivery": "On delivery",
+  "paymentOnDeliveryHint": "The customer pays the courier or the shop. Record the payment once the money is collected."
 }

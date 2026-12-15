@@ -180,5 +180,9 @@
   "inspectionNoteLabel": "Nota per {unit}",
   "inspectionSaved": "Decisione salvata per l’ordine {number}.",
   "inspectionClosed": "Tutte le unità decise: l’ordine {number} è evaso.",
-  "fieldInspection": "Controllo"
+  "fieldInspection": "Controllo",
+  "paymentMethodTitle": "Metodo di pagamento",
+  "paymentMethodCard": "Carta online",
+  "paymentMethodOnDelivery": "Alla consegna",
+  "paymentOnDeliveryHint": "Il cliente paga al corriere o in negozio. Registra il pagamento quando l’importo è incassato."
 }

@@ -1,6 +1,6 @@
 /**
  * What the page says back: the order overview's delivery row, total and
- * pay-now line, the confirm step's review, and the per-item accordion.
+ * pay-now (or pay-on-delivery) line, the confirm step's review, and the per-item accordion.
  *
  * All display, no decisions. Money here is the SERVER'S figure — the items total
  * arrives in `data-items-total` and a priced home delivery's fee in
@@ -46,8 +46,19 @@ export function createSummary(context: CheckoutContext): Summary {
     if (total) total.textContent = money.format(payNow);
 
     const footnote = overview.querySelector('[data-overview-footnote]');
-    const template = home ? label('payNowFootnoteCarrier') : label('payNowFootnote');
-    if (footnote) footnote.textContent = template.replace('{amount}', money.format(payNow));
+    if (footnote) {
+      footnote.textContent = label(footnoteKey(home)).replace('{amount}', money.format(payNow));
+    }
+  }
+
+  /** The footnote for the payment choice: card now, or at the door / in the shop. */
+  function footnoteKey(home: boolean): string {
+    if (state.paymentMethod === 'on_delivery') {
+      if (home) return 'onDeliveryFootnoteCarrier';
+      return 'onDeliveryFootnote';
+    }
+    if (home) return 'payNowFootnoteCarrier';
+    return 'payNowFootnote';
   }
 
   /** The delivery row's right-hand text for the three cases above. */

@@ -6,7 +6,9 @@
  * that survives a reload, a back button and a second tab; `place-order.ts`
  * drives it. The state machine, for ONE checkout (one set of line items):
  *
- *   idle ──click──→ sending ──201──────────→ placed     (final; cart lines cleared)
+ *   idle ──click──→ sending ──201──────────→ placed     (final; cart lines cleared;
+                     │                               the record keeps the payment method, so
+                     │                               on_delivery reloads as "Order received")
  *                     │    ──4xx──────────→ idle       (refused before anything was written)
  *                     │    ──5xx/timeout/
  *                     │      dropped link─→ uncertain  (it may exist — never re-POSTed)
@@ -35,7 +37,7 @@ import { lineKey, readCartLines, writeCartLines } from '~/lib/cart-store';
 
 export type PlacementRecord =
   | { status: 'sending' | 'uncertain'; at: number }
-  | { status: 'placed'; at: number; order: unknown };
+  | { status: 'placed'; at: number; order: unknown; method?: 'card' | 'on_delivery' };
 
 const KEY_PREFIX = 'mia.checkout.placement.v1.';
 

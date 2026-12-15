@@ -40,3 +40,12 @@ export function draftBody(context: CheckoutContext): Record<string, unknown> {
   if (value('comments')) body.notes = value('comments');
   return body;
 }
+
+/**
+ * What `POST /api/orders` takes: the draft plus the way the customer chose to pay.
+ * Not part of `draftBody`, which the contract preview shares and whose schema
+ * knows nothing of payment.
+ */
+export function placementBody(context: CheckoutContext): Record<string, unknown> {
+  return { ...draftBody(context), paymentMethod: context.state.paymentMethod };
+}

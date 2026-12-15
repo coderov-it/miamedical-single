@@ -5,7 +5,7 @@
 
 import type { Database } from '@mia/db';
 import { NO_DELIVERY_FEE } from '@mia/pricing';
-import type { PlaceOrderInput } from '@mia/validators';
+import type { OrderPaymentMethod, PlaceOrderInput } from '@mia/validators';
 
 import { FEATURES } from '../../config/features.ts';
 import type { SessionCustomer } from '../../shared/http/context.ts';
@@ -24,6 +24,7 @@ import {
   resolveLines,
 } from './placement-input.ts';
 import { sendPlacementMail } from './placement-mail.ts';
+import { paymentDeadline } from './payment-method.ts';
 import * as repo from './repo.ts';
 import { sumLines } from './resolve.ts';
 import { orderTotal } from './totals.ts';
@@ -39,9 +40,10 @@ const NO_DISCOUNT = '0.00';
  *
  * Everything monetary is rebuilt here from the catalogue — see `resolve.ts` —
  * so the request decides only what was ordered. The order opens `pending` /
- * `unpaid` with its stock already taken, and the route sends the customer to the
- * payment gateway next (modules/payments/start.ts). Unpaid by `paymentDueAt`, it
- * is cancelled and its stock returned (modules/payments/sweep.ts).
+ * `unpaid` with its stock already taken. A `card` order goes to the payment gateway
+ * next (modules/payments/start.ts) and, unpaid by `paymentDueAt`, is cancelled with
+ * its stock returned (modules/payments/sweep.ts). An `on_delivery` order has no
+ * deadline and no gateway: it waits for staff to record the payment.
  *
  * A rental arrives with its contract already signed (`contractSignature`), and
  * the contract is written in the order's own transaction — see
@@ -55,21 +57,6 @@ export interface PlacementContext {
   userAgent: string | null;
 }
 
-/**
- * How long an unpaid order holds its stock: an hour for a guest, who can only
- * pay from the page they are on, a day for a signed-in customer, who can come
- * back to "Pay now" in their account. No deadline when no gateway is configured
- * (development), since nobody could pay it anyway.
- */
-const GUEST_PAYMENT_WINDOW_MS = 60 * 60_000;
-const ACCOUNT_PAYMENT_WINDOW_MS = 24 * 60 * 60_000;
-
-function paymentDeadline(signedIn: boolean): Date | null {
-  if (!FEATURES.payments) return null;
-  const windowMs = signedIn ? ACCOUNT_PAYMENT_WINDOW_MS : GUEST_PAYMENT_WINDOW_MS;
-  return new Date(Date.now() + windowMs);
-}
-
 export async function place(
   db: Database,
   input: PlaceOrderInput,
@@ -80,6 +67,7 @@ export async function place(
   assertSignatureMatches(rented, input.contractSignature);
 
   const subtotal = sumLines(lines);
+  const paymentMethod = input.paymentMethod;
 
   /* A return address only means something if something is coming back. The
      storefront only asks when a line is rented, so a body carrying one for an
@@ -180,7 +168,11 @@ export async function place(
       billingAddress: snapshot,
       delivery: block,
       notes: input.notes ?? null,
-      paymentDueAt: paymentDeadline(context.session !== null),
+      paymentDueAt: paymentDeadline(paymentMethod, {
+        signedIn: context.session !== null,
+        gatewayEnabled: Boolean(FEATURES.payments),
+      }),
+      paymentMethod,
       items: lines.map((line) => ({
         productId: line.productId,
         productTitle: line.productTitle,
@@ -239,5 +231,14 @@ export async function place(
   */
   const accountInvite: AccountInvite = account.mailPlan === 'confirmation' ? null : 'activate';
 
-  return { ...created, subtotal, shippingTotal, total, currency, items: lines, accountInvite };
+  return {
+    ...created,
+    subtotal,
+    shippingTotal,
+    total,
+    currency,
+    items: lines,
+    accountInvite,
+    paymentMethod,
+  };
 }

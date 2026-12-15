@@ -15,6 +15,7 @@
  */
 
 import type { PaymentStart } from '../payment/client.ts';
+import type { PaymentMethod } from './context.ts';
 
 export interface PlacedOrder {
   number: string;
@@ -25,7 +26,9 @@ export interface PlacedOrder {
    * activated is something only the server knows — so it is told.
    */
   accountInvite: 'activate' | null;
-  /** Where to pay. Null only when the API runs with no gateway (development). */
+  /** What the order was placed with. `on_delivery` never carries a `payment`. */
+  paymentMethod: PaymentMethod;
+  /** Where to pay. Null for `on_delivery`, and for a card order when the API runs with no gateway (development). */
   payment: PaymentStart | null;
 }
 

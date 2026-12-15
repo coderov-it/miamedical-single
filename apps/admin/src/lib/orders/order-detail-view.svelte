@@ -19,6 +19,7 @@
   import OrderDeliveryCard from '~/lib/orders/order-delivery-card.svelte';
   import OrderExtensionsCard from '~/lib/orders/order-extensions-card.svelte';
   import OrderManualCard from '~/lib/orders/order-manual-card.svelte';
+  import OrderPaymentMethodCard from '~/lib/orders/order-payment-method-card.svelte';
   import OrderMoneyCard from '~/lib/orders/order-money-card.svelte';
   import OrderItemsCard from '~/lib/orders/order-items-card.svelte';
   import OrderStatusStepper from '~/lib/orders/order-status-stepper.svelte';
@@ -165,6 +166,10 @@
 
     <div class="space-y-5 @4xl:col-start-3 @4xl:row-span-2 @4xl:row-start-1">
       <OrderCustomerCard {order} />
+
+      {#if order.source !== 'manual'}
+        <OrderPaymentMethodCard {order} {onUpdated} />
+      {/if}
 
       {#if order.delivery}
         <OrderDeliveryCard {order} {busy} onSave={saveShipping} />

@@ -215,6 +215,7 @@ export function toOrderDetail(row: AdminOrderAggregate): AdminOrderDetailDto {
     createdByName: row.createdByName,
     status: row.status,
     paymentStatus: row.paymentStatus,
+    paymentMethod: row.paymentMethod,
     totals: toTotals(row),
     ...toMoney(row),
     refunds: row.refunds.map(toOrderRefund),
@@ -259,6 +260,7 @@ export function toPlacedOrder(
     itemCount: placed.items.length,
     placedAt: iso(placed.placedAt),
     accountInvite: placed.accountInvite,
+    paymentMethod: placed.paymentMethod,
     payment,
   };
 }

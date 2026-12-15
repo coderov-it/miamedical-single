@@ -25,6 +25,7 @@ import { createContext } from './context.ts';
 import { createContractStep } from './contract.ts';
 import { wireDelivery } from './delivery.ts';
 import { createCheckoutGates } from './gates.ts';
+import { wirePaymentMethod } from './payment-method.ts';
 import { wirePlaceOrder } from './place-order.ts';
 import { prefillCheckout } from './prefill.ts';
 import { createSummary } from './summary.ts';
@@ -92,9 +93,13 @@ if (context) {
     },
   });
 
+  /* The on-delivery wording depends on the delivery, so a delivery change repaints it. */
+  const payment = wirePaymentMethod(context, { onChange: () => summary.paintTotal() });
+
   wireDelivery(context, {
     onChange: () => {
       summary.paintTotal();
+      payment.paint();
       gates.refresh();
       stepper.paint();
     },
@@ -132,6 +137,7 @@ if (context) {
   stepper.selectType(context.state.type);
   stepper.paint();
   summary.paintTotal();
+  payment.paint();
 
   /* Last, so a remembered placement opens the confirm step over the fresh form. */
   placeOrder.resume();

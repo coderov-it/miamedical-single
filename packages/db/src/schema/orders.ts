@@ -14,6 +14,8 @@ import {
   uuid,
 } from 'drizzle-orm/pg-core';
 
+import type { OrderPaymentMethod } from '@mia/validators';
+
 import { adminUsers } from './admin-users.ts';
 import { customerAccounts } from './customers.ts';
 import {
@@ -97,6 +99,12 @@ export const orders = pgTable(
     partitaIva: text(),
     status: orderStatus().notNull().default('pending'),
     paymentStatus: paymentStatus().notNull().default('unpaid'),
+    /**
+     * `card` is paid online; `on_delivery` is paid to the courier or at the shop and
+     * has no `paymentDueAt`, so the expiry sweep never cancels it. Staff record the
+     * payment by hand. A manual order is always `card`: its own flow decides payment.
+     */
+    paymentMethod: text().$type<OrderPaymentMethod>().notNull().default('card'),
     currency: text().notNull().default('EUR'),
     subtotal: numeric({ precision: 12, scale: 2 }).notNull(),
     shippingTotal: numeric({ precision: 12, scale: 2 }).notNull().default('0.00'),
@@ -205,6 +213,7 @@ export const orders = pgTable(
       'orders_discount_check',
       sql`${t.discountTotal} >= 0 AND ${t.discountTotal} <= ${t.subtotal} + ${t.shippingTotal}`,
     ),
+    check('orders_payment_method_check', sql`${t.paymentMethod} IN ('card', 'on_delivery')`),
     check(
       'orders_manual_actor_check',
       sql`${t.source} <> 'manual' OR ${t.createdByAdminUserId} IS NOT NULL`,

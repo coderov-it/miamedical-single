@@ -19,6 +19,7 @@ import {
   toPlacedOrder,
 } from './mapper.ts';
 import { manualOrderRoutes } from './manual/routes.ts';
+import { startsGatewayPayment } from './payment-method.ts';
 import * as service from './service.ts';
 import {
   AdminCartQuerySchema,
@@ -46,7 +47,7 @@ const previewRateLimit = rateLimit({ limit: 120, windowMs: 60 * 60 * 1000 });
 
 /** ----------------------------------------------------------------------------
 POST /api/orders (public)
-Places an order from the storefront and starts its online payment.
+Places an order from the storefront; a card order also starts its online payment.
 ---------------------------------------------------------------------------- **/
 /**
  * Placing an order needs no account: the storefront takes rentals from people who
@@ -56,7 +57,8 @@ Places an order from the storefront and starts its online payment.
  * at the right price.
  *
  * 201 with the order number and where to pay: the storefront sends the browser
- * to `payment.redirectUrl`, the gateway's page.
+ * to `payment.redirectUrl`, the gateway's page. A `paymentMethod: 'on_delivery'`
+ * order answers `payment: null` and never opens the gateway.
  */
 export const orderPublicRoutes = new Hono<AppEnv>()
   .post('/', placementRateLimit, validate('json', PlaceOrderSchema), async (c) => {
@@ -74,6 +76,9 @@ export const orderPublicRoutes = new Hono<AppEnv>()
     });
     /* The order is committed; the gateway comes after. If it cannot be reached,
        the answer still carries a result-page token that offers the retry. */
+    if (!startsGatewayPayment(placed.paymentMethod)) {
+      return c.json({ data: toPlacedOrder(placed, null) }, 201);
+    }
     const payment = await startForOrder(c.get('db'), placed.id, input.language ?? DEFAULT_LANGUAGE);
     return c.json({ data: toPlacedOrder(placed, payment) }, 201);
   })

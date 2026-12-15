@@ -57,6 +57,8 @@ export const ACCOUNT_ISLAND_KEYS = [
   'payNow',
   'orderAwaitingPayment',
   'account.order.payBy',
+  'onDeliveryTitle',
+  'account.order.onDeliveryDetail',
   'openingPayment',
   'payment.openFailed',
   'payAndConfirm',

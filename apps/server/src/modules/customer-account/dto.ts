@@ -28,6 +28,8 @@ export interface CustomerOrderDetailDto {
   number: string;
   status: string;
   paymentStatus: string;
+  /** `on_delivery` shows "Pay on delivery" instead of a pay-by time and has no "Pay now". */
+  paymentMethod: 'card' | 'on_delivery';
   totals: OrderTotalsDto;
   items: OrderItemDto[];
   shippingAddress: AddressDto | null;
