@@ -181,5 +181,7 @@ export function pdpScriptLabels(locale: SiteLocale = localeForRequest()): PdpLab
     hourMany: t('pdp.hourMany', undefined, locale),
     dayOne: t('pdp.dayOne', undefined, locale),
     dayMany: t('pdp.dayMany', undefined, locale),
+    perDay: t('pdp.perDay', undefined, locale),
+    perHour: t('pdp.perHour', undefined, locale),
   };
 }

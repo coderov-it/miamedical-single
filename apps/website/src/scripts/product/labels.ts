@@ -37,6 +37,8 @@ export interface PdpLabels {
   hourMany: string;
   dayOne: string;
   dayMany: string;
+  perDay: string;
+  perHour: string;
 }
 
 const FALLBACK: PdpLabels = {
@@ -53,6 +55,8 @@ const FALLBACK: PdpLabels = {
   hourMany: '',
   dayOne: '',
   dayMany: '',
+  perDay: '',
+  perHour: '',
 };
 
 /**

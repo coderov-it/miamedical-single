@@ -1,8 +1,15 @@
 ---
 /**
- * Section 04 — the technical sheet as icon tiles. A spec with a stored icon
- * shows it; the rest get an accent initial-letter square, so the grid never
- * mixes filled and empty slots.
+ * Section 03 — the technical sheet as icon tiles on the page, the live site's
+ * layout the client chose (2026-12-15). Text is the UI face, as in the order
+ * card: a small grey label over a medium value, top-aligned so a label that
+ * wraps in one tile doesn't shift its neighbours. A spec with a stored icon
+ * shows it; the rest get an accent initial, so the grid never mixes filled
+ * and empty slots.
+ *
+ * A value stored as one long `;`-separated string ("TECHNOLOGY: CEMP; MAX
+ * GAUSS…") shows one part per line, with a `key:` prefix quiet, so it reads as
+ * a list instead of a run-on sentence.
  */
 import { mediaUrl } from '~/lib/api';
 import type { ProductDetail } from '~/lib/catalog';
@@ -15,6 +22,19 @@ interface Props {
 
 const { specifications } = Astro.props;
 const locale = localeForRequest();
+
+/** A part of a value: `key` only when the part is shaped `key: value`. */
+function valueParts(value: string): { key: string | null; text: string }[] {
+  return value
+    .split(';')
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => {
+      const separator = part.indexOf(':');
+      if (separator <= 0) return { key: null, text: part };
+      return { key: part.slice(0, separator).trim(), text: part.slice(separator + 1).trim() };
+    });
+}
 ---
 
 <section>
@@ -22,10 +42,10 @@ const locale = localeForRequest();
 
   <div class="grid [grid-template-columns:repeat(auto-fill,minmax(210px,1fr))] gap-3">
     {specifications.map((spec) => (
-      <div class="border-hair rounded-field shadow-card flex items-center gap-3.5 border bg-white px-4 py-3.5">
+      <div class="border-hair rounded-field shadow-card flex items-start gap-3 border bg-white px-4 py-3.5">
         {spec.icon ? (
           <img
-            class="bg-tint size-9.5 flex-none rounded-field object-contain p-1"
+            class="bg-tint size-9 flex-none rounded-lg object-contain p-1"
             src={mediaUrl(spec.icon)}
             alt=""
             loading="lazy"
@@ -33,15 +53,20 @@ const locale = localeForRequest();
           />
         ) : (
           <span
-            class="bg-tint grid size-9.5 flex-none place-items-center rounded-field text-[16px] font-bold text-accent"
+            class="bg-tint font-ui grid size-9 flex-none place-items-center rounded-lg text-[15px] font-bold text-accent"
             aria-hidden="true"
           >
             {spec.label.charAt(0).toUpperCase()}
           </span>
         )}
-        <span class="flex min-w-0 flex-col gap-0.5">
-          <span class="text-ink-2 text-[12.5px]">{spec.label}</span>
-          <span class="text-[14px] font-normal">{spec.displayValue}</span>
+        <span class="font-ui flex min-w-0 flex-col gap-1 leading-snug">
+          <span class="text-ink-2 text-[13px]">{spec.label}</span>
+          {valueParts(spec.displayValue).map((part) => (
+            <span class="text-ink text-[15px] font-semibold break-words">
+              {part.key && <span class="text-ink-2 font-normal">{part.key}: </span>}
+              {part.text}
+            </span>
+          ))}
         </span>
       </div>
     ))}

@@ -23,13 +23,16 @@
 import { mountCalendar } from './calendar.ts';
 import { createEstimate } from './estimate.ts';
 import { readLabels } from './labels.ts';
-import { wireGallery, wireQuantitySteppers } from './controls.ts';
+import { wireGallery, wirePackageMore, wireQuantitySteppers } from './controls.ts';
 import { wireOrderActions } from './order-actions.ts';
 import { startViewBeacon } from './view-beacon.ts';
+import { wireShare } from './share.ts';
 
 startViewBeacon();
 wireGallery();
 wireQuantitySteppers();
+wirePackageMore();
+wireShare();
 
 /* Absent when the product is out of stock: that page renders the panel as a
    phone number instead of a form, and there is nothing here to drive. */
@@ -42,34 +45,14 @@ if (form) {
 
   const calendar = mountCalendar({ form, labels, onChange: estimate.update });
 
-  const packageToggle = document.querySelector<HTMLInputElement>('[data-pkg-toggle]');
-
   function sync(): void {
     estimate.update();
     calendar?.paint();
     actions.refresh();
   }
 
-  form.addEventListener('change', (event) => {
-    // Choosing a package closes the disclosure — the choice is made, and leaving
-    // it open hides the panel underneath it.
-    const target = event.target as HTMLElement;
-    if (target.dataset?.estKind === 'package' && packageToggle) packageToggle.checked = false;
-    sync();
-  });
+  form.addEventListener('change', sync);
   form.addEventListener('input', sync);
-
-  // A CSS disclosure has no dismiss of its own.
-  if (packageToggle) {
-    const wrapper = packageToggle.closest('div');
-    document.addEventListener('click', (event) => {
-      if (!packageToggle.checked) return;
-      if (wrapper && !wrapper.contains(event.target as Node)) packageToggle.checked = false;
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') packageToggle.checked = false;
-    });
-  }
 
   estimate.update();
 }

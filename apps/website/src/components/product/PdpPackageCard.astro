@@ -1,0 +1,55 @@
+---
+/**
+ * One rental package as a selectable card: a native radio stretched over the
+ * card, so the form submits the package code and the estimate script reads the
+ * `data-est-*` attributes exactly as from any other package input.
+ *
+ * `extra` marks a package past the first five of a long list: hidden until the
+ * "+ altre N durate" card opens the grid, or until it is itself the checked one
+ * (see PdpRentalFields).
+ */
+import { formatMoney } from '~/lib/api';
+import type { ProductDetail } from '~/lib/catalog';
+import { localeForRequest, localeTag } from '~/lib/i18n';
+import { FIELD } from '~/lib/request-config';
+
+interface Props {
+  pkg: ProductDetail['rentalPackages'][number];
+  currency: string;
+  extra?: boolean;
+}
+const { pkg, currency, extra = false } = Astro.props;
+const locale = localeForRequest();
+const id = `pdp-pkg-${pkg.code}`;
+---
+
+<span
+  class:list={[
+    'relative min-w-0',
+    extra && 'hidden peer-checked/more:block group-has-[[data-pkg-extra]_input:checked]/pkgs:block',
+  ]}
+  data-pkg-extra={extra ? '' : undefined}
+>
+  <input
+    class="peer absolute inset-0 size-full cursor-pointer opacity-0"
+    type="radio"
+    name={FIELD.rentalPackage}
+    {id}
+    value={pkg.code}
+    data-est-kind="package"
+    data-est-price={pkg.price}
+    data-est-duration={pkg.duration}
+    data-est-unit={pkg.unit}
+    data-est-label={pkg.name}
+    data-est-detail={pkg.label}
+  />
+  <label
+    class="border-hair pointer-events-none flex h-full min-w-0 flex-col rounded-field border-2 px-3 py-2 peer-aria-invalid:border-danger peer-checked:border-accent peer-checked:bg-accent-tint peer-checked:text-accent peer-checked:[&_.package-duration]:text-accent peer-focus-visible:outline-3 peer-focus-visible:outline-accent"
+    for={id}
+  >
+    <span class="package-duration text-ink-2 text-base">{pkg.label}</span>
+    <strong class="text-lg font-semibold whitespace-nowrap tabular-nums">
+      {formatMoney(pkg.price, currency, localeTag(locale))}
+    </strong>
+  </label>
+</span>

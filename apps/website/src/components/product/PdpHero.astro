@@ -1,23 +1,11 @@
 ---
 /**
- * PDP hero — three zones that line up: the photo well, the identity band beside
- * it (kicker, title, price) and a prose row spanning both (chips, short
- * description). The well takes its height from the band, so a long title makes
- * the photograph bigger instead of opening a hole beside it.
- *
- * Why the prose left the identity column, what `--pdp-well` caps and what the
- * grid has to survive: docs/code/storefront-product-page.md
- *
- * Chips are the product's own short claims when the back office wrote them
- * (`product.chips`, at most five, ≤20 characters each), and the first four
- * comparable specs when it did not. Written chips are one phrase, derived ones a
- * label with the value in bold.
+ * The product gallery uses the deduplicated resolved media list. The first image
+ * is eager-loaded; thumbnails keep their product-specific accessible labels.
  */
 import { mediaUrl } from '~/lib/api';
-import { productOfferText } from '~/lib/offer-text';
 import type { ProductDetail } from '~/lib/catalog';
 import { localeForRequest, translate } from '~/lib/i18n';
-import { contentLang } from '~/lib/product-page';
 
 interface Props {
   product: ProductDetail;
@@ -25,154 +13,54 @@ interface Props {
   /** Deduped media list, hero first. Empty when the product has no images. */
   images: { path: string; alt: string | null }[];
 }
-
-const { product, images, inStock } = Astro.props;
+const { product, images } = Astro.props;
 const locale = localeForRequest();
-const text = (key: string, params?: Record<string, string | number>) =>
-  translate(locale, key, params);
-
-/*
- * The product's words may not be in the page's language; `productLang` marks
- * content while the separate mode badge follows the page locale.
- */
-const productLang = contentLang(product, locale);
-
-/**
- * The line under the title is the product card's own offer text (2026-12-14):
- * on a rental the MARKETING rate — copy the back office typed, not what
- * anything will cost; the packages in the buy box are the price. It sits here
- * because nothing has been chosen yet and there is no total to show.
- */
-const price = productOfferText(product, locale);
-const isRental = product.pricing.mode === 'rental';
 const main = images[0];
-const chipClass =
-  'bg-white border border-accent-border text-ink-2 inline-flex items-baseline gap-1.5 rounded-full px-3 py-1.5 text-[13px]';
-const specChips =
-  product.chips.length > 0
-    ? []
-    : product.specifications.filter((spec) => spec.isComparable).slice(0, 4);
-const hasChips = product.chips.length > 0 || specChips.length > 0;
 ---
 
-{/*
-    `--pdp-well` is the ceiling on the stretched photo well. Past it a very long
-    title would keep growing the well and start floating a small photograph in a
-    large grey field, which is the bug this layout exists to remove.
-  */}
-<section class="mid:grid mid:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] mid:gap-x-9 mid:gap-y-7 flex flex-col gap-6 [--pdp-well:25rem]">
-  {/* ------------------------------------------------ the photograph */}
-  <div class="flex min-w-0 flex-col gap-3">
-    {/*
-        Phone: a plain 4:3 well, because there is no second cell to match. From
-        `mid` up the ratio is dropped for `flex-1`, so the well takes the band's
-        height — floored at `min-h`, capped at `--pdp-well`.
-      */}
-    <div class="bg-page rounded-field mid:aspect-auto mid:min-h-72 mid:max-h-(--pdp-well) mid:flex-1 relative grid aspect-4/3 w-full place-items-center">
-      {main && (
-        <img
-          class="absolute inset-0 size-full object-contain p-4 mix-blend-multiply"
-          src={mediaUrl(main.path)}
-          alt={main.alt ?? product.title}
-          loading="eager"
-          fetchpriority="high"
-          decoding="sync"
-          data-pdp-main-img
-        />
-      )}
-    </div>
-    {images.length > 1 && (
-      <ul class="m-0 flex list-none gap-2.5 p-0">
-        {images.slice(0, 4).map((item, index) => (
-          <li>
-            <button
-              type="button"
-              class:list={[
-                'bg-tint mid:w-19 block aspect-square w-17 cursor-pointer rounded-lg border-[1.5px] p-1',
-                index === 0 ? 'border-accent' : 'border-transparent',
-              ]}
-              data-pdp-thumb
-              data-src={mediaUrl(item.path)}
-              data-alt={item.alt ?? product.title}
-              aria-label={text('pdp.imageOf', {
-                index: index + 1,
-                total: Math.min(images.length, 4),
-              })}
-              aria-current={index === 0 ? 'true' : undefined}
-            >
-              <img
-                class="size-full object-contain mix-blend-multiply"
-                src={mediaUrl(item.path)}
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
-            </button>
-          </li>
-        ))}
-      </ul>
+<section class="border-hair flex min-w-0 flex-col gap-3 rounded-card border bg-white p-4 mid:p-6">
+  <div class="relative grid aspect-4/3 w-full place-items-center mid:aspect-auto mid:h-100">
+    {main && (
+      <img
+        class="absolute inset-0 size-full object-contain"
+        src={mediaUrl(main.path)}
+        alt={main.alt ?? product.title}
+        loading="eager"
+        fetchpriority="high"
+        decoding="sync"
+        data-pdp-main-img
+      />
     )}
   </div>
-
-  {/* --------------------------------------------- the identity band
-       Three facts and no fourth. Everything that used to follow the price here
-       is in the prose row below, which is what lets this cell and the well end
-       on the same line. */}
-  <div class="flex min-w-0 flex-col gap-4">
-    {/* The category stays beside the mode badge, aligned with the catalogue card, 2026-12-14. */}
-    <div class="flex flex-wrap items-center gap-2">
-      <span class:list={[
-        'font-ui w-fit rounded-full border px-[11px] py-1 text-base/[20px] font-bold',
-        isRental ? 'border-accent-border bg-accent-tint text-accent' : 'border-hair bg-tint text-ink-2',
-      ]}>{text(isRental ? 'catalog.pill.rental' : 'product.sale')}</span>
-      <span class="text-ink-2" lang={productLang}>{product.category.name}</span>
-    </div>
-
-    {/* Lexend is wider than the body face, and between `mid` and `wide` this
-         cell is ~230px beside the gallery and the order panel: a word like
-         "Criomagnetoterapia" ran under the panel. Hyphenation (the content's
-         own `lang`) and a 28px step only there, plus hyphenation on the narrowest
-         phones; elsewhere words fit. */}
-    <h1
-      class="font-ui m-0 min-w-0 text-[clamp(1.75rem,3.4vw,2.125rem)]/[1.15] mid:max-wide:text-[1.75rem] font-bold tracking-[-0.015em] text-balance break-words mid:max-wide:hyphens-auto max-[400px]:hyphens-auto [hyphenate-limit-chars:10_4_4]"
-      lang={productLang}
-    >
-      {product.title}
-    </h1>
-
-    <p class="font-ui m-0 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-bold">
-      {/* The card's text at display size: on this page the offer is the headline. */}
-      {price && <span class="text-accent text-[24px] tracking-[-0.01em] whitespace-nowrap tabular-nums">{price}</span>}
-      <span class:list={['inline-flex items-center gap-1.5 text-base', inStock ? 'text-ok' : 'text-stock-unavailable']}>
-        <span class:list={['size-[9px] shrink-0 rounded-full', inStock ? 'bg-ok-dot' : 'bg-stock-unavailable-dot']} aria-hidden="true"></span>{text(inStock ? 'card.available' : 'card.unavailable')}
-      </span>
-      {price && <span class="text-ink-2 text-[14px] font-normal">{text('vatIncluded')}</span>}
-    </p>
-  </div>
-
-  {/* ------------------------------------------------- the prose row
-       Spans both cells. `max-w-[68ch]` because 730px of 16px text is a 95-character
-       measure and nobody reads that twice. */}
-  {(hasChips || product.shortDescription) && (
-    <div class="mid:col-span-2 flex min-w-0 flex-col gap-3.5">
-      {hasChips && (
-        <ul class="m-0 flex list-none flex-wrap gap-2 p-0" lang={productLang}>
-          {product.chips.map((chip) => (
-            <li class={`${chipClass} text-ink font-medium`}>{chip}</li>
-          ))}
-          {specChips.map((spec) => (
-            <li class={chipClass}>
-              {spec.label} <strong class="text-ink">{spec.displayValue}</strong>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {product.shortDescription && (
-        <p class="text-ink-2 m-0 max-w-[68ch] text-[15px]/[1.6] text-pretty" lang={productLang}>
-          {product.shortDescription}
-        </p>
-      )}
-    </div>
+  {images.length > 1 && (
+    <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
+      {images.slice(0, 4).map((item, index) => (
+        <li>
+          <button
+            type="button"
+            class:list={[
+              'bg-tint block size-17 cursor-pointer rounded-field border p-1',
+              index === 0 ? 'border-accent' : 'border-transparent',
+            ]}
+            data-pdp-thumb
+            data-src={mediaUrl(item.path)}
+            data-alt={item.alt ?? product.title}
+            aria-label={translate(locale, 'pdp.imageOf', {
+              index: index + 1,
+              total: Math.min(images.length, 4),
+            })}
+            aria-current={index === 0 ? 'true' : undefined}
+          >
+            <img
+              class="size-full object-contain"
+              src={mediaUrl(item.path)}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          </button>
+        </li>
+      ))}
+    </ul>
   )}
 </section>

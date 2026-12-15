@@ -4,12 +4,9 @@ import { BUTTON_PRIMARY } from '~/styles/buttons';
  * The product page's body: breadcrumbs, the two columns, and the mobile price
  * bar.
  *
- * Layout and visual language follow the owner-authored reference design (Claude
- * Design project "Product details page design", file "Product Details.dc.html"):
- * hero with gallery and identity side by side, numbered sections 01 Configura /
- * 02 Extra / 03 Per la consegna / 04 Scheda tecnica, information tabs, and one
- * sticky order panel. Rationale and the few deliberate deviations:
- * docs/code/storefront-design-system.md § Product detail page.
+ * The gallery and content share the left column; the order card sits on the
+ * right on wide screens and follows the gallery on smaller screens.
+ * See docs/code/storefront-design-system.md § Product detail page.
  *
  * ONE NATIVE GET FORM wraps both columns, and its target is the CHECKOUT:
  * "Richiedi il noleggio" is a book-now and goes straight to confirmation with
@@ -24,20 +21,16 @@ import { BUTTON_PRIMARY } from '~/styles/buttons';
  * number; the page script finds no form and does nothing.
  */
 import Breadcrumbs from '~/components/global/Breadcrumbs.astro';
-import PhoneCta from '~/components/global/PhoneCta.astro';
-import PdpAddons from '~/components/product/PdpAddons.astro';
-import PdpHero from '~/components/product/PdpHero.astro';
-import PdpInfoTabs from '~/components/product/PdpInfoTabs.astro';
-import PdpOrderPanel from '~/components/product/PdpOrderPanel.astro';
-import PdpQuestions from '~/components/product/PdpQuestions.astro';
-import PdpSpecs from '~/components/product/PdpSpecs.astro';
+import PdpSimilarProducts from '~/components/product/PdpSimilarProducts.astro';
+import PdpProductColumns from '~/components/product/PdpProductColumns.astro';
 import { productOfferText } from '~/lib/offer-text';
 import { PUBLIC_API_URL } from '~/lib/api-base';
-import type { ProductDetail } from '~/lib/catalog';
+import { listProducts, type ProductDetail, type ProductSummary } from '~/lib/catalog';
 import { localeForRequest, translate } from '~/lib/i18n';
+import { getDeliveryFallback } from '~/lib/delivery-fee';
 import type { BrowseAnswers, ProductImages } from '~/lib/product-page';
 import { FIELD } from '~/lib/request-config';
-import { routePath } from '~/lib/routes';
+import { catalogPath, routePath } from '~/lib/routes';
 
 interface Props {
   product: ProductDetail;
@@ -51,8 +44,7 @@ const locale = localeForRequest();
 
 const isRental = product.pricing.mode === 'rental';
 
-/* The mobile bar carries the same line as the hero: on a rental that is the
-   marketing rate, which advertises rather than quotes. */
+/* On a rental the mobile bar carries the marketing rate, not a quoted total. */
 const barPrice = productOfferText(product, locale);
 const barAction = translate(locale, barActionKey());
 
@@ -62,72 +54,108 @@ function barActionKey(): string {
   return 'pdp.bar.request';
 }
 
-const columns = 'flex flex-wrap items-start gap-x-12 gap-y-10 pt-3';
-const leftColumn = 'flex min-w-0 flex-[1_1_540px] flex-col gap-13';
+/* Recommendations are optional and bounded so a slow catalogue never holds the page. */
+async function relatedProducts(): Promise<ProductSummary[]> {
+  try {
+    const result = await listProducts(
+      { category: product.category.code, mode: product.pricing.mode, perPage: 5 },
+      locale,
+    );
+    return result.data.filter((item) => item.id !== product.id).slice(0, 4);
+  } catch (error) {
+    console.warn('[product] Similar products unavailable:', error);
+    return [];
+  }
+}
+const deliveryFallback = inStock ? getDeliveryFallback() : Promise.resolve(null);
+const related = relatedProducts();
 ---
 
 {/*
     The bottom padding clears BOTH fixed bars on phones: the price bar and the
     persistent navigation under it.
   */}
-<div
-  data-pdp-root
-  data-product-id={product.id}
-  data-api-base={PUBLIC_API_URL}
-  class="pdp px-gutter mid:pb-20 max-w-page mx-auto w-full pb-[calc(var(--spacing-mobile-bar)+var(--spacing-mobile-nav)+1.25rem)]"
->
-  <Breadcrumbs
-    items={[
-      { label: translate(locale, 'home'), href: routePath(locale, 'home') },
-      { label: translate(locale, 'catalog.title'), href: routePath(locale, 'catalog') },
-      { label: product.title },
-    ]}
-  />
-
-  {inStock ? (
-    <form
-      id="quote-form"
-      method="get"
-      action={routePath(locale, 'checkout')}
-      class={columns}
-      data-est-base={product.pricing.price ?? ''}
-      data-est-mode={product.pricing.mode}
-      data-est-currency={product.pricing.currency}
-    >
-      <input type="hidden" name={FIELD.product} value={product.slug} />
-
-      <main class={leftColumn}>
-        <PdpHero {product} {images} {inStock} />
-        {product.addons.length > 0 && <PdpAddons addons={product.addons} />}
-        {product.questions.length > 0 && <PdpQuestions questions={product.questions} />}
-        {product.specifications.length > 0 && <PdpSpecs specifications={product.specifications} />}
-        <PdpInfoTabs {product} />
-      </main>
-
-      <PdpOrderPanel
-        {product}
-        deliveryCity={answers.deliveryCity}
-        startDate={answers.startDate}
-        today={answers.today}
-      />
-    </form>
-  ) : (
-    <div class={columns}>
-      <main class={leftColumn}>
-        <PdpHero {product} {images} {inStock} />
-        {product.specifications.length > 0 && <PdpSpecs specifications={product.specifications} />}
-        <PdpInfoTabs {product} />
-      </main>
-
-      <aside
-        id="order"
-        class="bg-tint flex max-w-100 min-w-0 flex-[1_1_320px] scroll-mt-24 flex-col gap-4 rounded-2xl p-6"
+<div class="bg-page">
+  <div
+    data-pdp-root
+    data-product-id={product.id}
+    data-api-base={PUBLIC_API_URL}
+    class="pdp px-gutter mid:pb-20 max-w-page mx-auto w-full pb-[calc(var(--spacing-mobile-bar)+var(--spacing-mobile-nav)+1.25rem)]"
+  >
+    {/*
+      The share pill is taller than the breadcrumb line, so the row owns the
+      spacing: room under the header, the pill centred on the crumbs, and the
+      crumbs' own bottom padding dropped so it can't pull the centre down.
+    */}
+    <div class="flex items-center justify-between gap-3 pt-3 pb-1 mid:pt-4">
+      <div class="min-w-0 flex-1 [&_nav]:!pb-0">
+        <Breadcrumbs
+          items={[
+            { label: translate(locale, 'home'), href: routePath(locale, 'home') },
+            { label: translate(locale, 'catalog.title'), href: routePath(locale, 'catalog') },
+            {
+              label: product.category.name,
+              href: catalogPath({ category: product.category.code }, locale),
+            },
+            { label: product.title },
+          ]}
+        />
+      </div>
+      <button
+        type="button"
+        class="group border-accent-border text-accent flex min-h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-full border bg-white px-2.5 text-[15px] font-medium mid:px-3.5"
+        aria-label={translate(locale, 'pdp.share')}
+        data-pdp-share
+        data-copied={translate(locale, 'pdp.copied')}
       >
-        <p class="m-0">{translate(locale, 'product.outOfStock')}</p>
-        <PhoneCta variant="primary" />
-      </aside>
+        <svg
+          class="size-4 group-data-share-copied:hidden"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          aria-hidden="true"
+        >
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2" />
+        </svg>
+        <svg
+          class="hidden size-4 group-data-share-copied:block"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          aria-hidden="true"
+        >
+          <path d="m5 12 4 4L19 6" />
+        </svg>
+        <span class="max-mid:sr-only" data-share-label>
+          {translate(locale, 'pdp.share')}
+        </span>
+      </button>
     </div>
-  )}
+    {inStock && (
+      <form
+        id="quote-form"
+        method="get"
+        action={routePath(locale, 'checkout')}
+        class="grid min-w-0 gap-6 pt-3 wide:grid-cols-[minmax(0,1fr)_25rem] wide:gap-x-9"
+        data-est-base={product.pricing.price ?? ''}
+        data-est-mode={product.pricing.mode}
+        data-est-currency={product.pricing.currency}
+      >
+        <input type="hidden" name={FIELD.product} value={product.slug} />
+        <PdpProductColumns {product} {images} {inStock} {answers} {deliveryFallback} />
+      </form>
+    )}
+    {!inStock && (
+      <div class="grid min-w-0 gap-6 pt-3 wide:grid-cols-[minmax(0,1fr)_25rem] wide:gap-x-9">
+        <PdpProductColumns {product} {images} {inStock} {answers} {deliveryFallback} />
+      </div>
+    )}
+  </div>
 </div>
 
 {/*
@@ -144,10 +172,12 @@ const leftColumn = 'flex min-w-0 flex-[1_1_540px] flex-col gap-13';
       <span class="text-[18px] font-bold tabular-nums">{barPrice ?? ''}</span>
     </p>
     <a
-      class:list={[BUTTON_PRIMARY, "shrink-0 whitespace-nowrap max-mid:!px-4 max-mid:!text-base"]}
+      class:list={[BUTTON_PRIMARY, 'shrink-0 whitespace-nowrap max-mid:!px-4 max-mid:!text-base']}
       href="#order"
     >
       {barAction}
     </a>
   </div>
 </div>
+
+<PdpSimilarProducts products={related} />

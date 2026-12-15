@@ -57,10 +57,10 @@ const segPill =
   'peer-focus-visible:shadow-[0_0_0_6px_var(--color-ink)]';
 ---
 
-<section>
+<section class="border-hair rounded-card border bg-white p-6">
   <PdpSectionHead n="02" title={t('pdp.deliverySection')} hint={sectionHint} />
 
-  <div class="border-hair shadow-card rounded-card border bg-white p-6">
+  <div>
     <div class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-x-3.5 gap-y-4">
       {questions.map((question) => {
         const name = `${QUESTION_PREFIX}${question.key}`;

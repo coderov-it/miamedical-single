@@ -18,12 +18,14 @@ import { t } from '~/lib/labels';
 interface Props {
   product: ProductDetail;
   part: 'row' | 'check' | 'note';
+  fallback?: Promise<string | null> | undefined;
 }
 
-const { product, part } = Astro.props;
+const { product, part, fallback } = Astro.props;
 const isRental = product.pricing.mode === 'rental';
 
-const fee = part === 'check' ? null : homeDeliveryFee([product], await getDeliveryFallback());
+const fee =
+  part === 'check' ? null : homeDeliveryFee([product], await (fallback ?? getDeliveryFallback()));
 const amount =
   fee === null ? null : formatMoney(fee, product.pricing.currency, localeTag(localeForRequest()));
 

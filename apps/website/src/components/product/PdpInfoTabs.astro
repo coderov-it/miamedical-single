@@ -25,6 +25,8 @@ const { product } = Astro.props;
 const locale = localeForRequest();
 /* The description is the back office's words, not the page's — see `contentLocale`. */
 const productLang = contentLang(product, locale);
+const showShortDescription =
+  product.shortDescription && !product.description?.includes(product.shortDescription);
 const text = (key: string) => translate(locale, key);
 
 /* A sale is never collected again and a new device is not "sanitised" — the
@@ -36,7 +38,7 @@ const hygiene = modeCopy.hygiene.map(text);
 type TabKey = 'description' | 'faq' | 'delivery' | 'terms';
 
 const tabs: { key: TabKey; title: string }[] = [
-  ...(product.description
+  ...(product.description || product.shortDescription
     ? [{ key: 'description' as const, title: text('pdp.tab.description') }]
     : []),
   ...(product.faqs.length > 0 ? [{ key: 'faq' as const, title: text('pdp.tab.faq') }] : []),
@@ -61,10 +63,10 @@ const inputClasses = [
   'peer/tab3 sr-only',
 ];
 const tabbarStateClass =
-  'peer-checked/tab0:[&_.pdp-tab-label-0]:text-accent peer-checked/tab0:[&_.pdp-tab-label-0]:shadow-[inset_0_-2px_0_var(--color-accent)] ' +
-  'peer-checked/tab1:[&_.pdp-tab-label-1]:text-accent peer-checked/tab1:[&_.pdp-tab-label-1]:shadow-[inset_0_-2px_0_var(--color-accent)] ' +
-  'peer-checked/tab2:[&_.pdp-tab-label-2]:text-accent peer-checked/tab2:[&_.pdp-tab-label-2]:shadow-[inset_0_-2px_0_var(--color-accent)] ' +
-  'peer-checked/tab3:[&_.pdp-tab-label-3]:text-accent peer-checked/tab3:[&_.pdp-tab-label-3]:shadow-[inset_0_-2px_0_var(--color-accent)] ' +
+  'peer-checked/tab0:[&_.pdp-tab-label-0]:bg-accent peer-checked/tab0:[&_.pdp-tab-label-0]:text-white ' +
+  'peer-checked/tab1:[&_.pdp-tab-label-1]:bg-accent peer-checked/tab1:[&_.pdp-tab-label-1]:text-white ' +
+  'peer-checked/tab2:[&_.pdp-tab-label-2]:bg-accent peer-checked/tab2:[&_.pdp-tab-label-2]:text-white ' +
+  'peer-checked/tab3:[&_.pdp-tab-label-3]:bg-accent peer-checked/tab3:[&_.pdp-tab-label-3]:text-white ' +
   'peer-focus-visible/tab0:[&_.pdp-tab-label-0]:outline-3 peer-focus-visible/tab0:[&_.pdp-tab-label-0]:-outline-offset-3 peer-focus-visible/tab0:[&_.pdp-tab-label-0]:outline-white peer-focus-visible/tab0:[&_.pdp-tab-label-0]:shadow-[inset_0_-2px_0_var(--color-accent),0_0_0_3px_var(--color-ink)] ' +
   'peer-focus-visible/tab1:[&_.pdp-tab-label-1]:outline-3 peer-focus-visible/tab1:[&_.pdp-tab-label-1]:-outline-offset-3 peer-focus-visible/tab1:[&_.pdp-tab-label-1]:outline-white peer-focus-visible/tab1:[&_.pdp-tab-label-1]:shadow-[inset_0_-2px_0_var(--color-accent),0_0_0_3px_var(--color-ink)] ' +
   'peer-focus-visible/tab2:[&_.pdp-tab-label-2]:outline-3 peer-focus-visible/tab2:[&_.pdp-tab-label-2]:-outline-offset-3 peer-focus-visible/tab2:[&_.pdp-tab-label-2]:outline-white peer-focus-visible/tab2:[&_.pdp-tab-label-2]:shadow-[inset_0_-2px_0_var(--color-accent),0_0_0_3px_var(--color-ink)] ' +
@@ -73,7 +75,7 @@ const panelStateClass =
   'peer-checked/tab0:[&_.pdp-panel-0]:block peer-checked/tab1:[&_.pdp-panel-1]:block ' +
   'peer-checked/tab2:[&_.pdp-panel-2]:block peer-checked/tab3:[&_.pdp-panel-3]:block';
 
-const proseClass = `max-w-180 ${PROSE_CLASS}`;
+const proseClass = `max-w-180 ${PROSE_CLASS} [&_h2]:text-xl [&_h3]:text-xl [&_h2]:font-semibold [&_h3]:font-semibold [&_h2+ul]:mt-3 [&_h3+ul]:mt-3 [&_h2+ol]:mt-3 [&_h3+ol]:mt-3`;
 ---
 
 <section class="pdp-tabs">
@@ -89,10 +91,10 @@ const proseClass = `max-w-180 ${PROSE_CLASS}`;
     />
   ))}
 
-  <div class:list={['border-hair flex flex-wrap gap-1 border-b', tabbarStateClass]}>
+  <div class:list={['flex flex-wrap gap-2', tabbarStateClass]}>
     {tabs.map((tab, index) => (
       <label
-        class={`pdp-tab-label-${index} text-ink-2 cursor-pointer px-4.5 max-mid:px-2 py-3 font-ui text-base font-bold whitespace-nowrap hover:text-accent`}
+        class={`pdp-tab-label-${index} border-hair text-ink-2 cursor-pointer rounded-full border bg-white px-4 py-3 font-ui text-base font-semibold hover:text-accent`}
         for={`pdp-tab-${index}`}
       >
         {tab.title}
@@ -100,11 +102,19 @@ const proseClass = `max-w-180 ${PROSE_CLASS}`;
     ))}
   </div>
 
-  <div class:list={['text-ink-2 pt-6 text-[15px]/[1.65]', panelStateClass]}>
+  <div
+    class:list={[
+      'border-hair text-ink-2 mt-4 rounded-card border bg-white p-6 text-[15px]/[1.65]',
+      panelStateClass,
+    ]}
+  >
     {tabs.map((tab, index) => (
       <div class={`pdp-panel-${index} hidden`}>
         {tab.key === 'description' && (
-          <div class={proseClass} lang={productLang} set:html={product.description} />
+          <div class={proseClass} lang={productLang}>
+            {showShortDescription && <p>{product.shortDescription}</p>}
+            {product.description && <div set:html={product.description} />}
+          </div>
         )}
 
         {tab.key === 'faq' && (

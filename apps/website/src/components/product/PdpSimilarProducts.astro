@@ -1,0 +1,30 @@
+---
+/** Resolve the optional recommendation read after the product content has rendered. */
+import ProductCard from '~/components/catalog/ProductCard.astro';
+import type { ProductSummary } from '~/lib/catalog';
+import { localeForRequest, translate } from '~/lib/i18n';
+
+interface Props {
+  products: Promise<ProductSummary[]>;
+}
+const products = await Promise.race([
+  Astro.props.products,
+  new Promise<ProductSummary[]>((resolve) => setTimeout(() => resolve([]), 3000)),
+]);
+const locale = localeForRequest();
+---
+
+{products.length > 0 && (
+  <div class="bg-page pb-16">
+    <section class="px-gutter max-w-page mx-auto w-full">
+      <div class="border-hair border-t pt-8">
+        <h2 class="font-ui mb-5 text-2xl font-bold">{translate(locale, 'pdp.similar')}</h2>
+        <div class="grid gap-4 mid:grid-cols-2 wide:grid-cols-4">
+          {products.map((product) => (
+            <ProductCard {product} />
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+)}

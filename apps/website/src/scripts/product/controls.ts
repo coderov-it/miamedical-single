@@ -87,3 +87,16 @@ export function wireQuantitySteppers(): void {
     });
   }
 }
+
+/**
+ * The "+ altre N durate" card opens the rest of a long package list in CSS
+ * alone; what CSS cannot do is move focus. Without this, a keyboard user who
+ * opens it is left on a toggle that has just disappeared.
+ */
+export function wirePackageMore(): void {
+  const toggle = document.getElementById('pdp-pkg-more') as HTMLInputElement | null;
+  toggle?.addEventListener('change', () => {
+    if (!toggle.checked) return;
+    document.querySelector<HTMLInputElement>('[data-pkg-extra] input')?.focus();
+  });
+}

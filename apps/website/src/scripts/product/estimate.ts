@@ -72,10 +72,11 @@ export function createEstimate(form: HTMLFormElement, labels: PdpLabels): Estima
   });
 
   const totalSlot = document.querySelector('[data-est-total]');
+  const totalWrap = document.querySelector<HTMLElement>('[data-est-total-wrap]');
   const noteSlot = document.querySelector('[data-est-note]');
   const figure = document.querySelector('[data-est-figure]');
   const linesSlot = document.querySelector('[data-est-lines]');
-  const packageTitle = document.querySelector('[data-pkg-title]');
+  const unitPrice = document.querySelector<HTMLElement>('[data-unit-price]');
   const periodRow = document.querySelector<HTMLElement>('[data-period-row]');
   const periodEnd = document.querySelector('[data-cal-end]');
 
@@ -124,9 +125,8 @@ export function createEstimate(form: HTMLFormElement, labels: PdpLabels): Estima
   }
 
   /**
-   * The return date is the overview's FIRST row, not a sub-line of the date
-   * field: the customer did not enter it, the package derived it. The row is
-   * absent until both halves of that derivation exist.
+   * The return date is derived from the package and start, and appears under
+   * the date field only when both halves of that derivation exist.
    */
   function paintPeriod(pkg: ChosenPackage | null): void {
     if (!periodRow || !periodEnd) return;
@@ -173,6 +173,7 @@ export function createEstimate(form: HTMLFormElement, labels: PdpLabels): Estima
     const incomplete = isRental && !pkg;
     let total = 0;
 
+    let showBreakdown = false;
     if (!incomplete) {
       total = pkg ? pkg.price : base;
 
@@ -183,19 +184,28 @@ export function createEstimate(form: HTMLFormElement, labels: PdpLabels): Estima
       }
 
       total += collectAddons(pkg, steppers, lines);
+      showBreakdown = lines.length > 1;
       total *= quantity;
       if (quantity > 1) lines.push({ label: labels.quantity, amount: `× ${quantity}` });
     }
 
     figure?.toggleAttribute('data-empty', incomplete);
+    if (totalWrap) totalWrap.hidden = incomplete || (!isRental && quantity === 1 && !showBreakdown);
     if (totalSlot) totalSlot.textContent = incomplete ? '' : money.format(total);
     if (noteSlot) noteSlot.textContent = noteFor(pkg);
-    // The disclosure is collapsed most of the time, so the field has to say what
-    // is chosen.
-    if (packageTitle) packageTitle.textContent = pkg ? pkg.label : labels.choosePackage;
+    if (unitPrice) {
+      unitPrice.hidden = !pkg || pkg.duration <= 0;
+      if (pkg && pkg.duration > 0) {
+        const template = pkg.unit === 'hour' ? labels.perHour : labels.perDay;
+        unitPrice.textContent = template.replace(
+          '{amount}',
+          money.format(pkg.price / pkg.duration),
+        );
+      }
+    }
 
     paintPeriod(pkg);
-    paintLines(lines);
+    paintLines(showBreakdown ? lines : []);
   }
 
   function noteFor(pkg: ChosenPackage | null): string {

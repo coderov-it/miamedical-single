@@ -3,8 +3,7 @@ import { FIELD_ERROR, FIELD as FIELD_STYLE } from '~/styles/fields';
 import { BUTTON_PRIMARY } from '~/styles/buttons';
 /**
  * The rental start control of the order panel: a label over a single filled
- * field, matching the package field above it (`pdp-chooser.ts`), which opens a
- * custom calendar popover rather than the browser's.
+ * field that opens a custom calendar popover rather than the browser's.
  *
  * ONE date, and one field for it. The customer picks a package, the package
  * carries a duration, and the return follows from the two — so the return is
@@ -108,7 +107,7 @@ const navButton =
   {/* ---- no-JavaScript control, and the source of truth in both modes ---- */}
   <div class="flex flex-col gap-1.5" data-date-native>
     <label class={PDP_LABEL} for="pdp-start-date">
-      {text('pdp.startDate')}
+      {text('pdp.fromWhen')}
     </label>
     <input
       class={nativeField}
@@ -125,9 +124,6 @@ const navButton =
       ONE field, because there is one date to pick. The return is a consequence
       of the package, so it belongs to the overview, not to this field. */}
   <div class="flex flex-col gap-1.5" hidden data-cal-block>
-    <span class={PDP_LABEL} id="pdp-cal-label">
-      {text('pdp.startDate')}
-    </span>
     <button
       class={`${FIELD_STYLE} !min-h-[67px] mid:!min-h-[67px] flex items-center gap-2.5 text-left cursor-pointer aria-expanded:border-accent focus-visible:border-accent`}
       type="button"
@@ -135,8 +131,13 @@ const navButton =
       aria-labelledby="pdp-cal-label pdp-cal-value"
       data-cal-trigger
     >
-      <span class="min-w-0 flex-1 truncate" id="pdp-cal-value" data-cal-start>
-        {text('pdp.chooseDate')}
+      <span class="flex min-w-0 flex-1 flex-col">
+        <span class="text-ink-2 text-sm font-semibold tracking-wide uppercase" id="pdp-cal-label">
+          {text('pdp.fromWhen')}
+        </span>
+        <span class="min-w-0 truncate text-base font-semibold" id="pdp-cal-value" data-cal-start>
+          {text('pdp.chooseDate')}
+        </span>
       </span>
       {/* The affordance the native date input draws for itself. */}
       <svg
@@ -162,11 +163,7 @@ const navButton =
       and lands on whichever of the two date controls is currently showing.
       Placed here, under both of them and above the time row, because the message
       belongs to the control it is about. */}
-  <p
-    class={FIELD_ERROR}
-    data-field-error="startDate"
-    hidden
-  >
+  <p class={FIELD_ERROR} data-field-error="startDate" hidden>
     {text('pdp.startDateRequired')}
   </p>
 
@@ -187,11 +184,7 @@ const navButton =
         step="900"
         data-est-time
       />
-      <p
-        class={FIELD_ERROR}
-        data-field-error="startTime"
-        hidden
-      >
+      <p class={FIELD_ERROR} data-field-error="startTime" hidden>
         {text('pdp.startTimeRequired')}
       </p>
     </div>
@@ -260,11 +253,7 @@ const navButton =
       {text('pdp.chooseStartDay')}
     </p>
 
-    <button
-      class:list={[BUTTON_PRIMARY]}
-      type="button"
-      data-cal-done
-    >
+    <button class:list={[BUTTON_PRIMARY]} type="button" data-cal-done>
       {text('picker.done')}
     </button>
   </div>

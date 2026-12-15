@@ -1,9 +1,7 @@
 ---
-import { BUTTON_ICON } from '~/styles/buttons';
+import { BUTTON_ICON, BUTTON_WHATSAPP } from '~/styles/buttons';
 /**
- * The sticky order panel — the one elevated card on the page. Total first,
- * then the packages, the start date, the line items, quantity and the request
- * CTA.
+ * The order card: identity, rental choices, quantity, estimate and actions.
  *
  * Everything money-shaped here is a DISPLAY ESTIMATE: the page script mirrors
  * the form into these slots, the server re-resolves the real configuration on
@@ -19,13 +17,12 @@ import { BUTTON_ICON } from '~/styles/buttons';
  * stops the customer without telling them anything; the actions stay live and
  * the form gate marks the missing field instead — `PdpOrderActions.astro`.
  *
- * The panel is four parts, in the order the customer meets them: the estimate,
- * the rental fields (`PdpRentalFields.astro`), the overview those two produce,
- * and the actions.
+ * The rental fields are in `PdpRentalFields.astro` and the actions remain gated.
  */
 import PdpDelivery from '~/components/product/PdpDelivery.astro';
 import PdpOrderActions from '~/components/product/PdpOrderActions.astro';
 import PdpRentalFields from '~/components/product/PdpRentalFields.astro';
+import PhoneCta from '~/components/global/PhoneCta.astro';
 import { formatMoney } from '~/lib/api';
 import type { ProductDetail } from '~/lib/catalog';
 import { ratingText, REVIEW_AGGREGATE } from '~/lib/home-content';
@@ -34,9 +31,13 @@ import { t } from '~/lib/labels';
 import { FIELD, MAX_QUANTITY } from '~/lib/request-config';
 import { routePath } from '~/lib/routes';
 import { CONTACT, whatsappUrl } from '~/lib/site';
+import { contentLang } from '~/lib/product-page';
+import { productOfferText } from '~/lib/offer-text';
 
 interface Props {
   product: ProductDetail;
+  inStock: boolean;
+  deliveryFallback?: Promise<string | null>;
   /** Today in Europe/Rome, ISO. The floor for the start date. */
   today: string;
   /**
@@ -49,7 +50,14 @@ interface Props {
   startDate?: string;
 }
 
-const { product, today, deliveryCity = null, startDate = '' } = Astro.props;
+const {
+  product,
+  inStock,
+  deliveryFallback,
+  today,
+  deliveryCity = null,
+  startDate = '',
+} = Astro.props;
 const locale = localeForRequest();
 const rating = ratingText(REVIEW_AGGREGATE.rating, locale);
 
@@ -69,9 +77,10 @@ const money = (amount: number) => formatMoney(amount.toFixed(2), currency, local
 */
 const initialTotal = isRental ? null : Number(product.pricing.price ?? '0');
 const initialNote = t(isRental ? 'pdp.pickPackageNote' : 'pdp.productPrice');
-const baseLineLabel = t('baseRate');
 
 const packages = product.rentalPackages;
+const offer = productOfferText(product, locale);
+const productLang = contentLang(product, locale);
 ---
 
 {/*
@@ -79,159 +88,166 @@ const packages = product.rentalPackages;
     decide belongs inside the white panel; the help line below it is outside on
     purpose — see the note by it.
   */}
-<aside
-  id="order"
-  class="wide:sticky wide:top-6 flex max-w-100 min-w-0 flex-[1_1_320px] scroll-mt-24 flex-col gap-4"
->
-  <div class="border-hair shadow-card flex flex-col gap-6 rounded-card border bg-white px-7 py-[30px]">
-    <div>
-      <div class="text-ink-2 text-[11.5px] font-bold tracking-[0.1em] uppercase">
-        {t('pdp.estimatedTotal')}
-      </div>
-      {/* With no package there is no figure to print, so the note stands alone at
-          body size rather than as a caption beside a dash (owner, 2026-12-14). */}
-      <div
-        class="group mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5"
-        data-est-figure
-        data-empty={initialTotal === null ? '' : undefined}
-      >
-        <span class="font-ui text-[32px] font-bold tracking-[-0.02em] tabular-nums group-data-empty:hidden" data-est-total>
-          {initialTotal === null ? '' : money(initialTotal)}
+<aside id="order" class="flex min-w-0 scroll-mt-24 flex-col gap-3">
+  <div class="border-hair flex flex-col gap-5 rounded-card border bg-white p-6">
+    <div class="flex flex-col gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span
+          class="bg-accent-tint text-accent rounded-full px-3 py-1 text-base font-semibold"
+          lang={productLang}
+        >
+          {product.category.name}
         </span>
-        <span class="text-ink-2 text-[13.5px] group-data-empty:pt-1 group-data-empty:text-base" data-est-note>
-          {initialNote}
+        <span
+          class:list={[
+            'inline-flex items-center gap-1.5 text-base font-semibold',
+            inStock ? 'text-ok' : 'text-stock-unavailable',
+          ]}
+        >
+          <span
+            class:list={['size-2 rounded-full', inStock ? 'bg-ok-dot' : 'bg-stock-unavailable-dot']}
+            aria-hidden="true"
+          ></span>
+          {t(inStock ? 'card.available' : 'card.unavailable')}
         </span>
       </div>
+      <h1 class="font-ui m-0 break-words text-2xl font-bold leading-tight" lang={productLang}>
+        {product.title}
+      </h1>
+      {!isRental && offer && <p class="text-accent m-0 font-semibold">{offer}</p>}
     </div>
-
-    {isRental && (
-      <PdpRentalFields packages={packages} {currency} {today} {deliveryCity} {startDate} />
-    )}
-
-    {/*
-      The overview. The return date leads it because it is the one thing the
-      customer did not enter and cannot see anywhere else — the package decides
-      it. It stays out of the date field for exactly that reason: a field holds
-      what you typed, not what was derived from it.
-    */}
-    <div class="border-hair flex flex-col gap-2.5 border-t pt-5 text-[13.5px]">
-      {isRental && (
-        <div class="flex justify-between gap-3" data-period-row hidden>
-          <span class="text-ink-2 min-w-0">{t('returnDate')}</span>
-          <span class="font-semibold whitespace-nowrap" data-cal-end />
-        </div>
-      )}
-
-      <ul class="m-0 flex list-none flex-col gap-2.5 p-0" data-est-lines>
-        {initialTotal !== null && (
-          <li class="flex justify-between gap-3">
-            <span class="text-ink-2 min-w-0">{baseLineLabel}</span>
-            <span class="font-semibold whitespace-nowrap tabular-nums">{money(initialTotal)}</span>
-          </li>
+    {inStock && (
+      <>
+        {isRental && (
+          <PdpRentalFields packages={packages} {currency} {today} {deliveryCity} {startDate} />
         )}
-        {/*
-        Only the base line is server-rendered. Add-ons used to be able to declare
-        themselves required, and those were printed here because they were charged
-        whether or not anyone touched the form. Every add-on is opt-in now, so
-        there is nothing to print before a choice is made — the estimate script
-        replaces this list from the ticked boxes.
-      */}
-      </ul>
-    </div>
 
-    <div>
-      <div class="flex items-center justify-between gap-4" data-qty-row>
-        <label class="text-[14px] font-semibold" for={`qta-${product.id}`}>
-          {t('quantity')}
-        </label>
-        <div class="bg-tint flex items-center overflow-clip rounded-field">
-          <button
-            type="button"
-            class:list={[BUTTON_ICON, 'text-xl']}
-            data-qty-dec
-            aria-label={t('decreaseQuantity')}
-          >
-            −
-          </button>
-          <input
-            id={`qta-${product.id}`}
-            class="h-11 w-11 appearance-none border-0 bg-transparent text-center text-[15px] font-bold tabular-nums [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-            type="number"
-            name={FIELD.quantity}
-            value="1"
-            min="1"
-            max={MAX_QUANTITY}
-            inputmode="numeric"
-            data-qty-input
-            data-est-qty
-          />
-          <button
-            type="button"
-            class:list={[BUTTON_ICON, 'text-xl']}
-            data-qty-inc
-            aria-label={t('increaseQuantity')}
-          >
-            +
-          </button>
-        </div>
-      </div>
+        <ul class="m-0 flex list-none flex-col gap-2.5 p-0 text-sm" data-est-lines></ul>
 
-      {/*
+        <div
+          class="group border-hair border-t pt-5"
+          data-est-figure
+          data-empty={initialTotal === null ? '' : undefined}
+        >
+          <div class="flex flex-wrap items-end justify-between gap-4" data-qty-row>
+            <div>
+              <label
+                class="text-ink-2 mb-2 block text-sm font-semibold tracking-wide uppercase"
+                for={`qta-${product.id}`}
+              >
+                {t('quantity')}
+              </label>
+              <div class="bg-tint flex items-center overflow-clip rounded-field">
+                <button
+                  type="button"
+                  class:list={[BUTTON_ICON, 'text-xl']}
+                  data-qty-dec
+                  aria-label={t('decreaseQuantity')}
+                >
+                  −
+                </button>
+                <input
+                  id={`qta-${product.id}`}
+                  class="h-11 w-11 appearance-none border-0 bg-transparent text-center text-[15px] font-bold tabular-nums [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                  type="number"
+                  name={FIELD.quantity}
+                  value="1"
+                  min="1"
+                  max={MAX_QUANTITY}
+                  inputmode="numeric"
+                  data-qty-input
+                  data-est-qty
+                />
+                <button
+                  type="button"
+                  class:list={[BUTTON_ICON, 'text-xl']}
+                  data-qty-inc
+                  aria-label={t('increaseQuantity')}
+                >
+                  +
+                </button>
+              </div>
+            </div>
+            <div class="min-w-0 flex-1 text-right" data-est-total-wrap hidden>
+              <span class="text-ink-2 mb-1 block text-sm font-semibold tracking-wide uppercase">
+                {t(isRental ? 'pdp.rentalTotal' : 'pdp.estimatedTotal')}
+              </span>
+              <div class="font-ui text-2xl font-semibold tabular-nums" data-est-total>
+                {initialTotal === null ? '' : money(initialTotal)}
+              </div>
+            </div>
+          </div>
+          <p class="text-ink-2 m-0 mt-2 hidden text-sm group-data-empty:block" data-est-note>
+            {initialNote}
+          </p>
+
+          {/*
         The cap is 10 a line and stays; going past it — "+" at 10 or a typed 15 —
         is said here, at the field, with the number for a larger order. Always in
         the tree so revealing the note is what a screen reader announces.
         `scripts/product/controls.ts` owns it.
       */}
-      <p class="text-ink-2 m-0 text-[13.5px] leading-[1.45]" aria-live="polite">
-        <span class="mt-2 block" data-qty-cap-for={`qta-${product.id}`} hidden>
-          {t('quantityCap', { max: MAX_QUANTITY })}{' '}
-          <a class="text-ink font-semibold whitespace-nowrap underline" href={`tel:${CONTACT.phoneE164}`}>
-            {CONTACT.phoneDisplay}
-          </a>.
-        </span>
-      </p>
-    </div>
+          <p class="text-ink-2 m-0 text-[13.5px] leading-[1.45]" aria-live="polite">
+            <span class="mt-2 block" data-qty-cap-for={`qta-${product.id}`} hidden>
+              {t('quantityCap', { max: MAX_QUANTITY })}{' '}
+              <a
+                class="text-ink font-semibold whitespace-nowrap underline"
+                href={`tel:${CONTACT.phoneE164}`}
+              >
+                {CONTACT.phoneDisplay}
+              </a>
+              .
+            </span>
+          </p>
+        </div>
 
-    <div class="flex flex-col gap-3">
-      <PdpDelivery {product} part="row" />
-      <PdpOrderActions {isRental} productTitle={product.title} />
-      <PdpDelivery {product} part="check" />
-    </div>
+        <div class="flex flex-col gap-3">
+          <PdpDelivery {product} part="row" fallback={deliveryFallback} />
+          <PdpOrderActions {isRental} productTitle={product.title} />
+          <PdpDelivery {product} part="check" />
+        </div>
 
-    {/*
+        {/*
       The aggregate review line of the reference design. It reuses the SAME
       governed-content adapter as the home page, so the storefront never shows
       two different ratings — and, for the same reason as the home band, it is
       deliberately NOT emitted as AggregateRating structured data: the figure
       has no governed source yet, and a stale one is a Google policy problem.
     */}
-    <a
-      class="border-hair text-ink flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t pt-3.5 text-[13px] no-underline"
-      href={`${routePath(locale, 'home')}#recensioni`}
-      aria-label={t('pdp.reviewRating', {
-        rating,
-        count: t(REVIEW_AGGREGATE.countKey),
-      })}
-    >
-      <span class="text-star tracking-[0.12em]" aria-hidden="true">
-        ★★★★★
-      </span>
-      <strong class="tabular-nums">{rating}</strong>
-      <span class="text-ink-2">· {t(REVIEW_AGGREGATE.countKey)}</span>
-    </a>
+        <a
+          class="border-hair text-ink flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t pt-3.5 text-[13px] no-underline"
+          href={`${routePath(locale, 'home')}#recensioni`}
+          aria-label={t('pdp.reviewRating', {
+            rating,
+            count: t(REVIEW_AGGREGATE.countKey),
+          })}
+        >
+          <span class="text-star tracking-[0.12em]" aria-hidden="true">
+            ★★★★★
+          </span>
+          <strong class="tabular-nums">{rating}</strong>
+          <span class="text-ink-2">· {t(REVIEW_AGGREGATE.countKey)}</span>
+        </a>
+      </>
+    )}
+    {!inStock && (
+      <>
+        <p class="m-0">{t('product.outOfStock')}</p>
+        <PhoneCta variant="primary" />
+      </>
+    )}
   </div>
 
-  <PdpDelivery {product} part="note" />
+  {inStock && <PdpDelivery {product} part="note" fallback={deliveryFallback} />}
 
   {/*
-      Asking a human is NOT a third way to order, so it is not a third button
-      competing with the two that are. It sits outside the panel, in text, at
-      the weight of an offer of help — which is what it is.
+      Asking a human is not a third way to order. The help card sits outside
+      the order panel and links to the product-specific WhatsApp conversation.
     */}
-  <p class="text-ink-2 m-0 text-center text-[13px]">
-    {t('pdp.needHelp')}{' '}
+  <div class="border-hair text-ink-2 flex flex-col gap-3 rounded-card border bg-white p-4 text-sm">
+    <p class="m-0">{t('pdp.needHelp')}</p>
     <a
-      class="text-ok inline-flex items-center gap-1.5 font-semibold underline"
+      class:list={[BUTTON_WHATSAPP, 'w-full !min-h-12 !text-base']}
       href={whatsappUrl(t('pdp.whatsappQuestion', { product: product.title }))}
       target="_blank"
       rel="noopener"
@@ -242,5 +258,5 @@ const packages = product.rentalPackages;
       </svg>
       {t('pdp.whatsappUs')}
     </a>
-  </p>
+  </div>
 </aside>

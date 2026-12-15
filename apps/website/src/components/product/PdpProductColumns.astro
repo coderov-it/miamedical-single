@@ -1,0 +1,38 @@
+---
+/** Shared grid children for the orderable form and unavailable product. */
+import PdpAddons from './PdpAddons.astro';
+import PdpHero from './PdpHero.astro';
+import PdpInfoTabs from './PdpInfoTabs.astro';
+import PdpOrderPanel from './PdpOrderPanel.astro';
+import PdpQuestions from './PdpQuestions.astro';
+import PdpSpecs from './PdpSpecs.astro';
+import type { ProductDetail } from '~/lib/catalog';
+import type { BrowseAnswers, ProductImages } from '~/lib/product-page';
+
+interface Props {
+  product: ProductDetail;
+  images: ProductImages['images'];
+  inStock: boolean;
+  answers: BrowseAnswers;
+  deliveryFallback: Promise<string | null>;
+}
+const { product, images, inStock, answers, deliveryFallback } = Astro.props;
+---
+
+<PdpHero {product} {images} {inStock} />
+<div class="min-w-0 wide:col-start-2 wide:row-span-2 wide:row-start-1">
+  <PdpOrderPanel
+    {product}
+    {inStock}
+    {deliveryFallback}
+    deliveryCity={answers.deliveryCity}
+    startDate={answers.startDate}
+    today={answers.today}
+  />
+</div>
+<main class="flex min-w-0 flex-col gap-6 wide:col-start-1">
+  {inStock && product.addons.length > 0 && <PdpAddons addons={product.addons} />}
+  {inStock && product.questions.length > 0 && <PdpQuestions questions={product.questions} />}
+  {product.specifications.length > 0 && <PdpSpecs specifications={product.specifications} />}
+  <PdpInfoTabs {product} />
+</main>
