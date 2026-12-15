@@ -18,11 +18,13 @@ release:
   files:
     - { path: deploy/.env.production, to: .env }
     - { path: deploy/package.json, to: package.json }
+    # dist/migrate.js reads the SQL from dist/drizzle.
+    - { path: packages/db/drizzle, to: apps/server/dist/drizzle }
   steps:
     preflight:
       requires: [node, pm2, pnpm]
     build:
-      local: node deploy/build.mjs production
+      local: [node deploy/build.mjs production, node deploy/dep_check.mjs]
     # setup runs before the switch: a failed install or migration keeps the old release live.
     # So every migration must work with the release still serving (expand first, drop later).
     setup:
@@ -35,7 +37,7 @@ release:
 apps:
   server:
     source: apps/server
-    # dist/ holds the bundle, migrate.js and drizzle/ (the server build copies the migrations in).
+    # dist/ holds the bundle and migrate.js; the migrations land in dist/drizzle (release files).
     files: [apps/server/dist]
     exclude: ['apps/server/dist/**/*.map']
     process:

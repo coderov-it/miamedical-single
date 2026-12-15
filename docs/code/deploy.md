@@ -41,9 +41,9 @@ OS of the PC that built, so a build on macOS is fine.
 
 ```
 pnpm deploy:dev                                   deploy/dev.yaml
-1. build (local)   node deploy/build.mjs dev     loads deploy/.env.dev, then builds server
-                                                  (+ SQL into dist/drizzle), website, admin
-2. upload          apps/*/dist, .env, package.json
+1. build (local)   node deploy/build.mjs dev     loads deploy/.env.dev, builds server, website, admin
+                   node deploy/dep_check.mjs     deploy/package.json == what the bundles import?
+2. upload          apps/*/dist, .env, package.json, packages/db/drizzle -> apps/server/dist/drizzle
 3. setup (server)  pnpm install --prod            fails -> nothing switches, old release serves
                    pnpm run migrate               [migrate] applied 1: 0031_x
                                                   or: 0 pending migrations, database is up to date.
@@ -53,8 +53,15 @@ pnpm deploy:dev                                   deploy/dev.yaml
                    a failed check rolls back on its own
 ```
 
-When the server gains a runtime dependency, add it to `deploy/package.json` at the
-version the workspace uses; otherwise the deploy fails at the health check.
+`deploy/package.json` is what the server installs. `dep_check.mjs` stops the deploy before
+anything is uploaded when it no longer matches the bundles; fix it by editing that file:
+
+```
+✖ deploy/package.json is out of step:
+  nanoid: imported by the server bundle, missing (workspace 5.1.6)
+  valibot: pinned 1.6.1, workspace 1.6.0
+  left-pad: pinned, imported by no bundle
+```
 
 ## Migrations
 

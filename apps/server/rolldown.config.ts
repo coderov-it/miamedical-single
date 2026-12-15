@@ -1,14 +1,5 @@
-import { cp } from 'node:fs/promises';
 import { isAbsolute } from 'node:path';
 import { defineConfig } from 'rolldown';
-
-/** The SQL migrations ride along in dist/drizzle, where dist/migrate.js looks for them. */
-const copyMigrations = {
-  name: 'copy-migrations',
-  async writeBundle() {
-    await cp('../../packages/db/drizzle', 'dist/drizzle', { recursive: true });
-  },
-};
 
 /** `src/modules/products/service.ts` → chunk `products` */
 const moduleChunk = (id: string) => /[\\/]src[\\/]modules[\\/]([^\\/]+)[\\/]/.exec(id)?.[1] ?? null;
@@ -22,7 +13,6 @@ const workspaceChunk = (id: string) => {
 export default defineConfig({
   input: ['src/index.ts', 'src/migrate.ts'],
   platform: 'node',
-  plugins: [copyMigrations],
 
   output: {
     dir: 'dist',
