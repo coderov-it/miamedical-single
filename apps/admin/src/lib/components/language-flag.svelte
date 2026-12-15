@@ -7,7 +7,7 @@
   import { LANGUAGE_FLAGS } from '@mia/i18n';
   import type { LanguageCode } from '@mia/validators';
 
-  import { cn } from '$lib/utils.js';
+  import { cn } from '#lib/utils.js';
 
   interface Props {
     code: LanguageCode;

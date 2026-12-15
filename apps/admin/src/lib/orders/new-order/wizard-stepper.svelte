@@ -6,8 +6,8 @@
 <script lang="ts">
   import CheckIcon from '@lucide/svelte/icons/check';
 
-  import { cn } from '$lib/utils.js';
-  import { t } from '~/lib/ui-text';
+  import { cn } from '#lib/utils.js';
+  import { t } from '#lib/ui-text/index.ts';
   import type { OrderForm } from './order-form.svelte';
   import { STEPS } from './types';
 

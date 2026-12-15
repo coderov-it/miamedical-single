@@ -20,18 +20,18 @@
   import Trash2Icon from '@lucide/svelte/icons/trash-2';
   import { flip } from 'svelte/animate';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as ButtonGroup from '$lib/components/ui/button-group/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import { cn } from '$lib/utils.js';
-  import InfoHint from '~/lib/components/info-hint.svelte';
-  import { useContentLang } from '~/lib/content-lang.svelte';
-  import { Reorder } from '~/lib/reorder.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as ButtonGroup from '#lib/components/ui/button-group/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import { cn } from '#lib/utils.js';
+  import InfoHint from '#lib/components/info-hint.svelte';
+  import { useContentLang } from '#lib/content-lang.svelte.ts';
+  import { Reorder } from '#lib/reorder.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import type { ChipEdit } from './shared';
   import { MAX_CHIP_LENGTH, MAX_CHIPS } from './shared';
-  import { languageOf, setTextFor, SOURCE_LANGUAGE, textFor } from '~/lib/i18n';
+  import { languageOf, setTextFor, SOURCE_LANGUAGE, textFor } from '#lib/i18n/index.ts';
 
   interface Props {
     items: ChipEdit[];

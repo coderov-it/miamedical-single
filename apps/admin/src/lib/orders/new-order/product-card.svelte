@@ -8,10 +8,10 @@
   import XIcon from '@lucide/svelte/icons/x';
   import ImageOffIcon from '@lucide/svelte/icons/image-off';
 
-  import { cn } from '$lib/utils.js';
-  import { mediaUrl } from '~/lib/api';
-  import { formatMoney } from '~/lib/format';
-  import { t } from '~/lib/ui-text';
+  import { cn } from '#lib/utils.js';
+  import { mediaUrl } from '#lib/api.ts';
+  import { formatMoney } from '#lib/format.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import KindBadge from './kind-badge.svelte';
   import StockIndicator from './stock-indicator.svelte';
   import type { LineCard } from './types';

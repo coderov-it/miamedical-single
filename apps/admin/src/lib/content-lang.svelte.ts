@@ -10,7 +10,7 @@
  */
 import { getContext, setContext } from 'svelte';
 
-import { isLanguageCode, type LanguageCode, SOURCE_LANGUAGE } from '~/lib/i18n';
+import { isLanguageCode, type LanguageCode, SOURCE_LANGUAGE } from '#lib/i18n/index.ts';
 
 /**
  * Any registered language. Was `'it' | 'en'`; keeping it an alias rather than

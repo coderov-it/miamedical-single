@@ -24,18 +24,18 @@
                                               falls back to Italian and is fine
 -->
 <script lang="ts">
-  import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
-  import { cn } from '$lib/utils.js';
-  import type { ContentLang } from '~/lib/content-lang.svelte';
-  import LanguageFlag from '~/lib/components/language-flag.svelte';
-  import { t } from '~/lib/ui-text';
+  import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
+  import { cn } from '#lib/utils.js';
+  import type { ContentLang } from '#lib/content-lang.svelte.ts';
+  import LanguageFlag from '#lib/components/language-flag.svelte';
+  import { t } from '#lib/ui-text/index.ts';
   import {
     INLINE_SWITCHER_LIMIT,
     LANGUAGES,
     type LanguageProgress,
     languageOf,
     translationSummary,
-  } from '~/lib/i18n';
+  } from '#lib/i18n/index.ts';
 
   interface Props {
     lang: ContentLang;

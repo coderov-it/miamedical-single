@@ -6,7 +6,7 @@ import {
   type NotificationView,
 } from '@mia/validators';
 
-import { routes } from '~/lib/routes';
+import { routes } from '#lib/routes.ts';
 
 /**
  * A stored row becomes words here, and nowhere else.

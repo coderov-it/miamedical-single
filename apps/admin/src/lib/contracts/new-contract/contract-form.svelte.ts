@@ -2,10 +2,10 @@ import { toast } from 'svelte-sonner';
 
 import { goto } from '$app/navigation';
 
-import { api } from '~/lib/api';
-import { errorMessage, unwrap } from '~/lib/request';
-import { routes } from '~/lib/routes';
-import { t } from '~/lib/ui-text';
+import { api } from '#lib/api.ts';
+import { errorMessage, unwrap } from '#lib/request.ts';
+import { routes } from '#lib/routes.ts';
+import { t } from '#lib/ui-text/index.ts';
 import { blankItem, type ItemDraft } from './item-draft';
 import { fromCents, toCents } from './money';
 import { buildPayload } from './payload';

@@ -12,8 +12,8 @@
  */
 import { orderStatusLabel, paymentStatusLabel } from '@mia/i18n';
 
-import { uiLang } from '~/lib/ui-lang.svelte';
-import type { MessageKey } from '~/lib/ui-text';
+import { uiLang } from '#lib/ui-lang.svelte.ts';
+import type { MessageKey } from '#lib/ui-text/index.ts';
 
 export type OrderStatus =
   | 'pending'

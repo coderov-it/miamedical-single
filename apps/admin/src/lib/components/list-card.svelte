@@ -13,11 +13,11 @@
   import CircleAlertIcon from '@lucide/svelte/icons/circle-alert';
   import type { Snippet } from 'svelte';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-  import Pager from '~/lib/components/pager.svelte';
-  import { type PluralKey, t, tn } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+  import Pager from '#lib/components/pager.svelte';
+  import { type PluralKey, t, tn } from '#lib/ui-text/index.ts';
 
   interface Props {
     /** The count line, e.g. `entities.product` → "3 prodotti". */
@@ -95,9 +95,9 @@
     <div class="flex items-center gap-3 border-t bg-destructive/5 px-4 py-3 text-sm" role="alert">
       <CircleAlertIcon class="size-4 shrink-0 text-destructive" />
       <span class="text-destructive">{error}</span>
-      <Button variant="outline" size="sm" class="ml-auto" onclick={onRetry}
-        >{t('common.retry')}</Button
-      >
+      <Button variant="outline" size="sm" class="ml-auto" onclick={onRetry}>
+        {t('common.retry')}
+      </Button>
     </div>
   {:else if isEmpty && !firstLoad}
     {@render empty()}

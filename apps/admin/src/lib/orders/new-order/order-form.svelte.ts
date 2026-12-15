@@ -4,12 +4,12 @@ import { toast } from 'svelte-sonner';
 
 import { goto } from '$app/navigation';
 
-import { api } from '~/lib/api';
-import { focusFirstIssue } from '~/lib/form-gate';
-import { Resource } from '~/lib/resource.svelte';
-import { ApiError, errorFields, errorMessage, unwrap } from '~/lib/request';
-import { routes } from '~/lib/routes';
-import { t } from '~/lib/ui-text';
+import { api } from '#lib/api.ts';
+import { focusFirstIssue } from '#lib/form-gate.ts';
+import { Resource } from '#lib/resource.svelte.ts';
+import { ApiError, errorFields, errorMessage, unwrap } from '#lib/request.ts';
+import { routes } from '#lib/routes.ts';
+import { t } from '#lib/ui-text/index.ts';
 import { gateFields, stepOf } from './form-errors';
 import { type LineDraft, isLineReady, newLine, toWireItem } from './line-draft';
 import { buildPayload } from './order-payload';

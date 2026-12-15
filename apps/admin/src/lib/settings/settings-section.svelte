@@ -10,7 +10,7 @@
 <script lang="ts">
   import type { Component, Snippet } from 'svelte';
 
-  import * as Card from '$lib/components/ui/card/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
 
   interface Props {
     icon: Component;

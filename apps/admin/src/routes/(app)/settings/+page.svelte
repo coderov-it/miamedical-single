@@ -12,9 +12,9 @@
   import DatabaseIcon from '@lucide/svelte/icons/database';
   import SlidersHorizontalIcon from '@lucide/svelte/icons/sliders-horizontal';
 
-  import { DatabaseTab, GeneralTab } from '~/lib/settings';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  import { DatabaseTab, GeneralTab } from '#lib/settings/index.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   const canSeeDatabase = $derived(session.can(P.BACKUP_READ));
   const activeTab = $derived(

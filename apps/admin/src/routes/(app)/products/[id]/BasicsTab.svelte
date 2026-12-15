@@ -4,22 +4,22 @@
   import { untrack } from 'svelte';
   import { toast } from 'svelte-sonner';
 
-  import { Label } from '$lib/components/ui/label/index.js';
-  import * as Select from '$lib/components/ui/select/index.js';
-  import { Switch } from '$lib/components/ui/switch/index.js';
-  import { api } from '~/lib/api';
-  import NumberStepper from '~/lib/components/number-stepper.svelte';
-  import TranslatedInput from '~/lib/components/translated-input.svelte';
-  import { errorFields, errorMessage, unwrap } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { session } from '~/lib/session.svelte';
-  import { uiLang } from '~/lib/ui-lang.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import * as Select from '#lib/components/ui/select/index.js';
+  import { Switch } from '#lib/components/ui/switch/index.js';
+  import { api } from '#lib/api.ts';
+  import NumberStepper from '#lib/components/number-stepper.svelte';
+  import TranslatedInput from '#lib/components/translated-input.svelte';
+  import { errorFields, errorMessage, unwrap } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { uiLang } from '#lib/ui-lang.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import ChipsField from './ChipsField.svelte';
   import type { AdminCategory, AdminProduct, ChipEdit, Localized, TabProps } from './shared';
   import { localizedOf, localizedOrNull, sameAsSaved, translationError } from './shared';
   import TabPanel from './tab-panel.svelte';
-  import { buildTranslations, type LanguageCode, localizedFrom, textFor } from '~/lib/i18n';
+  import { buildTranslations, type LanguageCode, localizedFrom, textFor } from '#lib/i18n/index.ts';
 
   let { product, onSaved, dirty }: TabProps = $props();
 

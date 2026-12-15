@@ -11,9 +11,9 @@
 <script lang="ts">
   import type { NotificationView } from '@mia/validators';
 
-  import { cn } from '$lib/utils.js';
-  import { relativeTime } from '~/lib/format';
-  import { uiLang } from '~/lib/ui-lang.svelte';
+  import { cn } from '#lib/utils.js';
+  import { relativeTime } from '#lib/format.ts';
+  import { uiLang } from '#lib/ui-lang.svelte.ts';
 
   import { notificationFeed } from './feed.svelte';
   import { renderNotification } from './render';

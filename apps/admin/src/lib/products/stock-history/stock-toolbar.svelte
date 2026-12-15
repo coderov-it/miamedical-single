@@ -1,10 +1,10 @@
 <!-- Range for the stock history: 30 / 90 / 365 days, or custom dates. Reports changes only. -->
 <script lang="ts">
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Spinner } from '$lib/components/ui/spinner/index.js';
-  import { addDays, type DayRange, type RangeProblem, rangeProblem } from '~/lib/analytics/range';
-  import { type MessageKey, t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Spinner } from '#lib/components/ui/spinner/index.js';
+  import { addDays, type DayRange, type RangeProblem, rangeProblem } from '#lib/analytics/range.ts';
+  import { type MessageKey, t } from '#lib/ui-text/index.ts';
 
   interface Props {
     range: DayRange;

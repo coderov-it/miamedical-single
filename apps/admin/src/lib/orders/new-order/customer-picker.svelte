@@ -4,12 +4,12 @@
   start the order, and the account is created from it.
 -->
 <script lang="ts">
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import { cn } from '$lib/utils.js';
-  import { api } from '~/lib/api';
-  import { Resource } from '~/lib/resource.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import { cn } from '#lib/utils.js';
+  import { api } from '#lib/api.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import type { OrderForm } from './order-form.svelte';
   import type { AccountMatch, AccountMatches } from './types';
 

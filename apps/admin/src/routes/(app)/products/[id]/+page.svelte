@@ -16,7 +16,7 @@
   screen lying about what got through.
 -->
 <script lang="ts">
-  import { t, tn } from '~/lib/ui-text';
+  import { t, tn } from '#lib/ui-text/index.ts';
   import { P } from '@mia/permissions';
   import { perUnitLabel, productStatusLabel } from '@mia/i18n';
   import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
@@ -27,35 +27,35 @@
 
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import { env } from '$env/dynamic/public';
+  import { PUBLIC_SITE_URL } from '$app/env/public';
 
-  import * as AlertDialog from '$lib/components/ui/alert-dialog/index.js';
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import { Button, buttonVariants } from '$lib/components/ui/button/index.js';
-  import { cn } from '$lib/utils.js';
-  import { api } from '~/lib/api';
-  import LanguageSwitcher from '~/lib/components/language-switcher.svelte';
-  import PageHeader from '~/lib/components/page-header.svelte';
-  import UnsavedChangesGuard from '~/lib/components/unsaved-changes-guard.svelte';
-  import { provideContentLang } from '~/lib/content-lang.svelte';
-  import { DirtyState } from '~/lib/dirty.svelte';
-  import { formatMoney, relativeTime } from '~/lib/format';
-  import { errorMessage, unwrap } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { routes } from '~/lib/routes';
-  import { session } from '~/lib/session.svelte';
-  import { uiLang } from '~/lib/ui-lang.svelte';
-  import TranslationProgress from '~/lib/components/translation-progress.svelte';
-  import TranslateDialog from '~/lib/components/translate-dialog.svelte';
-  import ResourceView from '~/lib/components/resource-view.svelte';
-  import BusyLabel from '~/lib/components/busy-label.svelte';
-  import ProductStatusControl from '~/lib/components/product-status-control.svelte';
+  import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
+  import { Badge } from '#lib/components/ui/badge/index.js';
+  import { Button, buttonVariants } from '#lib/components/ui/button/index.js';
+  import { cn } from '#lib/utils.js';
+  import { api } from '#lib/api.ts';
+  import LanguageSwitcher from '#lib/components/language-switcher.svelte';
+  import PageHeader from '#lib/components/page-header.svelte';
+  import UnsavedChangesGuard from '#lib/components/unsaved-changes-guard.svelte';
+  import { provideContentLang } from '#lib/content-lang.svelte.ts';
+  import { DirtyState } from '#lib/dirty.svelte.ts';
+  import { formatMoney, relativeTime } from '#lib/format.ts';
+  import { errorMessage, unwrap } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { routes } from '#lib/routes.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { uiLang } from '#lib/ui-lang.svelte.ts';
+  import TranslationProgress from '#lib/components/translation-progress.svelte';
+  import TranslateDialog from '#lib/components/translate-dialog.svelte';
+  import ResourceView from '#lib/components/resource-view.svelte';
+  import BusyLabel from '#lib/components/busy-label.svelte';
+  import ProductStatusControl from '#lib/components/product-status-control.svelte';
   import {
     autoTranslate,
     type PlanField,
     progressFromStates,
     type TargetLanguageCode,
-  } from '~/lib/i18n';
+  } from '#lib/i18n/index.ts';
   import AddonsTab from './AddonsTab.svelte';
   import BasicsTab from './BasicsTab.svelte';
   import DescriptionTab from './DescriptionTab.svelte';
@@ -67,7 +67,7 @@
   import SpecsTab from './SpecsTab.svelte';
   import { PRODUCT_TABS, parseTab, tabLabel } from './tabs';
   import TermsTab from './TermsTab.svelte';
-  import StockHistoryPanel from '~/lib/products/stock-history/stock-history-panel.svelte';
+  import StockHistoryPanel from '#lib/products/stock-history/stock-history-panel.svelte';
   import { buildPlanFields } from './translation-fields';
   import { saveTranslations } from './translation-save';
 
@@ -200,7 +200,7 @@
 
   /** Only offered once the product is actually reachable on the storefront. */
   const storefrontUrl = $derived.by(() => {
-    const base = env.PUBLIC_SITE_URL;
+    const base = PUBLIC_SITE_URL;
     const slug = product.data?.translations.it?.slug;
     if (!base || !slug || product.data?.status !== 'active') return null;
     return `${base.replace(/\/$/, '')}/prodotto/${slug}/`;
@@ -398,9 +398,9 @@
           void confirmDelete();
         }}
       >
-        <BusyLabel busy={deleteBusy} label={t('products.deleting')}
-          >{t('products.deleteAction')}</BusyLabel
-        >
+        <BusyLabel busy={deleteBusy} label={t('products.deleting')}>
+          {t('products.deleteAction')}
+        </BusyLabel>
       </AlertDialog.Action>
     </AlertDialog.Footer>
   </AlertDialog.Content>

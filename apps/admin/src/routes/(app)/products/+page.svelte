@@ -11,29 +11,29 @@
   import type { InferResponseType } from 'hono/client';
   import { toast } from 'svelte-sonner';
 
-  import * as AlertDialog from '$lib/components/ui/alert-dialog/index.js';
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import { Button, buttonVariants } from '$lib/components/ui/button/index.js';
-  import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
-  import * as Empty from '$lib/components/ui/empty/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import * as Select from '$lib/components/ui/select/index.js';
-  import * as Table from '$lib/components/ui/table/index.js';
-  import { api, mediaUrl } from '~/lib/api';
-  import ListCard from '~/lib/components/list-card.svelte';
-  import PageHeader from '~/lib/components/page-header.svelte';
-  import { formatMoney, relativeTime } from '~/lib/format';
-  import { QueryDraft, QueryState } from '~/lib/query-state.svelte';
-  import { errorMessage, unwrapFull } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { routes } from '~/lib/routes';
-  import { session } from '~/lib/session.svelte';
-  import { uiLang } from '~/lib/ui-lang.svelte';
-  import { t } from '~/lib/ui-text';
-  import TranslationProgress from '~/lib/components/translation-progress.svelte';
-  import { progressFromStates } from '~/lib/i18n';
-  import BusyLabel from '~/lib/components/busy-label.svelte';
-  import ProductStatusControl from '~/lib/components/product-status-control.svelte';
+  import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
+  import { Badge } from '#lib/components/ui/badge/index.js';
+  import { Button, buttonVariants } from '#lib/components/ui/button/index.js';
+  import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
+  import * as Empty from '#lib/components/ui/empty/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import * as Select from '#lib/components/ui/select/index.js';
+  import * as Table from '#lib/components/ui/table/index.js';
+  import { api, mediaUrl } from '#lib/api.ts';
+  import ListCard from '#lib/components/list-card.svelte';
+  import PageHeader from '#lib/components/page-header.svelte';
+  import { formatMoney, relativeTime } from '#lib/format.ts';
+  import { QueryDraft, QueryState } from '#lib/query-state.svelte.ts';
+  import { errorMessage, unwrapFull } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { routes } from '#lib/routes.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { uiLang } from '#lib/ui-lang.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
+  import TranslationProgress from '#lib/components/translation-progress.svelte';
+  import { progressFromStates } from '#lib/i18n/index.ts';
+  import BusyLabel from '#lib/components/busy-label.svelte';
+  import ProductStatusControl from '#lib/components/product-status-control.svelte';
 
   type ListResponse = InferResponseType<typeof api.api.admin.products.$get, 200>;
   type Product = ListResponse['data'][number];
@@ -198,9 +198,9 @@
         </Select.Root>
 
         <Select.Root type="single" bind:value={draft.values.status}>
-          <Select.Trigger class="w-36" aria-label={t('products.filterStatusAria')}
-            >{statusLabel}</Select.Trigger
-          >
+          <Select.Trigger class="w-36" aria-label={t('products.filterStatusAria')}>
+            {statusLabel}
+          </Select.Trigger>
           <Select.Content>
             {#each statuses as option (option.value)}
               <Select.Item value={option.value}>{option.label}</Select.Item>
@@ -210,9 +210,9 @@
 
         <Button type="submit" variant="secondary">{t('products.filterApply')}</Button>
         {#if query.isFiltered}
-          <Button type="button" variant="ghost" onclick={() => draft.clear()}
-            >{t('products.filterClear')}</Button
-          >
+          <Button type="button" variant="ghost" onclick={() => draft.clear()}>
+            {t('products.filterClear')}
+          </Button>
         {/if}
       </form>
     {/snippet}
@@ -314,9 +314,9 @@
                 {#if product.pricingMode === 'rental'}
                   {#if product.marketingRate}
                     {formatMoney(product.marketingRate, product.currency)}
-                    <span class="text-muted-foreground"
-                      >/{unitLabel(product.rentalUnit ?? 'day', uiLang.current)}</span
-                    >
+                    <span class="text-muted-foreground">
+                      /{unitLabel(product.rentalUnit ?? 'day', uiLang.current)}
+                    </span>
                   {:else}
                     <span class="text-muted-foreground">—</span>
                   {/if}
@@ -375,9 +375,9 @@
         </Empty.Header>
         <Empty.Content>
           {#if query.isFiltered}
-            <Button variant="outline" onclick={() => draft.clear()}
-              >{t('products.clearFilters')}</Button
-            >
+            <Button variant="outline" onclick={() => draft.clear()}>
+              {t('products.clearFilters')}
+            </Button>
           {:else if session.can(P.PRODUCT_CREATE)}
             <Button href={routes.productNew}>
               <PlusIcon />
@@ -414,9 +414,9 @@
           void confirmDelete();
         }}
       >
-        <BusyLabel busy={deleteBusy} label={t('products.deleting')}
-          >{t('products.deleteAction')}</BusyLabel
-        >
+        <BusyLabel busy={deleteBusy} label={t('products.deleting')}>
+          {t('products.deleteAction')}
+        </BusyLabel>
       </AlertDialog.Action>
     </AlertDialog.Footer>
   </AlertDialog.Content>

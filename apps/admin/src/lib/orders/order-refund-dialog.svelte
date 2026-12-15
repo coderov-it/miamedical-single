@@ -7,22 +7,22 @@
   import { P } from '@mia/permissions';
   import { toast } from 'svelte-sonner';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Dialog from '$lib/components/ui/dialog/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import * as Select from '$lib/components/ui/select/index.js';
-  import { Textarea } from '$lib/components/ui/textarea/index.js';
-  import { api } from '~/lib/api';
-  import BusyButton from '~/lib/components/busy-button.svelte';
-  import MoneyInput from '~/lib/components/money-input.svelte';
-  import { focusFirstIssue } from '~/lib/form-gate';
-  import { formatDate, formatMoney } from '~/lib/format';
-  import { parseMoney } from '~/lib/money';
-  import type { OrderDetail } from '~/lib/orders/types';
-  import { ApiError, errorFields, errorMessage, unwrap } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Dialog from '#lib/components/ui/dialog/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import * as Select from '#lib/components/ui/select/index.js';
+  import { Textarea } from '#lib/components/ui/textarea/index.js';
+  import { api } from '#lib/api.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
+  import MoneyInput from '#lib/components/money-input.svelte';
+  import { focusFirstIssue } from '#lib/form-gate.ts';
+  import { formatDate, formatMoney } from '#lib/format.ts';
+  import { parseMoney } from '#lib/money.ts';
+  import type { OrderDetail } from '#lib/orders/types.ts';
+  import { ApiError, errorFields, errorMessage, unwrap } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     order: OrderDetail;

@@ -1,11 +1,11 @@
 {
-  // SvelteKit code-generates .svelte-kit/tsconfig.json (route `$types`, the `~`
-  // alias from vite.config.ts, and the include/exclude globs). It comes last
-  // so those win; the shared base still supplies the strictness settings.
-  // Run `svelte-kit sync` before tsc if .svelte-kit/ is missing.
-  "extends": ["@mia/tsconfig/svelte.json", "./.svelte-kit/tsconfig.json"],
+  // SvelteKit 3 code-generates `$app/tsconfig` into node_modules (route `$types`
+  // and the include/exclude globs). It comes last so those win; the shared base
+  // still supplies the strictness settings. `#lib/*` and `#src/*` resolve from
+  // package.json "imports". Run `svelte-kit sync` before tsc if it is missing.
+  "extends": ["@mia/tsconfig/svelte.json", "$app/tsconfig"],
   "compilerOptions": {
-    "types": ["svelte", "vite/client", "node"],
+    "types": ["$app/types", "svelte", "vite/client", "node"],
 
     // Off for this app only — the server and the shared packages keep it.
     // src/lib/components/ui/** is vendored shadcn-svelte source sitting on
@@ -15,5 +15,9 @@
     // we do not hand-maintain, and svelte-check's --ignore only works with
     // --no-tsconfig, which would stop checking our own code entirely.
     "exactOptionalPropertyTypes": false
-  }
+  },
+  // Kit 3's generated config no longer carries globs, so they live here, as its
+  // own warning prints them. Without them svelte-check walks `dist/` too.
+  "include": ["src", "test", "*"],
+  "exclude": ["src/service-worker"]
 }

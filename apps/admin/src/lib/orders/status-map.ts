@@ -8,7 +8,7 @@
  * rows 3-6 (the return and the inspection), so an order only ever sees its own
  * flow.
  */
-import type { MessageKey } from '~/lib/ui-text';
+import type { MessageKey } from '#lib/ui-text/index.ts';
 
 export type MapFlow = 'sale' | 'rental';
 export type Side = 'l' | 'r' | 't' | 'b';

@@ -3,12 +3,12 @@
   everything below the toolbar is one fetch of the sales endpoint.
 -->
 <script lang="ts">
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Empty from '$lib/components/ui/empty/index.js';
-  import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-  import { api } from '~/lib/api';
-  import KpiTiles from '~/lib/analytics/kpi-tiles.svelte';
-  import ModeSplitCard from '~/lib/analytics/mode-split-card.svelte';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Empty from '#lib/components/ui/empty/index.js';
+  import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+  import { api } from '#lib/api.ts';
+  import KpiTiles from '#lib/analytics/kpi-tiles.svelte';
+  import ModeSplitCard from '#lib/analytics/mode-split-card.svelte';
   import {
     autoBucket,
     type Bucket,
@@ -16,19 +16,19 @@
     presetRange,
     resolveQuery,
     todayRome,
-  } from '~/lib/analytics/range';
-  import { createCache, salesKey } from '~/lib/analytics/sales-cache';
-  import Toolbar from '~/lib/analytics/toolbar.svelte';
-  import TopProductsCard from '~/lib/analytics/top-products-card.svelte';
-  import TrendCard from '~/lib/analytics/trend-card.svelte';
-  import MostViewedCard from '~/lib/analytics/most-viewed-card.svelte';
-  import type { ChartKind, Sales, Views } from '~/lib/analytics/types';
-  import PageHeader from '~/lib/components/page-header.svelte';
-  import { formatDate, formatTime } from '~/lib/format';
-  import { QueryState } from '~/lib/query-state.svelte';
-  import { unwrap } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { t } from '~/lib/ui-text';
+  } from '#lib/analytics/range.ts';
+  import { createCache, salesKey } from '#lib/analytics/sales-cache.ts';
+  import Toolbar from '#lib/analytics/toolbar.svelte';
+  import TopProductsCard from '#lib/analytics/top-products-card.svelte';
+  import TrendCard from '#lib/analytics/trend-card.svelte';
+  import MostViewedCard from '#lib/analytics/most-viewed-card.svelte';
+  import type { ChartKind, Sales, Views } from '#lib/analytics/types.ts';
+  import PageHeader from '#lib/components/page-header.svelte';
+  import { formatDate, formatTime } from '#lib/format.ts';
+  import { QueryState } from '#lib/query-state.svelte.ts';
+  import { unwrap } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   const today = todayRome();
   const query = new QueryState({ from: '', to: '', bucket: '', chart: 'bar' }, { pageKey: null });

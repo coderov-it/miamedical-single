@@ -1,7 +1,7 @@
 import type { TranslationCapability } from '@mia/validators';
 
-import { api } from '~/lib/api';
-import { unwrapFull } from '~/lib/request';
+import { api } from '#lib/api.ts';
+import { unwrapFull } from '#lib/request.ts';
 
 import type { LanguageCode, TargetLanguageCode } from './languages.ts';
 import type { TranslateFieldPayload } from './translation-plan.ts';

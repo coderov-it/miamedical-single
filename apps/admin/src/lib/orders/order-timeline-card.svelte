@@ -5,17 +5,17 @@
   `email` is a send that failed: it has no "from", only the message that did not go.
 -->
 <script lang="ts">
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { cn } from '$lib/utils.js';
-  import { contractStatusMeta } from '~/lib/contracts/status';
-  import { formatDateTime, orDash } from '~/lib/format';
-  import { emailEventMeta } from '~/lib/orders/email-event';
-  import { inspectionMeta } from '~/lib/orders/inspection';
-  import { manualEventMeta } from '~/lib/orders/manual-order';
-  import { orderStatusMeta, paymentStatusMeta } from '~/lib/orders/status';
-  import type { OrderEvent } from '~/lib/orders/types';
-  import { type MessageKey, t } from '~/lib/ui-text';
-  import { extensionStatusMeta } from '~/lib/rentals/extension-status';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { cn } from '#lib/utils.js';
+  import { contractStatusMeta } from '#lib/contracts/status.ts';
+  import { formatDateTime, orDash } from '#lib/format.ts';
+  import { emailEventMeta } from '#lib/orders/email-event.ts';
+  import { inspectionMeta } from '#lib/orders/inspection.ts';
+  import { manualEventMeta } from '#lib/orders/manual-order.ts';
+  import { orderStatusMeta, paymentStatusMeta } from '#lib/orders/status.ts';
+  import type { OrderEvent } from '#lib/orders/types.ts';
+  import { type MessageKey, t } from '#lib/ui-text/index.ts';
+  import { extensionStatusMeta } from '#lib/rentals/extension-status.ts';
 
   interface Props {
     events: OrderEvent[];

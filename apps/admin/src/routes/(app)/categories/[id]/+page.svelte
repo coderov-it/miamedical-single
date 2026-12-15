@@ -7,9 +7,9 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
 
-  import LoadingState from '~/lib/components/loading-state.svelte';
-  import { routes } from '~/lib/routes';
-  import { t } from '~/lib/ui-text';
+  import LoadingState from '#lib/components/loading-state.svelte';
+  import { routes } from '#lib/routes.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   $effect(() => {
     void goto(`${routes.categories}?edit=${page.params.id}`, { replace: true });

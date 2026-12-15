@@ -33,12 +33,12 @@
   import StarterKit from '@tiptap/starter-kit';
   import { untrack } from 'svelte';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as ButtonGroup from '$lib/components/ui/button-group/index.js';
-  import * as Select from '$lib/components/ui/select/index.js';
-  import { Separator } from '$lib/components/ui/separator/index.js';
-  import { cn } from '$lib/utils.js';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as ButtonGroup from '#lib/components/ui/button-group/index.js';
+  import * as Select from '#lib/components/ui/select/index.js';
+  import { Separator } from '#lib/components/ui/separator/index.js';
+  import { cn } from '#lib/utils.js';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     /** Sanitised HTML. Empty string for "nothing written yet". */

@@ -5,9 +5,9 @@ import {
   SOURCE_LANGUAGE,
   type TargetLanguageCode,
   textFor,
-} from '~/lib/i18n';
-import { slugify } from '~/lib/slug';
-import { t } from '~/lib/ui-text';
+} from '#lib/i18n/index.ts';
+import { slugify } from '#lib/slug.ts';
+import { t } from '#lib/ui-text/index.ts';
 
 import { isSelectType, type Localized, type SpecEdit } from './spec-edit';
 

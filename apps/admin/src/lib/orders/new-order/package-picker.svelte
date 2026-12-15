@@ -4,9 +4,9 @@
   takes focus here.
 -->
 <script lang="ts">
-  import { cn } from '$lib/utils.js';
-  import { formatMoney } from '~/lib/format';
-  import { t } from '~/lib/ui-text';
+  import { cn } from '#lib/utils.js';
+  import { formatMoney } from '#lib/format.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import type { LineProduct } from './types';
 
   interface Props {

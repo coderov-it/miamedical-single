@@ -1,11 +1,11 @@
 <script lang="ts">
   import { ModeWatcher } from 'mode-watcher';
 
-  import '~/styles/app.css';
+  import '#src/styles/app.css';
 
-  import { Toaster } from '$lib/components/ui/sonner/index.js';
-  import NavigationProgress from '~/lib/components/navigation-progress.svelte';
-  import { session } from '~/lib/session.svelte';
+  import { Toaster } from '#lib/components/ui/sonner/index.js';
+  import NavigationProgress from '#lib/components/navigation-progress.svelte';
+  import { session } from '#lib/session.svelte.ts';
 
   let { children } = $props();
 

@@ -19,11 +19,11 @@
   import UserCheckIcon from '@lucide/svelte/icons/user-check';
   import UserXIcon from '@lucide/svelte/icons/user-x';
 
-  import { buttonVariants } from '$lib/components/ui/button/index.js';
-  import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
-  import { routes } from '~/lib/routes';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  import { buttonVariants } from '#lib/components/ui/button/index.js';
+  import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
+  import { routes } from '#lib/routes.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import type { AdminUser } from './access';
 
   interface Props {

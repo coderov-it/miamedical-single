@@ -14,15 +14,15 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
 
-  import * as Empty from '$lib/components/ui/empty/index.js';
-  import { permissionLabelByCode } from '~/lib/access/permission-labels';
-  import { homePath } from '~/lib/nav';
-  import { resolveRouteAccess } from '~/lib/route-access';
-  import { routes } from '~/lib/routes';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
-  import { languageOf } from '~/lib/i18n/languages';
-  import { uiLang } from '~/lib/ui-lang.svelte';
+  import * as Empty from '#lib/components/ui/empty/index.js';
+  import { permissionLabelByCode } from '#lib/access/permission-labels.ts';
+  import { homePath } from '#lib/nav.ts';
+  import { resolveRouteAccess } from '#lib/route-access.ts';
+  import { routes } from '#lib/routes.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
+  import { languageOf } from '#lib/i18n/languages.ts';
+  import { uiLang } from '#lib/ui-lang.svelte.ts';
 
   let { children }: { children: Snippet } = $props();
 

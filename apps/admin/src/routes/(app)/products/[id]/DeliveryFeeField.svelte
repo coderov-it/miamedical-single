@@ -3,8 +3,8 @@
   Settings applies. Shown for both pricing modes. docs/code/delivery-fee.md.
 -->
 <script lang="ts">
-  import MoneyInput from '~/lib/components/money-input.svelte';
-  import { t } from '~/lib/ui-text';
+  import MoneyInput from '#lib/components/money-input.svelte';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     value: string;

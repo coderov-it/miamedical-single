@@ -22,16 +22,16 @@
 
   import { goto } from '$app/navigation';
 
-  import * as Card from '$lib/components/ui/card/index.js';
-  import PasswordInput from '$lib/components/password-input.svelte';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import { api } from '~/lib/api';
-  import { focusFirstIssue, type GateField } from '~/lib/form-gate';
-  import { errorFields, errorMessage, unwrap } from '~/lib/request';
-  import { routes } from '~/lib/routes';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
-  import BusyButton from '~/lib/components/busy-button.svelte';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import PasswordInput from '#lib/components/password-input.svelte';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import { api } from '#lib/api.ts';
+  import { focusFirstIssue, type GateField } from '#lib/form-gate.ts';
+  import { errorFields, errorMessage, unwrap } from '#lib/request.ts';
+  import { routes } from '#lib/routes.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
 
   interface Props {
     /** Decides whether the current-password field exists. */
@@ -152,9 +152,9 @@
 
     {#if needsCurrent}
       <div>
-        <Label class="mb-1.5" for="profile-current-password"
-          >{t('profile.currentPasswordLabel')}</Label
-        >
+        <Label class="mb-1.5" for="profile-current-password">
+          {t('profile.currentPasswordLabel')}
+        </Label>
         <PasswordInput
           id="profile-current-password"
           autocomplete="current-password"
@@ -182,8 +182,9 @@
     </div>
 
     <div>
-      <Label class="mb-1.5" for="profile-confirm-password">{t('profile.repeatPasswordLabel')}</Label
-      >
+      <Label class="mb-1.5" for="profile-confirm-password">
+        {t('profile.repeatPasswordLabel')}
+      </Label>
       <PasswordInput
         id="profile-confirm-password"
         autocomplete="new-password"

@@ -7,14 +7,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
 
-  import * as Alert from '$lib/components/ui/alert/index.js';
-  import * as Field from '$lib/components/ui/field/index.js';
-  import PasswordInput from '$lib/components/password-input.svelte';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { routes } from '~/lib/routes';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
-  import BusyButton from '~/lib/components/busy-button.svelte';
+  import * as Alert from '#lib/components/ui/alert/index.js';
+  import * as Field from '#lib/components/ui/field/index.js';
+  import PasswordInput from '#lib/components/password-input.svelte';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { routes } from '#lib/routes.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
 
   let email = $state('');
   let password = $state('');

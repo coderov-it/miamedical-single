@@ -1,5 +1,5 @@
-import type { PaymentStatus } from '~/lib/orders/status';
-import { t } from '~/lib/ui-text';
+import type { PaymentStatus } from '#lib/orders/status.ts';
+import { t } from '#lib/ui-text/index.ts';
 
 export const PAYMENT_STATUS_ORDER: readonly PaymentStatus[] = [
   'unpaid',

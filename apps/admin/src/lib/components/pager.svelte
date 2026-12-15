@@ -10,9 +10,9 @@
   import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left';
   import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { formatNumber } from '~/lib/format';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { formatNumber } from '#lib/format.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     meta: { page: number; perPage: number; total: number; pageCount: number } | undefined;

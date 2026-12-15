@@ -7,8 +7,8 @@
 <script lang="ts">
   import UploadIcon from '@lucide/svelte/icons/upload';
 
-  import { cn } from '$lib/utils.js';
-  import { t } from '~/lib/ui-text';
+  import { cn } from '#lib/utils.js';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     onFiles: (files: FileList | File[]) => void;

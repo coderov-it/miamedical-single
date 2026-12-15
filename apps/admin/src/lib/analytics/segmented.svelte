@@ -5,7 +5,7 @@
 <script lang="ts" generics="T extends string">
   import type { Component } from 'svelte';
 
-  import * as Tabs from '$lib/components/ui/tabs/index.js';
+  import * as Tabs from '#lib/components/ui/tabs/index.js';
 
   interface Props {
     value: T;
@@ -25,8 +25,10 @@
       <Tabs.Trigger
         value={option.id}
         onpointerenter={() => onHint?.(option.id)}
-        onfocus={() => onHint?.(option.id)}>{option.label}</Tabs.Trigger
+        onfocus={() => onHint?.(option.id)}
       >
+        {option.label}
+      </Tabs.Trigger>
     {/each}
   </Tabs.List>
 </Tabs.Root>

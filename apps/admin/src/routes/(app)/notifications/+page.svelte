@@ -32,16 +32,16 @@
   import ShoppingCartIcon from '@lucide/svelte/icons/shopping-cart';
   import type { Component } from 'svelte';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { Separator } from '$lib/components/ui/separator/index.js';
-  import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-  import { Spinner } from '$lib/components/ui/spinner/index.js';
-  import { Switch } from '$lib/components/ui/switch/index.js';
-  import { cn } from '$lib/utils.js';
-  import PageHeader from '~/lib/components/page-header.svelte';
-  import { notificationFeed, NotificationRow } from '~/lib/notifications';
-  import { uiLang } from '~/lib/ui-lang.svelte';
-  import { t as ui } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { Separator } from '#lib/components/ui/separator/index.js';
+  import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+  import { Spinner } from '#lib/components/ui/spinner/index.js';
+  import { Switch } from '#lib/components/ui/switch/index.js';
+  import { cn } from '#lib/utils.js';
+  import PageHeader from '#lib/components/page-header.svelte';
+  import { notificationFeed, NotificationRow } from '#lib/notifications/index.ts';
+  import { uiLang } from '#lib/ui-lang.svelte.ts';
+  import { t as ui } from '#lib/ui-text/index.ts';
 
   const t = $derived((key: Parameters<typeof notificationUiLabel>[0]) =>
     notificationUiLabel(key, uiLang.current),

@@ -10,15 +10,15 @@
   import { untrack } from 'svelte';
   import { toast } from 'svelte-sonner';
 
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import { api } from '~/lib/api';
-  import { focusFirstIssue, type GateField } from '~/lib/form-gate';
-  import { errorFields, errorMessage, unwrap } from '~/lib/request';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
-  import BusyButton from '~/lib/components/busy-button.svelte';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import { api } from '#lib/api.ts';
+  import { focusFirstIssue, type GateField } from '#lib/form-gate.ts';
+  import { errorFields, errorMessage, unwrap } from '#lib/request.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
   import type { Profile } from './profile';
 
   interface Props {

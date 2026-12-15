@@ -10,27 +10,31 @@
   import type { InferResponseType } from 'hono/client';
   import { toast } from 'svelte-sonner';
 
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import { Button, buttonVariants } from '$lib/components/ui/button/index.js';
-  import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
-  import * as Empty from '$lib/components/ui/empty/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import * as Table from '$lib/components/ui/table/index.js';
-  import { cn } from '$lib/utils.js';
-  import { api } from '~/lib/api';
-  import LinkDialog from '~/lib/components/link-dialog.svelte';
-  import ListCard from '~/lib/components/list-card.svelte';
-  import PageHeader from '~/lib/components/page-header.svelte';
-  import PeriodDialog from '~/lib/contracts/period-dialog.svelte';
-  import { contractSigningLink } from '~/lib/contracts/signing-link';
-  import { CONTRACT_STATUS_ORDER, contractStatusMeta, variantLabel } from '~/lib/contracts/status';
-  import { formatDate, relativeTime } from '~/lib/format';
-  import { QueryDraft, QueryState } from '~/lib/query-state.svelte';
-  import { errorMessage, unwrap, unwrapFull } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { routes } from '~/lib/routes';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Badge } from '#lib/components/ui/badge/index.js';
+  import { Button, buttonVariants } from '#lib/components/ui/button/index.js';
+  import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
+  import * as Empty from '#lib/components/ui/empty/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import * as Table from '#lib/components/ui/table/index.js';
+  import { cn } from '#lib/utils.js';
+  import { api } from '#lib/api.ts';
+  import LinkDialog from '#lib/components/link-dialog.svelte';
+  import ListCard from '#lib/components/list-card.svelte';
+  import PageHeader from '#lib/components/page-header.svelte';
+  import PeriodDialog from '#lib/contracts/period-dialog.svelte';
+  import { contractSigningLink } from '#lib/contracts/signing-link.ts';
+  import {
+    CONTRACT_STATUS_ORDER,
+    contractStatusMeta,
+    variantLabel,
+  } from '#lib/contracts/status.ts';
+  import { formatDate, relativeTime } from '#lib/format.ts';
+  import { QueryDraft, QueryState } from '#lib/query-state.svelte.ts';
+  import { errorMessage, unwrap, unwrapFull } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { routes } from '#lib/routes.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   type ListResponse = InferResponseType<typeof api.api.admin.contracts.$get, 200>;
 

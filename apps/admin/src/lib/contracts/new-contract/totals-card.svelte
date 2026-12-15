@@ -1,7 +1,7 @@
 <script lang="ts">
-  import * as Card from '$lib/components/ui/card/index.js';
-  import MoneyInput from '~/lib/components/money-input.svelte';
-  import { t } from '~/lib/ui-text';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import MoneyInput from '#lib/components/money-input.svelte';
+  import { t } from '#lib/ui-text/index.ts';
   import type { ContractForm } from './contract-form.svelte';
 
   let { form }: { form: ContractForm } = $props();

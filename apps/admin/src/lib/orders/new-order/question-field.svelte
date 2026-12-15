@@ -1,9 +1,9 @@
 <!-- One intake question of a product, drawn as the control its answer type needs. -->
 <script lang="ts">
-  import { Checkbox } from '$lib/components/ui/checkbox/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import * as Select from '$lib/components/ui/select/index.js';
+  import { Checkbox } from '#lib/components/ui/checkbox/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import * as Select from '#lib/components/ui/select/index.js';
   import type { LineDraft } from './line-draft';
 
   interface Props {

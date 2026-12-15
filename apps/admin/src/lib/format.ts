@@ -9,8 +9,8 @@
  * `Invalid Date`.
  */
 
-import { languageOf } from '~/lib/i18n/languages';
-import { uiLang } from '~/lib/ui-lang.svelte';
+import { languageOf } from '#lib/i18n/languages.ts';
+import { uiLang } from '#lib/ui-lang.svelte.ts';
 
 export const EM_DASH = '—';
 

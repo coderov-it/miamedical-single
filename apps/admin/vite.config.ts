@@ -17,13 +17,13 @@ export default defineConfig({
       // index.html and the client router takes over. `dist` rather than the
       // default `build` keeps turbo.json's "outputs": ["dist/**"] accurate.
       adapter: adapter({ pages: 'dist', assets: 'dist', fallback: 'index.html' }),
-      // Kit code-generates aliases into .svelte-kit/tsconfig.json for Vite and tsc.
-      // `$lib` is explicit because Kit 3 no longer creates it automatically.
-      alias: { '~': 'src', '$lib': 'src/lib' },
+      // No `alias`: Kit 3 deprecates it. `#lib/*` and `#src/*` are Node subpath
+      // imports in package.json, which Vite, TypeScript and `node --test` all
+      // resolve natively.
       // The one `.env` lives at the monorepo root; this app has none of its own.
       // Kit reads env through this option (default `process.cwd()`) and ignores
       // Vite's `envDir` entirely.
-      // Without it `$env/dynamic/public` is empty, `mediaUrl()` falls back to a
+      // Without it `$app/env/public` (src/env.ts) is empty, `mediaUrl()` falls back to a
       // same-origin path, and every uploaded image 404s.
       env: { dir: fileURLToPath(new URL('../../', import.meta.url)) },
     }),
@@ -39,5 +39,11 @@ export default defineConfig({
 
   build: {
     sourcemap: true,
+    rolldownOptions: {
+      // The plugin-timing table prints at warning level on every build, and it
+      // always names svelte compile: noise that buries real warnings. Flip it
+      // back on when profiling a slow build.
+      checks: { bundlerTimings: false },
+    },
   },
 });

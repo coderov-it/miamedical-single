@@ -11,19 +11,19 @@
   import type { InferResponseType } from 'hono/client';
   import { toast } from 'svelte-sonner';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Dialog from '$lib/components/ui/dialog/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import * as RadioGroup from '$lib/components/ui/radio-group/index.js';
-  import { api } from '~/lib/api';
-  import BusyButton from '~/lib/components/busy-button.svelte';
-  import LoadingState from '~/lib/components/loading-state.svelte';
-  import MoneyInput from '~/lib/components/money-input.svelte';
-  import { focusFirstIssue, type GateField } from '~/lib/form-gate';
-  import { formatDate, formatMoney } from '~/lib/format';
-  import { errorFields, errorMessage, unwrap } from '~/lib/request';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Dialog from '#lib/components/ui/dialog/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import * as RadioGroup from '#lib/components/ui/radio-group/index.js';
+  import { api } from '#lib/api.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
+  import LoadingState from '#lib/components/loading-state.svelte';
+  import MoneyInput from '#lib/components/money-input.svelte';
+  import { focusFirstIssue, type GateField } from '#lib/form-gate.ts';
+  import { formatDate, formatMoney } from '#lib/format.ts';
+  import { errorFields, errorMessage, unwrap } from '#lib/request.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   type Overview = InferResponseType<
     (typeof api.api.admin)['rental-extensions']['by-order'][':orderId']['$get'],

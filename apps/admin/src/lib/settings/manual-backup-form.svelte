@@ -3,11 +3,11 @@
   invalid name marks the field, says why under it and moves focus there.
 -->
 <script lang="ts">
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { api } from '~/lib/api';
-  import BusyButton from '~/lib/components/busy-button.svelte';
-  import { ApiError, unwrap } from '~/lib/request';
-  import { t } from '~/lib/ui-text';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { api } from '#lib/api.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
+  import { ApiError, unwrap } from '#lib/request.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import { BACKUP_NAME_PATTERN, type BackupRun } from './backup-types';
 
   let { onStarted }: { onStarted: (run: BackupRun) => void } = $props();

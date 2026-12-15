@@ -1,5 +1,5 @@
-import { languageOf } from '~/lib/i18n/languages';
-import { uiLang } from '~/lib/ui-lang.svelte';
+import { languageOf } from '#lib/i18n/languages.ts';
+import { uiLang } from '#lib/ui-lang.svelte.ts';
 
 /** The interface language's locale tag, read per call so a language switch re-renders. */
 export function locale(): string {

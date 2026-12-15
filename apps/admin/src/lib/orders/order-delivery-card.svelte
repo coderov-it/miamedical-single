@@ -1,13 +1,13 @@
 <script lang="ts">
   import { P } from '@mia/permissions';
 
-  import * as Card from '$lib/components/ui/card/index.js';
-  import BusyButton from '~/lib/components/busy-button.svelte';
-  import MoneyInput from '~/lib/components/money-input.svelte';
-  import { formatMoney } from '~/lib/format';
-  import type { OrderDetail } from '~/lib/orders/types';
-  import { session } from '~/lib/session.svelte';
-  import { type MessageKey, t } from '~/lib/ui-text';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import BusyButton from '#lib/components/busy-button.svelte';
+  import MoneyInput from '#lib/components/money-input.svelte';
+  import { formatMoney } from '#lib/format.ts';
+  import type { OrderDetail } from '#lib/orders/types.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { type MessageKey, t } from '#lib/ui-text/index.ts';
 
   interface Props {
     order: OrderDetail;

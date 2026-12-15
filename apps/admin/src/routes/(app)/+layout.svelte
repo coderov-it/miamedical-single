@@ -2,14 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
 
-  import AppSidebar from '~/lib/components/app-sidebar.svelte';
-  import AppTopbar from '~/lib/components/app-topbar.svelte';
-  import LoadingState from '~/lib/components/loading-state.svelte';
-  import RouteAccessGuard from '~/lib/components/route-access-guard.svelte';
-  import * as Sidebar from '$lib/components/ui/sidebar/index.js';
-  import { routes } from '~/lib/routes';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  import AppSidebar from '#lib/components/app-sidebar.svelte';
+  import AppTopbar from '#lib/components/app-topbar.svelte';
+  import LoadingState from '#lib/components/loading-state.svelte';
+  import RouteAccessGuard from '#lib/components/route-access-guard.svelte';
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+  import { routes } from '#lib/routes.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   let { children } = $props();
 

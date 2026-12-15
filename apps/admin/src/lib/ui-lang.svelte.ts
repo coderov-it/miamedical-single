@@ -8,7 +8,7 @@
  * form edits is scoped to that form (see content-lang.svelte.ts), so a global
  * control can never silently re-target inputs on a screen you are not on.
  */
-import { isLanguageCode, LANGUAGES, type LanguageCode, SOURCE_LANGUAGE } from '~/lib/i18n';
+import { isLanguageCode, LANGUAGES, type LanguageCode, SOURCE_LANGUAGE } from '#lib/i18n/index.ts';
 
 export type UiLanguage = LanguageCode;
 

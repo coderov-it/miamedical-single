@@ -1,6 +1,6 @@
-import { api } from '~/lib/api';
-import { Resource } from '~/lib/resource.svelte';
-import { unwrap } from '~/lib/request';
+import { api } from '#lib/api.ts';
+import { Resource } from '#lib/resource.svelte.ts';
+import { unwrap } from '#lib/request.ts';
 import type { Categories, LineCards, ProductPage, SaleMode } from './types';
 
 const PER_PAGE = 12;

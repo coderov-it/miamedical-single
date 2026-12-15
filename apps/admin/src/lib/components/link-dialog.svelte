@@ -1,7 +1,7 @@
 <!-- A link just created from a row's menu, shown to copy. Open while there is a `url`. -->
 <script lang="ts">
-  import * as Dialog from '$lib/components/ui/dialog/index.js';
-  import CopyField from '~/lib/components/copy-field.svelte';
+  import * as Dialog from '#lib/components/ui/dialog/index.js';
+  import CopyField from '#lib/components/copy-field.svelte';
 
   interface Props {
     /** What the link belongs to: the contract's or the order's number. */

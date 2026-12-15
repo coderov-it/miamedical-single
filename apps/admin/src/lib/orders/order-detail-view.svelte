@@ -9,27 +9,27 @@
 <script lang="ts">
   import { toast } from 'svelte-sonner';
 
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import { api } from '~/lib/api';
-  import StatusBadge from '~/lib/components/status-badge.svelte';
-  import OrderActionsCard from '~/lib/orders/order-actions-card.svelte';
-  import OrderAddressCards from '~/lib/orders/order-address-cards.svelte';
-  import OrderContractCard from '~/lib/orders/order-contract-card.svelte';
-  import OrderCustomerCard from '~/lib/orders/order-customer-card.svelte';
-  import OrderDeliveryCard from '~/lib/orders/order-delivery-card.svelte';
-  import OrderExtensionsCard from '~/lib/orders/order-extensions-card.svelte';
-  import OrderManualCard from '~/lib/orders/order-manual-card.svelte';
-  import OrderPaymentMethodCard from '~/lib/orders/order-payment-method-card.svelte';
-  import OrderMoneyCard from '~/lib/orders/order-money-card.svelte';
-  import OrderItemsCard from '~/lib/orders/order-items-card.svelte';
-  import OrderStatusStepper from '~/lib/orders/order-status-stepper.svelte';
-  import OrderTerminationCard from '~/lib/orders/order-termination-card.svelte';
-  import OrderTimelineCard from '~/lib/orders/order-timeline-card.svelte';
-  import { EM_DASH, formatDateTime, formatMoney } from '~/lib/format';
-  import { STAGE_LABELS } from '~/lib/orders/manual-order';
-  import { errorMessage, unwrap } from '~/lib/request';
-  import type { OrderDetail } from '~/lib/orders/types';
-  import { t } from '~/lib/ui-text';
+  import { Badge } from '#lib/components/ui/badge/index.js';
+  import { api } from '#lib/api.ts';
+  import StatusBadge from '#lib/components/status-badge.svelte';
+  import OrderActionsCard from '#lib/orders/order-actions-card.svelte';
+  import OrderAddressCards from '#lib/orders/order-address-cards.svelte';
+  import OrderContractCard from '#lib/orders/order-contract-card.svelte';
+  import OrderCustomerCard from '#lib/orders/order-customer-card.svelte';
+  import OrderDeliveryCard from '#lib/orders/order-delivery-card.svelte';
+  import OrderExtensionsCard from '#lib/orders/order-extensions-card.svelte';
+  import OrderManualCard from '#lib/orders/order-manual-card.svelte';
+  import OrderPaymentMethodCard from '#lib/orders/order-payment-method-card.svelte';
+  import OrderMoneyCard from '#lib/orders/order-money-card.svelte';
+  import OrderItemsCard from '#lib/orders/order-items-card.svelte';
+  import OrderStatusStepper from '#lib/orders/order-status-stepper.svelte';
+  import OrderTerminationCard from '#lib/orders/order-termination-card.svelte';
+  import OrderTimelineCard from '#lib/orders/order-timeline-card.svelte';
+  import { EM_DASH, formatDateTime, formatMoney } from '#lib/format.ts';
+  import { STAGE_LABELS } from '#lib/orders/manual-order.ts';
+  import { errorMessage, unwrap } from '#lib/request.ts';
+  import type { OrderDetail } from '#lib/orders/types.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     order: OrderDetail;

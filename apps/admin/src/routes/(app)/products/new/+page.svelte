@@ -23,24 +23,24 @@
 
   import { goto } from '$app/navigation';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import * as RadioGroup from '$lib/components/ui/radio-group/index.js';
-  import * as Select from '$lib/components/ui/select/index.js';
-  import { api } from '~/lib/api';
-  import InfoHint from '~/lib/components/info-hint.svelte';
-  import MoneyInput from '~/lib/components/money-input.svelte';
-  import PageHeader from '~/lib/components/page-header.svelte';
-  import { errorFields, errorMessage, unwrap } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { routes } from '~/lib/routes';
-  import { session } from '~/lib/session.svelte';
-  import { slugify } from '~/lib/slug';
-  import BusyButton from '~/lib/components/busy-button.svelte';
-  import { uiLang } from '~/lib/ui-lang.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import * as RadioGroup from '#lib/components/ui/radio-group/index.js';
+  import * as Select from '#lib/components/ui/select/index.js';
+  import { api } from '#lib/api.ts';
+  import InfoHint from '#lib/components/info-hint.svelte';
+  import MoneyInput from '#lib/components/money-input.svelte';
+  import PageHeader from '#lib/components/page-header.svelte';
+  import { errorFields, errorMessage, unwrap } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { routes } from '#lib/routes.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { slugify } from '#lib/slug.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
+  import { uiLang } from '#lib/ui-lang.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   type Category = InferResponseType<typeof api.api.admin.categories.$get, 200>['data'][number];
 
@@ -206,15 +206,15 @@
         <RadioGroup.Root bind:value={pricingMode} class="flex gap-6">
           <div class="flex items-center gap-2">
             <RadioGroup.Item value="fixed" id="mode-fixed" />
-            <Label for="mode-fixed" class="font-normal"
-              >{pricingModeLabel('fixed', uiLang.current)}</Label
-            >
+            <Label for="mode-fixed" class="font-normal">
+              {pricingModeLabel('fixed', uiLang.current)}
+            </Label>
           </div>
           <div class="flex items-center gap-2">
             <RadioGroup.Item value="rental" id="mode-rental" />
-            <Label for="mode-rental" class="font-normal"
-              >{pricingModeLabel('rental', uiLang.current)}</Label
-            >
+            <Label for="mode-rental" class="font-normal">
+              {pricingModeLabel('rental', uiLang.current)}
+            </Label>
           </div>
         </RadioGroup.Root>
 
@@ -295,9 +295,9 @@
 
       <div class="flex items-center justify-between gap-3 bg-muted/40 px-5 py-3">
         <Button href={routes.products} variant="destructive">{t('common.cancel')}</Button>
-        <BusyButton type="submit" busy={saving} busyLabel={t('products.newCreating')}
-          >{t('products.newCreate')}</BusyButton
-        >
+        <BusyButton type="submit" busy={saving} busyLabel={t('products.newCreating')}>
+          {t('products.newCreate')}
+        </BusyButton>
       </div>
     </Card.Root>
   </form>

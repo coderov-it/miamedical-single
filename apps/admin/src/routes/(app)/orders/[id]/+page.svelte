@@ -4,24 +4,24 @@
   can never disagree about what an order says.
 -->
 <script lang="ts">
-  import { t } from '~/lib/ui-text';
+  import { t } from '#lib/ui-text/index.ts';
   import { P } from '@mia/permissions';
   import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
   import type { InferResponseType } from 'hono/client';
 
   import { page } from '$app/state';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { api } from '~/lib/api';
-  import PageHeader from '~/lib/components/page-header.svelte';
-  import StatusBadge from '~/lib/components/status-badge.svelte';
-  import ResourceView from '~/lib/components/resource-view.svelte';
-  import { formatDateTime } from '~/lib/format';
-  import OrderDetailView from '~/lib/orders/order-detail-view.svelte';
-  import { unwrap } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { routes } from '~/lib/routes';
-  import { session } from '~/lib/session.svelte';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { api } from '#lib/api.ts';
+  import PageHeader from '#lib/components/page-header.svelte';
+  import StatusBadge from '#lib/components/status-badge.svelte';
+  import ResourceView from '#lib/components/resource-view.svelte';
+  import { formatDateTime } from '#lib/format.ts';
+  import OrderDetailView from '#lib/orders/order-detail-view.svelte';
+  import { unwrap } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { routes } from '#lib/routes.ts';
+  import { session } from '#lib/session.svelte.ts';
 
   type OrderDetail = InferResponseType<(typeof api.api.admin.orders)[':id']['$get'], 200>['data'];
 

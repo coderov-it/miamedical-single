@@ -1,4 +1,4 @@
-import { type MessageKey, t } from '~/lib/ui-text';
+import { type MessageKey, t } from '#lib/ui-text/index.ts';
 
 import type { Reason } from './types';
 

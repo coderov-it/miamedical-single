@@ -17,13 +17,13 @@
   import BellIcon from '@lucide/svelte/icons/bell';
   import CheckCheckIcon from '@lucide/svelte/icons/check-check';
 
-  import { buttonVariants } from '$lib/components/ui/button/index.js';
-  import * as Popover from '$lib/components/ui/popover/index.js';
-  import { ScrollArea } from '$lib/components/ui/scroll-area/index.js';
-  import { Separator } from '$lib/components/ui/separator/index.js';
-  import { notificationFeed, NotificationRow } from '~/lib/notifications';
-  import { routes } from '~/lib/routes';
-  import { uiLang } from '~/lib/ui-lang.svelte';
+  import { buttonVariants } from '#lib/components/ui/button/index.js';
+  import * as Popover from '#lib/components/ui/popover/index.js';
+  import { ScrollArea } from '#lib/components/ui/scroll-area/index.js';
+  import { Separator } from '#lib/components/ui/separator/index.js';
+  import { notificationFeed, NotificationRow } from '#lib/notifications/index.ts';
+  import { routes } from '#lib/routes.ts';
+  import { uiLang } from '#lib/ui-lang.svelte.ts';
 
   let open = $state(false);
 

@@ -6,11 +6,11 @@
 <script lang="ts">
   import type { Component } from 'svelte';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Empty from '$lib/components/ui/empty/index.js';
-  import LoadingState from '~/lib/components/loading-state.svelte';
-  import type { ListStatus } from '~/lib/returns/list-status';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Empty from '#lib/components/ui/empty/index.js';
+  import LoadingState from '#lib/components/loading-state.svelte';
+  import type { ListStatus } from '#lib/returns/list-status.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     status: ListStatus;

@@ -7,8 +7,8 @@
 <script lang="ts">
   import CalendarIcon from '@lucide/svelte/icons/calendar';
 
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { t } from '~/lib/ui-text';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     id?: string;

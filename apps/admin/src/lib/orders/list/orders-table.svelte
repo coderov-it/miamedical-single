@@ -2,14 +2,14 @@
   import ExternalLinkIcon from '@lucide/svelte/icons/external-link';
   import type { InferResponseType } from 'hono/client';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Table from '$lib/components/ui/table/index.js';
-  import { api } from '~/lib/api';
-  import StatusBadge from '~/lib/components/status-badge.svelte';
-  import { formatDate, formatMoney, relativeTime } from '~/lib/format';
-  import { routes } from '~/lib/routes';
-  import { rowClick } from '~/lib/row-click';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Table from '#lib/components/ui/table/index.js';
+  import { api } from '#lib/api.ts';
+  import StatusBadge from '#lib/components/status-badge.svelte';
+  import { formatDate, formatMoney, relativeTime } from '#lib/format.ts';
+  import { routes } from '#lib/routes.ts';
+  import { rowClick } from '#lib/row-click.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   type Rows = InferResponseType<typeof api.api.admin.orders.$get, 200>['data'];
 

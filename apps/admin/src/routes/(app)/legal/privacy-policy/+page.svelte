@@ -5,8 +5,8 @@
   facts live here as props.
 -->
 <script lang="ts">
-  import LegalPageEditor from '~/lib/legal/legal-page-editor.svelte';
-  import { t } from '~/lib/ui-text';
+  import LegalPageEditor from '#lib/legal/legal-page-editor.svelte';
+  import { t } from '#lib/ui-text/index.ts';
 </script>
 
 <LegalPageEditor

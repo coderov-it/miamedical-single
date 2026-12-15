@@ -8,10 +8,10 @@
   import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
   import ShoppingBagIcon from '@lucide/svelte/icons/shopping-bag';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Sheet from '$lib/components/ui/sheet/index.js';
-  import { formatMoney } from '~/lib/format';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Sheet from '#lib/components/ui/sheet/index.js';
+  import { formatMoney } from '#lib/format.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import type { OrderForm } from './order-form.svelte';
   import OrderSummary from './order-summary.svelte';
 

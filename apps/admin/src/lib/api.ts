@@ -1,8 +1,8 @@
 import type { AppType } from '@mia/server/types';
-import { env } from '$env/dynamic/public';
+import { PUBLIC_API_URL, PUBLIC_MEDIA_BASE_URL } from '$app/env/public';
 import { hc } from 'hono/client';
 
-import { uiLang } from '~/lib/ui-lang.svelte';
+import { uiLang } from '#lib/ui-lang.svelte.ts';
 
 /**
  * The one place the API origin is named. Absolute on purpose: the admin builds
@@ -15,7 +15,7 @@ import { uiLang } from '~/lib/ui-lang.svelte';
  * production. Only a genuinely different domain needs AUTH_COOKIE_SAMESITE
  * ="none"; either way the origin must be listed in CORS_ORIGINS.
  */
-export const API_BASE = env.PUBLIC_API_URL ?? 'http://localhost:8787';
+export const API_BASE = PUBLIC_API_URL ?? 'http://localhost:8787';
 
 /** `apiUrl('/api/media/upload')`. Base carries no trailing slash, path leads with one. */
 export function apiUrl(path: string): string {
@@ -51,7 +51,7 @@ export const api = hc<AppType>(API_BASE, {
 // `formatMoney` lives in ./format.ts with the rest of the display helpers.
 
 /** CDN origin for stored media. No trailing slash — stored paths are bare R2 keys. */
-export const MEDIA_BASE = env.PUBLIC_MEDIA_BASE_URL ?? '';
+export const MEDIA_BASE = PUBLIC_MEDIA_BASE_URL ?? '';
 
 /** Prefix a stored media path with the public CDN base. */
 export function mediaUrl(path: string): string {

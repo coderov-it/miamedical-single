@@ -11,17 +11,17 @@
   import { P } from '@mia/permissions';
   import { toast } from 'svelte-sonner';
 
-  import { api } from '~/lib/api';
-  import { QueryState } from '~/lib/query-state.svelte';
-  import AttentionList from '~/lib/returns/attention-list.svelte';
-  import { listStatus } from '~/lib/returns/list-status';
-  import PendingList from '~/lib/returns/pending-list.svelte';
-  import ReturnsTabs from '~/lib/returns/returns-tabs.svelte';
-  import type { AttentionRow, PendingUnit } from '~/lib/returns/types';
-  import { unwrap } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  import { api } from '#lib/api.ts';
+  import { QueryState } from '#lib/query-state.svelte.ts';
+  import AttentionList from '#lib/returns/attention-list.svelte';
+  import { listStatus } from '#lib/returns/list-status.ts';
+  import PendingList from '#lib/returns/pending-list.svelte';
+  import ReturnsTabs from '#lib/returns/returns-tabs.svelte';
+  import type { AttentionRow, PendingUnit } from '#lib/returns/types.ts';
+  import { unwrap } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   const query = new QueryState({ tab: 'pending' }, { pageKey: null });
   const tab = $derived(query.current.tab === 'attention' ? 'attention' : 'pending');

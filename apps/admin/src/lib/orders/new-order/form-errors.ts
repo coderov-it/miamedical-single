@@ -5,7 +5,7 @@
  * and the wizard step that shows it so the page can go there first.
  */
 
-import type { GateField } from '~/lib/form-gate';
+import type { GateField } from '#lib/form-gate.ts';
 
 import type { StepId } from './types';
 

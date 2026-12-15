@@ -1,8 +1,8 @@
 <script lang="ts">
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { relativeTime } from '~/lib/format';
-  import type { OrderDetail } from '~/lib/orders/types';
-  import { type MessageKey, t } from '~/lib/ui-text';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { relativeTime } from '#lib/format.ts';
+  import type { OrderDetail } from '#lib/orders/types.ts';
+  import { type MessageKey, t } from '#lib/ui-text/index.ts';
 
   let { order }: { order: OrderDetail } = $props();
 

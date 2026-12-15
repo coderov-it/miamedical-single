@@ -12,8 +12,8 @@
  *
  * See docs/code/admin-ui-text.md.
  */
-import { languageOf } from '~/lib/i18n/languages';
-import { uiLang } from '~/lib/ui-lang.svelte';
+import { languageOf } from '#lib/i18n/languages.ts';
+import { uiLang } from '#lib/ui-lang.svelte.ts';
 
 import { MESSAGES, type MessageKey, type PluralKey, REFERENCE_LANGUAGE } from './catalogue.ts';
 

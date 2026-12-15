@@ -2,7 +2,7 @@
  * Presentation for returned-unit decisions: what an outcome is called and
  * coloured.
  */
-import { type MessageKey, t } from '~/lib/ui-text';
+import { type MessageKey, t } from '#lib/ui-text/index.ts';
 
 import type { StatusMeta } from './status.ts';
 

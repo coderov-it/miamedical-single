@@ -1,9 +1,9 @@
 <!-- Shipping and billing addresses (one card when identical) and the order notes. -->
 <script lang="ts">
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { orDash } from '~/lib/format';
-  import type { OrderAddress, OrderDetail } from '~/lib/orders/types';
-  import { t } from '~/lib/ui-text';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { orDash } from '#lib/format.ts';
+  import type { OrderAddress, OrderDetail } from '#lib/orders/types.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   let { order }: { order: OrderDetail } = $props();
 

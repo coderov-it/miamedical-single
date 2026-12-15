@@ -7,11 +7,11 @@
   import DownloadIcon from '@lucide/svelte/icons/download';
   import FileArchiveIcon from '@lucide/svelte/icons/file-archive';
 
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { Spinner } from '$lib/components/ui/spinner/index.js';
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js';
-  import { t } from '~/lib/ui-text';
+  import { Badge } from '#lib/components/ui/badge/index.js';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { Spinner } from '#lib/components/ui/spinner/index.js';
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js';
+  import { t } from '#lib/ui-text/index.ts';
   import { displayState, type BackupRun } from './backup-types';
   import { downloadBackup } from './download-backup';
 

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { t } from '~/lib/ui-text';
-  import { cn, type WithElementRef } from '$lib/utils.js';
+  import { t } from '#lib/ui-text/index.ts';
+  import { cn, type WithElementRef } from '#lib/utils.js';
   import { useSidebar } from './context.svelte.js';
   import type { HTMLAttributes } from 'svelte/elements';
 

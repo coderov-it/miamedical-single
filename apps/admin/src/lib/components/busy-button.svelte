@@ -11,8 +11,8 @@
   "Saving…" label and `aria-busy` already say why nothing happens.
 -->
 <script lang="ts">
-  import { Button, type ButtonProps } from '$lib/components/ui/button/index.js';
-  import BusyLabel from '~/lib/components/busy-label.svelte';
+  import { Button, type ButtonProps } from '#lib/components/ui/button/index.js';
+  import BusyLabel from '#lib/components/busy-label.svelte';
 
   let {
     busy = false,

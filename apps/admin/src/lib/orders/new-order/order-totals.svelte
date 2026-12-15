@@ -2,9 +2,9 @@
 <script lang="ts">
   import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert';
 
-  import * as Alert from '$lib/components/ui/alert/index.js';
-  import { formatMoney } from '~/lib/format';
-  import { t } from '~/lib/ui-text';
+  import * as Alert from '#lib/components/ui/alert/index.js';
+  import { formatMoney } from '#lib/format.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import type { OrderForm } from './order-form.svelte';
 
   let {

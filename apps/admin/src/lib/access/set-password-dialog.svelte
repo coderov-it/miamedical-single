@@ -15,16 +15,16 @@
 <script lang="ts">
   import { toast } from 'svelte-sonner';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Dialog from '$lib/components/ui/dialog/index.js';
-  import PasswordInput from '$lib/components/password-input.svelte';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import { api } from '~/lib/api';
-  import { focusFirstIssue, type GateField } from '~/lib/form-gate';
-  import { errorFields, errorMessage, unwrap } from '~/lib/request';
-  import BusyButton from '~/lib/components/busy-button.svelte';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Dialog from '#lib/components/ui/dialog/index.js';
+  import PasswordInput from '#lib/components/password-input.svelte';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import { api } from '#lib/api.ts';
+  import { focusFirstIssue, type GateField } from '#lib/form-gate.ts';
+  import { errorFields, errorMessage, unwrap } from '#lib/request.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
   import type { AdminUser } from './access';
-  import { t } from '~/lib/ui-text';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     /** The operator whose password is being set, or `undefined` when closed. */

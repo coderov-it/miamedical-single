@@ -1,7 +1,7 @@
 <!-- Step 3. Who the order is for, then how it gets to them. -->
 <script lang="ts">
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { t } from '~/lib/ui-text';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { t } from '#lib/ui-text/index.ts';
   import CustomerCard from './customer-card.svelte';
   import CustomerFields from './customer-fields.svelte';
   import CustomerPicker from './customer-picker.svelte';

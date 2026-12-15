@@ -6,17 +6,17 @@
   import { P } from '@mia/permissions';
   import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert';
 
-  import * as Alert from '$lib/components/ui/alert/index.js';
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { formatDateTime, formatMoney } from '~/lib/format';
-  import OrderDiscountDialog from '~/lib/orders/order-discount-dialog.svelte';
-  import { canEditDiscount, discountLock } from '~/lib/orders/manual-order';
-  import OrderRefundDialog from '~/lib/orders/order-refund-dialog.svelte';
-  import type { OrderDetail } from '~/lib/orders/types';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  import * as Alert from '#lib/components/ui/alert/index.js';
+  import { Badge } from '#lib/components/ui/badge/index.js';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { formatDateTime, formatMoney } from '#lib/format.ts';
+  import OrderDiscountDialog from '#lib/orders/order-discount-dialog.svelte';
+  import { canEditDiscount, discountLock } from '#lib/orders/manual-order.ts';
+  import OrderRefundDialog from '#lib/orders/order-refund-dialog.svelte';
+  import type { OrderDetail } from '#lib/orders/types.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     order: OrderDetail;

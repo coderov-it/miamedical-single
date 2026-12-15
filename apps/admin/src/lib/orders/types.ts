@@ -6,7 +6,7 @@
  */
 import type { InferResponseType } from 'hono/client';
 
-import { api } from '~/lib/api';
+import { api } from '#lib/api.ts';
 
 export type OrderDetail = InferResponseType<
   (typeof api.api.admin.orders)[':id']['$get'],

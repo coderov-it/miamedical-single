@@ -8,12 +8,12 @@
   import UploadIcon from '@lucide/svelte/icons/upload';
   import type { MediaProfileName } from '@mia/validators';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import { Spinner } from '$lib/components/ui/spinner/index.js';
-  import { mediaUrl } from '~/lib/api';
-  import { uploadFile } from '~/lib/media/upload';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import { Spinner } from '#lib/components/ui/spinner/index.js';
+  import { mediaUrl } from '#lib/api.ts';
+  import { uploadFile } from '#lib/media/upload.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     label: string;

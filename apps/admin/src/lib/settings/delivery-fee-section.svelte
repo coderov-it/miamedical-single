@@ -7,13 +7,13 @@
   import TruckIcon from '@lucide/svelte/icons/truck';
   import { P } from '@mia/permissions';
 
-  import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-  import { api } from '~/lib/api';
-  import BusyButton from '~/lib/components/busy-button.svelte';
-  import MoneyInput from '~/lib/components/money-input.svelte';
-  import { ApiError, errorFields, unwrap } from '~/lib/request';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+  import { api } from '#lib/api.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
+  import MoneyInput from '#lib/components/money-input.svelte';
+  import { ApiError, errorFields, unwrap } from '#lib/request.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import SettingsSection from './settings-section.svelte';
 
   interface DeliveryFeeSettings {

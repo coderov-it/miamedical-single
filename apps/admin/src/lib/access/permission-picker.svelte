@@ -17,12 +17,12 @@
     type PermissionBundle,
   } from '@mia/permissions';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { Checkbox } from '$lib/components/ui/checkbox/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import { Switch } from '$lib/components/ui/switch/index.js';
-  import InfoHint from '~/lib/components/info-hint.svelte';
-  import { t, tn } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { Checkbox } from '#lib/components/ui/checkbox/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import { Switch } from '#lib/components/ui/switch/index.js';
+  import InfoHint from '#lib/components/info-hint.svelte';
+  import { t, tn } from '#lib/ui-text/index.ts';
 
   import {
     bundleDescription,
@@ -225,9 +225,9 @@
                 onCheckedChange={() => toggle(permission.code)}
               />
               <span>
-                <span class="block text-sm leading-tight whitespace-nowrap"
-                  >{permissionLabel(permission)}</span
-                >
+                <span class="block text-sm leading-tight whitespace-nowrap">
+                  {permissionLabel(permission)}
+                </span>
                 <code
                   class="mt-0.5 block font-mono text-[11px] whitespace-nowrap text-muted-foreground"
                 >

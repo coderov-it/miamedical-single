@@ -9,10 +9,10 @@
   import LinkIcon from '@lucide/svelte/icons/link';
   import { onMount } from 'svelte';
 
-  import * as InputGroup from '$lib/components/ui/input-group/index.js';
-  import { cn } from '$lib/utils.js';
-  import { copyField } from '~/lib/clipboard';
-  import { t } from '~/lib/ui-text';
+  import * as InputGroup from '#lib/components/ui/input-group/index.js';
+  import { cn } from '#lib/utils.js';
+  import { copyField } from '#lib/clipboard.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     value: string;

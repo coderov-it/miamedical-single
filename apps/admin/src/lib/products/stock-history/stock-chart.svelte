@@ -4,15 +4,15 @@
   import { curveStepAfter } from 'd3-shape';
   import { LineChart } from 'layerchart';
 
-  import * as Chart from '$lib/components/ui/chart/index.js';
-  import TrendTooltip from '~/lib/analytics/trend-tooltip.svelte';
-  import type { TrendModel } from '~/lib/analytics/types';
-  import { bucketLabel, bucketTitle } from '~/lib/analytics/range';
-  import { locale } from '~/lib/analytics/format';
-  import { formatNumber } from '~/lib/format';
-  import { t, tn } from '~/lib/ui-text';
+  import * as Chart from '#lib/components/ui/chart/index.js';
+  import TrendTooltip from '#lib/analytics/trend-tooltip.svelte';
+  import type { TrendModel } from '#lib/analytics/types.ts';
+  import { bucketLabel, bucketTitle } from '#lib/analytics/range.ts';
+  import { locale } from '#lib/analytics/format.ts';
+  import { formatNumber } from '#lib/format.ts';
+  import { t, tn } from '#lib/ui-text/index.ts';
 
-  import { integerTicks } from '~/lib/charts/ticks';
+  import { integerTicks } from '#lib/charts/ticks.ts';
   import type { StockHistory } from './types';
 
   interface Props {

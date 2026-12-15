@@ -1,4 +1,4 @@
-import { t } from '~/lib/ui-text';
+import { t } from '#lib/ui-text/index.ts';
 
 /** `2026-11-23T12:00:00.000Z` -> `2026-11-23 12:00 UTC`. */
 export const formatUtc = (iso: string) => `${iso.slice(0, 16).replace('T', ' ')} UTC`;

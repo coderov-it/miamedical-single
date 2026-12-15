@@ -1,6 +1,6 @@
 import type { InferResponseType } from 'hono/client';
 
-import type { api } from '~/lib/api';
+import type { api } from '#lib/api.ts';
 
 export type Views = InferResponseType<typeof api.api.admin.analytics.views.$get, 200>['data'];
 export type Sales = InferResponseType<typeof api.api.admin.analytics.sales.$get, 200>['data'];

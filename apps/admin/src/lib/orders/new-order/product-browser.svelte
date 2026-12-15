@@ -7,11 +7,11 @@
   import SearchIcon from '@lucide/svelte/icons/search';
   import XIcon from '@lucide/svelte/icons/x';
 
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-  import { cn } from '$lib/utils.js';
-  import Pager from '~/lib/components/pager.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+  import { cn } from '#lib/utils.js';
+  import Pager from '#lib/components/pager.svelte';
+  import { t } from '#lib/ui-text/index.ts';
   import type { OrderForm } from './order-form.svelte';
   import ProductCard from './product-card.svelte';
   import type { ProductCatalog } from './product-catalog.svelte';

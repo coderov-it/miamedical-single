@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { type MessageKey, t } from '~/lib/ui-text';
+  import { type MessageKey, t } from '#lib/ui-text/index.ts';
   import { P } from '@mia/permissions';
   import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
   import CheckIcon from '@lucide/svelte/icons/check';
@@ -10,24 +10,24 @@
 
   import { page } from '$app/state';
 
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { Spinner } from '$lib/components/ui/spinner/index.js';
-  import { Textarea } from '$lib/components/ui/textarea/index.js';
-  import { cn } from '$lib/utils.js';
-  import { api } from '~/lib/api';
-  import LinkCopier from '~/lib/components/link-copier.svelte';
-  import PageHeader from '~/lib/components/page-header.svelte';
-  import ResourceView from '~/lib/components/resource-view.svelte';
-  import ContractPreviewCard from '~/lib/contracts/contract-preview-card.svelte';
-  import { contractSigningLink } from '~/lib/contracts/signing-link';
-  import { contractStatusMeta, variantLabel } from '~/lib/contracts/status';
-  import { EM_DASH, formatDateTime, orDash } from '~/lib/format';
-  import { errorMessage, unwrap } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { routes } from '~/lib/routes';
-  import { session } from '~/lib/session.svelte';
+  import { Badge } from '#lib/components/ui/badge/index.js';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { Spinner } from '#lib/components/ui/spinner/index.js';
+  import { Textarea } from '#lib/components/ui/textarea/index.js';
+  import { cn } from '#lib/utils.js';
+  import { api } from '#lib/api.ts';
+  import LinkCopier from '#lib/components/link-copier.svelte';
+  import PageHeader from '#lib/components/page-header.svelte';
+  import ResourceView from '#lib/components/resource-view.svelte';
+  import ContractPreviewCard from '#lib/contracts/contract-preview-card.svelte';
+  import { contractSigningLink } from '#lib/contracts/signing-link.ts';
+  import { contractStatusMeta, variantLabel } from '#lib/contracts/status.ts';
+  import { EM_DASH, formatDateTime, orDash } from '#lib/format.ts';
+  import { errorMessage, unwrap } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { routes } from '#lib/routes.ts';
+  import { session } from '#lib/session.svelte.ts';
 
   type ContractDetail = InferResponseType<
     (typeof api.api.admin.contracts)[':id']['$get'],
@@ -213,9 +213,9 @@
               {#if c.requiresDeposit}
                 <div class="flex justify-between">
                   <span class="text-muted-foreground">{t('contracts.detailDeposit')}</span>
-                  <span class="tabular-nums"
-                    >{c.depositAmount ? `€ ${c.depositAmount}` : EM_DASH}</span
-                  >
+                  <span class="tabular-nums">
+                    {c.depositAmount ? `€ ${c.depositAmount}` : EM_DASH}
+                  </span>
                 </div>
               {/if}
             </div>

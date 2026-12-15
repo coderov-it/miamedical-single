@@ -22,36 +22,36 @@
   import type { InferResponseType } from 'hono/client';
   import { toast } from 'svelte-sonner';
 
-  import { env } from '$env/dynamic/public';
+  import { PUBLIC_SITE_URL } from '$app/env/public';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-  import { api } from '~/lib/api';
-  import LanguageSwitcher from '~/lib/components/language-switcher.svelte';
-  import PageHeader from '~/lib/components/page-header.svelte';
-  import TranslateDialog from '~/lib/components/translate-dialog.svelte';
-  import TranslatedInput from '~/lib/components/translated-input.svelte';
-  import TranslatedRichText from '~/lib/components/translated-rich-text.svelte';
-  import TranslationProgress from '~/lib/components/translation-progress.svelte';
-  import UnsavedChangesGuard from '~/lib/components/unsaved-changes-guard.svelte';
-  import { provideContentLang } from '~/lib/content-lang.svelte';
-  import { DirtyState } from '~/lib/dirty.svelte';
-  import { formatDateTime } from '~/lib/format';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+  import { api } from '#lib/api.ts';
+  import LanguageSwitcher from '#lib/components/language-switcher.svelte';
+  import PageHeader from '#lib/components/page-header.svelte';
+  import TranslateDialog from '#lib/components/translate-dialog.svelte';
+  import TranslatedInput from '#lib/components/translated-input.svelte';
+  import TranslatedRichText from '#lib/components/translated-rich-text.svelte';
+  import TranslationProgress from '#lib/components/translation-progress.svelte';
+  import UnsavedChangesGuard from '#lib/components/unsaved-changes-guard.svelte';
+  import { provideContentLang } from '#lib/content-lang.svelte.ts';
+  import { DirtyState } from '#lib/dirty.svelte.ts';
+  import { formatDateTime } from '#lib/format.ts';
   import {
     autoTranslate,
     type LocalizedValue,
     type PlanField,
     progressAcross,
     type TargetLanguageCode,
-  } from '~/lib/i18n';
-  import { errorFields, errorMessage, unwrap } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
-  import BusyButton from '~/lib/components/busy-button.svelte';
+  } from '#lib/i18n/index.ts';
+  import { errorFields, errorMessage, unwrap } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
 
   import { type Draft, draftFrom, isSameDraft, toPayload } from './draft.ts';
 
@@ -157,7 +157,7 @@
   const progress = $derived(draft ? progressAcross([draft.title, draft.body]) : progressAcross([]));
 
   const storefrontUrl = $derived.by(() => {
-    const base = env.PUBLIC_SITE_URL;
+    const base = PUBLIC_SITE_URL;
     if (!base || !page.data?.exists) return null;
     return `${base.replace(/\/$/, '')}${publicPath}`;
   });

@@ -21,18 +21,18 @@
   import type { InferResponseType } from 'hono/client';
   import { toast } from 'svelte-sonner';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import * as Sheet from '$lib/components/ui/sheet/index.js';
-  import { Switch } from '$lib/components/ui/switch/index.js';
-  import { api } from '~/lib/api';
-  import LanguageSwitcher from '~/lib/components/language-switcher.svelte';
-  import IconPicker from '~/lib/components/icon-picker.svelte';
-  import TranslateDialog from '~/lib/components/translate-dialog.svelte';
-  import TranslatedInput from '~/lib/components/translated-input.svelte';
-  import { provideContentLang } from '~/lib/content-lang.svelte';
-  import { errorFields, errorMessage, unwrap } from '~/lib/request';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import * as Sheet from '#lib/components/ui/sheet/index.js';
+  import { Switch } from '#lib/components/ui/switch/index.js';
+  import { api } from '#lib/api.ts';
+  import LanguageSwitcher from '#lib/components/language-switcher.svelte';
+  import IconPicker from '#lib/components/icon-picker.svelte';
+  import TranslateDialog from '#lib/components/translate-dialog.svelte';
+  import TranslatedInput from '#lib/components/translated-input.svelte';
+  import { provideContentLang } from '#lib/content-lang.svelte.ts';
+  import { errorFields, errorMessage, unwrap } from '#lib/request.ts';
   import {
     autoTranslate,
     buildTranslations,
@@ -40,10 +40,10 @@
     SOURCE_LANGUAGE,
     textFor,
     translationError,
-  } from '~/lib/i18n';
-  import { session } from '~/lib/session.svelte';
-  import { t, tn } from '~/lib/ui-text';
-  import BusyButton from '~/lib/components/busy-button.svelte';
+  } from '#lib/i18n/index.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t, tn } from '#lib/ui-text/index.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
   import SpecFieldList from './spec-field-list.svelte';
   import {
     cloneLocalized,
@@ -226,9 +226,9 @@
     showCloseButton={false}
   >
     <Sheet.Header class="border-b bg-muted/50">
-      <Sheet.Title
-        >{isEdit ? t('categories.sheetTitleEdit') : t('categories.sheetTitleNew')}</Sheet.Title
-      >
+      <Sheet.Title>
+        {isEdit ? t('categories.sheetTitleEdit') : t('categories.sheetTitleNew')}
+      </Sheet.Title>
       <Sheet.Description>{t('categories.sheetDescription')}</Sheet.Description>
     </Sheet.Header>
 
@@ -339,8 +339,9 @@
     <!-- Cancel far left, Save far right: the two are not peers, and putting a
          destructive-ish action next to the confirming one invites misfires. -->
     <Sheet.Footer class="flex-row items-center justify-between border-t bg-muted/50">
-      <Button variant="destructive" disabled={saving} onclick={onClose}>{t('common.cancel')}</Button
-      >
+      <Button variant="destructive" disabled={saving} onclick={onClose}>
+        {t('common.cancel')}
+      </Button>
       <BusyButton busy={saving} busyLabel={t('common.saving')} onclick={save}>
         {isEdit ? t('categories.saveChanges') : t('categories.createCategory')}
       </BusyButton>

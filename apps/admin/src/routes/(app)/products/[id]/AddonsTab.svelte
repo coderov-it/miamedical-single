@@ -5,20 +5,20 @@
   import { untrack } from 'svelte';
   import { toast } from 'svelte-sonner';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { Checkbox } from '$lib/components/ui/checkbox/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import * as Select from '$lib/components/ui/select/index.js';
-  import { api } from '~/lib/api';
-  import IconPicker from '~/lib/components/icon-picker.svelte';
-  import MoneyInput from '~/lib/components/money-input.svelte';
-  import SortableList from '~/lib/components/sortable-list.svelte';
-  import TranslatedInput from '~/lib/components/translated-input.svelte';
-  import { errorFields, errorMessage, unwrap } from '~/lib/request';
-  import { session } from '~/lib/session.svelte';
-  import { uiLang } from '~/lib/ui-lang.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { Checkbox } from '#lib/components/ui/checkbox/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import * as Select from '#lib/components/ui/select/index.js';
+  import { api } from '#lib/api.ts';
+  import IconPicker from '#lib/components/icon-picker.svelte';
+  import MoneyInput from '#lib/components/money-input.svelte';
+  import SortableList from '#lib/components/sortable-list.svelte';
+  import TranslatedInput from '#lib/components/translated-input.svelte';
+  import { errorFields, errorMessage, unwrap } from '#lib/request.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { uiLang } from '#lib/ui-lang.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import type { AdminProduct, Localized, TabProps } from './shared';
   import { localizedOf, localizedOrNull, sameAsSaved } from './shared';
   import TabPanel from './tab-panel.svelte';
@@ -230,24 +230,25 @@
               rather than a flag beside a number that could disagree with it.
             -->
             <div>
-              <Label class="mb-1.5" for="addon-multi-{addon.uid}"
-                >{t('products.addonSelectable')}</Label
-              >
+              <Label class="mb-1.5" for="addon-multi-{addon.uid}">
+                {t('products.addonSelectable')}
+              </Label>
               <div class="flex h-9 items-center gap-2">
                 <Checkbox
                   id="addon-multi-{addon.uid}"
                   checked={addon.maxQuantity !== '1'}
                   onCheckedChange={(checked) => (addon.maxQuantity = checked ? '' : '1')}
                 />
-                <Label for="addon-multi-{addon.uid}" class="font-normal"
-                  >{t('products.addonMultiple')}</Label
-                >
+                <Label for="addon-multi-{addon.uid}" class="font-normal">
+                  {t('products.addonMultiple')}
+                </Label>
               </div>
             </div>
             {#if addon.maxQuantity !== '1'}
               <div>
-                <Label class="mb-1.5" for="addon-max-{addon.uid}">{t('products.addonMaxQty')}</Label
-                >
+                <Label class="mb-1.5" for="addon-max-{addon.uid}">
+                  {t('products.addonMaxQty')}
+                </Label>
                 <Input
                   id="addon-max-{addon.uid}"
                   type="number"

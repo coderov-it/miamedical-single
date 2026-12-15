@@ -1,10 +1,10 @@
 <!-- KPI strip. `pageValue` is labelled "this page" because that is exactly
      what it sums — a money figure must never imply more than it covers. -->
 <script lang="ts">
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-  import { formatMoney } from '~/lib/format';
-  import { t, tn } from '~/lib/ui-text';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+  import { formatMoney } from '#lib/format.ts';
+  import { t, tn } from '#lib/ui-text/index.ts';
 
   interface Props {
     total: number | undefined;

@@ -13,9 +13,9 @@
 -->
 <script lang="ts">
   import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
-  import { Checkbox } from '$lib/components/ui/checkbox/index.js';
-  import { languageOf, type PlanField, type TargetLanguageCode } from '~/lib/i18n';
-  import { t, tn } from '~/lib/ui-text';
+  import { Checkbox } from '#lib/components/ui/checkbox/index.js';
+  import { languageOf, type PlanField, type TargetLanguageCode } from '#lib/i18n/index.ts';
+  import { t, tn } from '#lib/ui-text/index.ts';
 
   interface Props {
     fields: PlanField[];
@@ -85,9 +85,9 @@
         <span class="ml-auto text-xs text-muted-foreground">
           {tn('components.fieldCount', acceptedCount(code))}
           {#if refusedCount(code) > 0}
-            · <span class="text-amber-600 dark:text-amber-400"
-              >{tn('components.reviewTooLong', refusedCount(code))}</span
-            >
+            · <span class="text-amber-600 dark:text-amber-400">
+              {tn('components.reviewTooLong', refusedCount(code))}
+            </span>
           {/if}
         </span>
       </div>

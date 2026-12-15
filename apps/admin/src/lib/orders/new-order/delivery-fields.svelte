@@ -6,13 +6,13 @@
 
   import { BRANCHES } from '@mia/validators/branches';
 
-  import { Checkbox } from '$lib/components/ui/checkbox/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import { Textarea } from '$lib/components/ui/textarea/index.js';
-  import { cn } from '$lib/utils.js';
-  import MoneyInput from '~/lib/components/money-input.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Checkbox } from '#lib/components/ui/checkbox/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import { Textarea } from '#lib/components/ui/textarea/index.js';
+  import { cn } from '#lib/utils.js';
+  import MoneyInput from '#lib/components/money-input.svelte';
+  import { t } from '#lib/ui-text/index.ts';
   import type { OrderForm } from './order-form.svelte';
 
   let { form }: { form: OrderForm } = $props();

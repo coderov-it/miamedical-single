@@ -6,7 +6,7 @@
  * message. Three hand-maintained copies is how a tab ends up unreachable.
  */
 
-import { type MessageKey, t } from '~/lib/ui-text';
+import { type MessageKey, t } from '#lib/ui-text/index.ts';
 
 export const PRODUCT_TABS = [
   { key: 'basics', labelKey: 'products.tabBasics' },

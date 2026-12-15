@@ -16,9 +16,9 @@
   rendered, because a dead button is a worse message than no button.
 -->
 <script lang="ts">
-  import { cn } from '$lib/utils.js';
-  import { autoTranslate, gapsIn, type LocalizedLike, languageOf } from '~/lib/i18n';
-  import { t } from '~/lib/ui-text';
+  import { cn } from '#lib/utils.js';
+  import { autoTranslate, gapsIn, type LocalizedLike, languageOf } from '#lib/i18n/index.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     value: LocalizedLike | null | undefined;

@@ -7,17 +7,17 @@
   import { P } from '@mia/permissions';
   import { toast } from 'svelte-sonner';
 
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { api } from '~/lib/api';
-  import { STAGE_LABELS, isOpenManual } from '~/lib/orders/manual-order';
-  import OrderLinkDialog from '~/lib/orders/order-link-dialog.svelte';
-  import OrderPaymentDialog from '~/lib/orders/order-payment-dialog.svelte';
-  import type { OrderDetail } from '~/lib/orders/types';
-  import { errorMessage, unwrap } from '~/lib/request';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Badge } from '#lib/components/ui/badge/index.js';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { api } from '#lib/api.ts';
+  import { STAGE_LABELS, isOpenManual } from '#lib/orders/manual-order.ts';
+  import OrderLinkDialog from '#lib/orders/order-link-dialog.svelte';
+  import OrderPaymentDialog from '#lib/orders/order-payment-dialog.svelte';
+  import type { OrderDetail } from '#lib/orders/types.ts';
+  import { errorMessage, unwrap } from '#lib/request.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     order: OrderDetail;

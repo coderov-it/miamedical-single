@@ -2,12 +2,12 @@
 <script lang="ts">
   import ClipboardCheckIcon from '@lucide/svelte/icons/clipboard-check';
 
-  import ListStates from '~/lib/returns/list-states.svelte';
-  import type { ListStatus } from '~/lib/returns/list-status';
-  import PendingActions from '~/lib/returns/pending-actions.svelte';
-  import ReturnUnitCard from '~/lib/returns/return-unit-card.svelte';
-  import type { PendingUnit } from '~/lib/returns/types';
-  import { t } from '~/lib/ui-text';
+  import ListStates from '#lib/returns/list-states.svelte';
+  import type { ListStatus } from '#lib/returns/list-status.ts';
+  import PendingActions from '#lib/returns/pending-actions.svelte';
+  import ReturnUnitCard from '#lib/returns/return-unit-card.svelte';
+  import type { PendingUnit } from '#lib/returns/types.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     data: PendingUnit[] | undefined;

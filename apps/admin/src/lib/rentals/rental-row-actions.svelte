@@ -21,18 +21,18 @@
 
   import { goto } from '$app/navigation';
 
-  import { buttonVariants } from '$lib/components/ui/button/index.js';
-  import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
-  import { api } from '~/lib/api';
-  import LinkDialog from '~/lib/components/link-dialog.svelte';
-  import { contractSigningLink } from '~/lib/contracts/signing-link';
-  import FinishConfirm from '~/lib/rentals/finish-confirm.svelte';
-  import { sendTermination, terminationSigningLink } from '~/lib/rentals/termination';
-  import { errorMessage, unwrap } from '~/lib/request';
-  import { canVisit } from '~/lib/route-access';
-  import { routes } from '~/lib/routes';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  import { buttonVariants } from '#lib/components/ui/button/index.js';
+  import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
+  import { api } from '#lib/api.ts';
+  import LinkDialog from '#lib/components/link-dialog.svelte';
+  import { contractSigningLink } from '#lib/contracts/signing-link.ts';
+  import FinishConfirm from '#lib/rentals/finish-confirm.svelte';
+  import { sendTermination, terminationSigningLink } from '#lib/rentals/termination.ts';
+  import { errorMessage, unwrap } from '#lib/request.ts';
+  import { canVisit } from '#lib/route-access.ts';
+  import { routes } from '#lib/routes.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   type Rental = InferResponseType<typeof api.api.admin.rentals.$get, 200>['data'][number];
 

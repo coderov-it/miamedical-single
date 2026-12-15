@@ -1,7 +1,7 @@
-import { formatMoney } from '~/lib/format';
-import type { StatusMeta } from '~/lib/orders/status';
-import type { OrderDetail } from '~/lib/orders/types';
-import { type MessageKey, t } from '~/lib/ui-text';
+import { formatMoney } from '#lib/format.ts';
+import type { StatusMeta } from '#lib/orders/status.ts';
+import type { OrderDetail } from '#lib/orders/types.ts';
+import { type MessageKey, t } from '#lib/ui-text/index.ts';
 
 /**
  * What the admin derives about a manual order from the detail the server sends.

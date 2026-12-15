@@ -1,7 +1,7 @@
 <script lang="ts">
   import MoreHorizontalIcon from '@lucide/svelte/icons/more-horizontal';
-  import { cn, type WithElementRef, type WithoutChildren } from '$lib/utils.js';
-  import { t } from '~/lib/ui-text';
+  import { cn, type WithElementRef, type WithoutChildren } from '#lib/utils.js';
+  import { t } from '#lib/ui-text/index.ts';
   import type { HTMLAttributes } from 'svelte/elements';
 
   let {

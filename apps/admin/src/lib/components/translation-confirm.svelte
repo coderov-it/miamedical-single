@@ -9,9 +9,9 @@
   touch, which is the part an operator has to be able to predict.
 -->
 <script lang="ts">
-  import { Checkbox } from '$lib/components/ui/checkbox/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import * as Select from '$lib/components/ui/select/index.js';
+  import { Checkbox } from '#lib/components/ui/checkbox/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import * as Select from '#lib/components/ui/select/index.js';
   import {
     authoredSummary,
     fillableCount,
@@ -22,8 +22,8 @@
     sourceLanguages,
     summariseSections,
     type TargetLanguageCode,
-  } from '~/lib/i18n';
-  import { t, tn } from '~/lib/ui-text';
+  } from '#lib/i18n/index.ts';
+  import { t, tn } from '#lib/ui-text/index.ts';
 
   interface Props {
     fields: PlanField[];
@@ -125,9 +125,9 @@
             <span class="size-4 shrink-0 rounded-[4px] border border-dashed"></span>
             <span class="text-muted-foreground">{plan.label}</span>
             <span class="text-xs text-muted-foreground uppercase">{plan.code}</span>
-            <span class="ml-auto text-xs text-muted-foreground"
-              >{t('components.confirmNothingNew')}</span
-            >
+            <span class="ml-auto text-xs text-muted-foreground">
+              {t('components.confirmNothingNew')}
+            </span>
           {/if}
         </div>
       {/each}

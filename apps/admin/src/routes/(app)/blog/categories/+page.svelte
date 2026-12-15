@@ -5,17 +5,17 @@
   import type { InferResponseType } from 'hono/client';
   import { toast } from 'svelte-sonner';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import * as Empty from '$lib/components/ui/empty/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-  import * as Table from '$lib/components/ui/table/index.js';
-  import { api } from '~/lib/api';
-  import LanguageSwitcher from '~/lib/components/language-switcher.svelte';
-  import PageHeader from '~/lib/components/page-header.svelte';
-  import TranslatedInput from '~/lib/components/translated-input.svelte';
-  import { provideContentLang } from '~/lib/content-lang.svelte';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import * as Empty from '#lib/components/ui/empty/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+  import * as Table from '#lib/components/ui/table/index.js';
+  import { api } from '#lib/api.ts';
+  import LanguageSwitcher from '#lib/components/language-switcher.svelte';
+  import PageHeader from '#lib/components/page-header.svelte';
+  import TranslatedInput from '#lib/components/translated-input.svelte';
+  import { provideContentLang } from '#lib/content-lang.svelte.ts';
   import {
     cloneLocalized,
     type LocalizedValue,
@@ -23,14 +23,14 @@
     progressAcross,
     SOURCE_LANGUAGE,
     textFor,
-  } from '~/lib/i18n';
-  import { errorMessage } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { routes } from '~/lib/routes';
-  import { session } from '~/lib/session.svelte';
-  import { uiLang } from '~/lib/ui-lang.svelte';
-  import { t, tn } from '~/lib/ui-text';
-  import BusyButton from '~/lib/components/busy-button.svelte';
+  } from '#lib/i18n/index.ts';
+  import { errorMessage } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { routes } from '#lib/routes.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { uiLang } from '#lib/ui-lang.svelte.ts';
+  import { t, tn } from '#lib/ui-text/index.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
 
   type CategoryList = InferResponseType<
     (typeof api.api.admin.blog)['categories']['$get'],
@@ -171,9 +171,9 @@
           }}
         >
           <div>
-            <label class="mb-1.5 block text-sm font-medium" for="cat-code"
-              >{t('blog.catCode')}</label
-            >
+            <label class="mb-1.5 block text-sm font-medium" for="cat-code">
+              {t('blog.catCode')}
+            </label>
             <Input id="cat-code" bind:value={code} placeholder={t('blog.catCodePlaceholder')} />
           </div>
           <LanguageSwitcher lang={contentLang} {progress} class="border-b pb-2" />
@@ -184,15 +184,15 @@
             placeholder="Notizie"
           />
           <div>
-            <label class="mb-1.5 block text-sm font-medium" for="cat-slug"
-              >{t('blog.catSlug')}</label
-            >
+            <label class="mb-1.5 block text-sm font-medium" for="cat-slug">
+              {t('blog.catSlug')}
+            </label>
             <Input id="cat-slug" bind:value={slug} placeholder="news" />
           </div>
           <div>
-            <label class="mb-1.5 block text-sm font-medium" for="cat-pos"
-              >{t('blog.catPosition')}</label
-            >
+            <label class="mb-1.5 block text-sm font-medium" for="cat-pos">
+              {t('blog.catPosition')}
+            </label>
             <Input id="cat-pos" type="number" bind:value={position} />
           </div>
           <div class="flex gap-2">
@@ -251,10 +251,9 @@
           {#each rows as cat (cat.id)}
             <Table.Row>
               <Table.Cell class="font-mono text-sm">{cat.code}</Table.Cell>
-              <Table.Cell
-                >{textFor(cat.name, uiLang.current) ||
-                  textFor(cat.name, SOURCE_LANGUAGE)}</Table.Cell
-              >
+              <Table.Cell>
+                {textFor(cat.name, uiLang.current) || textFor(cat.name, SOURCE_LANGUAGE)}
+              </Table.Cell>
               <Table.Cell class="text-muted-foreground">{cat.slug}</Table.Cell>
               <Table.Cell class="text-right tabular-nums">{cat.position}</Table.Cell>
               {#if canManage}

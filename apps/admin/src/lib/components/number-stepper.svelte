@@ -14,9 +14,9 @@
   import MinusIcon from '@lucide/svelte/icons/minus';
   import PlusIcon from '@lucide/svelte/icons/plus';
 
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { cn } from '$lib/utils.js';
-  import { t } from '~/lib/ui-text';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { cn } from '#lib/utils.js';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     value: number;

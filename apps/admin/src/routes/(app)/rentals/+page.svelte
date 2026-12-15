@@ -4,27 +4,27 @@
   import SearchIcon from '@lucide/svelte/icons/search';
   import type { InferResponseType } from 'hono/client';
 
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Empty from '$lib/components/ui/empty/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import * as Table from '$lib/components/ui/table/index.js';
-  import { cn } from '$lib/utils.js';
-  import { api } from '~/lib/api';
-  import ListCard from '~/lib/components/list-card.svelte';
-  import PageHeader from '~/lib/components/page-header.svelte';
-  import { contractStatusMeta } from '~/lib/contracts/status';
-  import { formatDate } from '~/lib/format';
-  import { QueryDraft, QueryState } from '~/lib/query-state.svelte';
-  import ExtendDialog from '~/lib/rentals/extend-dialog.svelte';
-  import { extensionStatusMeta } from '~/lib/rentals/extension-status';
-  import RentalRowActions from '~/lib/rentals/rental-row-actions.svelte';
-  import { RENTAL_STATUS_ORDER, rentalStatusMeta } from '~/lib/rentals/status';
-  import { unwrapFull } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { routes } from '~/lib/routes';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Badge } from '#lib/components/ui/badge/index.js';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Empty from '#lib/components/ui/empty/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import * as Table from '#lib/components/ui/table/index.js';
+  import { cn } from '#lib/utils.js';
+  import { api } from '#lib/api.ts';
+  import ListCard from '#lib/components/list-card.svelte';
+  import PageHeader from '#lib/components/page-header.svelte';
+  import { contractStatusMeta } from '#lib/contracts/status.ts';
+  import { formatDate } from '#lib/format.ts';
+  import { QueryDraft, QueryState } from '#lib/query-state.svelte.ts';
+  import ExtendDialog from '#lib/rentals/extend-dialog.svelte';
+  import { extensionStatusMeta } from '#lib/rentals/extension-status.ts';
+  import RentalRowActions from '#lib/rentals/rental-row-actions.svelte';
+  import { RENTAL_STATUS_ORDER, rentalStatusMeta } from '#lib/rentals/status.ts';
+  import { unwrapFull } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { routes } from '#lib/routes.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   type ListResponse = InferResponseType<typeof api.api.admin.rentals.$get, 200>;
 

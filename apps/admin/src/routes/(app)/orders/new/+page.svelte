@@ -6,16 +6,16 @@
   Docs: docs/code/manual-orders.md. Steps live in `$lib/orders/new-order/`.
 -->
 <script lang="ts">
-  import { ProductCatalog } from '~/lib/orders/new-order/product-catalog.svelte';
-  import { OrderForm } from '~/lib/orders/new-order/order-form.svelte';
-  import OrderSummary from '~/lib/orders/new-order/order-summary.svelte';
-  import ProductBrowser from '~/lib/orders/new-order/product-browser.svelte';
-  import StepCustomer from '~/lib/orders/new-order/step-customer.svelte';
-  import StepPackages from '~/lib/orders/new-order/step-packages.svelte';
-  import StepReview from '~/lib/orders/new-order/step-review.svelte';
-  import WizardFooter from '~/lib/orders/new-order/wizard-footer.svelte';
-  import WizardStepper from '~/lib/orders/new-order/wizard-stepper.svelte';
-  import { STEPS } from '~/lib/orders/new-order/types';
+  import { ProductCatalog } from '#lib/orders/new-order/product-catalog.svelte.ts';
+  import { OrderForm } from '#lib/orders/new-order/order-form.svelte.ts';
+  import OrderSummary from '#lib/orders/new-order/order-summary.svelte';
+  import ProductBrowser from '#lib/orders/new-order/product-browser.svelte';
+  import StepCustomer from '#lib/orders/new-order/step-customer.svelte';
+  import StepPackages from '#lib/orders/new-order/step-packages.svelte';
+  import StepReview from '#lib/orders/new-order/step-review.svelte';
+  import WizardFooter from '#lib/orders/new-order/wizard-footer.svelte';
+  import WizardStepper from '#lib/orders/new-order/wizard-stepper.svelte';
+  import { STEPS } from '#lib/orders/new-order/types.ts';
 
   const form = new OrderForm();
   const catalog = new ProductCatalog();

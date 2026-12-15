@@ -18,15 +18,15 @@
   import PlusIcon from '@lucide/svelte/icons/plus';
   import Trash2Icon from '@lucide/svelte/icons/trash-2';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-  import { SettingsSection } from '~/lib/settings';
-  import { api } from '~/lib/api';
-  import { ApiError, unwrap } from '~/lib/request';
-  import { session } from '~/lib/session.svelte';
-  import { t, tn } from '~/lib/ui-text';
-  import BusyButton from '~/lib/components/busy-button.svelte';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+  import { SettingsSection } from '#lib/settings/index.ts';
+  import { api } from '#lib/api.ts';
+  import { ApiError, unwrap } from '#lib/request.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t, tn } from '#lib/ui-text/index.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
   import DeliveryFeeSection from './delivery-fee-section.svelte';
 
   interface Recipients {

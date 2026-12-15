@@ -7,13 +7,13 @@
   import { P } from '@mia/permissions';
   import ClockIcon from '@lucide/svelte/icons/clock';
 
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-  import { Spinner } from '$lib/components/ui/spinner/index.js';
-  import { api } from '~/lib/api';
-  import { ApiError, unwrap } from '~/lib/request';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+  import { Spinner } from '#lib/components/ui/spinner/index.js';
+  import { api } from '#lib/api.ts';
+  import { ApiError, unwrap } from '#lib/request.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import BackupTree from './backup-tree.svelte';
   import { isInFlight, type BackupOverview, type BackupRun } from './backup-types';
   import ManualBackupForm from './manual-backup-form.svelte';

@@ -9,20 +9,20 @@
   only from the access screen, by somebody else.
 -->
 <script lang="ts">
-  import { t, tn } from '~/lib/ui-text';
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-  import { groupSummary } from '~/lib/access/access';
-  import { api } from '~/lib/api';
-  import PageHeader from '~/lib/components/page-header.svelte';
-  import ResourceView from '~/lib/components/resource-view.svelte';
-  import { orDash, relativeTime } from '~/lib/format';
-  import DetailsForm from '~/lib/profile/details-form.svelte';
-  import PasswordForm from '~/lib/profile/password-form.svelte';
-  import type { Profile } from '~/lib/profile/profile';
-  import { unwrap } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
+  import { t, tn } from '#lib/ui-text/index.ts';
+  import { Badge } from '#lib/components/ui/badge/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+  import { groupSummary } from '#lib/access/access.ts';
+  import { api } from '#lib/api.ts';
+  import PageHeader from '#lib/components/page-header.svelte';
+  import ResourceView from '#lib/components/resource-view.svelte';
+  import { orDash, relativeTime } from '#lib/format.ts';
+  import DetailsForm from '#lib/profile/details-form.svelte';
+  import PasswordForm from '#lib/profile/password-form.svelte';
+  import type { Profile } from '#lib/profile/profile.ts';
+  import { unwrap } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
 
   const profile = new Resource<Profile, null>(
     () => null,

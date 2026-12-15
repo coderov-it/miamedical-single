@@ -1,7 +1,7 @@
 import type { BlogPostStatus } from '@mia/validators';
 
-import { NEUTRAL_TONE, type StatusMeta, type StatusTone } from '~/lib/orders/status';
-import { type MessageKey, t } from '~/lib/ui-text';
+import { NEUTRAL_TONE, type StatusMeta, type StatusTone } from '#lib/orders/status.ts';
+import { type MessageKey, t } from '#lib/ui-text/index.ts';
 
 export const BLOG_STATUS_TONE: Record<BlogPostStatus, StatusTone & { labelKey: MessageKey }> = {
   draft: {

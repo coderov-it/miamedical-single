@@ -2,13 +2,13 @@
 <script lang="ts">
   import { toast } from 'svelte-sonner';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { Spinner } from '$lib/components/ui/spinner/index.js';
-  import { api } from '~/lib/api';
-  import { relativeTime } from '~/lib/format';
-  import { errorMessage, unwrap } from '~/lib/request';
-  import type { AttentionRow } from '~/lib/returns/types';
-  import { t, tn } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { Spinner } from '#lib/components/ui/spinner/index.js';
+  import { api } from '#lib/api.ts';
+  import { relativeTime } from '#lib/format.ts';
+  import { errorMessage, unwrap } from '#lib/request.ts';
+  import type { AttentionRow } from '#lib/returns/types.ts';
+  import { t, tn } from '#lib/ui-text/index.ts';
 
   interface Props {
     row: AttentionRow;
@@ -52,9 +52,7 @@
 </script>
 
 <!-- One row while the actions span the card's width, stacked once they get a column. -->
-<div
-  class="flex flex-col gap-1.5 @2xl:flex-row @2xl:items-center @6xl:flex-col @6xl:items-stretch"
->
+<div class="flex flex-col gap-1.5 @2xl:flex-row @2xl:items-center @6xl:flex-col @6xl:items-stretch">
   <p
     class="min-w-0 truncate rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-xs @2xl:flex-1"
     title={callout}

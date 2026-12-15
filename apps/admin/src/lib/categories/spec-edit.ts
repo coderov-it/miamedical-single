@@ -7,7 +7,7 @@
  * reorders. `uid` is a client-only stable key; it is stripped on the way out.
  */
 
-import { localizedOrNull, SOURCE_LANGUAGE } from '~/lib/i18n';
+import { localizedOrNull, SOURCE_LANGUAGE } from '#lib/i18n/index.ts';
 
 export interface Localized {
   it: string;
@@ -74,4 +74,4 @@ export function toSpecsPayload(specs: SpecEdit[]) {
    registry — the two-argument `toLocalized(it, en)` could not take a third
    language without touching every call site. Re-exported here so the category
    editors keep one import. */
-export { cloneLocalized, localizedFrom, localizedOrNull } from '~/lib/i18n';
+export { cloneLocalized, localizedFrom, localizedOrNull } from '#lib/i18n/index.ts';

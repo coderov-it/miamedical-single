@@ -2,13 +2,13 @@
 <script lang="ts">
   import { toast } from 'svelte-sonner';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Dialog from '$lib/components/ui/dialog/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { api } from '~/lib/api';
-  import BusyButton from '~/lib/components/busy-button.svelte';
-  import { errorMessage, unwrap } from '~/lib/request';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Dialog from '#lib/components/ui/dialog/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { api } from '#lib/api.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
+  import { errorMessage, unwrap } from '#lib/request.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     contract: { id: string; number: string };

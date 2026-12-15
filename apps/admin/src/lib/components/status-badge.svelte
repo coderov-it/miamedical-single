@@ -4,9 +4,9 @@
   places.
 -->
 <script lang="ts">
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import { cn } from '$lib/utils.js';
-  import { orderStatusMeta, paymentStatusMeta } from '~/lib/orders/status';
+  import { Badge } from '#lib/components/ui/badge/index.js';
+  import { cn } from '#lib/utils.js';
+  import { orderStatusMeta, paymentStatusMeta } from '#lib/orders/status.ts';
 
   interface Props {
     status: string;

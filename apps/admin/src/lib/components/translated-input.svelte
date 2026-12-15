@@ -14,11 +14,11 @@
   input, as the thing being translated.
 -->
 <script lang="ts">
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import { Textarea } from '$lib/components/ui/textarea/index.js';
-  import { useContentLang } from '~/lib/content-lang.svelte';
-  import { type LocalizedValue, setTextFor, SOURCE_LANGUAGE, textFor } from '~/lib/i18n';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import { Textarea } from '#lib/components/ui/textarea/index.js';
+  import { useContentLang } from '#lib/content-lang.svelte.ts';
+  import { type LocalizedValue, setTextFor, SOURCE_LANGUAGE, textFor } from '#lib/i18n/index.ts';
 
   import TranslationGaps from './translation-gaps.svelte';
 

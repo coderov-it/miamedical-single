@@ -1,6 +1,6 @@
 <!-- Tooltip body shared by the bar and line charts: bucket title, then the formatted value. -->
 <script lang="ts">
-  import * as Chart from '$lib/components/ui/chart/index.js';
+  import * as Chart from '#lib/components/ui/chart/index.js';
 
   import type { TrendModel } from './types';
 

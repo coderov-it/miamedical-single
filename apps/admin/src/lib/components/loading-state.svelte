@@ -14,7 +14,7 @@
   control (BusyButton / BusyLabel), not on the page.
 -->
 <script lang="ts">
-  import { cn } from '$lib/utils.js';
+  import { cn } from '#lib/utils.js';
 
   interface Props {
     /** What is loading, as a sentence. Spoken once through `role="status"`. */

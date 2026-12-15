@@ -7,8 +7,8 @@
  * drift — an editor whose dirty check forgets a field silently loses that
  * field's edits to the navigation guard.
  */
-import type { LocalizedValue } from '~/lib/i18n';
-import { SOURCE_LANGUAGE } from '~/lib/i18n';
+import type { LocalizedValue } from '#lib/i18n/index.ts';
+import { SOURCE_LANGUAGE } from '#lib/i18n/index.ts';
 
 export interface Draft {
   title: LocalizedValue;

@@ -1,4 +1,4 @@
-import { t } from '~/lib/ui-text';
+import { t } from '#lib/ui-text/index.ts';
 
 /**
  * The one place responses are unwrapped. Every server error travels as

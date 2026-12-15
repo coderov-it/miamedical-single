@@ -1,11 +1,11 @@
 <!-- Products ranked by page views, with how many of those views ended in an order. -->
 <script lang="ts">
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-  import { EM_DASH, formatNumber } from '~/lib/format';
-  import { routes } from '~/lib/routes';
-  import { t, tn } from '~/lib/ui-text';
+  import { Badge } from '#lib/components/ui/badge/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+  import { EM_DASH, formatNumber } from '#lib/format.ts';
+  import { routes } from '#lib/routes.ts';
+  import { t, tn } from '#lib/ui-text/index.ts';
 
   import { formatPercent } from './format';
   import { modeLabel } from './mode-label';

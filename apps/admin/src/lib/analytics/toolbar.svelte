@@ -1,9 +1,9 @@
 <!-- Range presets, custom dates and the bucket switch. State lives in the URL; this only reports changes. -->
 <script lang="ts">
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { Spinner } from '$lib/components/ui/spinner/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { type MessageKey, t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { Spinner } from '#lib/components/ui/spinner/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { type MessageKey, t } from '#lib/ui-text/index.ts';
 
   import {
     BUCKETS,

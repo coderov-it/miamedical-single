@@ -6,18 +6,18 @@
   import { untrack } from 'svelte';
   import { toast } from 'svelte-sonner';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import * as Select from '$lib/components/ui/select/index.js';
-  import { Switch } from '$lib/components/ui/switch/index.js';
-  import { api } from '~/lib/api';
-  import SortableList from '~/lib/components/sortable-list.svelte';
-  import TranslatedInput from '~/lib/components/translated-input.svelte';
-  import { errorFields, errorMessage, unwrap } from '~/lib/request';
-  import { session } from '~/lib/session.svelte';
-  import { uiLang } from '~/lib/ui-lang.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import * as Select from '#lib/components/ui/select/index.js';
+  import { Switch } from '#lib/components/ui/switch/index.js';
+  import { api } from '#lib/api.ts';
+  import SortableList from '#lib/components/sortable-list.svelte';
+  import TranslatedInput from '#lib/components/translated-input.svelte';
+  import { errorFields, errorMessage, unwrap } from '#lib/request.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { uiLang } from '#lib/ui-lang.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import type { AdminProduct, Localized, TabProps } from './shared';
   import { localizedOf, localizedOrNull, sameAsSaved } from './shared';
   import TabPanel from './tab-panel.svelte';
@@ -251,9 +251,9 @@
 
             {#if question.questionValueType === 'string' || question.questionValueType === 'text'}
               <div>
-                <Label class="mb-1.5" for="q-len-{question.uid}"
-                  >{t('products.questionMaxLength')}</Label
-                >
+                <Label class="mb-1.5" for="q-len-{question.uid}">
+                  {t('products.questionMaxLength')}
+                </Label>
                 <Input
                   id="q-len-{question.uid}"
                   type="number"
@@ -287,9 +287,9 @@
                 {#each question.options as option (option.uid)}
                   <div class="flex items-end gap-2">
                     <div>
-                      <Label class="mb-1 text-xs" for="q-opt-{option.uid}"
-                        >{t('products.optionValue')}</Label
-                      >
+                      <Label class="mb-1 text-xs" for="q-opt-{option.uid}">
+                        {t('products.optionValue')}
+                      </Label>
                       <Input
                         id="q-opt-{option.uid}"
                         bind:value={option.value}

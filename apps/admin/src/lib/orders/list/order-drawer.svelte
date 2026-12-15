@@ -1,13 +1,13 @@
 <script lang="ts">
-  import * as Sheet from '$lib/components/ui/sheet/index.js';
-  import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-  import StatusBadge from '~/lib/components/status-badge.svelte';
-  import { formatDate } from '~/lib/format';
-  import OrderDetailView from '~/lib/orders/order-detail-view.svelte';
-  import type { OrderDetail } from '~/lib/orders/types';
-  import type { Resource } from '~/lib/resource.svelte';
-  import { routes } from '~/lib/routes';
-  import { t } from '~/lib/ui-text';
+  import * as Sheet from '#lib/components/ui/sheet/index.js';
+  import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+  import StatusBadge from '#lib/components/status-badge.svelte';
+  import { formatDate } from '#lib/format.ts';
+  import OrderDetailView from '#lib/orders/order-detail-view.svelte';
+  import type { OrderDetail } from '#lib/orders/types.ts';
+  import type { Resource } from '#lib/resource.svelte.ts';
+  import { routes } from '#lib/routes.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     openId: string | null;

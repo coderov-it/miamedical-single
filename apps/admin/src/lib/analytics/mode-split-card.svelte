@@ -1,8 +1,8 @@
 <!-- Rental vs sale as shares of revenue: one stacked bar, two figures. -->
 <script lang="ts">
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { formatMoney } from '~/lib/format';
-  import { t } from '~/lib/ui-text';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { formatMoney } from '#lib/format.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   import { formatPercent } from './format';
   import { modeLabel } from './mode-label';

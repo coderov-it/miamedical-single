@@ -6,10 +6,10 @@
 <script lang="ts">
   import CheckIcon from '@lucide/svelte/icons/check';
 
-  import { cn } from '$lib/utils.js';
-  import NumberStepper from '~/lib/components/number-stepper.svelte';
-  import { formatMoney } from '~/lib/format';
-  import { t } from '~/lib/ui-text';
+  import { cn } from '#lib/utils.js';
+  import NumberStepper from '#lib/components/number-stepper.svelte';
+  import { formatMoney } from '#lib/format.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import type { LineDraft } from './line-draft';
   import { UNIT_LABELS } from './types';
 

@@ -4,15 +4,15 @@
   import { untrack } from 'svelte';
   import { toast } from 'svelte-sonner';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import { Switch } from '$lib/components/ui/switch/index.js';
-  import { api } from '~/lib/api';
-  import SortableList from '~/lib/components/sortable-list.svelte';
-  import TranslatedInput from '~/lib/components/translated-input.svelte';
-  import { errorFields, errorMessage, unwrap } from '~/lib/request';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import { Switch } from '#lib/components/ui/switch/index.js';
+  import { api } from '#lib/api.ts';
+  import SortableList from '#lib/components/sortable-list.svelte';
+  import TranslatedInput from '#lib/components/translated-input.svelte';
+  import { errorFields, errorMessage, unwrap } from '#lib/request.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import type { AdminProduct, Localized, TabProps } from './shared';
   import { localizedOf, localizedOrNull, sameAsSaved } from './shared';
   import TabPanel from './tab-panel.svelte';

@@ -6,12 +6,12 @@
 <script lang="ts">
   import { P } from '@mia/permissions';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import OrderPaymentDialog from '~/lib/orders/order-payment-dialog.svelte';
-  import type { OrderDetail } from '~/lib/orders/types';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import OrderPaymentDialog from '#lib/orders/order-payment-dialog.svelte';
+  import type { OrderDetail } from '#lib/orders/types.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     order: OrderDetail;

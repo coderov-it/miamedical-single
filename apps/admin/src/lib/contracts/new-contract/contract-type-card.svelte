@@ -1,8 +1,8 @@
 <script lang="ts">
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { Checkbox } from '$lib/components/ui/checkbox/index.js';
-  import { variantLabel } from '~/lib/contracts/status';
-  import { t } from '~/lib/ui-text';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { Checkbox } from '#lib/components/ui/checkbox/index.js';
+  import { variantLabel } from '#lib/contracts/status.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import type { ContractForm } from './contract-form.svelte';
 
   let { form }: { form: ContractForm } = $props();

@@ -11,9 +11,9 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
 
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import { parseMoney, toMoneyText } from '~/lib/money.ts';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import { parseMoney, toMoneyText } from '#lib/money.ts';
 
   interface Props {
     label: string;

@@ -1,5 +1,5 @@
-import type { StatusMeta } from '~/lib/orders/status';
-import { type MessageKey, t } from '~/lib/ui-text';
+import type { StatusMeta } from '#lib/orders/status.ts';
+import { type MessageKey, t } from '#lib/ui-text/index.ts';
 
 /**
  * A failed email on the order timeline. The server writes `field: 'email'` with

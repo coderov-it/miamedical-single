@@ -4,9 +4,9 @@ import type {
   NotificationView,
 } from '@mia/validators';
 
-import { api, apiUrl } from '~/lib/api';
-import { unwrapFull } from '~/lib/request';
-import { t } from '~/lib/ui-text';
+import { api, apiUrl } from '#lib/api.ts';
+import { unwrapFull } from '#lib/request.ts';
+import { t } from '#lib/ui-text/index.ts';
 
 /**
  * The operator's live feed.

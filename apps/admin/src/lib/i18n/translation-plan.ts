@@ -8,7 +8,7 @@ import {
   type TargetLanguageCode,
   textFor,
 } from './languages.ts';
-import { t } from '~/lib/ui-text';
+import { t } from '#lib/ui-text/index.ts';
 
 /**
  * Who gets translated, and who must be left alone.

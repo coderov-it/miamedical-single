@@ -13,13 +13,13 @@
   import EyeOffIcon from '@lucide/svelte/icons/eye-off';
   import { toast } from 'svelte-sonner';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Popover from '$lib/components/ui/popover/index.js';
-  import * as Select from '$lib/components/ui/select/index.js';
-  import { Spinner } from '$lib/components/ui/spinner/index.js';
-  import { api } from '~/lib/api';
-  import { errorMessage, unwrap } from '~/lib/request';
-  import { type MessageKey, t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Popover from '#lib/components/ui/popover/index.js';
+  import * as Select from '#lib/components/ui/select/index.js';
+  import { Spinner } from '#lib/components/ui/spinner/index.js';
+  import { api } from '#lib/api.ts';
+  import { errorMessage, unwrap } from '#lib/request.ts';
+  import { type MessageKey, t } from '#lib/ui-text/index.ts';
 
   type Status = 'draft' | 'active' | 'archived';
 
@@ -131,9 +131,9 @@
         : t('components.productUnpublishHint')}
     </p>
     <div class="flex justify-end gap-2">
-      <Button size="sm" variant="destructive" onclick={() => (pending = null)}
-        >{t('common.cancel')}</Button
-      >
+      <Button size="sm" variant="destructive" onclick={() => (pending = null)}>
+        {t('common.cancel')}
+      </Button>
       <Button size="sm" aria-busy={busy} onclick={() => void confirm()}>
         {#if busy}<Spinner />{t('common.saving')}{:else}{t('common.confirm')}{/if}
       </Button>

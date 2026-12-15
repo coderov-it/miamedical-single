@@ -7,11 +7,11 @@
   import ShoppingCartIcon from '@lucide/svelte/icons/shopping-cart';
   import type { Component } from 'svelte';
 
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-  import InfoHint from '~/lib/components/info-hint.svelte';
-  import { EM_DASH, formatMoney, formatNumber } from '~/lib/format';
-  import { t } from '~/lib/ui-text';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+  import InfoHint from '#lib/components/info-hint.svelte';
+  import { EM_DASH, formatMoney, formatNumber } from '#lib/format.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   import { formatPercent } from './format';
   import { percentChange } from './range';
@@ -105,8 +105,9 @@
             {tile.label}
             {#if tile.info}
               {#if tile.info === 'views'}
-                <InfoHint label={t('analytics.viewsInfoLabel')}>{t('analytics.viewsInfo')}</InfoHint
-                >
+                <InfoHint label={t('analytics.viewsInfoLabel')}>
+                  {t('analytics.viewsInfo')}
+                </InfoHint>
               {:else}
                 <InfoHint label={t('analytics.revenueBasisLabel')}>
                   {t('analytics.revenueBasis')}

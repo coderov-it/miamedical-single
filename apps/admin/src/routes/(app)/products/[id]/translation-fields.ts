@@ -4,9 +4,9 @@ import {
   localizedFrom,
   type PlanField,
   SOURCE_LANGUAGE,
-} from '~/lib/i18n';
+} from '#lib/i18n/index.ts';
 
-import { type MessageKey, t } from '~/lib/ui-text';
+import { type MessageKey, t } from '#lib/ui-text/index.ts';
 
 import type { AdminCategory, AdminProduct } from './shared';
 

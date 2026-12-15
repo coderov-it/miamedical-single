@@ -9,26 +9,26 @@
   import type { InferResponseType } from 'hono/client';
   import { toast } from 'svelte-sonner';
 
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import { Button, buttonVariants } from '$lib/components/ui/button/index.js';
-  import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
-  import * as Empty from '$lib/components/ui/empty/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import * as Table from '$lib/components/ui/table/index.js';
-  import { cn } from '$lib/utils.js';
-  import { api, API_BASE } from '~/lib/api';
-  import ListCard from '~/lib/components/list-card.svelte';
-  import PageHeader from '~/lib/components/page-header.svelte';
-  import { formatDate, formatMoney, formatNumber } from '~/lib/format';
-  import { orderStatusMeta, paymentStatusMeta } from '~/lib/orders/status';
-  import { datePresets, PAYMENT_STATUS_ORDER } from '~/lib/payments/status';
-  import { QueryDraft, QueryState } from '~/lib/query-state.svelte';
-  import { errorMessage, unwrap, unwrapFull } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { routes } from '~/lib/routes';
-  import { session } from '~/lib/session.svelte';
-  import { type MessageKey, t } from '~/lib/ui-text';
-  import BusyButton from '~/lib/components/busy-button.svelte';
+  import { Badge } from '#lib/components/ui/badge/index.js';
+  import { Button, buttonVariants } from '#lib/components/ui/button/index.js';
+  import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
+  import * as Empty from '#lib/components/ui/empty/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import * as Table from '#lib/components/ui/table/index.js';
+  import { cn } from '#lib/utils.js';
+  import { api, API_BASE } from '#lib/api.ts';
+  import ListCard from '#lib/components/list-card.svelte';
+  import PageHeader from '#lib/components/page-header.svelte';
+  import { formatDate, formatMoney, formatNumber } from '#lib/format.ts';
+  import { orderStatusMeta, paymentStatusMeta } from '#lib/orders/status.ts';
+  import { datePresets, PAYMENT_STATUS_ORDER } from '#lib/payments/status.ts';
+  import { QueryDraft, QueryState } from '#lib/query-state.svelte.ts';
+  import { errorMessage, unwrap, unwrapFull } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { routes } from '#lib/routes.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { type MessageKey, t } from '#lib/ui-text/index.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
 
   type ListResponse = InferResponseType<typeof api.api.admin.payments.$get, 200>;
 

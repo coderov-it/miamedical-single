@@ -1,4 +1,4 @@
-import { api } from '~/lib/api';
+import { api } from '#lib/api.ts';
 import {
   buildTranslations,
   type LanguageCode,
@@ -7,9 +7,9 @@ import {
   SOURCE_LANGUAGE,
   TARGET_LANGUAGE_CODES,
   type TargetLanguageCode,
-} from '~/lib/i18n';
-import { unwrap } from '~/lib/request';
-import { slugify } from '~/lib/slug';
+} from '#lib/i18n/index.ts';
+import { unwrap } from '#lib/request.ts';
+import { slugify } from '#lib/slug.ts';
 
 import type { AdminProduct, Localized } from './shared';
 

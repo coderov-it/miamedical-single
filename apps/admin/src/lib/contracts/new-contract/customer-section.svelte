@@ -3,14 +3,14 @@
   import UserSearchIcon from '@lucide/svelte/icons/user-search';
   import { toast } from 'svelte-sonner';
 
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import { cn } from '$lib/utils.js';
-  import { api } from '~/lib/api';
-  import { Resource } from '~/lib/resource.svelte';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import { cn } from '#lib/utils.js';
+  import { api } from '#lib/api.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import type { ContractForm } from './contract-form.svelte';
   import { CUSTOMER_TYPES, RESULT_ROW_CLASS, type CustomerMatches } from './types';
 

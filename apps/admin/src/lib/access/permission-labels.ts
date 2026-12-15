@@ -22,7 +22,7 @@ import {
   type PermissionGroup,
 } from '@mia/permissions';
 
-import { tOptional } from '~/lib/ui-text';
+import { tOptional } from '#lib/ui-text/index.ts';
 
 /** A definition, or just its key (`order:read`) when the caller only has that. */
 export function permissionLabel(permission: PermissionDefinition | string): string {

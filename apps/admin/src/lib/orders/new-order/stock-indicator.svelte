@@ -1,7 +1,7 @@
 <!-- Units on the shelf, as a dot and a few words: out, running low, or plenty. -->
 <script lang="ts">
-  import { cn } from '$lib/utils.js';
-  import { t } from '~/lib/ui-text';
+  import { cn } from '#lib/utils.js';
+  import { t } from '#lib/ui-text/index.ts';
 
   let { stock }: { stock: number } = $props();
 

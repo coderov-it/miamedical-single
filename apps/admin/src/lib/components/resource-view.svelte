@@ -12,10 +12,10 @@
   import CircleAlertIcon from '@lucide/svelte/icons/circle-alert';
   import type { Snippet } from 'svelte';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Empty from '$lib/components/ui/empty/index.js';
-  import DetailSkeleton from '~/lib/components/detail-skeleton.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Empty from '#lib/components/ui/empty/index.js';
+  import DetailSkeleton from '#lib/components/detail-skeleton.svelte';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     resource: {

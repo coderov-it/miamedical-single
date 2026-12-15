@@ -13,9 +13,9 @@
 <script lang="ts">
   import { beforeNavigate, goto } from '$app/navigation';
 
-  import * as AlertDialog from '$lib/components/ui/alert-dialog/index.js';
-  import type { DirtyState } from '~/lib/dirty.svelte';
-  import { t } from '~/lib/ui-text';
+  import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
+  import type { DirtyState } from '#lib/dirty.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     dirty: DirtyState;

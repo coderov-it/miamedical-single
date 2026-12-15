@@ -13,23 +13,23 @@
   import type { InferResponseType } from 'hono/client';
   import { toast } from 'svelte-sonner';
 
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-  import { cn } from '$lib/utils.js';
-  import { api } from '~/lib/api';
-  import BusyButton from '~/lib/components/busy-button.svelte';
-  import { formatDate, formatMoney } from '~/lib/format';
-  import ExtendDialog from '~/lib/rentals/extend-dialog.svelte';
-  import ExtensionCancelDialog from '~/lib/rentals/extension-cancel-dialog.svelte';
-  import ExtensionPaymentDialog from '~/lib/rentals/extension-payment-dialog.svelte';
-  import { extensionStatusMeta, paymentMethodLabel } from '~/lib/rentals/extension-status';
-  import { errorMessage, unwrap } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { contractStatusMeta } from '~/lib/contracts/status';
-  import { session } from '~/lib/session.svelte';
-  import { type MessageKey, t, tn } from '~/lib/ui-text';
+  import { Badge } from '#lib/components/ui/badge/index.js';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+  import { cn } from '#lib/utils.js';
+  import { api } from '#lib/api.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
+  import { formatDate, formatMoney } from '#lib/format.ts';
+  import ExtendDialog from '#lib/rentals/extend-dialog.svelte';
+  import ExtensionCancelDialog from '#lib/rentals/extension-cancel-dialog.svelte';
+  import ExtensionPaymentDialog from '#lib/rentals/extension-payment-dialog.svelte';
+  import { extensionStatusMeta, paymentMethodLabel } from '#lib/rentals/extension-status.ts';
+  import { errorMessage, unwrap } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { contractStatusMeta } from '#lib/contracts/status.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { type MessageKey, t, tn } from '#lib/ui-text/index.ts';
 
   type Overview = InferResponseType<
     (typeof api.api.admin)['rental-extensions']['by-order'][':orderId']['$get'],

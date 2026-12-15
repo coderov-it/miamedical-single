@@ -1,8 +1,8 @@
 <script lang="ts">
   import PanelLeftIcon from '@lucide/svelte/icons/panel-left';
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { t } from '~/lib/ui-text';
-  import { cn } from '$lib/utils.js';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { t } from '#lib/ui-text/index.ts';
+  import { cn } from '#lib/utils.js';
   import { useSidebar } from './context.svelte.js';
   import type { ComponentProps } from 'svelte';
 

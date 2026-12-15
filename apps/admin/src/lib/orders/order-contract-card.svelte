@@ -4,23 +4,23 @@
   import type { InferResponseType } from 'hono/client';
   import { toast } from 'svelte-sonner';
 
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-  import { cn } from '$lib/utils.js';
-  import { api } from '~/lib/api';
-  import BusyButton from '~/lib/components/busy-button.svelte';
-  import LinkCopier from '~/lib/components/link-copier.svelte';
-  import { contractSigningLink } from '~/lib/contracts/signing-link';
-  import { contractStatusMeta, variantLabel } from '~/lib/contracts/status';
-  import { formatDate, formatDateTime } from '~/lib/format';
-  import type { OrderDetail } from '~/lib/orders/types';
-  import { errorMessage, unwrap } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { routes } from '~/lib/routes';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Badge } from '#lib/components/ui/badge/index.js';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+  import { cn } from '#lib/utils.js';
+  import { api } from '#lib/api.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
+  import LinkCopier from '#lib/components/link-copier.svelte';
+  import { contractSigningLink } from '#lib/contracts/signing-link.ts';
+  import { contractStatusMeta, variantLabel } from '#lib/contracts/status.ts';
+  import { formatDate, formatDateTime } from '#lib/format.ts';
+  import type { OrderDetail } from '#lib/orders/types.ts';
+  import { errorMessage, unwrap } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { routes } from '#lib/routes.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   let { order }: { order: OrderDetail } = $props();
 

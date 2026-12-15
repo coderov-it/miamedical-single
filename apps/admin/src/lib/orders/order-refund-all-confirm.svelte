@@ -1,10 +1,10 @@
 <!-- Moving an order to `refunded` refunds whatever is left of its net value; say so before it happens. -->
 <script lang="ts">
-  import * as AlertDialog from '$lib/components/ui/alert-dialog/index.js';
-  import { formatMoney } from '~/lib/format';
-  import type { OrderDetail } from '~/lib/orders/types';
-  import { orderStatusMeta } from '~/lib/orders/status';
-  import { t } from '~/lib/ui-text';
+  import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
+  import { formatMoney } from '#lib/format.ts';
+  import type { OrderDetail } from '#lib/orders/types.ts';
+  import { orderStatusMeta } from '#lib/orders/status.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     order: OrderDetail;

@@ -9,6 +9,6 @@
 
 import type { InferResponseType } from 'hono/client';
 
-import type { api } from '~/lib/api';
+import type { api } from '#lib/api.ts';
 
 export type Profile = InferResponseType<typeof api.api.auth.profile.$get, 200>['data'];

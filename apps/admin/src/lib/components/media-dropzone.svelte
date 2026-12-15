@@ -25,19 +25,19 @@
   import type { MediaProfileName } from '@mia/validators';
   import { flip } from 'svelte/animate';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as ButtonGroup from '$lib/components/ui/button-group/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import { cn } from '$lib/utils.js';
-  import { api, mediaUrl } from '~/lib/api';
-  import FileDropButton from '~/lib/components/file-drop-button.svelte';
-  import { useContentLang } from '~/lib/content-lang.svelte';
-  import { formatBytes } from '~/lib/format';
-  import { uploadFile } from '~/lib/media/upload';
-  import { Reorder } from '~/lib/reorder.svelte';
-  import { t, tn } from '~/lib/ui-text';
-  import type { LocalizedOptional } from '~/lib/i18n';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as ButtonGroup from '#lib/components/ui/button-group/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import { cn } from '#lib/utils.js';
+  import { api, mediaUrl } from '#lib/api.ts';
+  import FileDropButton from '#lib/components/file-drop-button.svelte';
+  import { useContentLang } from '#lib/content-lang.svelte.ts';
+  import { formatBytes } from '#lib/format.ts';
+  import { uploadFile } from '#lib/media/upload.ts';
+  import { Reorder } from '#lib/reorder.svelte.ts';
+  import { t, tn } from '#lib/ui-text/index.ts';
+  import type { LocalizedOptional } from '#lib/i18n/index.ts';
 
   export interface MediaItem {
     path: string;

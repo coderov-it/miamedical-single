@@ -4,19 +4,19 @@
   import type { InferResponseType } from 'hono/client';
   import { toast } from 'svelte-sonner';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-  import { api } from '~/lib/api';
-  import BusyButton from '~/lib/components/busy-button.svelte';
-  import LinkCopier from '~/lib/components/link-copier.svelte';
-  import { formatDateTime } from '~/lib/format';
-  import type { OrderDetail } from '~/lib/orders/types';
-  import { sendTermination, terminationSigningLink } from '~/lib/rentals/termination';
-  import { errorMessage, unwrap } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+  import { api } from '#lib/api.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
+  import LinkCopier from '#lib/components/link-copier.svelte';
+  import { formatDateTime } from '#lib/format.ts';
+  import type { OrderDetail } from '#lib/orders/types.ts';
+  import { sendTermination, terminationSigningLink } from '#lib/rentals/termination.ts';
+  import { errorMessage, unwrap } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     order: OrderDetail;

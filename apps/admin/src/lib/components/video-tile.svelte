@@ -12,11 +12,11 @@
   import XIcon from '@lucide/svelte/icons/x';
   import { isExternalVideo, VIDEO_IFRAME_ALLOW, videoEmbedUrl } from '@mia/validators';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as ButtonGroup from '$lib/components/ui/button-group/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import type { ContentLanguage } from '~/lib/content-lang.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as ButtonGroup from '#lib/components/ui/button-group/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import type { ContentLanguage } from '#lib/content-lang.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import type { VideoItem } from './video-field.svelte';
 
   interface Props {

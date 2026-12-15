@@ -1,7 +1,7 @@
 import type { InferResponseType } from 'hono/client';
 
-import { api } from '~/lib/api';
-import type { MessageKey } from '~/lib/ui-text';
+import { api } from '#lib/api.ts';
+import type { MessageKey } from '#lib/ui-text/index.ts';
 
 export type AccountMatches = InferResponseType<
   (typeof api.api.admin.orders)['customer-accounts']['$get'],

@@ -19,7 +19,7 @@
 <script lang="ts">
   import { navigating } from '$app/state';
 
-  import { t } from '~/lib/ui-text';
+  import { t } from '#lib/ui-text/index.ts';
 
   const DELAY = 150;
 

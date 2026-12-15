@@ -7,24 +7,24 @@
 <script lang="ts">
   import { toast } from 'svelte-sonner';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { Checkbox } from '$lib/components/ui/checkbox/index.js';
-  import * as Dialog from '$lib/components/ui/dialog/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import * as RadioGroup from '$lib/components/ui/radio-group/index.js';
-  import { api } from '~/lib/api';
-  import BusyButton from '~/lib/components/busy-button.svelte';
-  import CopyField from '~/lib/components/copy-field.svelte';
-  import { focusFirstIssue } from '~/lib/form-gate';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { Checkbox } from '#lib/components/ui/checkbox/index.js';
+  import * as Dialog from '#lib/components/ui/dialog/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import * as RadioGroup from '#lib/components/ui/radio-group/index.js';
+  import { api } from '#lib/api.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
+  import CopyField from '#lib/components/copy-field.svelte';
+  import { focusFirstIssue } from '#lib/form-gate.ts';
   import {
     fieldLabelKey,
     missingDetails,
     linkProblem,
     type LinkSteps,
-  } from '~/lib/orders/manual-order';
-  import type { OrderDetail } from '~/lib/orders/types';
-  import { errorFields, errorMessage, unwrap } from '~/lib/request';
-  import { type MessageKey, t } from '~/lib/ui-text';
+  } from '#lib/orders/manual-order.ts';
+  import type { OrderDetail } from '#lib/orders/types.ts';
+  import { errorFields, errorMessage, unwrap } from '#lib/request.ts';
+  import { type MessageKey, t } from '#lib/ui-text/index.ts';
 
   interface Props {
     order: OrderDetail;

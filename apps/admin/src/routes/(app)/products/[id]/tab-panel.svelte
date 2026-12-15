@@ -11,11 +11,11 @@
   import CircleAlertIcon from '@lucide/svelte/icons/circle-alert';
   import type { Snippet } from 'svelte';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import * as Popover from '$lib/components/ui/popover/index.js';
-  import BusyButton from '~/lib/components/busy-button.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import * as Popover from '#lib/components/ui/popover/index.js';
+  import BusyButton from '#lib/components/busy-button.svelte';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     title: string;

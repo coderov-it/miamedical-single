@@ -7,9 +7,9 @@
   import MapPinIcon from '@lucide/svelte/icons/map-pin';
   import PhoneIcon from '@lucide/svelte/icons/phone';
 
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { t } from '~/lib/ui-text';
+  import { Badge } from '#lib/components/ui/badge/index.js';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { t } from '#lib/ui-text/index.ts';
   import type { OrderForm } from './order-form.svelte';
   import { CUSTOMER_TYPES } from './types';
 

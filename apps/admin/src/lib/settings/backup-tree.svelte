@@ -9,8 +9,8 @@
   import FolderIcon from '@lucide/svelte/icons/folder';
   import FolderOpenIcon from '@lucide/svelte/icons/folder-open';
 
-  import * as Collapsible from '$lib/components/ui/collapsible/index.js';
-  import { t, tn } from '~/lib/ui-text';
+  import * as Collapsible from '#lib/components/ui/collapsible/index.js';
+  import { t, tn } from '#lib/ui-text/index.ts';
   import BackupFileRow from './backup-file-row.svelte';
   import { buildBackupDays, type BackupRun } from './backup-types';
 

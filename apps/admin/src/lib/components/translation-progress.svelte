@@ -15,9 +15,9 @@
   listing it would put a permanent green tick next to every row.
 -->
 <script lang="ts">
-  import { cn } from '$lib/utils.js';
-  import { languageOf, type LanguageProgress } from '~/lib/i18n';
-  import { type MessageKey, t } from '~/lib/ui-text';
+  import { cn } from '#lib/utils.js';
+  import { languageOf, type LanguageProgress } from '#lib/i18n/index.ts';
+  import { type MessageKey, t } from '#lib/ui-text/index.ts';
 
   interface Props {
     progress: LanguageProgress[];

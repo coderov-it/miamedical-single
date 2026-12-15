@@ -9,15 +9,15 @@
   import CalendarDaysIcon from '@lucide/svelte/icons/calendar-days';
   import type { Snippet } from 'svelte';
 
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import { cn } from '$lib/utils.js';
-  import { mediaUrl } from '~/lib/api';
-  import { formatDate, relativeTime } from '~/lib/format';
-  import { canVisit } from '~/lib/route-access';
-  import type { ReturnUnit } from '~/lib/returns/types';
-  import { routes } from '~/lib/routes';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Badge } from '#lib/components/ui/badge/index.js';
+  import { cn } from '#lib/utils.js';
+  import { mediaUrl } from '#lib/api.ts';
+  import { formatDate, relativeTime } from '#lib/format.ts';
+  import { canVisit } from '#lib/route-access.ts';
+  import type { ReturnUnit } from '#lib/returns/types.ts';
+  import { routes } from '#lib/routes.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     unit: ReturnUnit;

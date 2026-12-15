@@ -1,6 +1,6 @@
 /** The two ways an operator hands the end-of-rental document over. Shared by the rental row and the order card. */
-import { api } from '~/lib/api';
-import { unwrap } from '~/lib/request';
+import { api } from '#lib/api.ts';
+import { unwrap } from '#lib/request.ts';
 
 export async function sendTermination(orderId: string): Promise<void> {
   await unwrap(

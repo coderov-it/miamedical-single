@@ -17,18 +17,18 @@
   import { P } from '@mia/permissions';
   import { toast } from 'svelte-sonner';
 
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import { Checkbox } from '$lib/components/ui/checkbox/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import * as Select from '$lib/components/ui/select/index.js';
-  import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-  import { api } from '~/lib/api';
-  import TranslatedInput from '~/lib/components/translated-input.svelte';
-  import { errorFields, errorMessage, unwrap } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Badge } from '#lib/components/ui/badge/index.js';
+  import { Checkbox } from '#lib/components/ui/checkbox/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import * as Select from '#lib/components/ui/select/index.js';
+  import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+  import { api } from '#lib/api.ts';
+  import TranslatedInput from '#lib/components/translated-input.svelte';
+  import { errorFields, errorMessage, unwrap } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import type { AdminCategory, AdminProduct, Localized, TabProps } from './shared';
   import { localizedOf, localizedOrNull, sameAsSaved } from './shared';
   import TabPanel from './tab-panel.svelte';
@@ -235,9 +235,9 @@
         eighteen chances to word it differently.
       -->
       <div class="rounded-lg border p-4">
-        <Label class="mb-2.5 block text-sm font-medium" for="specs-brand"
-          >{t('products.brand')}</Label
-        >
+        <Label class="mb-2.5 block text-sm font-medium" for="specs-brand">
+          {t('products.brand')}
+        </Label>
         <Input id="specs-brand" bind:value={brand} disabled={!canUpdate} class="max-w-sm" />
       </div>
 
@@ -262,12 +262,12 @@
                 <span class="text-xs text-muted-foreground">({spec.unit})</span>
               {/if}
               <span class="ml-auto flex gap-1">
-                {#if spec.isFilterable}<Badge variant="secondary"
-                    >{t('products.specFilterBadge')}</Badge
-                  >{/if}
-                {#if spec.isComparable}<Badge variant="secondary"
-                    >{t('products.specCompareBadge')}</Badge
-                  >{/if}
+                {#if spec.isFilterable}<Badge variant="secondary">
+                    {t('products.specFilterBadge')}
+                  </Badge>{/if}
+                {#if spec.isComparable}<Badge variant="secondary">
+                    {t('products.specCompareBadge')}
+                  </Badge>{/if}
               </span>
             </div>
 

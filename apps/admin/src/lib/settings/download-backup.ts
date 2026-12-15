@@ -1,7 +1,7 @@
 import { toast } from 'svelte-sonner';
 
-import { API_BASE } from '~/lib/api';
-import { t } from '~/lib/ui-text';
+import { API_BASE } from '#lib/api.ts';
+import { t } from '#lib/ui-text/index.ts';
 import type { BackupRun } from './backup-types';
 
 /** Fetches the dump through the authenticated endpoint and hands it to the browser as a file. */

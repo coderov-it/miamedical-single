@@ -18,11 +18,11 @@
   import type { Snippet } from 'svelte';
   import { flip } from 'svelte/animate';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as ButtonGroup from '$lib/components/ui/button-group/index.js';
-  import { cn } from '$lib/utils.js';
-  import { Reorder } from '~/lib/reorder.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as ButtonGroup from '#lib/components/ui/button-group/index.js';
+  import { cn } from '#lib/utils.js';
+  import { Reorder } from '#lib/reorder.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     items: T[];

@@ -25,7 +25,7 @@ import SlidersHorizontalIcon from '@lucide/svelte/icons/sliders-horizontal';
 import NewspaperIcon from '@lucide/svelte/icons/newspaper';
 import type { Component } from 'svelte';
 
-import type { MessageKey } from '~/lib/ui-text';
+import type { MessageKey } from '#lib/ui-text/index.ts';
 
 import { canVisit, resolveRouteAccess } from './route-access.ts';
 import { routes } from './routes.ts';

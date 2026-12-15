@@ -7,10 +7,10 @@
   import ClipboardCheckIcon from '@lucide/svelte/icons/clipboard-check';
   import WrenchIcon from '@lucide/svelte/icons/wrench';
 
-  import { Spinner } from '$lib/components/ui/spinner/index.js';
-  import { cn } from '$lib/utils.js';
-  import type { ListStatus } from '~/lib/returns/list-status';
-  import { t } from '~/lib/ui-text';
+  import { Spinner } from '#lib/components/ui/spinner/index.js';
+  import { cn } from '#lib/utils.js';
+  import type { ListStatus } from '#lib/returns/list-status.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   export type ReturnsTab = 'pending' | 'attention';
 

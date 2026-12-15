@@ -10,17 +10,17 @@
   import { EXTENSION_PAYMENT_METHODS, type ExtensionPaymentMethod } from '@mia/validators';
   import { toast } from 'svelte-sonner';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Dialog from '$lib/components/ui/dialog/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import * as Select from '$lib/components/ui/select/index.js';
-  import { api } from '~/lib/api';
-  import BusyButton from '~/lib/components/busy-button.svelte';
-  import MoneyInput from '~/lib/components/money-input.svelte';
-  import { focusFirstIssue, type GateField } from '~/lib/form-gate';
-  import { errorFields, errorMessage, unwrap } from '~/lib/request';
-  import { t, tn } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Dialog from '#lib/components/ui/dialog/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import * as Select from '#lib/components/ui/select/index.js';
+  import { api } from '#lib/api.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
+  import MoneyInput from '#lib/components/money-input.svelte';
+  import { focusFirstIssue, type GateField } from '#lib/form-gate.ts';
+  import { errorFields, errorMessage, unwrap } from '#lib/request.ts';
+  import { t, tn } from '#lib/ui-text/index.ts';
   import { paymentMethodLabel } from './extension-status';
 
   interface Props {

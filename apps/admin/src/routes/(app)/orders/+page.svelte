@@ -9,23 +9,23 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Empty from '$lib/components/ui/empty/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { cn } from '$lib/utils.js';
-  import { api } from '~/lib/api';
-  import ListCard from '~/lib/components/list-card.svelte';
-  import PageHeader from '~/lib/components/page-header.svelte';
-  import OrderDrawer from '~/lib/orders/list/order-drawer.svelte';
-  import OrdersKpiStrip from '~/lib/orders/list/orders-kpi-strip.svelte';
-  import OrdersTable from '~/lib/orders/list/orders-table.svelte';
-  import { ORDER_STAGES, stageOfStatus } from '~/lib/orders/status';
-  import { QueryDraft, QueryState } from '~/lib/query-state.svelte';
-  import { unwrap, unwrapFull } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { routes } from '~/lib/routes';
-  import { session } from '~/lib/session.svelte';
-  import { type MessageKey, t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Empty from '#lib/components/ui/empty/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { cn } from '#lib/utils.js';
+  import { api } from '#lib/api.ts';
+  import ListCard from '#lib/components/list-card.svelte';
+  import PageHeader from '#lib/components/page-header.svelte';
+  import OrderDrawer from '#lib/orders/list/order-drawer.svelte';
+  import OrdersKpiStrip from '#lib/orders/list/orders-kpi-strip.svelte';
+  import OrdersTable from '#lib/orders/list/orders-table.svelte';
+  import { ORDER_STAGES, stageOfStatus } from '#lib/orders/status.ts';
+  import { QueryDraft, QueryState } from '#lib/query-state.svelte.ts';
+  import { unwrap, unwrapFull } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { routes } from '#lib/routes.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { type MessageKey, t } from '#lib/ui-text/index.ts';
 
   type ListResponse = InferResponseType<typeof api.api.admin.orders.$get, 200>;
   type OrderDetail = InferResponseType<(typeof api.api.admin.orders)[':id']['$get'], 200>['data'];
@@ -117,10 +117,7 @@
 </script>
 
 <section class="admin-page">
-  <PageHeader
-    eyebrow={t('nav.sales')}
-    title={t('nav.orders')}
-  >
+  <PageHeader eyebrow={t('nav.sales')} title={t('nav.orders')}>
     {#snippet actions()}
       <!-- Stays clickable while a fetch is in flight: a second click supersedes
            the first, and a control that vanishes mid-load reads as broken. -->

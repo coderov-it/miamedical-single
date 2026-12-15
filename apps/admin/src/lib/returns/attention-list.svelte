@@ -5,13 +5,13 @@
 <script lang="ts">
   import WrenchIcon from '@lucide/svelte/icons/wrench';
 
-  import AttentionActions from '~/lib/returns/attention-actions.svelte';
-  import ListStates from '~/lib/returns/list-states.svelte';
-  import type { ListStatus } from '~/lib/returns/list-status';
-  import ReturnUnitCard from '~/lib/returns/return-unit-card.svelte';
-  import type { AttentionRow } from '~/lib/returns/types';
-  import WriteOffDialog from '~/lib/returns/write-off-dialog.svelte';
-  import { t } from '~/lib/ui-text';
+  import AttentionActions from '#lib/returns/attention-actions.svelte';
+  import ListStates from '#lib/returns/list-states.svelte';
+  import type { ListStatus } from '#lib/returns/list-status.ts';
+  import ReturnUnitCard from '#lib/returns/return-unit-card.svelte';
+  import type { AttentionRow } from '#lib/returns/types.ts';
+  import WriteOffDialog from '#lib/returns/write-off-dialog.svelte';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     data: AttentionRow[] | undefined;

@@ -2,8 +2,8 @@
   import EyeIcon from '@lucide/svelte/icons/eye';
   import EyeOffIcon from '@lucide/svelte/icons/eye-off';
   import type { ComponentProps } from 'svelte';
-  import * as InputGroup from '$lib/components/ui/input-group/index.js';
-  import { t } from '~/lib/ui-text';
+  import * as InputGroup from '#lib/components/ui/input-group/index.js';
+  import { t } from '#lib/ui-text/index.ts';
 
   /** A password input with an accessible, independent visibility toggle. */
   let {

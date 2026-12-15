@@ -1,9 +1,9 @@
 <!-- The rest of a new customer's details. The agent fills what they have; the customer completes the rest on the order link. -->
 <script lang="ts">
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import { cn } from '$lib/utils.js';
-  import { t } from '~/lib/ui-text';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import { cn } from '#lib/utils.js';
+  import { t } from '#lib/ui-text/index.ts';
   import type { OrderForm } from './order-form.svelte';
   import { CUSTOMER_TYPES } from './types';
 

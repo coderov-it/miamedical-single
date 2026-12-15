@@ -6,14 +6,14 @@
 <script lang="ts">
   import { toast } from 'svelte-sonner';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Spinner } from '$lib/components/ui/spinner/index.js';
-  import { api } from '~/lib/api';
-  import { focusFirstIssue } from '~/lib/form-gate';
-  import { errorFields, errorMessage, unwrap } from '~/lib/request';
-  import type { PendingUnit } from '~/lib/returns/types';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Spinner } from '#lib/components/ui/spinner/index.js';
+  import { api } from '#lib/api.ts';
+  import { focusFirstIssue } from '#lib/form-gate.ts';
+  import { errorFields, errorMessage, unwrap } from '#lib/request.ts';
+  import type { PendingUnit } from '#lib/returns/types.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     unit: PendingUnit;

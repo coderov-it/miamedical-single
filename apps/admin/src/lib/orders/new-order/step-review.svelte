@@ -6,12 +6,12 @@
 <script lang="ts">
   import { BRANCHES } from '@mia/validators/branches';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import MoneyInput from '~/lib/components/money-input.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import MoneyInput from '#lib/components/money-input.svelte';
+  import { t } from '#lib/ui-text/index.ts';
   import type { OrderForm } from './order-form.svelte';
   import ReviewLines from './review-lines.svelte';
   import { CUSTOMER_TYPES } from './types';

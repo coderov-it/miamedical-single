@@ -22,12 +22,12 @@
 -->
 <script lang="ts">
   import SparklesIcon from '@lucide/svelte/icons/sparkles';
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Dialog from '$lib/components/ui/dialog/index.js';
-  import { Spinner } from '$lib/components/ui/spinner/index.js';
-  import TranslationConfirm from '~/lib/components/translation-confirm.svelte';
-  import TranslationLog from '~/lib/components/translation-log.svelte';
-  import TranslationReview from '~/lib/components/translation-review.svelte';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Dialog from '#lib/components/ui/dialog/index.js';
+  import { Spinner } from '#lib/components/ui/spinner/index.js';
+  import TranslationConfirm from '#lib/components/translation-confirm.svelte';
+  import TranslationLog from '#lib/components/translation-log.svelte';
+  import TranslationReview from '#lib/components/translation-review.svelte';
   import {
     autoTranslate,
     defaultSource,
@@ -41,9 +41,9 @@
     type PlanField,
     type TargetLanguageCode,
     type TranslationLogLine,
-  } from '~/lib/i18n';
-  import { errorMessage } from '~/lib/request';
-  import { t, tn } from '~/lib/ui-text';
+  } from '#lib/i18n/index.ts';
+  import { errorMessage } from '#lib/request.ts';
+  import { t, tn } from '#lib/ui-text/index.ts';
 
   interface Props {
     open: boolean;

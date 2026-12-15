@@ -3,12 +3,12 @@
   import { untrack } from 'svelte';
   import { toast } from 'svelte-sonner';
 
-  import { api } from '~/lib/api';
-  import MediaDropzone, { type MediaItem } from '~/lib/components/media-dropzone.svelte';
-  import VideoField from '~/lib/components/video-field.svelte';
-  import { errorFields, errorMessage, unwrap } from '~/lib/request';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  import { api } from '#lib/api.ts';
+  import MediaDropzone, { type MediaItem } from '#lib/components/media-dropzone.svelte';
+  import VideoField from '#lib/components/video-field.svelte';
+  import { errorFields, errorMessage, unwrap } from '#lib/request.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import type { AdminProduct, TabProps } from './shared';
   import { sameAsSaved } from './shared';
   import TabPanel from './tab-panel.svelte';

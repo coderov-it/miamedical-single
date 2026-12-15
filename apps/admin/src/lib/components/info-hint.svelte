@@ -14,7 +14,7 @@
   import InfoIcon from '@lucide/svelte/icons/info';
   import type { Snippet } from 'svelte';
 
-  import * as Popover from '$lib/components/ui/popover/index.js';
+  import * as Popover from '#lib/components/ui/popover/index.js';
 
   interface Props {
     /** Names what is being explained, for screen readers: "About chips". */

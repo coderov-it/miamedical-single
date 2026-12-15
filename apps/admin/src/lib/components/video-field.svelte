@@ -14,20 +14,20 @@
   import { parseVideoUrl, type VideoProvider } from '@mia/validators';
   import { flip } from 'svelte/animate';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as ButtonGroup from '$lib/components/ui/button-group/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import { cn } from '$lib/utils.js';
-  import { api, mediaUrl } from '~/lib/api';
-  import FileDropButton from '~/lib/components/file-drop-button.svelte';
-  import type { MediaItem } from '~/lib/components/media-dropzone.svelte';
-  import VideoTile from '~/lib/components/video-tile.svelte';
-  import { useContentLang } from '~/lib/content-lang.svelte';
-  import type { LocalizedOptional } from '~/lib/i18n';
-  import { uploadFile } from '~/lib/media/upload';
-  import { Reorder } from '~/lib/reorder.svelte';
-  import { type MessageKey, t, tn } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as ButtonGroup from '#lib/components/ui/button-group/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import { cn } from '#lib/utils.js';
+  import { api, mediaUrl } from '#lib/api.ts';
+  import FileDropButton from '#lib/components/file-drop-button.svelte';
+  import type { MediaItem } from '#lib/components/media-dropzone.svelte';
+  import VideoTile from '#lib/components/video-tile.svelte';
+  import { useContentLang } from '#lib/content-lang.svelte.ts';
+  import type { LocalizedOptional } from '#lib/i18n/index.ts';
+  import { uploadFile } from '#lib/media/upload.ts';
+  import { Reorder } from '#lib/reorder.svelte.ts';
+  import { type MessageKey, t, tn } from '#lib/ui-text/index.ts';
 
   export interface ExternalVideoItem {
     provider: VideoProvider;

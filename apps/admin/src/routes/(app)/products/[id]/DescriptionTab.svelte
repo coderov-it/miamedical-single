@@ -12,12 +12,12 @@
   import { untrack } from 'svelte';
   import { toast } from 'svelte-sonner';
 
-  import { api } from '~/lib/api';
-  import TranslatedRichText from '~/lib/components/translated-rich-text.svelte';
-  import { useContentLang } from '~/lib/content-lang.svelte';
-  import { errorFields, errorMessage, unwrap } from '~/lib/request';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  import { api } from '#lib/api.ts';
+  import TranslatedRichText from '#lib/components/translated-rich-text.svelte';
+  import { useContentLang } from '#lib/content-lang.svelte.ts';
+  import { errorFields, errorMessage, unwrap } from '#lib/request.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import type { AdminProduct, Localized, TabProps } from './shared';
   import { sameAsSaved, translationError } from './shared';
   import TabPanel from './tab-panel.svelte';
@@ -28,7 +28,7 @@
     localizedFrom,
     SOURCE_LANGUAGE,
     textFor,
-  } from '~/lib/i18n';
+  } from '#lib/i18n/index.ts';
 
   let { product, onSaved, dirty }: TabProps = $props();
 

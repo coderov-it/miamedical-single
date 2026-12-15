@@ -7,14 +7,14 @@
 <script lang="ts">
   import type { RentalPeriod } from '@mia/pricing';
 
-  import * as Card from '$lib/components/ui/card/index.js';
-  import * as Table from '$lib/components/ui/table/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import * as Table from '#lib/components/ui/table/index.js';
   import { durationLabel } from '@mia/i18n';
 
-  import { formatDate, formatMoney } from '~/lib/format';
-  import type { OrderItem } from '~/lib/orders/types';
-  import { uiLang } from '~/lib/ui-lang.svelte';
-  import { t } from '~/lib/ui-text';
+  import { formatDate, formatMoney } from '#lib/format.ts';
+  import type { OrderItem } from '#lib/orders/types.ts';
+  import { uiLang } from '#lib/ui-lang.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     items: OrderItem[];

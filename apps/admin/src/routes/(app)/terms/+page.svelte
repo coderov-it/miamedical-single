@@ -8,37 +8,37 @@
   import type { InferResponseType } from 'hono/client';
   import { toast } from 'svelte-sonner';
 
-  import * as AlertDialog from '$lib/components/ui/alert-dialog/index.js';
-  import { Button, buttonVariants } from '$lib/components/ui/button/index.js';
-  import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
-  import * as Empty from '$lib/components/ui/empty/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import * as Sheet from '$lib/components/ui/sheet/index.js';
-  import * as Table from '$lib/components/ui/table/index.js';
-  import { api } from '~/lib/api';
-  import type { Localized } from '~/lib/categories/spec-edit';
-  import LanguageSwitcher from '~/lib/components/language-switcher.svelte';
-  import ListCard from '~/lib/components/list-card.svelte';
-  import PageHeader from '~/lib/components/page-header.svelte';
-  import TranslatedInput from '~/lib/components/translated-input.svelte';
-  import TranslationProgress from '~/lib/components/translation-progress.svelte';
-  import { provideContentLang } from '~/lib/content-lang.svelte';
-  import { formatDate, orDash } from '~/lib/format';
-  import { errorFields, errorMessage, unwrap } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { session } from '~/lib/session.svelte';
-  import { uiLang } from '~/lib/ui-lang.svelte';
-  import { t } from '~/lib/ui-text';
-  import BusyButton from '~/lib/components/busy-button.svelte';
-  import BusyLabel from '~/lib/components/busy-label.svelte';
+  import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
+  import { Button, buttonVariants } from '#lib/components/ui/button/index.js';
+  import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
+  import * as Empty from '#lib/components/ui/empty/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import * as Sheet from '#lib/components/ui/sheet/index.js';
+  import * as Table from '#lib/components/ui/table/index.js';
+  import { api } from '#lib/api.ts';
+  import type { Localized } from '#lib/categories/spec-edit.ts';
+  import LanguageSwitcher from '#lib/components/language-switcher.svelte';
+  import ListCard from '#lib/components/list-card.svelte';
+  import PageHeader from '#lib/components/page-header.svelte';
+  import TranslatedInput from '#lib/components/translated-input.svelte';
+  import TranslationProgress from '#lib/components/translation-progress.svelte';
+  import { provideContentLang } from '#lib/content-lang.svelte.ts';
+  import { formatDate, orDash } from '#lib/format.ts';
+  import { errorFields, errorMessage, unwrap } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { uiLang } from '#lib/ui-lang.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
+  import BusyLabel from '#lib/components/busy-label.svelte';
   import {
     SOURCE_LANGUAGE,
     buildTranslations,
     localizedFrom,
     progressAcross,
     textFor,
-  } from '~/lib/i18n';
+  } from '#lib/i18n/index.ts';
 
   type Terms = InferResponseType<typeof api.api.admin.terms.$get, 200>['data'][number];
 
@@ -299,8 +299,9 @@
     showCloseButton={false}
   >
     <Sheet.Header class="border-b bg-muted/50">
-      <Sheet.Title>{editing?.id ? t('terms.sheetTitleEdit') : t('terms.sheetTitleNew')}</Sheet.Title
-      >
+      <Sheet.Title>
+        {editing?.id ? t('terms.sheetTitleEdit') : t('terms.sheetTitleNew')}
+      </Sheet.Title>
       <Sheet.Description>{t('terms.sheetDescription')}</Sheet.Description>
     </Sheet.Header>
 

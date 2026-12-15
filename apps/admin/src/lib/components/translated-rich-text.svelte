@@ -9,11 +9,17 @@
   collapsed block the translator opens when they want it.
 -->
 <script lang="ts">
-  import * as Collapsible from '$lib/components/ui/collapsible/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import { useContentLang } from '~/lib/content-lang.svelte';
-  import { gapsIn, type LocalizedValue, setTextFor, SOURCE_LANGUAGE, textFor } from '~/lib/i18n';
-  import { t } from '~/lib/ui-text';
+  import * as Collapsible from '#lib/components/ui/collapsible/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import { useContentLang } from '#lib/content-lang.svelte.ts';
+  import {
+    gapsIn,
+    type LocalizedValue,
+    setTextFor,
+    SOURCE_LANGUAGE,
+    textFor,
+  } from '#lib/i18n/index.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   import RichTextEditor from './rich-text-editor.svelte';
   import TranslationGaps from './translation-gaps.svelte';

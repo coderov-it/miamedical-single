@@ -4,16 +4,16 @@
 
   import { goto } from '$app/navigation';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Textarea } from '$lib/components/ui/textarea/index.js';
-  import { api } from '~/lib/api';
-  import PageHeader from '~/lib/components/page-header.svelte';
-  import { errorMessage } from '~/lib/request';
-  import { routes } from '~/lib/routes';
-  import { t } from '~/lib/ui-text';
-  import BusyButton from '~/lib/components/busy-button.svelte';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Textarea } from '#lib/components/ui/textarea/index.js';
+  import { api } from '#lib/api.ts';
+  import PageHeader from '#lib/components/page-header.svelte';
+  import { errorMessage } from '#lib/request.ts';
+  import { routes } from '#lib/routes.ts';
+  import { t } from '#lib/ui-text/index.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
 
   let title = $state('');
   let body = $state('');
@@ -82,8 +82,9 @@
         }}
       >
         <div>
-          <label class="mb-1.5 block text-sm font-medium" for="title">{t('blog.titleSource')}</label
-          >
+          <label class="mb-1.5 block text-sm font-medium" for="title">
+            {t('blog.titleSource')}
+          </label>
           <Input id="title" bind:value={title} placeholder="Titolo dell'articolo" required />
         </div>
         <div>

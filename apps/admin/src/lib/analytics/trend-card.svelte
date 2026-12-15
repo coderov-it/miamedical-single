@@ -3,13 +3,13 @@
   import ChartColumnIcon from '@lucide/svelte/icons/chart-column';
   import ChartLineIcon from '@lucide/svelte/icons/chart-line';
 
-  import * as Card from '$lib/components/ui/card/index.js';
-  import * as Chart from '$lib/components/ui/chart/index.js';
-  import { formatMoney, formatNumber } from '~/lib/format';
-  import { type MessageKey, t } from '~/lib/ui-text';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import * as Chart from '#lib/components/ui/chart/index.js';
+  import { formatMoney, formatNumber } from '#lib/format.ts';
+  import { type MessageKey, t } from '#lib/ui-text/index.ts';
 
   import { compactMoney, compactNumber, locale } from './format';
-  import { integerTicks } from '~/lib/charts/ticks';
+  import { integerTicks } from '#lib/charts/ticks.ts';
 
   import { bucketLabel, bucketTitle } from './range';
   import Segmented from './segmented.svelte';

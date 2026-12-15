@@ -3,6 +3,10 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*",
+    "#src/*": "./src/*"
+  },
   "scripts": {
     "prepare": "svelte-kit sync",
     "dev": "vite --port 5173",

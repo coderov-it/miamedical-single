@@ -9,12 +9,12 @@
   import PlusIcon from '@lucide/svelte/icons/plus';
   import XIcon from '@lucide/svelte/icons/x';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import { useContentLang } from '~/lib/content-lang.svelte';
-  import { setTextFor, SOURCE_LANGUAGE, textFor } from '~/lib/i18n';
-  import { t, tn } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import { useContentLang } from '#lib/content-lang.svelte.ts';
+  import { setTextFor, SOURCE_LANGUAGE, textFor } from '#lib/i18n/index.ts';
+  import { t, tn } from '#lib/ui-text/index.ts';
   import type { SpecOptionEdit } from './spec-edit';
 
   interface Props {

@@ -16,9 +16,9 @@
   import CheckIcon from '@lucide/svelte/icons/check';
   import CircleAlertIcon from '@lucide/svelte/icons/circle-alert';
   import MinusIcon from '@lucide/svelte/icons/minus';
-  import { cn } from '$lib/utils.js';
-  import type { TranslationLogLine } from '~/lib/i18n';
-  import { Spinner } from '$lib/components/ui/spinner/index.js';
+  import { cn } from '#lib/utils.js';
+  import type { TranslationLogLine } from '#lib/i18n/index.ts';
+  import { Spinner } from '#lib/components/ui/spinner/index.js';
 
   interface Props {
     lines: TranslationLogLine[];

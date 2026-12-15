@@ -9,7 +9,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
 
-  import { Spinner } from '$lib/components/ui/spinner/index.js';
+  import { Spinner } from '#lib/components/ui/spinner/index.js';
 
   interface Props {
     busy: boolean;

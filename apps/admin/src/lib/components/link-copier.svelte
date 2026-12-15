@@ -3,9 +3,9 @@
   import CopyIcon from '@lucide/svelte/icons/copy';
   import { toast } from 'svelte-sonner';
 
-  import BusyButton from '~/lib/components/busy-button.svelte';
-  import CopyField from '~/lib/components/copy-field.svelte';
-  import { errorMessage } from '~/lib/request';
+  import BusyButton from '#lib/components/busy-button.svelte';
+  import CopyField from '#lib/components/copy-field.svelte';
+  import { errorMessage } from '#lib/request.ts';
 
   interface Props {
     /** The button, e.g. "Copy signing link". */

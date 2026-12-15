@@ -17,18 +17,18 @@
   import { untrack } from 'svelte';
   import { toast } from 'svelte-sonner';
 
-  import PasswordInput from '$lib/components/password-input.svelte';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import * as Sheet from '$lib/components/ui/sheet/index.js';
-  import { Switch } from '$lib/components/ui/switch/index.js';
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { api } from '~/lib/api';
-  import { focusFirstIssue, type GateField } from '~/lib/form-gate';
-  import { errorFields, errorMessage, unwrap } from '~/lib/request';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
-  import BusyButton from '~/lib/components/busy-button.svelte';
+  import PasswordInput from '#lib/components/password-input.svelte';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import * as Sheet from '#lib/components/ui/sheet/index.js';
+  import { Switch } from '#lib/components/ui/switch/index.js';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { api } from '#lib/api.ts';
+  import { focusFirstIssue, type GateField } from '#lib/form-gate.ts';
+  import { errorFields, errorMessage, unwrap } from '#lib/request.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
   import type { AdminUser } from './access';
   import PermissionPicker from './permission-picker.svelte';
 

@@ -8,12 +8,17 @@
   import CheckIcon from '@lucide/svelte/icons/check';
   import RouteIcon from '@lucide/svelte/icons/route';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { cn } from '$lib/utils.js';
-  import OrderStatusMapDialog from '~/lib/orders/order-status-map-dialog.svelte';
-  import { flowSteps, MISSED_PARENT, orderStatusMeta, type OrderStatus } from '~/lib/orders/status';
-  import type { OrderDetail } from '~/lib/orders/types';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { cn } from '#lib/utils.js';
+  import OrderStatusMapDialog from '#lib/orders/order-status-map-dialog.svelte';
+  import {
+    flowSteps,
+    MISSED_PARENT,
+    orderStatusMeta,
+    type OrderStatus,
+  } from '#lib/orders/status.ts';
+  import type { OrderDetail } from '#lib/orders/types.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     order: OrderDetail;

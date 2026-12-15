@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { type MessageKey, t } from '~/lib/ui-text';
+  import { type MessageKey, t } from '#lib/ui-text/index.ts';
   import { P } from '@mia/permissions';
   import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
   import SaveIcon from '@lucide/svelte/icons/save';
@@ -8,25 +8,25 @@
 
   import { page } from '$app/state';
 
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Spinner } from '$lib/components/ui/spinner/index.js';
-  import { Textarea } from '$lib/components/ui/textarea/index.js';
-  import { cn } from '$lib/utils.js';
-  import { api } from '~/lib/api';
-  import { blogStatusMeta } from '~/lib/blog/status';
-  import PageHeader from '~/lib/components/page-header.svelte';
-  import { formatDateTime } from '~/lib/format';
-  import { errorMessage, unwrap } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { routes } from '~/lib/routes';
-  import { session } from '~/lib/session.svelte';
-  import LanguageSwitcher from '~/lib/components/language-switcher.svelte';
-  import TranslationGaps from '~/lib/components/translation-gaps.svelte';
-  import ResourceView from '~/lib/components/resource-view.svelte';
-  import { provideContentLang } from '~/lib/content-lang.svelte';
+  import { Badge } from '#lib/components/ui/badge/index.js';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Spinner } from '#lib/components/ui/spinner/index.js';
+  import { Textarea } from '#lib/components/ui/textarea/index.js';
+  import { cn } from '#lib/utils.js';
+  import { api } from '#lib/api.ts';
+  import { blogStatusMeta } from '#lib/blog/status.ts';
+  import PageHeader from '#lib/components/page-header.svelte';
+  import { formatDateTime } from '#lib/format.ts';
+  import { errorMessage, unwrap } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { routes } from '#lib/routes.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import LanguageSwitcher from '#lib/components/language-switcher.svelte';
+  import TranslationGaps from '#lib/components/translation-gaps.svelte';
+  import ResourceView from '#lib/components/resource-view.svelte';
+  import { provideContentLang } from '#lib/content-lang.svelte.ts';
   import {
     buildTranslations,
     languageOf,
@@ -36,7 +36,7 @@
     setTextFor,
     SOURCE_LANGUAGE,
     textFor,
-  } from '~/lib/i18n';
+  } from '#lib/i18n/index.ts';
 
   type BlogPost = InferResponseType<(typeof api.api.admin.blog)[':id']['$get'], 200>['data'];
 
@@ -215,9 +215,9 @@
           <Card.Root>
             <Card.Content class="space-y-4">
               <div>
-                <label class="mb-1.5 block text-sm font-medium" for="post-title"
-                  >{t('blog.fieldTitle')}</label
-                >
+                <label class="mb-1.5 block text-sm font-medium" for="post-title">
+                  {t('blog.fieldTitle')}
+                </label>
                 <Input
                   id="post-title"
                   value={textFor(title, lang)}
@@ -230,9 +230,9 @@
                 <TranslationGaps value={title} class="mt-1" />
               </div>
               <div>
-                <label class="mb-1.5 block text-sm font-medium" for="post-slug"
-                  >{t('blog.fieldSlug')}</label
-                >
+                <label class="mb-1.5 block text-sm font-medium" for="post-slug">
+                  {t('blog.fieldSlug')}
+                </label>
                 <Input
                   id="post-slug"
                   value={textFor(slug, lang)}
@@ -242,9 +242,9 @@
                 />
               </div>
               <div>
-                <label class="mb-1.5 block text-sm font-medium" for="post-body"
-                  >{t('blog.fieldBody')}</label
-                >
+                <label class="mb-1.5 block text-sm font-medium" for="post-body">
+                  {t('blog.fieldBody')}
+                </label>
                 <Textarea
                   id="post-body"
                   value={textFor(body, lang)}
@@ -257,9 +257,9 @@
                 />
               </div>
               <div>
-                <label class="mb-1.5 block text-sm font-medium" for="post-excerpt"
-                  >{t('blog.fieldExcerpt')}</label
-                >
+                <label class="mb-1.5 block text-sm font-medium" for="post-excerpt">
+                  {t('blog.fieldExcerpt')}
+                </label>
                 <Textarea
                   id="post-excerpt"
                   value={textFor(excerpt, lang)}
@@ -279,9 +279,9 @@
             </div>
             <div class="space-y-4 p-4">
               <div>
-                <label class="mb-1.5 block text-sm font-medium" for="meta-title"
-                  >{t('blog.metaTitle')}</label
-                >
+                <label class="mb-1.5 block text-sm font-medium" for="meta-title">
+                  {t('blog.metaTitle')}
+                </label>
                 <Input
                   id="meta-title"
                   value={textFor(metaTitle, lang)}

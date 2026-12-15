@@ -13,32 +13,32 @@
   import LockIcon from '@lucide/svelte/icons/lock';
   import { toast } from 'svelte-sonner';
 
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import { Spinner } from '$lib/components/ui/spinner/index.js';
-  import { Textarea } from '$lib/components/ui/textarea/index.js';
-  import { cn } from '$lib/utils.js';
-  import { api } from '~/lib/api';
-  import DateField from '~/lib/components/date-field.svelte';
-  import { focusFirstIssue, type GateField } from '~/lib/form-gate';
+  import { Badge } from '#lib/components/ui/badge/index.js';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import { Spinner } from '#lib/components/ui/spinner/index.js';
+  import { Textarea } from '#lib/components/ui/textarea/index.js';
+  import { cn } from '#lib/utils.js';
+  import { api } from '#lib/api.ts';
+  import DateField from '#lib/components/date-field.svelte';
+  import { focusFirstIssue, type GateField } from '#lib/form-gate.ts';
   import {
     DESTRUCTIVE,
     localToday,
     moveLabelKey,
     NEEDS_NOTE,
     primaryMove,
-  } from '~/lib/orders/order-actions';
-  import OrderRefundAllConfirm from '~/lib/orders/order-refund-all-confirm.svelte';
-  import { orderStatusMeta, type OrderStatus } from '~/lib/orders/status';
-  import type { OrderDetail } from '~/lib/orders/types';
-  import FinishConfirm from '~/lib/rentals/finish-confirm.svelte';
-  import { errorFields, errorMessage, unwrap } from '~/lib/request';
-  import { canVisit } from '~/lib/route-access';
-  import { routes } from '~/lib/routes';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  } from '#lib/orders/order-actions.ts';
+  import OrderRefundAllConfirm from '#lib/orders/order-refund-all-confirm.svelte';
+  import { orderStatusMeta, type OrderStatus } from '#lib/orders/status.ts';
+  import type { OrderDetail } from '#lib/orders/types.ts';
+  import FinishConfirm from '#lib/rentals/finish-confirm.svelte';
+  import { errorFields, errorMessage, unwrap } from '#lib/request.ts';
+  import { canVisit } from '#lib/route-access.ts';
+  import { routes } from '#lib/routes.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     order: OrderDetail;

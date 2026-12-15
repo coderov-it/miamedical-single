@@ -8,12 +8,12 @@
   import ImageOffIcon from '@lucide/svelte/icons/image-off';
   import XIcon from '@lucide/svelte/icons/x';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { cn } from '$lib/utils.js';
-  import BusyButton from '~/lib/components/busy-button.svelte';
-  import { mediaUrl } from '~/lib/api';
-  import { formatMoney } from '~/lib/format';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { cn } from '#lib/utils.js';
+  import BusyButton from '#lib/components/busy-button.svelte';
+  import { mediaUrl } from '#lib/api.ts';
+  import { formatMoney } from '#lib/format.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import { type LineDraft, packageOf, pendingMessage } from './line-draft';
   import type { OrderForm } from './order-form.svelte';
   import OrderTotals from './order-totals.svelte';

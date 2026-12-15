@@ -5,9 +5,9 @@
   what is lit in `status-map-highlight.ts`.
 -->
 <script lang="ts">
-  import * as Dialog from '$lib/components/ui/dialog/index.js';
-  import { cn } from '$lib/utils.js';
-  import { highlightFor } from '~/lib/orders/status-map-highlight';
+  import * as Dialog from '#lib/components/ui/dialog/index.js';
+  import { cn } from '#lib/utils.js';
+  import { highlightFor } from '#lib/orders/status-map-highlight.ts';
   import {
     edgeKey,
     mapNodes,
@@ -17,10 +17,10 @@
     NODE_W,
     routeEdges,
     type MapNode,
-  } from '~/lib/orders/status-map';
-  import { orderStatusMeta } from '~/lib/orders/status';
-  import type { OrderDetail } from '~/lib/orders/types';
-  import { t } from '~/lib/ui-text';
+  } from '#lib/orders/status-map.ts';
+  import { orderStatusMeta } from '#lib/orders/status.ts';
+  import type { OrderDetail } from '#lib/orders/types.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     order: OrderDetail;

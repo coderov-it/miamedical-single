@@ -3,14 +3,14 @@
   so nothing is fetched until the tab has been shown once (`active`).
 -->
 <script lang="ts">
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-  import { api } from '~/lib/api';
-  import { addDays, type DayRange, todayRome } from '~/lib/analytics/range';
-  import { unwrap } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { t } from '~/lib/ui-text';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+  import { api } from '#lib/api.ts';
+  import { addDays, type DayRange, todayRome } from '#lib/analytics/range.ts';
+  import { unwrap } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   import MovementsTable from './movements-table.svelte';
   import StockChart from './stock-chart.svelte';

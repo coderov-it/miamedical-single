@@ -13,23 +13,23 @@
   import type { Component } from 'svelte';
   import type { InferResponseType } from 'hono/client';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import * as Empty from '$lib/components/ui/empty/index.js';
-  import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-  import * as Table from '$lib/components/ui/table/index.js';
-  import { api } from '~/lib/api';
-  import ListCard from '~/lib/components/list-card.svelte';
-  import PageHeader from '~/lib/components/page-header.svelte';
-  import RentalCalendar from '~/lib/components/rental-calendar.svelte';
-  import StatusBadge from '~/lib/components/status-badge.svelte';
-  import { formatDate, formatMoney, formatNumber, relativeTime } from '~/lib/format';
-  import { QueryState } from '~/lib/query-state.svelte';
-  import { unwrap, unwrapFull } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { routes } from '~/lib/routes';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import * as Empty from '#lib/components/ui/empty/index.js';
+  import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+  import * as Table from '#lib/components/ui/table/index.js';
+  import { api } from '#lib/api.ts';
+  import ListCard from '#lib/components/list-card.svelte';
+  import PageHeader from '#lib/components/page-header.svelte';
+  import RentalCalendar from '#lib/components/rental-calendar.svelte';
+  import StatusBadge from '#lib/components/status-badge.svelte';
+  import { formatDate, formatMoney, formatNumber, relativeTime } from '#lib/format.ts';
+  import { QueryState } from '#lib/query-state.svelte.ts';
+  import { unwrap, unwrapFull } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { routes } from '#lib/routes.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   type Stats = InferResponseType<typeof api.api.admin.orders.stats.$get, 200>['data'];
   type OrderList = InferResponseType<typeof api.api.admin.orders.$get, 200>;
@@ -274,9 +274,9 @@
                 </Table.Cell>
                 <Table.Cell class="text-muted-foreground">{order.email}</Table.Cell>
                 <Table.Cell><StatusBadge status={order.status} dot /></Table.Cell>
-                <Table.Cell
-                  ><StatusBadge status={order.paymentStatus} kind="payment" dot /></Table.Cell
-                >
+                <Table.Cell>
+                  <StatusBadge status={order.paymentStatus} kind="payment" dot />
+                </Table.Cell>
                 <Table.Cell class="text-muted-foreground">
                   {relativeTime(order.placedAt)}
                 </Table.Cell>

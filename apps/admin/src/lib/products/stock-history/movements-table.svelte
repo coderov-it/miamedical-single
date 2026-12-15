@@ -2,13 +2,13 @@
 <script lang="ts">
   import PackageIcon from '@lucide/svelte/icons/package';
 
-  import * as Empty from '$lib/components/ui/empty/index.js';
-  import * as Table from '$lib/components/ui/table/index.js';
-  import InfoHint from '~/lib/components/info-hint.svelte';
-  import ListCard from '~/lib/components/list-card.svelte';
-  import { EM_DASH, formatDateTime, formatNumber } from '~/lib/format';
-  import { routes } from '~/lib/routes';
-  import { t } from '~/lib/ui-text';
+  import * as Empty from '#lib/components/ui/empty/index.js';
+  import * as Table from '#lib/components/ui/table/index.js';
+  import InfoHint from '#lib/components/info-hint.svelte';
+  import ListCard from '#lib/components/list-card.svelte';
+  import { EM_DASH, formatDateTime, formatNumber } from '#lib/format.ts';
+  import { routes } from '#lib/routes.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   import { actorLabel, reasonLabel } from './labels';
   import { signedDelta } from './stock-math';
@@ -78,9 +78,9 @@
             >
               {signedDelta(movement.delta)}
             </Table.Cell>
-            <Table.Cell class="text-right tabular-nums"
-              >{formatNumber(movement.stockAfter)}</Table.Cell
-            >
+            <Table.Cell class="text-right tabular-nums">
+              {formatNumber(movement.stockAfter)}
+            </Table.Cell>
             <Table.Cell class="font-mono">
               {#if movement.order}
                 <a href={routes.orderDetail(movement.order.id)} class="hover:underline">

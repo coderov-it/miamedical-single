@@ -4,7 +4,7 @@
  * 422 `fields`, so both are marked by the same code (form-errors.ts).
  */
 
-import { t } from '~/lib/ui-text';
+import { t } from '#lib/ui-text/index.ts';
 import { isRental, missingAnswers, needsTime } from './line-draft';
 import type { OrderForm } from './order-form.svelte';
 import type { StepId } from './types';

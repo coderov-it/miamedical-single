@@ -9,15 +9,15 @@
   import LoaderCircleIcon from '@lucide/svelte/icons/loader-circle';
   import Trash2Icon from '@lucide/svelte/icons/trash-2';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import { cn } from '$lib/utils.js';
-  import { mediaUrl } from '~/lib/api';
-  import DateField from '~/lib/components/date-field.svelte';
-  import NumberStepper from '~/lib/components/number-stepper.svelte';
-  import { formatDate, formatMoney } from '~/lib/format';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import { cn } from '#lib/utils.js';
+  import { mediaUrl } from '#lib/api.ts';
+  import DateField from '#lib/components/date-field.svelte';
+  import NumberStepper from '#lib/components/number-stepper.svelte';
+  import { formatDate, formatMoney } from '#lib/format.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import AddonPicker from './addon-picker.svelte';
   import KindBadge from './kind-badge.svelte';
   import { type LineDraft, isRental, needsTime, pendingMessage } from './line-draft';

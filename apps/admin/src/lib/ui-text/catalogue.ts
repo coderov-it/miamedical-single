@@ -7,36 +7,36 @@
  * The registry's source language (Italian) must still be complete: the parity
  * test fails on a missing Italian key, so the gap never reaches the client.
  */
-import type { LanguageCode } from '~/lib/i18n/languages';
+import type { LanguageCode } from '#lib/i18n/languages.ts';
 
-import type access from '~/i18n/en/access.json';
-import type analytics from '~/i18n/en/analytics.json';
-import type auth from '~/i18n/en/auth.json';
-import type blog from '~/i18n/en/blog.json';
-import type carts from '~/i18n/en/carts.json';
-import type categories from '~/i18n/en/categories.json';
-import type common from '~/i18n/en/common.json';
-import type components from '~/i18n/en/components.json';
-import type contracts from '~/i18n/en/contracts.json';
-import type dashboard from '~/i18n/en/dashboard.json';
-import type disputes from '~/i18n/en/disputes.json';
-import type entities from '~/i18n/en/entities.json';
-import type legal from '~/i18n/en/legal.json';
-import type nav from '~/i18n/en/nav.json';
-import type newOrder from '~/i18n/en/newOrder.json';
-import type notifications from '~/i18n/en/notifications.json';
-import type orders from '~/i18n/en/orders.json';
-import type payments from '~/i18n/en/payments.json';
-import type permissions from '~/i18n/en/permissions.json';
-import type products from '~/i18n/en/products.json';
-import type profile from '~/i18n/en/profile.json';
-import type rentals from '~/i18n/en/rentals.json';
-import type returns from '~/i18n/en/returns.json';
-import type settings from '~/i18n/en/settings.json';
-import type shell from '~/i18n/en/shell.json';
-import type status from '~/i18n/en/status.json';
-import type stock from '~/i18n/en/stock.json';
-import type terms from '~/i18n/en/terms.json';
+import type access from '#src/i18n/en/access.json';
+import type analytics from '#src/i18n/en/analytics.json';
+import type auth from '#src/i18n/en/auth.json';
+import type blog from '#src/i18n/en/blog.json';
+import type carts from '#src/i18n/en/carts.json';
+import type categories from '#src/i18n/en/categories.json';
+import type common from '#src/i18n/en/common.json';
+import type components from '#src/i18n/en/components.json';
+import type contracts from '#src/i18n/en/contracts.json';
+import type dashboard from '#src/i18n/en/dashboard.json';
+import type disputes from '#src/i18n/en/disputes.json';
+import type entities from '#src/i18n/en/entities.json';
+import type legal from '#src/i18n/en/legal.json';
+import type nav from '#src/i18n/en/nav.json';
+import type newOrder from '#src/i18n/en/newOrder.json';
+import type notifications from '#src/i18n/en/notifications.json';
+import type orders from '#src/i18n/en/orders.json';
+import type payments from '#src/i18n/en/payments.json';
+import type permissions from '#src/i18n/en/permissions.json';
+import type products from '#src/i18n/en/products.json';
+import type profile from '#src/i18n/en/profile.json';
+import type rentals from '#src/i18n/en/rentals.json';
+import type returns from '#src/i18n/en/returns.json';
+import type settings from '#src/i18n/en/settings.json';
+import type shell from '#src/i18n/en/shell.json';
+import type status from '#src/i18n/en/status.json';
+import type stock from '#src/i18n/en/stock.json';
+import type terms from '#src/i18n/en/terms.json';
 
 /** Adding a namespace: one JSON file per language, plus one line in each place here. */
 interface Reference {

@@ -1,4 +1,4 @@
-import type { MessageKey } from '~/lib/ui-text';
+import type { MessageKey } from '#lib/ui-text/index.ts';
 import type { LineProduct } from './types';
 
 /**

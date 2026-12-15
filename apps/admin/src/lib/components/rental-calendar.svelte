@@ -2,13 +2,13 @@
   import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left';
   import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Popover from '$lib/components/ui/popover/index.js';
-  import StatusBadge from '~/lib/components/status-badge.svelte';
-  import { formatDate } from '~/lib/format';
-  import { routes } from '~/lib/routes';
-  import { uiLang } from '~/lib/ui-lang.svelte';
-  import { type MessageKey, t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Popover from '#lib/components/ui/popover/index.js';
+  import StatusBadge from '#lib/components/status-badge.svelte';
+  import { formatDate } from '#lib/format.ts';
+  import { routes } from '#lib/routes.ts';
+  import { uiLang } from '#lib/ui-lang.svelte.ts';
+  import { type MessageKey, t } from '#lib/ui-text/index.ts';
 
   interface CalendarEvent {
     orderId: string;
@@ -180,18 +180,18 @@
   </div>
 
   <div class="flex gap-4 text-xs text-muted-foreground">
-    <span class="flex items-center gap-1.5"
-      ><span class="size-2 rounded-full bg-blue-500"></span>
-      {t('components.calendarLegendStart')}</span
-    >
-    <span class="flex items-center gap-1.5"
-      ><span class="size-2 rounded-full bg-emerald-500"></span>
-      {t('components.calendarLegendEnd')}</span
-    >
-    <span class="flex items-center gap-1.5"
-      ><span class="size-2 rounded-full bg-amber-500"></span>
-      {t('components.calendarEventPlaced')}</span
-    >
+    <span class="flex items-center gap-1.5">
+      <span class="size-2 rounded-full bg-blue-500"></span>
+      {t('components.calendarLegendStart')}
+    </span>
+    <span class="flex items-center gap-1.5">
+      <span class="size-2 rounded-full bg-emerald-500"></span>
+      {t('components.calendarLegendEnd')}
+    </span>
+    <span class="flex items-center gap-1.5">
+      <span class="size-2 rounded-full bg-amber-500"></span>
+      {t('components.calendarEventPlaced')}
+    </span>
   </div>
 
   <div class="overflow-x-auto rounded-md border">
@@ -199,9 +199,9 @@
       <thead>
         <tr>
           {#each weekdays as day (day)}
-            <th class="border-b px-1 py-1.5 text-center text-xs font-medium text-muted-foreground"
-              >{day}</th
-            >
+            <th class="border-b px-1 py-1.5 text-center text-xs font-medium text-muted-foreground">
+              {day}
+            </th>
           {/each}
         </tr>
       </thead>
@@ -223,8 +223,10 @@
                         ? 'flex size-5 items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground'
                         : cell.isCurrentMonth
                           ? 'text-foreground'
-                          : 'text-muted-foreground'}">{cell.date}</span
+                          : 'text-muted-foreground'}"
                     >
+                      {cell.date}
+                    </span>
                     {#each cell.events.slice(0, 2) as event, eventIndex (`${event.orderNumber}-${event.type}-${eventIndex}`)}
                       <span
                         class="flex min-w-0 items-center gap-1 rounded-sm bg-muted px-1 py-px"
@@ -232,9 +234,9 @@
                       >
                         <span class="size-1.5 shrink-0 rounded-full {EVENT_COLORS[event.type]}"
                         ></span>
-                        <span class="truncate font-mono text-[10px] leading-tight"
-                          >{event.orderNumber}</span
-                        >
+                        <span class="truncate font-mono text-[10px] leading-tight">
+                          {event.orderNumber}
+                        </span>
                       </span>
                     {/each}
                     {#if cell.events.length > 2}
@@ -261,11 +263,12 @@
                                 <a
                                   href={routes.orderDetail(event.orderId)}
                                   class="font-mono text-xs font-medium hover:underline"
-                                  >{event.orderNumber}</a
                                 >
-                                <span class="ml-1 text-xs text-muted-foreground"
-                                  >{t(EVENT_LABELS[event.type])}</span
-                                >
+                                  {event.orderNumber}
+                                </a>
+                                <span class="ml-1 text-xs text-muted-foreground">
+                                  {t(EVENT_LABELS[event.type])}
+                                </span>
                                 {#if event.productTitle}
                                   <p class="truncate text-xs text-muted-foreground">
                                     {event.productTitle}

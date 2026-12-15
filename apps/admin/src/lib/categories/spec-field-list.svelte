@@ -18,21 +18,21 @@
   import Trash2Icon from '@lucide/svelte/icons/trash-2';
   import { flip } from 'svelte/animate';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as ButtonGroup from '$lib/components/ui/button-group/index.js';
-  import * as Collapsible from '$lib/components/ui/collapsible/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import * as Select from '$lib/components/ui/select/index.js';
-  import { Switch } from '$lib/components/ui/switch/index.js';
-  import { cn } from '$lib/utils.js';
-  import IconPicker from '~/lib/components/icon-picker.svelte';
-  import TranslatedInput from '~/lib/components/translated-input.svelte';
-  import { useContentLang } from '~/lib/content-lang.svelte';
-  import { Reorder } from '~/lib/reorder.svelte';
-  import { SOURCE_LANGUAGE, textFor } from '~/lib/i18n';
-  import { uiLang } from '~/lib/ui-lang.svelte';
-  import { type MessageKey, t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as ButtonGroup from '#lib/components/ui/button-group/index.js';
+  import * as Collapsible from '#lib/components/ui/collapsible/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import * as Select from '#lib/components/ui/select/index.js';
+  import { Switch } from '#lib/components/ui/switch/index.js';
+  import { cn } from '#lib/utils.js';
+  import IconPicker from '#lib/components/icon-picker.svelte';
+  import TranslatedInput from '#lib/components/translated-input.svelte';
+  import { useContentLang } from '#lib/content-lang.svelte.ts';
+  import { Reorder } from '#lib/reorder.svelte.ts';
+  import { SOURCE_LANGUAGE, textFor } from '#lib/i18n/index.ts';
+  import { uiLang } from '#lib/ui-lang.svelte.ts';
+  import { type MessageKey, t } from '#lib/ui-text/index.ts';
   import OptionListEditor from './option-list-editor.svelte';
   import { isSelectType, type SpecEdit } from './spec-edit';
 
@@ -247,9 +247,9 @@
                 <!-- Only numbers carry a unit, so the field appears with them. -->
                 {#if spec.valueType === 'number' || spec.valueType === 'number_range'}
                   <div>
-                    <Label class="mb-1.5" for="spec-unit-{spec.uid}"
-                      >{t('categories.specUnit')}</Label
-                    >
+                    <Label class="mb-1.5" for="spec-unit-{spec.uid}">
+                      {t('categories.specUnit')}
+                    </Label>
                     <Input id="spec-unit-{spec.uid}" bind:value={spec.unit} placeholder="cm" />
                   </div>
                 {/if}

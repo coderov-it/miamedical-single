@@ -15,17 +15,17 @@
 
   import { page } from '$app/state';
 
-  import * as Breadcrumb from '$lib/components/ui/breadcrumb/index.js';
-  import { Button, buttonVariants } from '$lib/components/ui/button/index.js';
-  import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
-  import { Separator } from '$lib/components/ui/separator/index.js';
-  import * as Sidebar from '$lib/components/ui/sidebar/index.js';
-  import LanguageFlag from '~/lib/components/language-flag.svelte';
-  import NotificationBell from '~/lib/components/notification-bell.svelte';
-  import { navTitleFor } from '~/lib/nav';
-  import { routes } from '~/lib/routes';
-  import { t } from '~/lib/ui-text';
-  import { UI_LANGUAGES, uiLang, type UiLanguage } from '~/lib/ui-lang.svelte';
+  import * as Breadcrumb from '#lib/components/ui/breadcrumb/index.js';
+  import { Button, buttonVariants } from '#lib/components/ui/button/index.js';
+  import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
+  import { Separator } from '#lib/components/ui/separator/index.js';
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+  import LanguageFlag from '#lib/components/language-flag.svelte';
+  import NotificationBell from '#lib/components/notification-bell.svelte';
+  import { navTitleFor } from '#lib/nav.ts';
+  import { routes } from '#lib/routes.ts';
+  import { t } from '#lib/ui-text/index.ts';
+  import { UI_LANGUAGES, uiLang, type UiLanguage } from '#lib/ui-lang.svelte.ts';
 
   const sectionKey = $derived(navTitleFor(page.url.pathname));
   /** A page one level below its section (New order under Orders) adds a last crumb. */

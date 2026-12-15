@@ -19,12 +19,12 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
 
-  import * as AlertDialog from '$lib/components/ui/alert-dialog/index.js';
-  import * as Sidebar from '$lib/components/ui/sidebar/index.js';
-  import { isNavItemActive, visibleNavigation } from '~/lib/nav';
-  import { routes } from '~/lib/routes';
-  import { session } from '~/lib/session.svelte';
-  import { t, tn } from '~/lib/ui-text';
+  import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+  import { isNavItemActive, visibleNavigation } from '#lib/nav.ts';
+  import { routes } from '#lib/routes.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t, tn } from '#lib/ui-text/index.ts';
 
   const sections = $derived(visibleNavigation((code) => session.can(code)));
 

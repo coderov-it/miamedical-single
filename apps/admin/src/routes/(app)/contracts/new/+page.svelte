@@ -11,17 +11,17 @@
 <script lang="ts">
   import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import PageHeader from '~/lib/components/page-header.svelte';
-  import { ContractForm } from '~/lib/contracts/new-contract/contract-form.svelte';
-  import ContractTypeCard from '~/lib/contracts/new-contract/contract-type-card.svelte';
-  import CreateCard from '~/lib/contracts/new-contract/create-card.svelte';
-  import CustomerSection from '~/lib/contracts/new-contract/customer-section.svelte';
-  import ItemsSection from '~/lib/contracts/new-contract/items-section.svelte';
-  import SourceSection from '~/lib/contracts/new-contract/source-section.svelte';
-  import TotalsCard from '~/lib/contracts/new-contract/totals-card.svelte';
-  import { routes } from '~/lib/routes';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import PageHeader from '#lib/components/page-header.svelte';
+  import { ContractForm } from '#lib/contracts/new-contract/contract-form.svelte.ts';
+  import ContractTypeCard from '#lib/contracts/new-contract/contract-type-card.svelte';
+  import CreateCard from '#lib/contracts/new-contract/create-card.svelte';
+  import CustomerSection from '#lib/contracts/new-contract/customer-section.svelte';
+  import ItemsSection from '#lib/contracts/new-contract/items-section.svelte';
+  import SourceSection from '#lib/contracts/new-contract/source-section.svelte';
+  import TotalsCard from '#lib/contracts/new-contract/totals-card.svelte';
+  import { routes } from '#lib/routes.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   const form = new ContractForm();
 </script>

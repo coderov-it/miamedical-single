@@ -10,8 +10,8 @@
 import { PERMISSION_GROUPS, permissionByCode, type PermissionGroup } from '@mia/permissions';
 import type { InferResponseType } from 'hono/client';
 
-import type { api } from '~/lib/api';
-import { t } from '~/lib/ui-text';
+import type { api } from '#lib/api.ts';
+import { t } from '#lib/ui-text/index.ts';
 
 import { permissionGroupLabel } from './permission-labels';
 

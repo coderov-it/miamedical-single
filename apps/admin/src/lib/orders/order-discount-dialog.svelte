@@ -3,17 +3,17 @@
   import { untrack } from 'svelte';
   import { toast } from 'svelte-sonner';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Dialog from '$lib/components/ui/dialog/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import { api } from '~/lib/api';
-  import BusyButton from '~/lib/components/busy-button.svelte';
-  import MoneyInput from '~/lib/components/money-input.svelte';
-  import { focusFirstIssue } from '~/lib/form-gate';
-  import type { OrderDetail } from '~/lib/orders/types';
-  import { ApiError, errorFields, errorMessage, unwrap } from '~/lib/request';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Dialog from '#lib/components/ui/dialog/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import { api } from '#lib/api.ts';
+  import BusyButton from '#lib/components/busy-button.svelte';
+  import MoneyInput from '#lib/components/money-input.svelte';
+  import { focusFirstIssue } from '#lib/form-gate.ts';
+  import type { OrderDetail } from '#lib/orders/types.ts';
+  import { ApiError, errorFields, errorMessage, unwrap } from '#lib/request.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     order: OrderDetail;

@@ -3,11 +3,11 @@
   import ExternalLinkIcon from '@lucide/svelte/icons/external-link';
   import PrinterIcon from '@lucide/svelte/icons/printer';
 
-  import { Button } from '$lib/components/ui/button/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-  import { apiUrl } from '~/lib/api';
-  import { t } from '~/lib/ui-text';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+  import { apiUrl } from '#lib/api.ts';
+  import { t } from '#lib/ui-text/index.ts';
 
   /** The whole contract, not its id: an action replaces it, and the preview follows. */
   let { contract }: { contract: { id: string } } = $props();

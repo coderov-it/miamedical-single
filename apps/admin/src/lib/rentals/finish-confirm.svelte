@@ -1,7 +1,7 @@
 <!-- Finishing cannot be undone and emails the customer, so it says so first. -->
 <script lang="ts">
-  import * as AlertDialog from '$lib/components/ui/alert-dialog/index.js';
-  import { t } from '~/lib/ui-text';
+  import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
+  import { t } from '#lib/ui-text/index.ts';
 
   interface Props {
     orderNumber: string | null;
@@ -15,9 +15,9 @@
 <AlertDialog.Root open={orderNumber !== null} onOpenChange={(next) => !next && onClose()}>
   <AlertDialog.Content>
     <AlertDialog.Header>
-      <AlertDialog.Title
-        >{t('rentals.finishTitle', { number: orderNumber ?? '' })}</AlertDialog.Title
-      >
+      <AlertDialog.Title>
+        {t('rentals.finishTitle', { number: orderNumber ?? '' })}
+      </AlertDialog.Title>
       <AlertDialog.Description>{t('rentals.finishDescription')}</AlertDialog.Description>
     </AlertDialog.Header>
     <AlertDialog.Footer>

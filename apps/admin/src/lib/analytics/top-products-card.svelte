@@ -1,10 +1,10 @@
 <!-- Ranked top products with a proportional bar, switchable between revenue and units. -->
 <script lang="ts">
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { formatMoney } from '~/lib/format';
-  import { routes } from '~/lib/routes';
-  import { t, tn } from '~/lib/ui-text';
+  import { Badge } from '#lib/components/ui/badge/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { formatMoney } from '#lib/format.ts';
+  import { routes } from '#lib/routes.ts';
+  import { t, tn } from '#lib/ui-text/index.ts';
 
   import { modeLabel } from './mode-label';
   import Segmented from './segmented.svelte';

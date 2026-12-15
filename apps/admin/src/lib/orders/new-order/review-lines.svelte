@@ -3,8 +3,8 @@
   import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
   import ImageOffIcon from '@lucide/svelte/icons/image-off';
 
-  import { mediaUrl } from '~/lib/api';
-  import { formatDate, formatMoney } from '~/lib/format';
+  import { mediaUrl } from '#lib/api.ts';
+  import { formatDate, formatMoney } from '#lib/format.ts';
   import type { LineDraft } from './line-draft';
   import type { OrderForm } from './order-form.svelte';
 

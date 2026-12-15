@@ -4,18 +4,18 @@
   import { untrack } from 'svelte';
   import { toast } from 'svelte-sonner';
 
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import { Checkbox } from '$lib/components/ui/checkbox/index.js';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-  import { cn } from '$lib/utils.js';
-  import { api } from '~/lib/api';
-  import { errorMessage, unwrap } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { routes } from '~/lib/routes';
-  import { session } from '~/lib/session.svelte';
-  import { uiLang } from '~/lib/ui-lang.svelte';
-  import { t } from '~/lib/ui-text';
+  import { Badge } from '#lib/components/ui/badge/index.js';
+  import { Checkbox } from '#lib/components/ui/checkbox/index.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+  import { cn } from '#lib/utils.js';
+  import { api } from '#lib/api.ts';
+  import { errorMessage, unwrap } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { routes } from '#lib/routes.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { uiLang } from '#lib/ui-lang.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import type { AdminProduct, AdminTerms, TabProps } from './shared';
   import { sameAsSaved } from './shared';
   import TabPanel from './tab-panel.svelte';
@@ -104,9 +104,9 @@
     {:else if documents.data.length === 0}
       <p class="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
         {t('products.termsEmpty')}
-        <a href={routes.terms} class="underline underline-offset-4"
-          >{t('products.termsEmptyLink')}</a
-        >
+        <a href={routes.terms} class="underline underline-offset-4">
+          {t('products.termsEmptyLink')}
+        </a>
       </p>
     {:else}
       {#each documents.data as doc (doc.id)}

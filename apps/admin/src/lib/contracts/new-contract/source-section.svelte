@@ -3,15 +3,15 @@
   import SearchIcon from '@lucide/svelte/icons/search';
   import { toast } from 'svelte-sonner';
 
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Spinner } from '$lib/components/ui/spinner/index.js';
-  import { api } from '~/lib/api';
-  import { variantLabel } from '~/lib/contracts/status';
-  import { errorMessage, unwrap } from '~/lib/request';
-  import { Resource } from '~/lib/resource.svelte';
-  import { session } from '~/lib/session.svelte';
-  import { t } from '~/lib/ui-text';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Spinner } from '#lib/components/ui/spinner/index.js';
+  import { api } from '#lib/api.ts';
+  import { variantLabel } from '#lib/contracts/status.ts';
+  import { errorMessage, unwrap } from '#lib/request.ts';
+  import { Resource } from '#lib/resource.svelte.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/ui-text/index.ts';
   import type { ContractForm } from './contract-form.svelte';
   import {
     RESULT_ROW_CLASS,
