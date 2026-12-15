@@ -68,7 +68,7 @@ Back out before step 4: `pm2 start` the old apps, point the roots back.
 ## Day to day
 
 ```
-shipdeck deploy dev -E deploy/.env.dev
+just deploy dev                                   # = shipdeck deploy dev -E deploy/.env.dev
 shipdeck releases dev -E deploy/.env.dev          # list
 shipdeck rollback dev <release> -E deploy/.env.dev
 ```
