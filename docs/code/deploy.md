@@ -27,7 +27,7 @@ in `deploy/<env>.yaml`. nginx is not managed by shipdeck: it serves
 
 ```
 server address        DEPLOY_HOST in deploy/.env.<env>            (passed with -E)
-PUBLIC_* for builds   same file, loaded by deploy/build.mjs
+PUBLIC_* for builds   same file, loaded by the website and admin builds (node --env-file)
 runtime env           same file, shipped as the release .env      (0600)
 dependencies          deploy/package.json, installed on the server
 ```
@@ -41,9 +41,12 @@ OS of the PC that built, so a build on macOS is fine.
 
 ```
 pnpm deploy:dev                                   deploy/dev.yaml
-1. build (local)   node deploy/build.mjs dev     loads deploy/.env.dev, builds server, website, admin
-                   node deploy/dep_check.mjs     deploy/package.json == what the bundles import?
-2. upload          apps/*/dist, .env, package.json, packages/db/drizzle -> apps/server/dist/drizzle
+1. build (local)   per app, in its folder:
+                     server   pnpm run build
+                     website  node --env-file=../../deploy/.env.dev node_modules/astro/bin/astro.mjs build
+                     admin    node --env-file=../../deploy/.env.dev node_modules/vite/bin/vite.js build
+2. upload          node deploy/dep_check.mjs     deploy/package.json == what the bundles import?
+                   apps/*/dist, .env, package.json, packages/db/drizzle -> apps/server/dist/drizzle
 3. setup (server)  pnpm install --prod            fails -> nothing switches, old release serves
                    pnpm run migrate               [migrate] applied 1: 0031_x
                                                   or: 0 pending migrations, database is up to date.

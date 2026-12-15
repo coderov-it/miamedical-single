@@ -1,4 +1,4 @@
-// node deploy/dep_check.mjs   (after the build; shipdeck runs it right after build.mjs)
+// node deploy/dep_check.mjs   (after the builds; shipdeck runs it in the upload step)
 //
 // deploy/package.json is what the server installs, so it must list exactly the packages
 // the built bundles import, at the versions this workspace built against:

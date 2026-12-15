@@ -9,8 +9,8 @@ import { runMigrations } from '@mia/db/migrate';
  *
  * Reads only DATABASE_URL, deliberately not `config/env.ts`, which validates every
  * server variable and would make a migration fail over an unrelated one.
- * The SQL folder is `./drizzle` next to this file, i.e. `dist/drizzle` (copied there by
- * `deploy/build.mjs`), so it does not depend on the cwd.
+ * The SQL folder is `./drizzle` next to this file, i.e. `dist/drizzle` (shipdeck places
+ * packages/db/drizzle there, see deploy/<env>.yaml), so it does not depend on the cwd.
  *
  * Exit 0: applied or nothing to do. Exit 1: anything else.
  */

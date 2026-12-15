@@ -23,8 +23,9 @@ release:
   steps:
     preflight:
       requires: [node, pm2, pnpm]
-    build:
-      local: [node deploy/build.mjs production, node deploy/dep_check.mjs]
+    # Runs after every app build, before anything is uploaded.
+    upload:
+      local: node deploy/dep_check.mjs
     # setup runs before the switch: a failed install or migration keeps the old release live.
     # So every migration must work with the release still serving (expand first, drop later).
     setup:
@@ -46,6 +47,9 @@ apps:
       start: pnpm run start:server
       pm2: {}
     steps:
+      # Bakes nothing in, so no env file.
+      build:
+        local: pnpm run build
       health:
         # Readiness runs select 1, so a bad DATABASE_URL fails the deploy.
         url: http://127.0.0.1:8787/health/ready
@@ -60,6 +64,9 @@ apps:
       start: pnpm run start:website
       pm2: {}
     steps:
+      # The env file goes straight into the build tool: PUBLIC_* are baked in from it.
+      build:
+        local: node --env-file=../../deploy/.env.production node_modules/astro/bin/astro.mjs build
       health:
         # robots.txt is a tiny server-rendered route; it does not call the API.
         url: http://127.0.0.1:4287/robots.txt
@@ -70,3 +77,6 @@ apps:
     files: [apps/admin/dist]
     exclude: ['apps/admin/dist/**/*.map']
     static: true
+    steps:
+      build:
+        local: node --env-file=../../deploy/.env.production node_modules/vite/bin/vite.js build

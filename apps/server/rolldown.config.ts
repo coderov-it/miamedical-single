@@ -16,6 +16,8 @@ export default defineConfig({
 
   output: {
     dir: 'dist',
+    // dist holds this build only; a stale file there would ship with the next deploy.
+    cleanDir: true,
     format: 'esm',
     sourcemap: true,
     entryFileNames: '[name].js',
