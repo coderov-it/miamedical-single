@@ -18,8 +18,9 @@ release:
   files:
     - { path: deploy/.env.production, to: .env }
     - { path: deploy/package.json, to: package.json }
-    # dist/migrate.js reads the SQL from dist/drizzle.
-    - { path: packages/db/drizzle, to: apps/server/dist/drizzle }
+    # `pnpm run migrate` = drizzle-kit migrate, with this config and these migrations.
+    - { path: deploy/drizzle.config.js, to: drizzle.config.js }
+    - { path: packages/db/drizzle, to: drizzle }
   steps:
     preflight:
       requires: [node, pm2, pnpm]
@@ -29,7 +30,8 @@ release:
     # setup runs before the switch: a failed install or migration keeps the old release live.
     # So every migration must work with the release still serving (expand first, drop later).
     setup:
-      server: [pnpm install --prod, pnpm run migrate]
+      # esbuild (under drizzle-kit) ships its binary as a package; its install script is not needed.
+      server: [pnpm install --prod --config.strict-dep-builds=false, pnpm run migrate]
     backup:
       keep: { open: 3, compressed: 3 }
     health:
@@ -38,7 +40,6 @@ release:
 apps:
   server:
     source: apps/server
-    # dist/ holds the bundle and migrate.js; the migrations land in dist/drizzle (release files).
     files: [apps/server/dist]
     exclude: ['apps/server/dist/**/*.map']
     process:

@@ -6,10 +6,12 @@ installs dependencies and runs migrations. Every release looks like this:
 ```
 /opt/miamedical/current/                  (dev: /opt/miamedical-dev/current/)
   .env             deploy/.env.<env>      the complete runtime env of this environment
-  package.json     deploy/package.json    13 runtime dependencies, versions pinned exactly
+  package.json     deploy/package.json    runtime dependencies + drizzle-kit, pinned exactly
+  drizzle.config.js deploy/drizzle.config.js  for `pnpm run migrate` (drizzle-kit migrate)
+  drizzle/         packages/db/drizzle    the SQL migrations
   node_modules/                           made by `pnpm install --prod` on the server, not shipped
   apps/
-    server/dist/   apps/server/dist       API bundle, migrate.js and drizzle/ (the SQL)
+    server/dist/   apps/server/dist       API bundle
     website/       dist/ + start.mjs      Astro server (dist/server) and static files (dist/client)
     admin/dist/    apps/admin/dist        static SPA
 ```
@@ -46,10 +48,9 @@ pnpm deploy:dev                                   deploy/dev.yaml
                      website  node --env-file=../../deploy/.env.dev node_modules/astro/bin/astro.mjs build
                      admin    node --env-file=../../deploy/.env.dev node_modules/vite/bin/vite.js build
 2. upload          node deploy/dep_check.mjs     deploy/package.json == what the bundles import?
-                   apps/*/dist, .env, package.json, packages/db/drizzle -> apps/server/dist/drizzle
-3. setup (server)  pnpm install --prod            fails -> nothing switches, old release serves
-                   pnpm run migrate               [migrate] applied 1: 0031_x
-                                                  or: 0 pending migrations, database is up to date.
+                   apps/*/dist, .env, package.json, drizzle.config.js, drizzle/
+3. setup (server)  pnpm install --prod (...)      fails -> nothing switches, old release serves
+                   pnpm run migrate               drizzle-kit migrate: applies what is pending
 4. switch + restart  PM2 runs `pnpm run start:server` / `start:website` from apps/<app>;
                      pnpm finds the release package.json, whose scripts load ../../.env
 5. health          /health/ready (select 1, so a bad DATABASE_URL fails) and /robots.txt
@@ -68,10 +69,9 @@ anything is uploaded when it no longer matches the bundles; fix it by editing th
 
 ## Migrations
 
-`pnpm run migrate` runs `apps/server/dist/migrate.js` (`packages/db/src/migrate.ts`): it
-reads only `DATABASE_URL`, finds the SQL at `dist/drizzle`, and uses the same table as
-`pnpm db:migrate` (`drizzle.__drizzle_migrations`), so a database migrated by hand has
-nothing pending. The pending migrations of one run apply in a single transaction.
+`pnpm run migrate` is `drizzle-kit migrate` with `drizzle.config.js`: the SQL in `drizzle/`,
+`DATABASE_URL` from `.env`, the same `drizzle.__drizzle_migrations` table as `pnpm db:migrate`,
+so a database migrated by hand has nothing pending.
 
 The old release keeps serving during setup, so every migration must work with it:
 expand first (add columns or tables, nullable or defaulted), ship the code that uses them,

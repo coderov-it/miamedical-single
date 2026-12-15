@@ -16,6 +16,8 @@ const BUNDLES = [
   { app: 'server', dir: 'apps/server/dist', extension: '.js' },
   { app: 'website', dir: 'apps/website/dist/server', extension: '.mjs' },
 ];
+/** Run by a release script rather than imported: `migrate` is drizzle-kit, from packages/db. */
+const TOOLS = [{ name: 'drizzle-kit', workspace: 'packages/db' }];
 
 /*
  * Static imports, side-effect imports, `import(...)`, `require(...)` and `require.resolve(...)`
@@ -51,8 +53,8 @@ async function bareImports(dir, extension) {
   return names;
 }
 
-async function workspaceVersion(app, name) {
-  const manifest = join('apps', app, 'node_modules', name, 'package.json');
+async function workspaceVersion(workspace, name) {
+  const manifest = join(workspace, 'node_modules', name, 'package.json');
   return JSON.parse(await readFile(manifest, 'utf8')).version;
 }
 
@@ -63,13 +65,19 @@ const used = new Set();
 for (const { app, dir, extension } of BUNDLES) {
   for (const name of await bareImports(dir, extension)) {
     used.add(name);
-    const version = await workspaceVersion(app, name);
+    const version = await workspaceVersion(`apps/${app}`, name);
     if (!(name in pinned)) {
       problems.push(`${name}: imported by the ${app} bundle, missing (workspace ${version})`);
     } else if (pinned[name] !== version) {
       problems.push(`${name}: pinned ${pinned[name]}, workspace ${version}`);
     }
   }
+}
+for (const { name, workspace } of TOOLS) {
+  used.add(name);
+  const version = await workspaceVersion(workspace, name);
+  if (pinned[name] !== version)
+    problems.push(`${name}: pinned ${pinned[name]}, workspace ${version}`);
 }
 for (const name of Object.keys(pinned)) {
   if (!used.has(name)) problems.push(`${name}: pinned, imported by no bundle`);

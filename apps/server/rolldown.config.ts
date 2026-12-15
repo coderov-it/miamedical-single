@@ -11,7 +11,7 @@ const workspaceChunk = (id: string) => {
 };
 
 export default defineConfig({
-  input: ['src/index.ts', 'src/migrate.ts'],
+  input: ['src/index.ts'],
   platform: 'node',
 
   output: {
