@@ -10,15 +10,17 @@
 //   website/   dist/ + node_modules/hono
 
 import { spawn } from 'node:child_process';
-import { cp, lstat, readdir, rm } from 'node:fs/promises';
+import { cp, lstat, readdir, readFile, rm } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { styleText } from 'node:util';
+import { parseEnv, styleText } from 'node:util';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'deploy', '.build');
 const PUBLIC_VARS = ['PUBLIC_API_URL', 'PUBLIC_SITE_URL', 'PUBLIC_MEDIA_BASE_URL'];
 const ENVIRONMENTS = ['production', 'dev'];
+/** Repo-root env files Vite and Astro read in a production build (astro.config.ts envDir). */
+const LOCAL_ENV_FILES = ['.env', '.env.local', '.env.production', '.env.production.local'];
 
 const say = (text) => console.log(text);
 const dim = (text) => styleText('dim', text);
@@ -88,6 +90,18 @@ async function assembleWebsite() {
   });
 }
 
+const isPublic = (key) => key.startsWith('PUBLIC_');
+
+/** A parsed env file, or null when it does not exist. */
+async function readEnvFile(path) {
+  try {
+    return parseEnv(await readFile(path, 'utf8'));
+  } catch (error) {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  }
+}
+
 const environment = process.argv[2];
 if (!ENVIRONMENTS.includes(environment) || process.argv.length > 3) {
   fail(`Usage: node deploy/build.mjs <${ENVIRONMENTS.join('|')}>`);
@@ -95,16 +109,35 @@ if (!ENVIRONMENTS.includes(environment) || process.argv.length > 3) {
 const startedAt = Date.now();
 say(styleText('bold', `Building ${environment}`));
 
+/**
+ * The build runs on a developer's PC, but what it bakes in must be this environment's.
+ * Vite and Astro bake every PUBLIC_* they see: the process env first, then the repo-root
+ * env files. So the deploy file overrides the shell, and any PUBLIC_* that would come
+ * from the shell or a root env file instead of the deploy file stops the build.
+ */
 await step(`Load deploy/.env.${environment}`, async () => {
-  try {
-    process.loadEnvFile(join(root, 'deploy', `.env.${environment}`));
-  } catch (error) {
-    if (error.code !== 'ENOENT') throw error;
-    fail(`deploy/.env.${environment} is missing. Copy deploy/.env.example and fill it in.`);
-  }
+  const file = `deploy/.env.${environment}`;
+  const values = await readEnvFile(join(root, file));
+  if (!values) fail(`${file} is missing. Copy deploy/.env.example and fill it in.`);
+
+  const fromShell = Object.keys(process.env).filter((key) => isPublic(key) && !(key in values));
+  if (fromShell.length > 0) fail(`Exported in your shell, not in ${file}: ${fromShell.join(', ')}`);
+  Object.assign(process.env, values);
+
   const empty = PUBLIC_VARS.filter((name) => !process.env[name]?.trim());
-  if (empty.length > 0) fail(`Empty in deploy/.env.${environment}: ${empty.join(', ')}`);
-  say(dim(`  ${PUBLIC_VARS.join(', ')} set`));
+  if (empty.length > 0) fail(`Empty in ${file}: ${empty.join(', ')}`);
+
+  for (const name of LOCAL_ENV_FILES) {
+    const local = (await readEnvFile(join(root, name))) ?? {};
+    const leaking = Object.keys(local).filter((key) => isPublic(key) && !(key in values));
+    if (leaking.length > 0) {
+      fail(
+        `${name} has ${leaking.join(', ')}; the build would bake in its local value. Set it in ${file}.`,
+      );
+    }
+  }
+  const baked = Object.keys(values).filter(isPublic);
+  say(dim(`  baked in from ${file}: ${baked.join(', ')}`));
 });
 
 await step('Build all packages (turbo)', () =>

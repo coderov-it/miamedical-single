@@ -24,13 +24,26 @@ build-time PUBLIC_*   same file, loaded by `node deploy/build.mjs <env>` (shipde
 runtime app .env      on the server, in shipdeck's shared area (never in the repo)
 ```
 
-`deploy/.env.<env>` is gitignored (`deploy/.env.example` is the template). The
-admin and the website bake `PUBLIC_API_URL`, `PUBLIC_SITE_URL` and
-`PUBLIC_MEDIA_BASE_URL` into the build, so each deploy builds with its own values:
-`deploy/build.mjs` puts them in the process environment (`process.loadEnvFile`; a variable already exported in the shell wins over the file), which beats the repo-root
-`.env` in Vite, Astro and SvelteKit, and turbo lists them as build env, so the cache
-is per value set. A missing env file or an empty `PUBLIC_*` value stops the build.
-Deploy one environment per run, since both write `apps/*/dist`.
+`deploy/.env.<env>` is gitignored (`deploy/.env.example` is the template).
+
+The build runs on your PC, but the admin and the website bake every `PUBLIC_*` value
+into their code, so it must bake the target's values, never your local ones:
+
+```
+your .env              PUBLIC_API_URL=http://localhost:8787   PUBLIC_ADMIN_URL=http://localhost:5173
+deploy/.env.production PUBLIC_API_URL=https://api...          PUBLIC_ADMIN_URL=https://admin...
+
+node deploy/build.mjs production
+1. deploy/.env.production overrides the shell     → process env holds the production values
+2. Vite/Astro: process env beats the root .env    → https://api... baked in
+3. a PUBLIC_* in the root .env (or .env.local, .env.production[.local]) or exported in the
+   shell, but missing from deploy/.env.production → build stops, naming the key
+```
+
+A missing env file or an empty `PUBLIC_*` value stops the build too. turbo keys its
+cache on `PUBLIC_*`, so a different value set rebuilds. Server secrets are never baked
+in: the API and the website read them from the server's `.env` at runtime. Deploy one
+environment per run, since both write `apps/*/dist`.
 
 ## First time
 

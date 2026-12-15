@@ -6,7 +6,7 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "env": ["DATABASE_URL", "PUBLIC_API_URL", "PUBLIC_SITE_URL", "PUBLIC_MEDIA_BASE_URL"],
+      "env": ["DATABASE_URL", "PUBLIC_*"],
       "outputs": ["dist/**", ".astro/**", "!.astro/cache/**", ".svelte-kit/**"]
     },
     "dev": {
