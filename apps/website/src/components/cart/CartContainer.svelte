@@ -18,6 +18,7 @@
   docs/code/storefront-cart.md
 -->
 <script lang="ts">
+  import { untrack } from 'svelte';
   import type { CartCopy, CartView } from '~/lib/cart';
   import { CartState } from '~/lib/cart-state.svelte';
   import type { CartLine } from '~/lib/cart-store';
@@ -59,7 +60,8 @@
     siteLocale = 'it',
   }: Props = $props();
 
-  const cart = new CartState({ initial, urlLines, copy, locale, siteLocale });
+  /* Server props, read once: the state is built from their first value on purpose. */
+  const cart = untrack(() => new CartState({ initial, urlLines, copy, locale, siteLocale }));
 
   let form: HTMLFormElement;
 
@@ -160,7 +162,10 @@
           {/each}
         </ul>
 
-        <a class="border-accent-border text-accent flex min-h-14 w-full items-center justify-center rounded-card border-2 border-dashed bg-white px-4 text-center font-ui font-bold no-underline hover:bg-accent-tint" href={catalogPath}>
+        <a
+          class="border-accent-border rounded-card font-ui hover:bg-accent-tint flex min-h-14 w-full items-center justify-center border-2 border-dashed bg-white px-4 text-center font-bold text-accent no-underline"
+          href={catalogPath}
+        >
           + {copy.continueBrowsing}
         </a>
       {/if}

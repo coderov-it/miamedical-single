@@ -12,6 +12,7 @@
   resolves.
 -->
 <script lang="ts">
+  import { untrack } from 'svelte';
   import type { AccountCopy } from '~/lib/account-page';
   import { setAccountContext, say } from '~/lib/account-context';
   import { AccountRouter } from '~/lib/account-router.svelte';
@@ -40,13 +41,15 @@
 
   const { copy, initial }: Props = $props();
 
-  const session = new AccountSession(copy.routes.login, copy.routes.home);
-  const router = new AccountRouter(copy.routes, initial);
+  /* The props are the server's, handed over once at hydration and never changed:
+     the island is built from their first value on purpose. `untrack` says so. */
+  const session = untrack(() => new AccountSession(copy.routes.login, copy.routes.home));
+  const router = untrack(() => new AccountRouter(copy.routes, initial));
   const orders = new AccountStore(session);
   const notifications = new NotificationStore(session);
   const renewal = new RenewalLauncher();
 
-  setAccountContext({ copy, router, session, orders, notifications, renewal });
+  untrack(() => setAccountContext({ copy, router, session, orders, notifications, renewal }));
 
   let screenEl = $state<HTMLElement>();
 
