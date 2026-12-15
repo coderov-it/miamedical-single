@@ -35,7 +35,7 @@ release:
 apps:
   server:
     source: apps/server
-    # dist/ holds the bundle, migrate.js and drizzle/ (copied there by deploy/build.mjs).
+    # dist/ holds the bundle, migrate.js and drizzle/ (the server build copies the migrations in).
     files: [apps/server/dist]
     exclude: ['apps/server/dist/**/*.map']
     process:

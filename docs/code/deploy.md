@@ -27,8 +27,7 @@ in `deploy/<env>.yaml`. nginx is not managed by shipdeck: it serves
 
 ```
 server address        DEPLOY_HOST in deploy/.env.<env>            (passed with -E)
-PUBLIC_* for builds   same file; the build fails if one of PUBLIC_API_URL,
-                      PUBLIC_SITE_URL, PUBLIC_MEDIA_BASE_URL is empty
+PUBLIC_* for builds   same file, loaded by deploy/build.mjs
 runtime env           same file, shipped as the release .env      (0600)
 dependencies          deploy/package.json, installed on the server
 ```
@@ -42,8 +41,8 @@ OS of the PC that built, so a build on macOS is fine.
 
 ```
 pnpm deploy:dev                                   deploy/dev.yaml
-1. build (local)   node deploy/build.mjs dev     env + guards -> turbo build -> copy SQL to
-                                                  apps/server/dist/drizzle -> drift guard
+1. build (local)   node deploy/build.mjs dev     loads deploy/.env.dev, then builds server
+                                                  (+ SQL into dist/drizzle), website, admin
 2. upload          apps/*/dist, .env, package.json
 3. setup (server)  pnpm install --prod            fails -> nothing switches, old release serves
                    pnpm run migrate               [migrate] applied 1: 0031_x
@@ -54,14 +53,8 @@ pnpm deploy:dev                                   deploy/dev.yaml
                    a failed check rolls back on its own
 ```
 
-The drift guard stops the build when `deploy/package.json` does not match what the bundles
-import (a package missing, unused, or pinned to another version than the workspace
-resolves). Fix it by editing `deploy/package.json`:
-
-```
-✖ deploy/package.json is out of step:
-  valibot: deploy/package.json pins 1.6.1, the workspace resolves 1.6.0
-```
+When the server gains a runtime dependency, add it to `deploy/package.json` at the
+version the workspace uses; otherwise the deploy fails at the health check.
 
 ## Migrations
 
