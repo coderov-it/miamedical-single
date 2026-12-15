@@ -221,81 +221,81 @@ base `min-height`/`min-width`, and **`.target-48` puts a centred, invisible
 48×48 hit area back** over the painted control. Nothing about the paint changes
 and nothing about the target size is lost.
 
+## Step 1: identity first
+
+"Chi sta noleggiando?" ("Chi sta acquistando?" when nothing is rented) opens the
+step: Privato / Azienda / Turista as three equal bordered buttons (`CHIP`, selected =
+accent border and tint; the ids and order are ours). Then Nome/Cognome and
+Telefono/Email (two-up from `mid`), then the fiscal block of the chosen identity.
+Fields are white (`FIELD_INPUT` in `components/checkout/styles.ts` — the shared
+`styles/fields` stays untouched), required ones carry a red `*` (decoration; the input
+has `aria-required`), optional ones say "(facoltativo)". Placeholders are "Es. …"
+examples, never a sample that looks typed; names stay empty. Only two help lines
+exist: under the phone and under the codice fiscale (private only). The notes box left
+step 1 for the end of step 2.
+
 ## Step 2 asks two questions, and says so
 
-A rental goes out and comes back. Those are two facts, so step 2 is two blocks
-under their own eyebrows with a hairline between them:
-
 ```text
-CONSEGNA                            ← CheckoutDelivery.astro
-  ◉ Consegna e ritiro all'indirizzo che indichi   Da concordare
-      Indirizzo di consegna (una casella di testo libero)
-      "Ti contattiamo per il costo di consegna"
-  ○ Ritiro in sede                                  Gratis
-────────────────────────────────────
-RICONSEGNA A FINE NOLEGGIO          ← CheckoutReturn.astro
-  ☑ Ritiriamo allo stesso indirizzo
-      (unticked → Indirizzo per il ritiro, one free-text line)
+[ Consegna e ritiro all'indirizzo ]  [ Ritiro in sede ]   ← two cards, side by side
+  da €14,50                            GRATIS               (one column under 22rem)
 
-  [ Continua alla conferma ]         ← belongs to the STEP, after both
+(home)   transport note in a tinted box
+         Inserisci l'indirizzo di consegna      ← CheckoutAddressFields.astro
+         street · unit · city + CAP · province
+(pickup) which branch
+☑ Ritiriamo allo stesso indirizzo               ← CheckoutReturn.astro, rentals only
+Note (facoltative)                              ← CheckoutNotes.astro
+[ Continua ]                                    ← belongs to the STEP
 ```
 
-Three decisions carry that shape:
+The cards sit in an `@container`, so the two-up rule follows the step column's own
+width, not the viewport. Each card's panel opens BELOW the cards
+(`data-delivery-panel="<id>"`), not inside the card.
 
 **Only when something is rented.** `hasRental` in the page frontmatter —
 `items.some((item) => item.product.pricing.mode === 'rental')`. A purchase has no
-second half, and the block, the eyebrows and the fields are all absent for one. The
-script treats `returnSame === null` as "this order has no return", so nothing is
-guarded twice.
+return question. The script treats `returnSame === null` as "this order has no
+return", so nothing is guarded twice. `some`, not `every`: a mixed request with one
+rented line still has a collection to arrange.
 
-`some`, not `every`: a mixed request with one rented line still has a collection to
-arrange, and a customer should not have to split the order to say where.
+**One question for both methods.** A home delivery is collected, a branch collection
+is brought back, so it is one checkbox; only the wording swaps from
+`data-label-home` / `data-label-pickup` in `selectDelivery`
+(`homeDelivery` → "Ritiriamo allo stesso indirizzo", `storePickup` → "Riconsegna alla
+stessa sede"). Ticked is the server-rendered default; re-ticking **clears** the typed
+return address. That address stays one free-text line.
 
-**Below both methods, not inside either.** Both come back — a home delivery is
-collected, a branch collection is brought back — so it is one question, one control.
-Putting it in each panel would mean two checkboxes that have to agree. Only the
-wording differs, and that swaps from `data-label-home` / `data-label-pickup` in
-`selectDelivery`:
+**The "Continua" button sits in the step's own slot,** after everything it commits.
 
-```text
-homeDelivery → "Ritiriamo allo stesso indirizzo"
-storePickup  → "Riconsegna alla stessa sede"
-```
-
-**The "Continua" button moved out of `CheckoutDelivery.astro`** and into step 2's
-own slot. A forward action rendered above a question it does not cover invites the
-customer to skip it.
-
-Ticked is the server-rendered default, so it is already true before any script
-runs, and unticking is the deliberate act. Re-ticking **clears** what was typed
-rather than remembering it — a stale address behind a ticked box is a fact nobody
-can see, and the API refuses that combination anyway.
-
-The return address is free text, like the delivery address above it. A driver reads
-it and goes.
-
-## Step 2 asks for the address as one free-text block
-
-One `<textarea>` in `CheckoutDelivery.astro`, and no script behind it.
+## The delivery address is five controls, one string on the wire
 
 ```text
-Delivery address
-┌────────────────────────────────────┐
-│ Via Roma 12, int. 3                │
-│ 88040 Amato (CZ)                   │
-│ citofono Rossi                     │
-└────────────────────────────────────┘
-Ti contattiamo per il costo di consegna
-
+street  "Via Roma 10"       unit "Scala B, piano 2"      (optional)
+CAP     "00100"             city "Roma"    province "RM"
+        ↓ joinAddress()  (scripts/checkout/address.ts)
 → POST /api/orders
-  delivery.address = { line1: "Via Roma 12, int. 3\n88040 Amato (CZ)\ncitofono Rossi" }
+  delivery.address = { line1: "Via Roma 10, Scala B, piano 2\n00100 Roma (RM)" }
 ```
 
-`step2Valid` checks one thing — six characters, the same floor
-`CheckoutAddressSchema` enforces. The server stores the text verbatim in the
-address snapshot's `line1`; `city` and `postalCode` stay null, and the contract and
-admin views that compose `"line1, postalCode city"` already coalesce a missing part
-away, so they print the line alone.
+Fields are `deliveryStreet`, `deliveryUnit`, `deliveryCity`, `deliveryPostalCode`,
+`deliveryProvince` (+ `deliveryProvinceOther`); their `name`s are `delivery-street`,
+`delivery-unit`, … with the `address-line1` / `address-line2` / `address-level2` /
+`postal-code` / `address-level1` autocomplete tokens. The wire format did not change:
+`context.value('address')` joins the controls on every read, so the order body, the
+review card, the summary and the contract preview all see the same string, and the
+same input always joins to the same string (a re-join cannot invalidate a signature).
+
+- **Province** is a select: Roma (RM), Firenze (FI), Altra provincia. "Altra
+  provincia" reveals a text input (required; the typed text goes in the brackets).
+- **Gates** (`gates.ts`, `homeGates`): street, city, province and CAP — exactly five
+  digits (`isPostalCode`) — are each required while home delivery is chosen, and each
+  is marked and focused when missing. The server's six-character floor on the joined
+  string is met by construction. A 422 on `delivery.address.line1` marks the street.
+- **Prefill** (`prefill.ts`): an old order holds ONE string. It goes into the street
+  field on one line (newlines become ", "); city, CAP and province are left for the
+  customer and their gates ask for them. Resume (`resume.ts`) only re-posts the cart
+  and never touches the address.
 
 ### What used to be here
 
@@ -375,7 +375,7 @@ what matters on this page:
   figure in the overview and the figure in `orders.total` are the same arithmetic.
   This module now only puts Italian words on the structured rows that come back.
 - **Step 1 asks for no address at all.** The address belongs to the delivery and
-  lives in step 2's home-delivery panel, as one free-text box. Asking in step 1
+  lives in step 2's home-delivery panel, as five fields joined into one text. Asking in step 1
   meant everyone typed a delivery address, including the customers collecting from a
   branch. A collected order stores no address at all.
 - **Step 4 offers two payment cards** (`CheckoutPaymentMethod.astro`, radio
@@ -464,9 +464,9 @@ contract step. Unverified orders are never read: they were matched by email alon
   product carries a fee and there is no platform fallback, the page keeps the old
   "paid to the carrier" copy and the promise to call (`docs/code/delivery-fee.md`).
   A priced delivery shows its amount and is charged online with the goods.
-- **The delivery address is unvalidated free text.** Six characters is the only
-  rule. A customer can leave out the town, or the CAP, or both, and the order is
-  accepted — the phone call is what catches it. Per-kilometre pricing will have to
+- **The delivery address is only shape-checked.** Street and city must be non-empty and
+  the CAP five digits, but nothing checks that they belong together — the phone call is
+  what catches it. Per-kilometre pricing will have to
   geocode this text, and some of it will not geocode.
 - **The PDP's inline script still applies the pricing rules a second time**, in
   browser TypeScript, for its live estimate. This module and the server now share

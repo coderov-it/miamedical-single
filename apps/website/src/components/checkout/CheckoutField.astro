@@ -20,7 +20,8 @@ import { FIELD_ERROR, LABEL } from '~/styles/fields';
  * of the block whose controls it describes — see `focusTargetOf` in
  * lib/form-validation.ts.
  */
-import { FIELD_LABEL } from './styles';
+import { t } from '~/lib/labels';
+import { FIELD_LABEL, HELP, REQUIRED_MARK } from './styles';
 
 interface Props {
   label: string;
@@ -28,28 +29,42 @@ interface Props {
    * The gate key, when the field is required. Matches `data-field-error` on the
    * message and the `key` of the gate in `scripts/checkout/gates.ts`.
    *
-   * Omit it for a genuinely optional field (the notes box) and nothing is
+   * Omit it for a genuinely optional field (the unit line, the notes box) and nothing is
    * rendered — an unused message element would be a message that can never show.
    */
   gate?: string | undefined;
   /** What the customer should do about it. Never "campo obbligatorio". */
   error?: string | undefined;
+  /** Adds "(facoltative)" after the label, or the given text. */
+  optional?: boolean | string | undefined;
+  /** The one help line under the control, shown above its error. */
+  help?: string | undefined;
   /** Appended to the label's classes — the fiscal fields cast to uppercase. */
   class?: string | undefined;
 }
 
-const { label, gate, error, class: className } = Astro.props;
+const { label, gate, error, help, optional, class: className } = Astro.props;
 ---
 
 <label class:list={[FIELD_LABEL, className]} data-gate={gate}>
-  <span class={LABEL}>{label}</span>
+  <span class={LABEL}>
+    {label}
+    {/* Required = gated. The control carries `aria-required`; the star is decoration. */}{' '}
+    {optional && (
+      <span class="text-ink-2 font-normal">
+        {typeof optional === 'string' ? optional : t('optionalSuffix')}
+      </span>
+    )}
+    {gate && (
+      <span class={REQUIRED_MARK} aria-hidden="true">
+        *
+      </span>
+    )}
+  </span>
   <slot />
+  {help && <p class={HELP}>{help}</p>}
   {gate && error && (
-    <p
-      class={FIELD_ERROR}
-      data-field-error={gate}
-      hidden
-    >
+    <p class={FIELD_ERROR} data-field-error={gate} hidden>
       {error}
     </p>
   )}

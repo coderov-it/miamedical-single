@@ -1,9 +1,9 @@
 /**
- * Step 2's controls: the two delivery cards, the branch picker inside one of
- * them, the return leg, and the auto-growing address boxes.
+ * Step 2's controls: the two delivery cards and the panel each opens below them,
+ * the branch picker, the province's "other" field, and the return leg.
  *
  * The cards are `role="radio"` rather than real radios because each is a whole
- * card with a panel inside it, which an `<input>` cannot be. That is also why the
+ * card with an icon and a price inside it, which an `<input>` cannot be. That is also why the
  * chosen method lives in `state.delivery` and not in the DOM's own checked state
  * — and why the gate for it reads that variable rather than looking for a
  * control.
@@ -18,36 +18,6 @@ export interface DeliveryOptions {
 export function wireDelivery(context: CheckoutContext, options: DeliveryOptions): void {
   const { root, state, returnSame, returnSameLabel, returnAddressField } = context;
 
-  /**
-   * A textarea that starts at its `rows` height and follows what is typed.
-   *
-   * Two rows is the resting size because an empty box three rows tall looks like
-   * a field somebody already filled. It grows instead of scrolling, so a long
-   * address is read in one piece rather than through a slot.
-   *
-   * Measured from `scrollHeight`, which needs the element laid out — inside a
-   * hidden panel it reports 0 and would collapse the box to nothing. Hence the
-   * visibility guard, and hence `growAll()` running when a panel opens rather
-   * than on input alone.
-   */
-  const growers = [...root.querySelectorAll<HTMLTextAreaElement>('textarea[data-autogrow]')];
-
-  function grow(box: HTMLTextAreaElement): void {
-    if (box.offsetParent === null) return;
-    box.style.height = 'auto';
-    /* `scrollHeight` covers content and padding but not the border, and these
-       controls are `border-box` — so the border has to be added back or the box
-       ends up one row short and scrolls by a hair. */
-    const border = box.offsetHeight - box.clientHeight;
-    box.style.height = `${box.scrollHeight + border}px`;
-  }
-
-  const growAll = () => {
-    for (const box of growers) grow(box);
-  };
-
-  for (const box of growers) box.addEventListener('input', () => grow(box));
-
   // --- the two methods -------------------------------------------------------
 
   function selectDelivery(id: string): void {
@@ -57,12 +27,10 @@ export function wireDelivery(context: CheckoutContext, options: DeliveryOptions)
       const on = card.dataset.deliveryCard === id;
       card.toggleAttribute('data-selected', on);
       card.querySelector('[data-delivery-select]')?.setAttribute('aria-checked', String(on));
-      const panel = card.querySelector<HTMLElement>('[data-delivery-panel]');
-      if (panel) panel.hidden = !on;
     }
-
-    /* The panel this opened is only now measurable — see `grow`. */
-    growAll();
+    for (const panel of root.querySelectorAll<HTMLElement>('[data-delivery-panel]')) {
+      panel.hidden = panel.dataset.deliveryPanel !== id;
+    }
 
     /* The return question is the same for both methods; only the noun changes.
        An address gets collected from, a sede gets brought back to. */
@@ -82,6 +50,21 @@ export function wireDelivery(context: CheckoutContext, options: DeliveryOptions)
       .querySelector('[data-delivery-select]')
       ?.addEventListener('click', () => selectDelivery(card.dataset.deliveryCard ?? ''));
   }
+
+  // --- the province ----------------------------------------------------------
+
+  /** "Altra provincia" reveals the typed one; leaving it clears what was typed. */
+  const province = context.field('deliveryProvince');
+  const provinceOther = root.querySelector<HTMLElement>('[data-province-other]');
+  province?.addEventListener('change', () => {
+    if (!provinceOther) return;
+    const other = province.value === 'other';
+    provinceOther.hidden = !other;
+    if (!other) {
+      const typed = context.field('deliveryProvinceOther');
+      if (typed) typed.value = '';
+    }
+  });
 
   // --- which branch ----------------------------------------------------------
 

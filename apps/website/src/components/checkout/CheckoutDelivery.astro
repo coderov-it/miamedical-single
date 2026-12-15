@@ -1,6 +1,5 @@
 ---
 import { FIELD_ERROR } from '~/styles/fields';
-import { FIELD_TEXTAREA } from '~/styles/fields';
 /**
  * Step 2 — how the equipment gets there and comes back.
  *
@@ -14,10 +13,9 @@ import { FIELD_TEXTAREA } from '~/styles/fields';
  * by attribute, so choosing an option reveals markup that already exists rather
  * than markup a script has to build.
  *
- * The address is ONE free-text block. It was a regione → provincia → comune → CAP
- * cascade, which existed to key a delivery fee on the comune; the fee no longer
- * depends on the address, so the structure earned nothing and cost the customer
- * four controls.
+ * The address is five controls (`CheckoutAddressFields.astro`) joined into the ONE
+ * free-text string the API takes. The two options are cards side by side, and
+ * their panels open BELOW the cards, not inside them.
  *
  * A delivery option's `id` doubles as its label key: `storePickup` resolves the
  * name, `storePickupDetail` the sub-line, `storePickupShort` the order-overview
@@ -41,28 +39,20 @@ import { FIELD_TEXTAREA } from '~/styles/fields';
 import { PICKUP_POINTS } from '~/lib/checkout';
 import { DELIVERY_METHODS, type DeliveryMethodId } from '@mia/pricing';
 import { t } from '~/lib/labels';
-import CheckoutField from './CheckoutField.astro';
-import { EYEBROW, PANEL } from './styles';
+import CheckoutAddressFields from './CheckoutAddressFields.astro';
 
 interface Props {
-  /**
-   * Whether a Riconsegna block follows this one.
-   *
-   * It only controls the eyebrow. A lone "CONSEGNA" caption under a step already
-   * titled "Consegna" says nothing; the same caption paired with "RICONSEGNA" is
-   * what tells the customer these cards are about the outbound leg only.
-   */
-  labelStage?: boolean;
   /** Whether anything in the request comes back. Without a rental the cards
       must not promise a collection or a return (CART-014). */
   hasRental?: boolean;
-  /** Formatted home-delivery fee, or null while unpriced. */
+  /** The home-delivery fee as formatted money, or null while unpriced. */
   homeFee?: string | null;
 }
 
-const { labelStage = false, hasRental = true, homeFee = null } = Astro.props;
+const { hasRental = true, homeFee = null } = Astro.props;
 
-type CardTextKey = 'homeDelivery' | 'homeDeliveryDetail' | 'storePickupDetail' | 'choosePickupPoint';
+type CardTextKey =
+  'homeDelivery' | 'homeDeliveryDetail' | 'storePickupDetail' | 'choosePickupPoint';
 
 /* The words that name a return leg, with their `…Sale` twin for a request that
    has nothing to give back. */
@@ -76,7 +66,7 @@ function cardText(key: CardTextKey): string {
 function cardAmount(id: DeliveryMethodId): string {
   if (id === 'storePickup') return t('free');
   if (homeFee === null) return t('deliveryPaidToCarrier');
-  return homeFee;
+  return t('checkoutDelivery.fromShort', { amount: homeFee });
 }
 
 /* "Ritiro in sede" names no return, so only home delivery has a sale name. */
@@ -91,196 +81,161 @@ function cardName(id: DeliveryMethodId): string {
     them from there rather than importing them: importing would pull
     src/lib/checkout.ts — and with it the whole typed API client — into the
     browser bundle for the sake of two words.
-  */}
-{labelStage && <span class={EYEBROW}>{t('deliveryStage')}</span>}
 
-{/* GATED AS A GROUP. Nothing here is a form control — the options are cards with
-    panels inside them, which an <input> cannot be — so there is no `required` to
-    hang on anything and the gate's predicate reads the page's own `state.delivery`
-    instead. See `scripts/checkout/gates.ts`. */}
-<div
-  class="flex flex-col gap-3.5"
-  role="radiogroup"
-  aria-label={t('deliveryAndPickup')}
-  data-gate="deliveryMethod"
-  data-delivery-group
->
-  {DELIVERY_METHODS.map((option) => (
-    <div
-      class="group/delivery bg-tint rounded-xl border-[1.5px] border-transparent data-selected:border-accent data-selected:bg-white"
-      data-delivery-card={option.id}
-      data-delivery-name={cardName(option.id)}
-      data-delivery-short={t(`${option.id}Short`)}
-    >
+    `@container`: the two cards sit side by side while the column is at least 22rem
+    wide and stack under that, whatever the viewport — the step column is narrower
+    than the viewport beside the summary.
+  */}
+<div class="@container">
+  {/* GATED AS A GROUP. Nothing here is a form control — the options are cards, so
+      there is no `required` to hang on anything and the gate's predicate reads the
+      page's own `state.delivery`. See `scripts/checkout/gates.ts`. */}
+  <div
+    class="flex flex-col gap-1"
+    role="radiogroup"
+    aria-label={t('deliveryAndPickup')}
+    data-gate="deliveryMethod"
+    data-delivery-group
+  >
+    <div class="grid grid-cols-1 gap-3.5 @min-[22rem]:grid-cols-2">
+      {DELIVERY_METHODS.map((option) => (
+        <div
+          class="group/delivery border-hair data-selected:border-accent data-selected:bg-accent-tint rounded-2xl border-2 bg-white"
+          data-delivery-card={option.id}
+          data-delivery-name={cardName(option.id)}
+          data-delivery-short={t(`${option.id}Short`)}
+        >
+          <button
+            class="flex h-full w-full cursor-pointer flex-col items-start gap-3 border-0 bg-transparent p-4 text-left"
+            type="button"
+            role="radio"
+            aria-checked="false"
+            data-delivery-select={option.id}
+          >
+            <span
+              class="bg-accent-tint text-accent group-data-selected/delivery:bg-white grid size-11 flex-none place-items-center rounded-xl"
+              data-delivery-icon
+              aria-hidden="true"
+            >
+              {option.id === 'homeDelivery' && (
+                <svg
+                  class="size-6"
+                  viewBox="0 0 36 36"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 17 L18 7 L29 17" />
+                  <path d="M10 15 V29 H26 V15" />
+                  <rect x="15.5" y="21" width="5" height="8" />
+                </svg>
+              )}
+              {option.id === 'storePickup' && (
+                <svg
+                  class="size-6"
+                  viewBox="0 0 36 36"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 13 L10 7 H26 L28 13" />
+                  <path d="M8 13 V29 H28 V13" />
+                  <line x1="8" y1="13" x2="28" y2="13" />
+                  <rect x="12" y="17" width="5" height="5" />
+                  <rect x="20" y="17" width="4" height="12" />
+                </svg>
+              )}
+            </span>
+            <span class="flex min-w-0 flex-col gap-1">
+              <strong class="font-ui text-[16px] leading-snug font-bold [overflow-wrap:anywhere]">
+                {cardName(option.id)}
+              </strong>
+              <span class="text-ink-2 text-[13.5px] leading-[1.45]">
+                {cardText(`${option.id}Detail`)}
+              </span>
+            </span>
+            {/*
+              Collection is a "GRATIS" badge. A priced home delivery shows "da €X"; an
+              unpriced one says the carrier is paid on the doorstep. The sentence that
+              explains it sits in the home panel below.
+            */}
+            {option.id === 'storePickup' ? (
+              <span class="bg-ok-tint text-ok mt-auto rounded-full px-2.5 py-0.5 text-[12.5px] font-bold uppercase">
+                {t('free')}
+              </span>
+            ) : (
+              <span class="font-ui mt-auto text-[15px] font-bold tabular-nums">
+                {cardAmount(option.id)}
+              </span>
+            )}
+          </button>
+        </div>
+      ))}
+    </div>
+
+    <p class={FIELD_ERROR} data-field-error="deliveryMethod" hidden>
+      {t('errorDeliveryMethod')}
+    </p>
+  </div>
+</div>
+
+<div class="flex flex-col gap-4" data-delivery-panel="homeDelivery" hidden>
+  {/* Who takes the money and when; decided at render, never toggled by script. */}
+  <p class="border-accent-edge bg-accent-tint m-0 rounded-xl border px-4 py-3 text-[14px] leading-[1.45]">
+    {homeFee === null ? t('deliveryFeeOnRequest') : t('deliveryFeeAtDoor')}
+  </p>
+  <CheckoutAddressFields />
+</div>
+
+<div class="flex flex-col gap-2.5" data-delivery-panel="storePickup" hidden>
+  <span class="font-ui text-[16px] font-bold" id="checkout-pickup-label">
+    {cardText('choosePickupPoint')}
+  </span>
+  {/*
+      The reference file spreads the items across every store at once, which only
+      makes sense for a multi-warehouse fleet. Here one order is collected from one
+      branch, so this is a choice.
+    */}
+  <div
+    class="flex flex-col gap-2.5"
+    role="radiogroup"
+    aria-labelledby="checkout-pickup-label"
+    data-gate="pickupPoint"
+  >
+    {PICKUP_POINTS.map((point, index) => (
       <button
-        class="flex w-full cursor-pointer flex-wrap items-center gap-x-3.5 gap-y-1 border-0 bg-transparent px-4.5 py-4 text-left"
+        class="group/pickup border-hair aria-checked:border-accent aria-checked:bg-accent-tint flex w-full cursor-pointer items-start gap-3.5 rounded-xl border-2 bg-white px-4 py-3.5 text-left"
         type="button"
         role="radio"
-        aria-checked="false"
-        data-delivery-select={option.id}
+        aria-checked={index === 0 ? 'true' : 'false'}
+        data-pickup-card={point.city}
       >
         <span
-          class="box-border size-4 flex-none rounded-full bg-white group-data-selected/delivery:border-[5px] group-data-selected/delivery:border-accent"
-          data-delivery-dot
-        />
-
-        <span
-          class="text-ink-2 group-data-selected/delivery:bg-accent-tint grid size-10.5 flex-none place-items-center rounded-[10px] bg-white group-data-selected/delivery:text-accent"
-          data-delivery-icon
+          class="bg-accent-tint text-accent group-aria-checked/pickup:bg-white grid size-8.5 flex-none place-items-center rounded-lg text-[15px] font-bold"
           aria-hidden="true"
         >
-          {option.id === 'homeDelivery' && (
-            <svg
-              class="size-6"
-              viewBox="0 0 36 36"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M7 17 L18 7 L29 17" />
-              <path d="M10 15 V29 H26 V15" />
-              <rect x="15.5" y="21" width="5" height="8" />
-            </svg>
-          )}
-          {option.id === 'storePickup' && (
-            <svg
-              class="size-6"
-              viewBox="0 0 36 36"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M8 13 L10 7 H26 L28 13" />
-              <path d="M8 13 V29 H28 V13" />
-              <line x1="8" y1="13" x2="28" y2="13" />
-              <rect x="12" y="17" width="5" height="5" />
-              <rect x="20" y="17" width="4" height="12" />
-            </svg>
-          )}
+          {index + 1}
         </span>
-
-        {/*
-          The row wraps instead of squeezing: below ~9rem of text column the price
-          drops to its own line, right-aligned, rather than leaving the title one
-          word per line beside it on a phone.
-        */}
-        <span class="flex min-w-0 flex-[1_1_9rem] flex-col gap-0.5">
-          <strong class="text-[15.5px]">{cardName(option.id)}</strong>
-          <span class="text-ink-2 text-[13.5px] leading-[1.45]">{cardText(`${option.id}Detail`)}</span>
+        <span class="flex min-w-0 flex-1 flex-col">
+          <strong class="font-ui text-[15.5px] font-bold">{point.name}</strong>
+          <span class="text-ink-2 mt-0.75 text-[13.5px]">{point.detail}</span>
         </span>
-
-        {/*
-          Collection is free. A priced home delivery shows its amount, paid online
-          with the goods; an unpriced one is paid to the carrier on the doorstep and
-          says so in the words that fit beside an amount. The sentence that explains
-          it sits in the panel below.
-        */}
-        <strong class="ml-auto text-[15px] whitespace-nowrap tabular-nums">
-          {cardAmount(option.id)}
-        </strong>
       </button>
+    ))}
 
-      {option.id === 'homeDelivery' && (
-        <div class={`${PANEL} flex flex-col gap-3.5`} data-delivery-panel={option.id} hidden>
-          {/*
-              THE address, as one free-text block.
-
-              This was four controls — regione, provincia, comune and CAP, picked
-              down Italy's own ladder — plus a street field that completed from a
-              provider. Every bit of that structure existed to key a delivery fee on
-              the comune. Nothing prices delivery now, so it asked the customer to
-              operate four dropdowns to tell us something a single line already says.
-
-              A textarea, not an input: a real address carries an interno, a floor, a
-              buzzer name. The customer knows how to write where they live better
-              than a form does, and a human reads it at the other end.
-            */}
-          <CheckoutField label={t('deliveryAddress')} gate="address" error={t('errorAddress')}>
-            <textarea
-              class={`${FIELD_TEXTAREA}`}
-              name="delivery-address"
-              rows="2"
-              autocomplete="street-address"
-              placeholder={t('placeholderDeliveryAddress')}
-              data-bwignore
-              data-field="address"
-              data-autogrow
-            ></textarea>
-          </CheckoutField>
-
-          {/* Who takes the money and when; decided at render, never toggled by script. */}
-          <p class="text-ink-2 text-[13.5px] leading-[1.45]">
-            {homeFee === null ? t('deliveryFeeOnRequest') : t('deliveryFeeAtDoor')}
-          </p>
-        </div>
-      )}
-
-      {option.id === 'storePickup' && (
-        <div class={`${PANEL} flex flex-col gap-2.5`} data-delivery-panel={option.id} hidden>
-          <span class="text-ink-2 text-[13.5px]" id="checkout-pickup-label">
-            {cardText('choosePickupPoint')}
-          </span>
-          {/*
-              The reference file spreads the items across every store at once,
-              which only makes sense for a multi-warehouse fleet. Here one order
-              is collected from one branch, so this is a choice.
-            */}
-          <div
-            class="flex flex-col gap-2.5"
-            role="radiogroup"
-            aria-labelledby="checkout-pickup-label"
-            data-gate="pickupPoint"
-          >
-            {PICKUP_POINTS.map((point, index) => (
-              <button
-                class="group/pickup bg-tint flex w-full cursor-pointer items-start gap-3.5 rounded-[11px] border-[1.5px] border-transparent px-4.25 py-3.75 text-left aria-checked:border-accent aria-checked:bg-white"
-                type="button"
-                role="radio"
-                aria-checked={index === 0 ? 'true' : 'false'}
-                data-pickup-card={point.city}
-              >
-                <span
-                  class="bg-accent-tint grid size-8.5 flex-none place-items-center rounded-lg text-[15px] font-bold text-accent"
-                  aria-hidden="true"
-                >
-                  {index + 1}
-                </span>
-                <span class="flex min-w-0 flex-1 flex-col">
-                  <strong class="text-[15.5px]">{point.name}</strong>
-                  <span class="text-ink-2 mt-0.75 text-[13.5px]">{point.detail}</span>
-                </span>
-              </button>
-            ))}
-
-            <p
-              class={FIELD_ERROR}
-              data-field-error="pickupPoint"
-              hidden
-            >
-              {t('errorPickupPoint')}
-            </p>
-          </div>
-        </div>
-      )}
-    </div>
-  ))}
-
-  <p
-    class={FIELD_ERROR}
-    data-field-error="deliveryMethod"
-    hidden
-  >
-    {t('errorDeliveryMethod')}
-  </p>
+    <p class={FIELD_ERROR} data-field-error="pickupPoint" hidden>
+      {t('errorPickupPoint')}
+    </p>
+  </div>
 </div>
 
 {/*
-    The step's "Continua" button is NOT here. Step 2 can carry a Riconsegna block
-    after this one, and a forward action rendered above a question it does not cover
-    invites the customer to skip it — so the button belongs to the step, in
-    `pages/checkout.astro`, after everything it commits.
+    The step's "Continua" button is NOT here. Step 2 can carry a return question and
+    the notes after this block, and a forward action rendered above a question it
+    does not cover invites the customer to skip it — so the button belongs to the
+    step, in `views/checkout/CheckoutBody.astro`, after everything it commits.
   */}

@@ -45,7 +45,9 @@ function fieldValues(prefill: Prefill): Record<string, string> {
     codiceFiscale: company ? '' : prefill.codiceFiscale,
     companyCodiceFiscale: company ? prefill.codiceFiscale : '',
     partitaIva: prefill.partitaIva,
-    address: prefill.address,
+    /* An old order holds ONE string. It goes in the street field, on one line; the
+       city, CAP and province are left for the customer, whose gates ask for them. */
+    deliveryStreet: prefill.address.replace(/\s*\n\s*/g, ', '),
   };
 }
 

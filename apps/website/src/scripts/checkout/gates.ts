@@ -27,17 +27,11 @@
  * changes — so the server's verdict is marked exactly like the page's own, and
  * "Continua" cannot wave the same rejected value through again.
  */
+import { isPostalCode } from './address.ts';
 import { isPlausibleEmail, isPlausiblePhone } from '@mia/validators/contact';
 
 import { type FieldGate, type FormGate, createFormGate } from '~/lib/form-validation';
 import type { CheckoutContext, StepIndex } from './context.ts';
-
-/**
- * The length floor for the free-text address, matching `CheckoutAddressSchema`
- * on the server. Shorter than this is not an address, and catching it here means
- * the customer hears about it while they are still in the field.
- */
-const MIN_ADDRESS_LENGTH = 6;
 
 /** The return address's floor on the server (`CreateOrderSchema.returnAddress`). */
 const MIN_RETURN_ADDRESS_LENGTH = 4;
@@ -87,6 +81,29 @@ function detailGates(context: CheckoutContext): FieldGate[] {
   ];
 }
 
+/** The home-delivery address's controls: each required only while home is chosen. */
+function homeGates(context: CheckoutContext): FieldGate[] {
+  const { value, state } = context;
+  const notHome = () => state.delivery !== 'homeDelivery';
+  const otherProvince = () => value('deliveryProvince') === 'other';
+
+  return [
+    fieldGate(context, 'deliveryStreet', () => notHome() || value('deliveryStreet') !== ''),
+    fieldGate(context, 'deliveryCity', () => notHome() || value('deliveryCity') !== ''),
+    fieldGate(
+      context,
+      'deliveryPostalCode',
+      () => notHome() || isPostalCode(value('deliveryPostalCode')),
+    ),
+    fieldGate(context, 'deliveryProvince', () => notHome() || value('deliveryProvince') !== ''),
+    fieldGate(
+      context,
+      'deliveryProvinceOther',
+      () => notHome() || !otherProvince() || value('deliveryProvinceOther') !== '',
+    ),
+  ];
+}
+
 /**
  * Step 2 — how it gets there, and where it comes back from.
  *
@@ -107,11 +124,9 @@ function deliveryGates(context: CheckoutContext): FieldGate[] {
       focus: () => root.querySelector<HTMLElement>('[data-delivery-select]'),
       controls: () => [],
     },
-    fieldGate(
-      context,
-      'address',
-      () => state.delivery !== 'homeDelivery' || value('address').length >= MIN_ADDRESS_LENGTH,
-    ),
+    /* The address is five controls joined into one string; the server's floor on
+       that string (six characters) is always met once these four are answered. */
+    ...homeGates(context),
     {
       key: 'pickupPoint',
       isSatisfied: () => state.delivery !== 'storePickup' || state.pickup !== '',
@@ -144,8 +159,8 @@ const SERVER_FIELD_GATES: Record<string, string> = {
   'customer.phone': 'phone',
   'customer.partitaIva': 'partitaIva',
   'delivery.method': 'deliveryMethod',
-  'delivery.address': 'address',
-  'delivery.address.line1': 'address',
+  'delivery.address': 'deliveryStreet',
+  'delivery.address.line1': 'deliveryStreet',
   'delivery.pickupCity': 'pickupPoint',
   'delivery.returnAddress': 'returnAddress',
   'delivery.returnToSameAddress': 'returnAddress',
@@ -165,6 +180,8 @@ function answerFor(context: CheckoutContext, key: string): string {
   const { state, value, returnSame } = context;
   if (key === 'deliveryMethod') return state.delivery;
   if (key === 'pickupPoint') return state.pickup;
+  /* The server judged the JOINED address, so changing any part is a new answer. */
+  if (key === 'deliveryStreet') return value('address');
   if (key === 'returnAddress') return `${returnSame?.checked ?? ''}|${value('returnAddress')}`;
   return value(key);
 }

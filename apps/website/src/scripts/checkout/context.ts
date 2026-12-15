@@ -16,6 +16,7 @@ import { moneyFormatter } from '../../lib/money.ts';
  * fall out of step with it.
  */
 import { documentLocale } from '../locale';
+import { joinAddress } from './address.ts';
 
 /** `ORDER_PAYMENT_METHODS` in `@mia/validators`; not imported, see the note above. */
 export type PaymentMethod = 'card' | 'on_delivery';
@@ -65,7 +66,7 @@ export interface CheckoutContext {
   label: (key: string) => string;
   /** The control with this `data-field`, or null. */
   field: (name: string) => Field | null;
-  /** Its trimmed value, or ''. */
+  /** Its trimmed value, or ''. `address` is the joined delivery address. */
   value: (name: string) => string;
   deliveryCards: HTMLElement[];
   typeChips: HTMLButtonElement[];
@@ -137,6 +138,25 @@ export function createContext(): CheckoutContext | null {
   const labels = parseIsland<Record<string, string | undefined>>('[data-checkout-labels]', {});
 
   const field = (name: string) => root.querySelector<Field>(`[data-field="${name}"]`);
+  const plain = (name: string) => field(name)?.value.trim() ?? '';
+
+  /* The delivery address is five controls on the page and ONE string on the wire:
+     `value('address')` joins them (see address.ts), so the body, the review and the
+     contract preview all read the same string. "Altra provincia" means the typed one. */
+  const province = () => {
+    const chosen = plain('deliveryProvince');
+    return chosen === 'other' ? plain('deliveryProvinceOther') : chosen;
+  };
+  const value = (name: string) => {
+    if (name !== 'address') return plain(name);
+    return joinAddress({
+      street: plain('deliveryStreet'),
+      unit: plain('deliveryUnit'),
+      city: plain('deliveryCity'),
+      postalCode: plain('deliveryPostalCode'),
+      province: province(),
+    });
+  };
 
   const contractStep = root.querySelector('[data-contract-step]') ? 3 : null;
 
@@ -158,7 +178,7 @@ export function createContext(): CheckoutContext | null {
        beats "undefined" turning up in a customer's WhatsApp message. */
     label: (key) => labels[key] ?? '',
     field,
-    value: (name) => field(name)?.value.trim() ?? '',
+    value,
     deliveryCards,
     typeChips,
     returnSame: root.querySelector<HTMLInputElement>('[data-field-return-same]'),

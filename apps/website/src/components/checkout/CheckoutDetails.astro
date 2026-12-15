@@ -1,17 +1,17 @@
 ---
-import { FIELD_TEXTAREA, LABEL } from '~/styles/fields';
 /**
- * Step 1 — who the customer is. NOT where they are.
+ * Step 1 — who the customer is. NOT where they are. Identity first (three equal
+ * buttons), then name, phone and email, then the fiscal block for that identity.
  *
  * There is no address here. It belongs to the delivery, in step 2, and only to the
  * one method that has somewhere to deliver: asking for it up front made every
  * customer type a delivery address, including the ones collecting from a branch.
  *
- * The identity chips decide which fiscal field is asked for, because Italy asks
+ * The identity buttons decide which fiscal field is asked for, because Italy asks
  * a different one of each: a private customer has a codice fiscale, a company
  * has both a partita IVA and its own codice fiscale, and a tourist has neither.
  * The two conditional blocks are server-rendered in the state that matches the
- * default chip, so the form is already correct before the script runs.
+ * default identity, so the form is already correct before the script runs.
  *
  * Nothing here is ever put in a URL — see docs/code/storefront-checkout.md.
  *
@@ -27,11 +27,46 @@ import { FIELD_TEXTAREA, LABEL } from '~/styles/fields';
 import { CUSTOMER_TYPES } from '~/lib/checkout';
 import { t } from '~/lib/labels';
 import CheckoutField from './CheckoutField.astro';
-import { CHIP, CTA, FIELD_GRID, FIELD_INPUT, FIELD_LABEL } from './styles';
+import { CHIP, CTA, FIELD_GRID, FIELD_INPUT } from './styles';
 
-/** The chip the page opens on, and so the fiscal block that starts visible. */
+interface Props {
+  /** Whether anything is rented: it asks "Chi sta noleggiando?" rather than buying. */
+  hasRental?: boolean;
+}
+
+const { hasRental = true } = Astro.props;
+
+/** The identity the page opens on, and so the fiscal block that starts visible. */
 const DEFAULT_TYPE = 'private';
 ---
+
+{/*
+    A radio group, not three buttons: this is one choice out of three, so arrow
+    keys have to move between them and a screen reader has to announce the group
+    and the position in it. Equal thirds once the column has room (21rem); below
+    that, at 320px, one per row, so "Unternehmen" never breaks mid-word.
+  */}
+<div class="flex flex-col gap-2.5" role="radiogroup" aria-labelledby="checkout-type-label">
+  <span class="font-ui text-[16px] font-bold" id="checkout-type-label">
+    {hasRental ? t('checkoutDetails.whoRenting') : t('checkoutDetails.whoBuying')}
+  </span>
+  <div class="@container">
+    <div class="grid grid-cols-1 gap-2 @min-[21rem]:grid-cols-3 mid:gap-2.5">
+      {CUSTOMER_TYPES.map((type) => (
+        <button
+          class={CHIP}
+          type="button"
+          role="radio"
+          aria-checked={type.id === DEFAULT_TYPE ? 'true' : 'false'}
+          aria-pressed={type.id === DEFAULT_TYPE ? 'true' : 'false'}
+          data-customer-type={type.id}
+        >
+          {t(type.id)}
+        </button>
+      ))}
+    </div>
+  </div>
+</div>
 
 <div class={FIELD_GRID}>
   <CheckoutField label={t('firstName')} gate="firstName" error={t('errorFirstName')}>
@@ -40,7 +75,7 @@ const DEFAULT_TYPE = 'private';
       type="text"
       name="first-name"
       autocomplete="given-name"
-      placeholder={t('placeholderFirstName')}
+      aria-required="true"
       data-bwignore
       data-field="firstName"
     />
@@ -51,7 +86,7 @@ const DEFAULT_TYPE = 'private';
       type="text"
       name="last-name"
       autocomplete="family-name"
-      placeholder={t('placeholderLastName')}
+      aria-required="true"
       data-bwignore
       data-field="lastName"
     />
@@ -59,6 +94,24 @@ const DEFAULT_TYPE = 'private';
 </div>
 
 <div class={FIELD_GRID}>
+  <CheckoutField
+    label={t('phoneNumber')}
+    gate="phone"
+    error={t('errorPhone')}
+    help={t('checkoutDetails.phoneHelp')}
+  >
+    <input
+      class={FIELD_INPUT}
+      type="tel"
+      name="phone"
+      autocomplete="tel"
+      inputmode="tel"
+      aria-required="true"
+      placeholder={t('checkoutDetails.placeholderPhone')}
+      data-bwignore
+      data-field="phone"
+    />
+  </CheckoutField>
   <CheckoutField label={t('email')} gate="email" error={t('errorEmail')}>
     <input
       class={FIELD_INPUT}
@@ -66,49 +119,12 @@ const DEFAULT_TYPE = 'private';
       name="email"
       autocomplete="email"
       inputmode="email"
-      placeholder={t('placeholderEmail')}
+      aria-required="true"
+      placeholder={t('checkoutDetails.placeholderEmail')}
       data-bwignore
       data-field="email"
     />
   </CheckoutField>
-  <CheckoutField label={t('phoneNumber')} gate="phone" error={t('errorPhone')}>
-    <input
-      class={FIELD_INPUT}
-      type="tel"
-      name="phone"
-      autocomplete="tel"
-      inputmode="tel"
-      placeholder={t('placeholderPhone')}
-      data-bwignore
-      data-field="phone"
-    />
-  </CheckoutField>
-</div>
-
-{/*
-    A radio group, not three buttons: this is one choice out of three, so arrow
-    keys have to move between them and a screen reader has to announce the group
-    and the position in it. The reference design uses plain buttons, which
-    announce as three unrelated controls.
-  */}
-<div class="flex flex-col gap-2.5" role="radiogroup" aria-labelledby="checkout-type-label">
-  <span class="text-[14.5px] font-semibold" id="checkout-type-label">
-    {t('iAmA')}
-  </span>
-  <div class="flex flex-wrap gap-2">
-    {CUSTOMER_TYPES.map((type) => (
-      <button
-        class={CHIP}
-        type="button"
-        role="radio"
-        aria-checked={type.id === DEFAULT_TYPE ? 'true' : 'false'}
-        aria-pressed={type.id === DEFAULT_TYPE ? 'true' : 'false'}
-        data-customer-type={type.id}
-      >
-        {t(type.id)}
-      </button>
-    ))}
-  </div>
 </div>
 
 {/* The wrapper carries `data-when-type`, not the field itself: the script hides
@@ -116,14 +132,20 @@ const DEFAULT_TYPE = 'private';
     block as "nothing asked" — which is exactly right for a fiscal identifier
     Italy does not ask that customer for. */}
 <div data-when-type="private">
-  <CheckoutField label={t('codiceFiscale')} gate="codiceFiscale" error={t('errorCodiceFiscale')}>
+  <CheckoutField
+    label={t('codiceFiscale')}
+    gate="codiceFiscale"
+    error={t('errorCodiceFiscale')}
+    help={t('checkoutDetails.codiceFiscaleHelp')}
+  >
     <input
-      class={`${FIELD_INPUT} uppercase`}
+      class={`${FIELD_INPUT} uppercase placeholder:normal-case`}
       type="text"
       name="codice-fiscale"
       autocapitalize="characters"
       spellcheck="false"
-      placeholder={t('placeholderCodiceFiscale')}
+      aria-required="true"
+      placeholder={t('checkoutDetails.placeholderCodiceFiscale')}
       data-bwignore
       data-field="codiceFiscale"
     />
@@ -133,12 +155,13 @@ const DEFAULT_TYPE = 'private';
 <div class={FIELD_GRID} data-when-type="company" hidden>
   <CheckoutField label={t('partitaIva')} gate="partitaIva" error={t('errorPartitaIva')}>
     <input
-      class={`${FIELD_INPUT} uppercase`}
+      class={`${FIELD_INPUT} uppercase placeholder:normal-case`}
       type="text"
       name="partita-iva"
       autocapitalize="characters"
       spellcheck="false"
-      placeholder={t('placeholderPartitaIva')}
+      aria-required="true"
+      placeholder={t('checkoutDetails.placeholderPartitaIva')}
       data-bwignore
       data-field="partitaIva"
     />
@@ -149,31 +172,18 @@ const DEFAULT_TYPE = 'private';
     error={t('errorCompanyCodiceFiscale')}
   >
     <input
-      class={`${FIELD_INPUT} uppercase`}
+      class={`${FIELD_INPUT} uppercase placeholder:normal-case`}
       type="text"
       name="company-codice-fiscale"
       autocapitalize="characters"
       spellcheck="false"
-      placeholder={t('placeholderCompanyCodiceFiscale')}
+      aria-required="true"
+      placeholder={t('checkoutDetails.placeholderCompanyCodiceFiscale')}
       data-bwignore
       data-field="companyCodiceFiscale"
     />
   </CheckoutField>
 </div>
-
-<label class={FIELD_LABEL}>
-  <span class={LABEL}>
-    {t('comments')} <span class="text-ink-2 font-normal">{t('optionalSuffix')}</span>
-  </span>
-  <textarea
-    class={`${FIELD_TEXTAREA}`}
-    name="comments"
-    rows="2"
-    placeholder={t('placeholderComments')}
-    data-bwignore
-    data-field="comments"
-  ></textarea>
-</label>
 
 <button class={CTA} type="button" data-step-continue="1" hidden>
   {t('continueToDelivery')}

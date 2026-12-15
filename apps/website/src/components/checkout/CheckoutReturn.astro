@@ -13,8 +13,8 @@ import { CHECK } from '~/styles/fields';
  * checkboxes that must agree, and the copy is the only thing that differs — so the
  * copy is what changes, from `data-label-*`, and the control does not.
  *
- * The hairline above is the separation the step needed once it carried two
- * questions: delivery above, return below, each under its own eyebrow.
+ * It is the .it's checkbox row, "Ritiriamo allo stesso indirizzo"; unticking opens
+ * one free-text line for where it is collected instead.
  *
  * EVERY TEXT CONTROL HERE CARRIES `data-bwignore`. It stops Bitwarden painting its
  * shield-and-lock button inside the field and hanging a suggestion menu off it —
@@ -27,12 +27,10 @@ import { CHECK } from '~/styles/fields';
  */
 import { t } from '~/lib/labels';
 import CheckoutField from './CheckoutField.astro';
-import { EYEBROW, FIELD_INPUT } from './styles';
+import { FIELD_INPUT } from './styles';
 ---
 
-<div class="border-hair mt-1.5 flex flex-col gap-3.5 border-t pt-5" data-return-block>
-  <span class={EYEBROW}>{t('returnStage')}</span>
-
+<div class="flex flex-col gap-3.5" data-return-block>
   {/*
       Checked by default, and server-rendered checked so it is already true before
       any script runs. Unticking it is the deliberate act, which is the right way
@@ -43,7 +41,7 @@ import { EYEBROW, FIELD_INPUT } from './styles';
       attributes rather than being imported, for the same reason the delivery cards
       carry theirs: the page script must not pull in the label catalog.
     */}
-  <label class="flex cursor-pointer items-center gap-3 text-[15px]">
+  <label class="font-ui flex cursor-pointer items-center gap-3 text-[15px] font-semibold">
     <input
       class={CHECK}
       type="checkbox"
@@ -80,6 +78,7 @@ import { EYEBROW, FIELD_INPUT } from './styles';
         type="text"
         name="return-address"
         autocomplete="off"
+        aria-required="true"
         placeholder={t('placeholderReturnAddress')}
         data-bwignore
         data-field="returnAddress"

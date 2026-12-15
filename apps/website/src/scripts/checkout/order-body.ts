@@ -12,7 +12,7 @@ export function draftBody(context: CheckoutContext): Record<string, unknown> {
     // The address belongs to the delivery, and only to this one: the API
     // refuses it on a collection, which is exactly the mix-up that used to be
     // possible when it was asked for in step 1.
-    delivery.address = { line1: value('address') };
+    delivery.address = { line1: value('address') }; // the five controls, joined
   } else if (state.delivery === 'storePickup') {
     delivery.pickupCity = state.pickup;
   }

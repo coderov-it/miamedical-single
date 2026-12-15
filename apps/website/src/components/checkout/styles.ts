@@ -7,13 +7,28 @@
  * the reference design's own — see docs/code/storefront-checkout.md.
  */
 
-/** `repeat(auto-fit, minmax(200px, 1fr))` — the design's two-up field row. */
-export const FIELD_GRID = 'grid gap-4 grid-cols-[repeat(auto-fit,minmax(200px,1fr))]';
+/** A field row: one column on a phone, two-up from `mid`. */
+export const FIELD_GRID = 'grid grid-cols-1 gap-4 mid:grid-cols-2';
 
 /** The label owns the column and the gap; the control sits inside it. */
 export const FIELD_LABEL = 'flex flex-col';
 
-export { FIELD as FIELD_INPUT } from '~/styles/fields';
+import { FIELD, FIELD_SELECT as SELECT, FIELD_TEXTAREA as TEXTAREA } from '~/styles/fields';
+
+/**
+ * The checkout's own controls: the site-wide field with a white face (the page
+ * behind them is tinted, so the shared `bg-tint` would vanish). Done here and not
+ * in `styles/fields`, which the account and sign-in pages share.
+ */
+export const FIELD_INPUT = FIELD.replace('bg-tint', 'bg-white');
+export const FIELD_TEXTAREA = TEXTAREA.replace('bg-tint', 'bg-white');
+export const FIELD_SELECT = SELECT;
+
+/** The red `*` after a required field's label; the control carries `aria-required`. */
+export const REQUIRED_MARK = 'text-danger ml-0.5';
+
+/** The one help line under a field. */
+export const HELP = 'text-ink-2 m-0 mt-1.5 text-[13.5px] leading-snug';
 
 /** A conditional panel that opens under a delivery option. */
 export const PANEL = 'mt-1 border-t border-hair px-4.5 pt-4 pb-4.5';
@@ -32,10 +47,14 @@ export const PANEL = 'mt-1 border-t border-hair px-4.5 pt-4 pb-4.5';
  */
 export { BUTTON_PRIMARY as CTA } from '~/styles/buttons';
 
-/** One of the three identity chips. Selection is the only thing accent marks. */
+/**
+ * One of the three identity buttons: equal width, bordered, selected = accent
+ * border and tint. The row stacks below 21rem (CheckoutDetails), so a label
+ * only ever hyphenates, never splits mid-word.
+ */
 export const CHIP =
-  "relative min-h-0 min-w-0 cursor-pointer rounded-full bg-tint px-5.5 py-2.75 text-[15.5px] font-semibold text-ink-2 after:absolute after:top-1/2 after:left-1/2 after:size-full after:min-h-12 after:min-w-12 after:-translate-x-1/2 after:-translate-y-1/2 after:content-[''] hover:bg-tint-2 " +
-  'aria-pressed:bg-accent-tint aria-pressed:text-accent aria-pressed:hover:bg-accent-tint';
+  'min-h-12 @min-[21rem]:min-h-14 min-w-0 w-full cursor-pointer rounded-field border-2 border-hair bg-white px-1 font-ui text-[13px] mid:text-[15px] font-bold text-ink hyphens-auto hover:border-hair-strong ' +
+  'aria-pressed:border-accent aria-pressed:bg-accent-tint aria-pressed:text-accent aria-pressed:hover:border-accent';
 
 /** The plain label above a block of a step that is not a field: "Come vuoi pagare". */
 export const SECTION_LABEL = 'font-ui text-[15px] font-bold text-ink';

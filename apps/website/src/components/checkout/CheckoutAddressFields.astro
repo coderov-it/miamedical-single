@@ -1,0 +1,133 @@
+---
+/**
+ * The home-delivery address, as five controls that are JOINED into the one
+ * free-text string the API takes (`CheckoutAddressSchema`, `line1`):
+ *
+ *   street, unit      "Via Roma 10, Scala B, piano 2"
+ *   postal code, city "00100 Roma (RM)"      →  line 1 + "\n" + line 2
+ *
+ * The join is `joinAddress()` in `scripts/checkout/address.ts`, read lazily by
+ * `context.value('address')`, so nothing here writes a hidden field and the wire
+ * format is unchanged. A province outside the two the company serves is typed
+ * into a second field; "Altra provincia" reveals it (`scripts/checkout/delivery.ts`).
+ *
+ * Every control carries `data-bwignore` (see CheckoutDetails.astro).
+ */
+import { t } from '~/lib/labels';
+import CheckoutField from './CheckoutField.astro';
+import { FIELD_GRID, FIELD_INPUT, FIELD_SELECT } from './styles';
+
+/** The provinces the company delivers from; anything else is "other". */
+const PROVINCES = [
+  { code: 'RM', label: 'Roma (RM)' },
+  { code: 'FI', label: 'Firenze (FI)' },
+];
+---
+
+<h2 class="font-display m-0 text-[18px] font-bold">{t('checkoutDelivery.addressHeading')}</h2>
+
+<CheckoutField
+  label={t('checkoutDelivery.street')}
+  gate="deliveryStreet"
+  error={t('checkoutDelivery.errorStreet')}
+>
+  <input
+    class={FIELD_INPUT}
+    type="text"
+    name="delivery-street"
+    autocomplete="address-line1"
+    aria-required="true"
+    placeholder={t('checkoutDelivery.placeholderStreet')}
+    data-bwignore
+    data-field="deliveryStreet"
+  />
+</CheckoutField>
+
+<CheckoutField label={t('checkoutDelivery.unit')} optional={t('checkoutDelivery.optionalSuffix')}>
+  <input
+    class={FIELD_INPUT}
+    type="text"
+    name="delivery-unit"
+    autocomplete="address-line2"
+    placeholder={t('checkoutDelivery.placeholderUnit')}
+    data-bwignore
+    data-field="deliveryUnit"
+  />
+</CheckoutField>
+
+<div class={FIELD_GRID}>
+  <CheckoutField
+    label={t('checkoutDelivery.city')}
+    gate="deliveryCity"
+    error={t('checkoutDelivery.errorCity')}
+  >
+    <input
+      class={FIELD_INPUT}
+      type="text"
+      name="delivery-city"
+      autocomplete="address-level2"
+      aria-required="true"
+      placeholder={t('checkoutDelivery.placeholderCity')}
+      data-bwignore
+      data-field="deliveryCity"
+    />
+  </CheckoutField>
+  <CheckoutField
+    label={t('checkoutDelivery.postalCode')}
+    gate="deliveryPostalCode"
+    error={t('checkoutDelivery.errorPostalCode')}
+  >
+    <input
+      class={FIELD_INPUT}
+      type="text"
+      name="delivery-postal-code"
+      autocomplete="postal-code"
+      inputmode="numeric"
+      maxlength="5"
+      aria-required="true"
+      placeholder={t('checkoutDelivery.placeholderPostalCode')}
+      data-bwignore
+      data-field="deliveryPostalCode"
+    />
+  </CheckoutField>
+</div>
+
+<CheckoutField
+  label={t('checkoutDelivery.province')}
+  gate="deliveryProvince"
+  error={t('checkoutDelivery.errorProvince')}
+>
+  <select
+    class={FIELD_SELECT}
+    name="delivery-province"
+    autocomplete="address-level1"
+    aria-required="true"
+    data-field="deliveryProvince"
+  >
+    <option value="">{t('checkoutDelivery.provinceSelect')}</option>
+    {PROVINCES.map((province) => (
+      <option value={province.code}>{province.label}</option>
+    ))}
+    <option value="other">{t('checkoutDelivery.provinceOther')}</option>
+  </select>
+</CheckoutField>
+
+{/* Hidden until "Altra provincia"; a hidden block is "nothing asked" to the gate. */}
+<div data-province-other hidden>
+  <CheckoutField
+    label={t('checkoutDelivery.provinceOtherLabel')}
+    gate="deliveryProvinceOther"
+    error={t('checkoutDelivery.errorProvinceOther')}
+  >
+    <input
+      class={FIELD_INPUT}
+      type="text"
+      name="delivery-province-other"
+      autocomplete="off"
+      aria-required="true"
+      placeholder={t('checkoutDelivery.placeholderProvinceOther')}
+      data-bwignore
+      data-field="deliveryProvinceOther"
+    />
+  </CheckoutField>
+</div>

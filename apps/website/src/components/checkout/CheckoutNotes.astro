@@ -1,0 +1,21 @@
+---
+/**
+ * The optional note to the team, at the end of step 2 — after the delivery and the
+ * return question, so it is the last thing asked before "Continua". It used to sit
+ * in step 1. Sent as `notes` (scripts/checkout/order-body.ts).
+ */
+import { t } from '~/lib/labels';
+import CheckoutField from './CheckoutField.astro';
+import { FIELD_TEXTAREA } from './styles';
+---
+
+<CheckoutField label={t('comments')} optional>
+  <textarea
+    class={FIELD_TEXTAREA}
+    name="comments"
+    rows="2"
+    placeholder={t('placeholderComments')}
+    data-bwignore
+    data-field="comments"
+  ></textarea>
+</CheckoutField>

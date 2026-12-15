@@ -20,6 +20,7 @@ import CheckoutContract from '~/components/checkout/CheckoutContract.astro';
 import CheckoutDelivery from '~/components/checkout/CheckoutDelivery.astro';
 import CheckoutDetails from '~/components/checkout/CheckoutDetails.astro';
 import CheckoutProgress from '~/components/checkout/CheckoutProgress.astro';
+import CheckoutNotes from '~/components/checkout/CheckoutNotes.astro';
 import CheckoutOverview from '~/components/checkout/CheckoutOverview.astro';
 import CheckoutRetryForm, {
   type CheckoutRetry,
@@ -55,10 +56,9 @@ const single = items.length === 1;
  * collection to arrange, and a customer should not have to split the order to
  * say where.
  */
-let homeFeeLabel: string | null = null;
+let homeFeeAmount: string | null = null;
 if (checkout.homeDeliveryFee !== null) {
-  const amount = formatMoney(checkout.homeDeliveryFee, checkout.currency, localeTag(locale));
-  homeFeeLabel = t('deliveryFrom', { amount });
+  homeFeeAmount = formatMoney(checkout.homeDeliveryFee, checkout.currency, localeTag(locale));
 }
 const hasRental = items.some((item) => item.product.pricing.mode === 'rental');
 
@@ -148,7 +148,7 @@ function gateHref(): string {
             title={t('yourDetails')}
             subtitle={t('checkoutFrame.detailsSubtitle')}
           >
-            <CheckoutDetails />
+            <CheckoutDetails {hasRental} />
           </CheckoutStep>
 
           <CheckoutStep
@@ -158,13 +158,14 @@ function gateHref(): string {
             bodyGap="gap-3.5"
           >
             {/*
-                Two questions, in the order they happen: where it goes, then where
-                it comes back from. The second only exists for a rental, and the
-                forward button sits after BOTH — a "Continua" rendered above an
-                unanswered question invites the customer to skip it.
+                In the order they happen: where it goes, where it comes back from
+                (a rental only), then a note. The forward button sits after ALL of
+                it — a "Continua" rendered above an unanswered question invites the
+                customer to skip it.
               */}
-            <CheckoutDelivery labelStage={hasRental} {hasRental} homeFee={homeFeeLabel} />
+            <CheckoutDelivery {hasRental} homeFee={homeFeeAmount} />
             {hasRental && <CheckoutReturn />}
+            <CheckoutNotes />
             <button class={CTA} type="button" data-step-continue="2" hidden>
               {hasRental ? t('continueToContract') : t('continueToConfirmation')}
             </button>
