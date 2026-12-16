@@ -11,14 +11,14 @@ import type { AppEnv, SessionUser } from '../../shared/http/context.ts';
 import { FINAL_GRACE_MS } from './orphans.ts';
 
 /*
-  routes.ts wires the real R2 uploader and reads env at import, so the env the
+  orphan-routes.ts wires the real R2 uploader and reads env at import, so the env the
   test runner does not provide is set first and the module imported after —
   the same pattern as shared/auth/permissions.test.ts.
 */
 process.env.DATABASE_URL ??= 'postgres://unused@127.0.0.1:1/unused';
 process.env.AUTH_SECRET ??= 'unused-in-this-test-unused-in-this-test';
 
-const { createMediaOrphanRoutes } = await import('./routes.ts');
+const { createMediaOrphanRoutes } = await import('./orphan-routes.ts');
 
 const NOW = Date.parse('2026-10-02T12:00:00Z');
 const OLD = new Date(NOW - FINAL_GRACE_MS - 60_000);

@@ -83,7 +83,7 @@ same change.
 
 ## Seeing orphans in the admin
 
-`GET /api/media/orphans` (`media:read`, in `apps/server/src/modules/media/routes.ts`)
+`GET /api/media/orphans` (`media:read`, in `apps/server/src/modules/media/orphan-routes.ts`)
 runs the same check on demand with `dryRun: true` — it never deletes, whatever
 `MEDIA_ORPHAN_SWEEP` says. It returns the sweep mode this server boots with
 (`report` or `delete`), how many objects were scanned, the `skipped` reason
@@ -97,4 +97,28 @@ Settings section of the sidebar, also gated on `media:read`) shows that report:
 counts, sweep mode, the skip notice, and one row per orphan with a lazy
 thumbnail for images. Listing the bucket plus loading every reference is the
 expensive part, so the page runs it once per load and once per Refresh click —
-no polling, no auto-refresh. Deleting stays the hourly sweep's job.
+no polling, no auto-refresh.
+
+### Deleting from the page
+
+`POST /api/media/orphans/delete` (`media:delete`, `{ keys, force? }`, 1..1000
+keys). Users holding `media:delete` get a checkbox per row, a header checkbox
+(checked / indeterminate / unchecked), Select all, Select none, a live
+"N selected · size" count and Delete selected. The server never trusts the
+client list: it re-runs the dry-run check and deletes only keys that are still
+orphans.
+
+```
+1  select 3 rows (2 MB)                    selected = {a, b, c}
+2  Delete selected → confirm dialog        "Delete 3 files? 2.0 MB"
+3  POST { keys: [a, b, c] }                server re-checks: a, b still orphans, c referenced again
+4  deletes a, b one by one; b throws       { deleted: [a], kept: [c], failed: [b] }
+5  page shows "Deleted 1 · kept 1 · failed 1", reloads the list
+```
+
+Fallbacks: `skipped === 'no_references'` is never deletable (page refuses, server
+answers `409 no_references`). `skipped === 'breaker'` needs `force: true`: the
+dialog repeats the breaker warning and confirming sends it; without it the
+server answers `409 breaker`. Storage trouble is `503 storage_unavailable`.
+With nothing selected the button stays clickable and says to select a file.
+Selection helpers live in `apps/admin/src/lib/media-orphans.ts`.

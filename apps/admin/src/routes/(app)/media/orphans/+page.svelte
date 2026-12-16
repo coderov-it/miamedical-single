@@ -1,26 +1,36 @@
 <!--
-  Stored media no row references any more, read-only: one dry-run check per
-  load or Refresh click. Listing the bucket and loading every reference is
-  the expensive part, so there is no polling here — deleting stays the
-  hourly sweep's job on the server that owns the bucket.
+  Stored media no row references any more: one dry-run check per load or
+  Refresh click. Listing the bucket and loading every reference is the
+  expensive part, so there is no polling here. With media:delete the rows can
+  be selected and deleted; the server re-checks every key before removing it.
 -->
 <script lang="ts">
   import { P } from '@mia/permissions';
   import CircleAlertIcon from '@lucide/svelte/icons/circle-alert';
-  import FileIcon from '@lucide/svelte/icons/file';
   import ImageOffIcon from '@lucide/svelte/icons/image-off';
   import RefreshCwIcon from '@lucide/svelte/icons/refresh-cw';
 
   import { Button } from '#lib/components/ui/button/index.js';
-  import * as Card from '#lib/components/ui/card/index.js';
   import * as Empty from '#lib/components/ui/empty/index.js';
   import { Skeleton } from '#lib/components/ui/skeleton/index.js';
-  import * as Table from '#lib/components/ui/table/index.js';
-  import { api, mediaUrl } from '#lib/api.ts';
+  import { api } from '#lib/api.ts';
   import PageHeader from '#lib/components/page-header.svelte';
-  import { formatBytes, formatDateTime, relativeTime } from '#lib/format.ts';
-  import { isImageKey, type MediaOrphanReport } from '#lib/media-orphans.ts';
-  import { unwrap } from '#lib/request.ts';
+  import { formatDateTime } from '#lib/format.ts';
+  import OrphansDeleteConfirm from '#lib/media/orphans-delete-confirm.svelte';
+  import OrphansTable from '#lib/media/orphans-table.svelte';
+  import OrphansToolbar from '#lib/media/orphans-toolbar.svelte';
+  import {
+    buildDeleteRequests,
+    mergeDeleteResults,
+    pruneSelection,
+    selectAllKeys,
+    selectedBytes,
+    selectionState,
+    toggleKey,
+    type MediaOrphanDeleteResult,
+    type MediaOrphanReport,
+  } from '#lib/media-orphans.ts';
+  import { ApiError, errorMessage, unwrap } from '#lib/request.ts';
   import { Resource } from '#lib/resource.svelte.ts';
   import { session } from '#lib/session.svelte.ts';
   import { t, tn } from '#lib/ui-text/index.ts';
@@ -33,6 +43,73 @@
   );
 
   const data = $derived(report.data);
+  const canDelete = $derived(session.can(P.MEDIA_DELETE));
+  const orphans = $derived(data?.orphans ?? []);
+
+  let chosen = $state<ReadonlySet<string>>(new Set());
+  // A refresh drops keys that are no longer listed.
+  const selected = $derived(pruneSelection(chosen, orphans));
+  let hint = $state<string | null>(null);
+  let confirming = $state(false);
+  let deleting = $state(false);
+  let result = $state<MediaOrphanDeleteResult | null>(null);
+  let deleteError = $state<string | null>(null);
+
+  const selection = $derived(selectionState(selected, orphans));
+  const bytes = $derived(selectedBytes(selected, orphans));
+
+  /** Any selection change clears the "select at least one file" hint. */
+  function choose(next: ReadonlySet<string>) {
+    chosen = next;
+    hint = null;
+  }
+
+  function toggleAll() {
+    choose(selection === 'all' ? new Set() : selectAllKeys(orphans));
+  }
+
+  function askDelete() {
+    result = null;
+    deleteError = null;
+    if (selected.size === 0) {
+      hint = t('media.selectFirst');
+      return;
+    }
+    if (data?.skipped === 'no_references') {
+      hint = t('media.skippedNoReferences');
+      return;
+    }
+    hint = null;
+    confirming = true;
+  }
+
+  function deleteErrorText(error: unknown): string {
+    if (error instanceof ApiError && error.code === 'no_references')
+      return t('media.errNoReferences');
+    if (error instanceof ApiError && error.code === 'breaker') return t('media.errBreaker');
+    if (error instanceof ApiError && error.status === 503) return t('media.errStorage');
+    return errorMessage(error) || t('media.deleteFailed');
+  }
+
+  async function runDelete() {
+    confirming = false;
+    deleting = true;
+    const force = data?.skipped === 'breaker';
+    try {
+      const parts: MediaOrphanDeleteResult[] = [];
+      for (const json of buildDeleteRequests(selected, force)) {
+        parts.push(
+          await unwrap<MediaOrphanDeleteResult>(await api.api.media.orphans.delete.$post({ json })),
+        );
+      }
+      result = mergeDeleteResults(parts);
+    } catch (error) {
+      deleteError = deleteErrorText(error);
+    } finally {
+      deleting = false;
+      report.refresh();
+    }
+  }
   const modeText = $derived(
     data?.mode === 'delete' ? t('media.modeDelete') : t('media.modeReport'),
   );
@@ -97,7 +174,37 @@
         </div>
       {/if}
 
-      {#if data.orphans.length === 0}
+      {#if canDelete && orphans.length > 0}
+        <OrphansToolbar
+          count={selected.size}
+          {bytes}
+          busy={deleting}
+          {hint}
+          onSelectAll={() => choose(selectAllKeys(orphans))}
+          onSelectNone={() => choose(new Set())}
+          onDelete={askDelete}
+        />
+      {/if}
+
+      {#if result}
+        <div class="rounded-md border bg-card p-3 text-sm" role="status">
+          <p class="font-medium">
+            {t('media.resultSummary', {
+              deleted: result.deleted.length,
+              kept: result.kept.length,
+              failed: result.failed.length,
+            })}
+          </p>
+          {#if result.kept.length > 0}
+            <p class="mt-1 text-muted-foreground">{t('media.resultKept')}</p>
+          {/if}
+        </div>
+      {/if}
+      {#if deleteError}
+        <p class="text-sm text-destructive" role="alert">{deleteError}</p>
+      {/if}
+
+      {#if orphans.length === 0}
         <Empty.Root class="border bg-card">
           <Empty.Header>
             <Empty.Media variant="icon"><ImageOffIcon /></Empty.Media>
@@ -106,50 +213,23 @@
           </Empty.Header>
         </Empty.Root>
       {:else}
-        <Card.Root class="gap-0 overflow-hidden py-0">
-          <Table.Root>
-            <Table.Header>
-              <Table.Row>
-                <Table.Head>{t('media.colFile')}</Table.Head>
-                <Table.Head>{t('media.colModified')}</Table.Head>
-                <Table.Head>{t('media.colSize')}</Table.Head>
-              </Table.Row>
-            </Table.Header>
-            <Table.Body>
-              {#each data.orphans as orphan (orphan.key)}
-                <Table.Row>
-                  <Table.Cell>
-                    <div class="flex min-w-0 items-center gap-3">
-                      <div
-                        class="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted"
-                      >
-                        {#if isImageKey(orphan.key)}
-                          <img
-                            src={mediaUrl(orphan.key)}
-                            alt=""
-                            loading="lazy"
-                            class="size-full object-cover"
-                          />
-                        {:else}
-                          <FileIcon class="size-5 text-muted-foreground" />
-                        {/if}
-                      </div>
-                      <span class="min-w-0 font-mono text-xs break-all">{orphan.key}</span>
-                    </div>
-                  </Table.Cell>
-                  <Table.Cell class="whitespace-nowrap">
-                    <span>{relativeTime(orphan.lastModified)}</span>
-                    <span class="block text-xs text-muted-foreground">
-                      {formatDateTime(orphan.lastModified)}
-                    </span>
-                  </Table.Cell>
-                  <Table.Cell class="whitespace-nowrap">{formatBytes(orphan.size)}</Table.Cell>
-                </Table.Row>
-              {/each}
-            </Table.Body>
-          </Table.Root>
-        </Card.Root>
+        <OrphansTable
+          {orphans}
+          selected={canDelete ? selected : null}
+          {selection}
+          onToggle={(key) => choose(toggleKey(selected, key))}
+          onToggleAll={toggleAll}
+        />
       {/if}
     </div>
   {/if}
 </section>
+
+<OrphansDeleteConfirm
+  open={confirming}
+  count={selected.size}
+  {bytes}
+  breaker={data?.skipped === 'breaker'}
+  onClose={() => (confirming = false)}
+  onConfirm={runDelete}
+/>

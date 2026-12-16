@@ -13,13 +13,10 @@ import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import * as v from 'valibot';
 
-import type { Database } from '@mia/db';
-import { STAGING_PREFIX, UnreadableImageError, type FileUploader } from '@mia/media';
+import { STAGING_PREFIX, UnreadableImageError } from '@mia/media';
 
-import { FEATURES } from '../../config/features.ts';
 import { imageConverter, r2FileUploader } from '../../infra/media.ts';
-import { reclaimFinalObjects } from './orphans.ts';
-import { loadMediaReferences } from './references.ts';
+import { createMediaOrphanRoutes } from './orphan-routes.ts';
 import { requirePermission } from '../../shared/auth/guards.ts';
 import type { AppEnv } from '../../shared/http/context.ts';
 import { httpError } from '../../shared/http/errors.ts';
@@ -46,71 +43,6 @@ const sanitizeFileName = (name: string): string =>
 const invalidMedia = (message: string) => httpError(422, message, 'invalid_media');
 
 const DeleteSchema = v.object({ path: MediaPathSchema });
-
-export interface MediaOrphanDeps {
-  uploader: FileUploader;
-  loadReferences: (db: Database) => Promise<string[]>;
-  /** What the hourly sweep does on this server — reported, never acted on here. */
-  mode: 'report' | 'delete';
-  now?: () => number;
-}
-
-const defaultOrphanDeps: MediaOrphanDeps = {
-  uploader: r2FileUploader,
-  loadReferences: (db) => loadMediaReferences(db),
-  mode: FEATURES.mediaReclaim ? 'delete' : 'report',
-};
-
-/**
- * The orphan report as its own router so a test can drive it with a fake
- * bucket and fake references; the app mounts the default instance below,
- * ahead of the upload handlers whose text it leaves untouched.
- */
-export function createMediaOrphanRoutes(deps: MediaOrphanDeps = defaultOrphanDeps) {
-  return (
-    new Hono<AppEnv>()
-      /** --------------------------------------------------------------------------
-    GET /api/media/orphans (media:read)
-    Stored objects no row references, listed dry-run — this page never deletes.
-    -------------------------------------------------------------------------- **/
-      .get('/orphans', requirePermission(P.MEDIA_READ), async (c) => {
-        const now = deps.now?.() ?? Date.now();
-        let result: Awaited<ReturnType<typeof reclaimFinalObjects>>;
-        try {
-          result = await reclaimFinalObjects(
-            deps.uploader,
-            () => deps.loadReferences(c.get('db')),
-            {
-              dryRun: true,
-              now,
-            },
-          );
-        } catch (error) {
-          // Unconfigured R2 in local dev throws in list(); name that, hide the rest.
-          if (
-            error instanceof Error &&
-            error.message.startsWith('Object storage is not configured')
-          ) {
-            throw httpError(503, error.message, 'storage_unavailable');
-          }
-          throw httpError(503, 'Object storage is unavailable right now.', 'storage_unavailable');
-        }
-        return c.json({
-          data: {
-            mode: deps.mode,
-            scanned: result.scanned,
-            skipped: result.skipped,
-            orphans: result.orphanObjects.map((object) => ({
-              key: object.key,
-              lastModified: object.lastModified.toISOString(),
-              size: object.size,
-            })),
-            checkedAt: new Date(now).toISOString(),
-          },
-        });
-      })
-  );
-}
 
 export const mediaRoutes = new Hono<AppEnv>()
   .route('/', createMediaOrphanRoutes())
