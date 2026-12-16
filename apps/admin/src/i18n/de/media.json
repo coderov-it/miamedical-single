@@ -1,0 +1,20 @@
+{
+  "title": "Nicht verwendete Medien",
+  "description": "Gespeicherte Fotos und Icons, auf die keine Seite und kein Produkt mehr verweist. Diese Seite listet sie nur auf — nur die stündliche Bereinigung löscht sie.",
+  "refresh": "Aktualisieren",
+  "checkedAt": "Geprüft am {when}",
+  "scannedCount.one": "{count} Objekt geprüft",
+  "scannedCount.other": "{count} Objekte geprüft",
+  "orphanCount.one": "{count} ungenutztes Objekt",
+  "orphanCount.other": "{count} ungenutzte Objekte",
+  "modeDelete": "Stündliche Bereinigung: löschen — sie entfernt ungenutzte Objekte wie diese.",
+  "modeReport": "Stündliche Bereinigung: nur berichten — sie zählt ungenutzte Objekte, löscht sie aber nie.",
+  "skippedBreaker": "Prüfung gestoppt: Zu viele Objekte wirken ungenutzt, was meist bedeutet, dass dieser Server die falsche (oder eine leere) Datenbank liest.",
+  "skippedNoReferences": "Die Datenbank lieferte keine Medienverweise, daher lassen sich genutzte Dateien noch nicht von ungenutzten unterscheiden.",
+  "emptyTitle": "Keine ungenutzten Medien",
+  "emptyDescription": "Jedes gespeicherte Foto und Icon, das älter als ein Tag ist, wird noch irgendwo verwendet.",
+  "loadFailed": "Die ungenutzten Medien konnten nicht geprüft werden.",
+  "colFile": "Datei",
+  "colModified": "Gespeichert am",
+  "colSize": "Größe"
+}

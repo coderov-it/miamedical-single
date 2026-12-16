@@ -1,0 +1,20 @@
+{
+  "title": "Media non utilizzati",
+  "description": "Foto e icone archiviate che nessuna pagina o prodotto richiama più. Questa pagina le elenca soltanto: solo la pulizia oraria le elimina.",
+  "refresh": "Aggiorna",
+  "checkedAt": "Controllato {when}",
+  "scannedCount.one": "{count} oggetto controllato",
+  "scannedCount.other": "{count} oggetti controllati",
+  "orphanCount.one": "{count} oggetto non utilizzato",
+  "orphanCount.other": "{count} oggetti non utilizzati",
+  "modeDelete": "Pulizia oraria: elimina — rimuove gli oggetti non utilizzati come questi.",
+  "modeReport": "Pulizia oraria: segnala soltanto — conta gli oggetti non utilizzati ma non li elimina mai.",
+  "skippedBreaker": "Controllo fermato: troppi oggetti risultano non utilizzati, di solito significa che questo server sta leggendo il database sbagliato (o vuoto).",
+  "skippedNoReferences": "Il database non ha restituito alcun riferimento a media, quindi i file in uso non si distinguono ancora da quelli inutilizzati.",
+  "emptyTitle": "Nessun media non utilizzato",
+  "emptyDescription": "Ogni foto e icona archiviata da più di un giorno è ancora richiamata da qualche parte.",
+  "loadFailed": "Impossibile controllare i media non utilizzati.",
+  "colFile": "File",
+  "colModified": "Archiviato il",
+  "colSize": "Dimensione"
+}

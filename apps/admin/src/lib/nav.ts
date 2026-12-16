@@ -22,6 +22,7 @@ import FileSignatureIcon from '@lucide/svelte/icons/file-signature';
 import FileTextIcon from '@lucide/svelte/icons/file-text';
 import ShieldCheckIcon from '@lucide/svelte/icons/shield-check';
 import SlidersHorizontalIcon from '@lucide/svelte/icons/sliders-horizontal';
+import ImageOffIcon from '@lucide/svelte/icons/image-off';
 import NewspaperIcon from '@lucide/svelte/icons/newspaper';
 import type { Component } from 'svelte';
 
@@ -84,6 +85,7 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     titleKey: 'nav.settings',
     items: [
       { titleKey: 'nav.settings', url: routes.settings, icon: SlidersHorizontalIcon },
+      { titleKey: 'nav.mediaOrphans', url: routes.mediaOrphans, icon: ImageOffIcon },
       { titleKey: 'nav.adminUsers', url: routes.adminUsers, icon: UsersIcon },
     ],
   },

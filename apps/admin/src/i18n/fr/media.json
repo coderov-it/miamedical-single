@@ -1,0 +1,20 @@
+{
+  "title": "Médias inutilisés",
+  "description": "Photos et icônes stockées qu'aucune page ni aucun produit ne référence plus. Cette page les liste seulement — seul le nettoyage horaire les supprime.",
+  "refresh": "Actualiser",
+  "checkedAt": "Vérifié le {when}",
+  "scannedCount.one": "{count} objet vérifié",
+  "scannedCount.other": "{count} objets vérifiés",
+  "orphanCount.one": "{count} objet inutilisé",
+  "orphanCount.other": "{count} objets inutilisés",
+  "modeDelete": "Nettoyage horaire : suppression — il supprime les objets inutilisés comme ceux-ci.",
+  "modeReport": "Nettoyage horaire : rapport — il compte les objets inutilisés mais ne les supprime jamais.",
+  "skippedBreaker": "Vérification arrêtée : trop d'objets semblent inutilisés, ce qui signifie généralement que ce serveur lit la mauvaise base de données (ou une base vide).",
+  "skippedNoReferences": "La base de données n'a renvoyé aucune référence média, donc les fichiers en usage ne peuvent pas encore être distingués des fichiers inutilisés.",
+  "emptyTitle": "Aucun média inutilisé",
+  "emptyDescription": "Chaque photo et icône stockée depuis plus d'un jour est encore référencée quelque part.",
+  "loadFailed": "Impossible de vérifier les médias inutilisés.",
+  "colFile": "Fichier",
+  "colModified": "Stocké le",
+  "colSize": "Taille"
+}

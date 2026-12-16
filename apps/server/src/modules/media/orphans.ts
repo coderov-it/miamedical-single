@@ -40,6 +40,8 @@ export interface ReclaimResult {
   scanned: number;
   /** Old enough and referenced nowhere. */
   orphans: string[];
+  /** The orphan objects themselves, so a report can show age and size per key. */
+  orphanObjects: StoredObject[];
   deleted: number;
   /** Why nothing was deleted although orphans exist; `null` when it ran. */
   skipped: ReclaimSkip | null;
@@ -73,13 +75,20 @@ export async function reclaimFinalObjects(
     const time = object.lastModified.getTime();
     return time > 0 && time < cutoff;
   });
-  const result: ReclaimResult = { scanned: listed.length, orphans: [], deleted: 0, skipped: null };
+  const result: ReclaimResult = {
+    scanned: listed.length,
+    orphans: [],
+    orphanObjects: [],
+    deleted: 0,
+    skipped: null,
+  };
   if (old.length === 0) return result;
 
   // After the listing: a reference written while we listed is still seen.
   const references = await loadReferences();
   const haystack = references.join('\n');
-  result.orphans = old.map((object) => object.key).filter((key) => !haystack.includes(key));
+  result.orphanObjects = old.filter((object) => !haystack.includes(object.key));
+  result.orphans = result.orphanObjects.map((object) => object.key);
   if (result.orphans.length === 0) return result;
 
   if (references.length === 0) {

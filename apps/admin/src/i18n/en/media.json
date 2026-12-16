@@ -1,0 +1,20 @@
+{
+  "title": "Unused media",
+  "description": "Stored photos and icons no page or product references any more. This page only lists them — the hourly sweep is the only thing that deletes.",
+  "refresh": "Refresh",
+  "checkedAt": "Checked {when}",
+  "scannedCount.one": "{count} object scanned",
+  "scannedCount.other": "{count} objects scanned",
+  "orphanCount.one": "{count} unused object",
+  "orphanCount.other": "{count} unused objects",
+  "modeDelete": "Sweep mode: delete — the hourly sweep removes unused objects like these.",
+  "modeReport": "Sweep mode: report — the hourly sweep counts unused objects but never deletes them.",
+  "skippedBreaker": "The check stopped: too many objects look unused, which usually means this server is reading the wrong (or an empty) database.",
+  "skippedNoReferences": "The database returned no media references at all, so live files cannot be told apart from unused ones yet.",
+  "emptyTitle": "No unused media",
+  "emptyDescription": "Every stored photo and icon older than a day is still referenced somewhere.",
+  "loadFailed": "Could not check unused media.",
+  "colFile": "File",
+  "colModified": "Stored",
+  "colSize": "Size"
+}

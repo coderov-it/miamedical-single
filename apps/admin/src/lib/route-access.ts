@@ -50,6 +50,7 @@ export const ROUTE_ACCESS: readonly RouteAccess[] = [
   { pattern: routes.privacyPolicy, requiredAny: [P.LEGAL_PAGE_READ] },
 
   { pattern: routes.settings, requiredAny: [P.SETTING_READ] },
+  { pattern: routes.mediaOrphans, requiredAny: [P.MEDIA_READ] },
 
   // Reading the operator list is its own grant, not part of "can look around":
   // it names every account and everything each one can reach.

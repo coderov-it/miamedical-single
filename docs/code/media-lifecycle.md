@@ -80,3 +80,21 @@ the breaker catches that, below 50 % it does not. So it keeps the default.
 
 A new column that stores an object key goes into `loadMediaReferences` in the
 same change.
+
+## Seeing orphans in the admin
+
+`GET /api/media/orphans` (`media:read`, in `apps/server/src/modules/media/routes.ts`)
+runs the same check on demand with `dryRun: true` — it never deletes, whatever
+`MEDIA_ORPHAN_SWEEP` says. It returns the sweep mode this server boots with
+(`report` or `delete`), how many objects were scanned, the `skipped` reason
+when the breaker or the empty-database guard refused (`breaker` /
+`no_references`, or `null`), and each orphan's key, `lastModified` and size.
+When object storage is not configured the listing throws in the adapter, and
+the route answers a clean `503 storage_unavailable` instead of a stack.
+
+The admin page at `/media/orphans` (`apps/admin/src/routes/(app)/media/orphans/+page.svelte`,
+Settings section of the sidebar, also gated on `media:read`) shows that report:
+counts, sweep mode, the skip notice, and one row per orphan with a lazy
+thumbnail for images. Listing the bucket plus loading every reference is the
+expensive part, so the page runs it once per load and once per Refresh click —
+no polling, no auto-refresh. Deleting stays the hourly sweep's job.

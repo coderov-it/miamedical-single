@@ -19,5 +19,6 @@
   "disputedOrders": "Disputed Orders",
   "blogPosts": "Blog Posts",
   "privacyPolicy": "Privacy Policy",
-  "adminUsers": "Admin Users"
+  "adminUsers": "Admin Users",
+  "mediaOrphans": "Unused media"
 }

@@ -22,6 +22,7 @@ import type dashboard from '#src/i18n/en/dashboard.json';
 import type disputes from '#src/i18n/en/disputes.json';
 import type entities from '#src/i18n/en/entities.json';
 import type legal from '#src/i18n/en/legal.json';
+import type media from '#src/i18n/en/media.json';
 import type nav from '#src/i18n/en/nav.json';
 import type newOrder from '#src/i18n/en/newOrder.json';
 import type notifications from '#src/i18n/en/notifications.json';
@@ -53,6 +54,7 @@ interface Reference {
   disputes: typeof disputes;
   entities: typeof entities;
   legal: typeof legal;
+  media: typeof media;
   nav: typeof nav;
   newOrder: typeof newOrder;
   notifications: typeof notifications;

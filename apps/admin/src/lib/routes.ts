@@ -65,6 +65,9 @@ export const routes = {
   /** Operator-editable platform settings, one section per decision. */
   settings: '/settings',
 
+  /** Stored media no row references any more — read-only listing, see docs/code/media-lifecycle.md. */
+  mediaOrphans: '/media/orphans',
+
   /** Back-office accounts and what each of them may reach. */
   adminUsers: '/access',
 
