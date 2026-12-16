@@ -7,6 +7,7 @@
  * at Level A, and a screen reader would read Italian copy with English
  * pronunciation rules.
  */
+import GoogleTagManager from '~/components/global/GoogleTagManager.astro';
 import MobileNav from '~/components/global/MobileNav.astro';
 import SiteFooter from '~/components/global/SiteFooter.astro';
 import SiteHeader from '~/components/global/SiteHeader.astro';
@@ -129,6 +130,7 @@ const sourceAlternate = alternates.find((alternate) => alternate.code === SOURCE
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <GoogleTagManager part="head" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -201,6 +203,7 @@ const sourceAlternate = alternates.find((alternate) => alternate.code === SOURCE
         'bg-page [&_.rounded-card.bg-tint]:border-hair [&_.rounded-card.bg-tint]:border [&_.rounded-card.bg-tint]:bg-white',
     ]}
   >
+    <GoogleTagManager part="body" />
     <a
       class="absolute top-0 left-0 z-100 -translate-y-full bg-accent px-4 py-3 text-white focus:translate-y-0"
       href="#contenuto"

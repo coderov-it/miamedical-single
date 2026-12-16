@@ -6,6 +6,8 @@ interface ImportMetaEnv {
   readonly PUBLIC_SITE_URL: string;
   /** CDN/object-storage origin that media paths are resolved against. */
   readonly PUBLIC_MEDIA_BASE_URL: string;
+  /** Google Tag Manager container (GTM-…). Unset = no tag on any page. */
+  readonly PUBLIC_GTM_ID?: string;
 }
 
 interface ImportMeta {

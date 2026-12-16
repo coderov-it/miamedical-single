@@ -1,0 +1,43 @@
+---
+/**
+ * Google Tag Manager, on every page through BaseLayout. Renders nothing unless
+ * PUBLIC_GTM_ID is set at build time, so local and dev builds never send hits.
+ *
+ * Every navigation is a full page load (no client router), so the container's
+ * "All Pages" trigger fires once per page on its own — no virtual page views.
+ * The `gtm.js` event pushed below is what that trigger listens for; `gtag()`
+ * is kept so tags and future consent calls can use it.
+ *
+ * BaseLayout renders it twice: `part="head"` early in <head>, `part="body"`
+ * (the no-JS fallback) right after <body> opens.
+ */
+interface Props {
+  part: 'head' | 'body';
+}
+
+const { part } = Astro.props;
+const gtmId = import.meta.env.PUBLIC_GTM_ID;
+---
+
+{gtmId && part === 'head' && <script is:inline define:vars={{ gtmId }}>
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag() {
+    window.dataLayer.push(arguments);
+  };
+  window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtmId);
+  document.head.appendChild(tag);
+</script>}
+{gtmId && part === 'body' && (
+  <noscript>
+    <iframe
+      src={`https://www.googletagmanager.com/ns.html?id=${encodeURIComponent(gtmId)}`}
+      height="0"
+      width="0"
+      style="display:none;visibility:hidden"
+      title="Google Tag Manager"
+    ></iframe>
+  </noscript>
+)}
