@@ -35,6 +35,7 @@ import type rentals from '#src/i18n/en/rentals.json';
 import type returns from '#src/i18n/en/returns.json';
 import type settings from '#src/i18n/en/settings.json';
 import type shell from '#src/i18n/en/shell.json';
+import type superOps from '#src/i18n/en/superOps.json';
 import type status from '#src/i18n/en/status.json';
 import type stock from '#src/i18n/en/stock.json';
 import type terms from '#src/i18n/en/terms.json';
@@ -69,6 +70,7 @@ interface Reference {
   shell: typeof shell;
   status: typeof status;
   stock: typeof stock;
+  superOps: typeof superOps;
   terms: typeof terms;
 }
 

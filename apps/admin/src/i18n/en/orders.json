@@ -106,6 +106,8 @@
   "fieldContract": "Contract",
   "fieldExtension": "Extension",
   "fieldEmail": "Email",
+  "fieldRentalDates": "Rental dates",
+  "fieldPaymentDeadline": "Payment deadline",
   "actorSystem": "System",
   "actorCustomer": "{name} (customer)",
   "extTitle": "Extensions",

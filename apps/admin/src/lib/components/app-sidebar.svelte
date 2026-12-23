@@ -26,7 +26,9 @@
   import { session } from '#lib/session.svelte.ts';
   import { t, tn } from '#lib/ui-text/index.ts';
 
-  const sections = $derived(visibleNavigation((code) => session.can(code)));
+  const sections = $derived(
+    visibleNavigation((code) => session.can(code), session.user?.isSuperuser),
+  );
 
   const identity = $derived(session.user?.fullName ?? session.user?.email ?? '');
   /**

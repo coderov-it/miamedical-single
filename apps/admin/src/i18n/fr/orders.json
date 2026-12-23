@@ -106,6 +106,8 @@
   "fieldContract": "Contrat",
   "fieldExtension": "Prolongation",
   "fieldEmail": "E-mail",
+  "fieldRentalDates": "Dates de location",
+  "fieldPaymentDeadline": "Échéance de paiement",
   "actorSystem": "Système",
   "actorCustomer": "{name} (client)",
   "extTitle": "Prolongations",

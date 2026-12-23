@@ -68,6 +68,9 @@ export const routes = {
   /** Stored media no row references any more — read-only listing, see docs/code/media-lifecycle.md. */
   mediaOrphans: '/media/orphans',
 
+  /** Superuser-only operations that skip the normal rules, see docs/code/super-operations.md. */
+  superOperation: '/super-operation',
+
   /** Back-office accounts and what each of them may reach. */
   adminUsers: '/access',
 

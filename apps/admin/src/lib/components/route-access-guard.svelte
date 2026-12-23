@@ -17,7 +17,7 @@
   import * as Empty from '#lib/components/ui/empty/index.js';
   import { permissionLabelByCode } from '#lib/access/permission-labels.ts';
   import { homePath } from '#lib/nav.ts';
-  import { resolveRouteAccess } from '#lib/route-access.ts';
+  import { canVisit, resolveRouteAccess } from '#lib/route-access.ts';
   import { routes } from '#lib/routes.ts';
   import { session } from '#lib/session.svelte.ts';
   import { t } from '#lib/ui-text/index.ts';
@@ -28,7 +28,7 @@
 
   const entry = $derived(resolveRouteAccess(page.url.pathname));
   const allowed = $derived(
-    !entry || entry.requiredAny.length === 0 || entry.requiredAny.some((c) => session.can(c)),
+    canVisit(page.url.pathname, (code) => session.can(code), session.user?.isSuperuser),
   );
 
   /* The one redirect: signing in lands on the dashboard, and nobody chose that address.

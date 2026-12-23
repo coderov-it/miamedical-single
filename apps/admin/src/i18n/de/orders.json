@@ -106,6 +106,8 @@
   "fieldContract": "Vertrag",
   "fieldExtension": "Verlängerung",
   "fieldEmail": "E-Mail",
+  "fieldRentalDates": "Mietzeitraum",
+  "fieldPaymentDeadline": "Zahlungsfrist",
   "actorSystem": "System",
   "actorCustomer": "{name} (Kunde)",
   "extTitle": "Verlängerungen",

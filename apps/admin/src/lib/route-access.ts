@@ -8,6 +8,8 @@
  *
  * `requiredAny` is OR — holding any one code opens the page. An empty array
  * means the page is open to any signed-in user.
+ *
+ * `superuserOnly` is the exception: no set of codes opens such a page.
  */
 
 import { P } from '@mia/permissions';
@@ -17,6 +19,7 @@ import { routePatterns, routes } from './routes.ts';
 export interface RouteAccess {
   readonly pattern: string;
   readonly requiredAny: readonly number[];
+  readonly superuserOnly?: boolean;
 }
 
 export const ROUTE_ACCESS: readonly RouteAccess[] = [
@@ -51,6 +54,9 @@ export const ROUTE_ACCESS: readonly RouteAccess[] = [
 
   { pattern: routes.settings, requiredAny: [P.SETTING_READ] },
   { pattern: routes.mediaOrphans, requiredAny: [P.MEDIA_READ] },
+
+  // Bypasses the rules every other screen enforces, so no grant reaches it.
+  { pattern: routes.superOperation, requiredAny: [], superuserOnly: true },
 
   // Reading the operator list is its own grant, not part of "can look around":
   // it names every account and everything each one can reach.
@@ -104,8 +110,14 @@ export function resolveRouteAccess(pathname: string): RouteAccess | undefined {
 }
 
 /** Whether a subject may open a path. Unmapped paths are open. */
-export function canVisit(pathname: string, can: (code: number) => boolean): boolean {
+export function canVisit(
+  pathname: string,
+  can: (code: number) => boolean,
+  isSuperuser = false,
+): boolean {
   const entry = resolveRouteAccess(pathname);
-  if (!entry || entry.requiredAny.length === 0) return true;
+  if (!entry) return true;
+  if (entry.superuserOnly) return isSuperuser;
+  if (entry.requiredAny.length === 0) return true;
   return entry.requiredAny.some(can);
 }

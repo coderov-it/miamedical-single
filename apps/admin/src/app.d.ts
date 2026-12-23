@@ -6,8 +6,13 @@ declare global {
     interface Error {
       message: string;
     }
-    // Locals / PageData / PageState / Platform stay empty: this is a static SPA
-    // with no server hooks and no `+page.server.ts`.
+    /** Shallow-routing state, read as `page.state`. */
+    interface PageState {
+      /** The super operations info drawer is open. */
+      superOpInfo?: boolean;
+    }
+    // Locals / PageData / Platform stay empty: this is a static SPA with no
+    // server hooks and no `+page.server.ts`.
   }
 }
 

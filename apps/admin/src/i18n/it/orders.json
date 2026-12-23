@@ -106,6 +106,8 @@
   "fieldContract": "Contratto",
   "fieldExtension": "Proroga",
   "fieldEmail": "Email",
+  "fieldRentalDates": "Date del noleggio",
+  "fieldPaymentDeadline": "Scadenza pagamento",
   "actorSystem": "Sistema",
   "actorCustomer": "{name} (cliente)",
   "extTitle": "Proroghe",

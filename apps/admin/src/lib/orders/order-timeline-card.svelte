@@ -9,10 +9,11 @@
   import { cn } from '#lib/utils.js';
   import { contractStatusMeta } from '#lib/contracts/status.ts';
   import { formatDateTime, orDash } from '#lib/format.ts';
+  import { DATE_EVENT_FIELDS, dateEventValue } from '#lib/orders/date-events.ts';
   import { emailEventMeta } from '#lib/orders/email-event.ts';
   import { inspectionMeta } from '#lib/orders/inspection.ts';
   import { manualEventMeta } from '#lib/orders/manual-order.ts';
-  import { orderStatusMeta, paymentStatusMeta } from '#lib/orders/status.ts';
+  import { NEUTRAL_TONE, orderStatusMeta, paymentStatusMeta } from '#lib/orders/status.ts';
   import type { OrderEvent } from '#lib/orders/types.ts';
   import { type MessageKey, t } from '#lib/ui-text/index.ts';
   import { extensionStatusMeta } from '#lib/rentals/extension-status.ts';
@@ -33,6 +34,8 @@
     inspection: 'orders.fieldInspection',
     discount: 'newOrder.fieldDiscount',
     link: 'newOrder.fieldLink',
+    rentalDates: 'orders.fieldRentalDates',
+    paymentDeadline: 'orders.fieldPaymentDeadline',
   };
 
   function fieldLabel(field: string): string {
@@ -48,6 +51,9 @@
   }
 
   function eventMeta(field: string, toValue: string) {
+    if (DATE_EVENT_FIELDS.includes(field)) {
+      return { ...NEUTRAL_TONE, label: dateEventValue(field, toValue) };
+    }
     if (field === 'status') return orderStatusMeta(toValue);
     if (field === 'contract') return contractStatusMeta(toValue);
     if (field === 'extension') return extensionStatusMeta(toValue);

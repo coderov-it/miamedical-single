@@ -17,6 +17,7 @@ import ShoppingCartIcon from '@lucide/svelte/icons/shopping-cart';
 import TagsIcon from '@lucide/svelte/icons/tags';
 import UsersIcon from '@lucide/svelte/icons/users';
 import WrenchIcon from '@lucide/svelte/icons/wrench';
+import ZapIcon from '@lucide/svelte/icons/zap';
 import WalletIcon from '@lucide/svelte/icons/wallet';
 import FileSignatureIcon from '@lucide/svelte/icons/file-signature';
 import FileTextIcon from '@lucide/svelte/icons/file-text';
@@ -87,15 +88,19 @@ export const NAV_SECTIONS: readonly NavSection[] = [
       { titleKey: 'nav.settings', url: routes.settings, icon: SlidersHorizontalIcon },
       { titleKey: 'nav.mediaOrphans', url: routes.mediaOrphans, icon: ImageOffIcon },
       { titleKey: 'nav.adminUsers', url: routes.adminUsers, icon: UsersIcon },
+      { titleKey: 'nav.superOperation', url: routes.superOperation, icon: ZapIcon },
     ],
   },
 ];
 
 /** Drops items the visitor cannot open, then any section left empty. */
-export function visibleNavigation(can: (code: number) => boolean): NavSection[] {
+export function visibleNavigation(
+  can: (code: number) => boolean,
+  isSuperuser = false,
+): NavSection[] {
   return NAV_SECTIONS.map((section) => ({
     ...section,
-    items: section.items.filter((item) => canVisit(item.url, can)),
+    items: section.items.filter((item) => canVisit(item.url, can, isSuperuser)),
   })).filter((section) => section.items.length > 0);
 }
 

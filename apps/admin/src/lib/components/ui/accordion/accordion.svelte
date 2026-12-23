@@ -1,0 +1,21 @@
+<script lang="ts">
+  import { Accordion as AccordionPrimitive } from 'bits-ui';
+
+  import { cn } from '#lib/utils.js';
+
+  let {
+    ref = $bindable(null),
+    value = $bindable(),
+    class: className,
+    ...restProps
+  }: AccordionPrimitive.RootProps = $props();
+</script>
+
+<!-- `value` is a string or a string[] depending on `type`; the cast lets bind keep the union. -->
+<AccordionPrimitive.Root
+  bind:ref
+  bind:value={value as never}
+  data-slot="accordion"
+  class={cn('flex w-full flex-col', className)}
+  {...restProps}
+/>
