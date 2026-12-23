@@ -24,6 +24,7 @@ import { contractAdminRoutes, contractPublicRoutes } from './modules/contracts/r
 import { backupAdminRoutes } from './modules/backup/routes.ts';
 import { settingsPublicRoutes } from './modules/settings/public-routes.ts';
 import { settingsAdminRoutes } from './modules/settings/routes.ts';
+import { superOperationAdminRoutes } from './modules/super-operations/routes.ts';
 import { categoryAdminRoutes, categoryPublicRoutes } from './modules/categories/routes.ts';
 import { healthRoutes } from './modules/health/routes.ts';
 import { mediaRoutes } from './modules/media/routes.ts';
@@ -151,6 +152,7 @@ const routes = app
   .route('/api/admin/contracts', contractAdminRoutes)
   .route('/api/admin/blog', blogAdminRoutes)
   .route('/api/admin/users', adminUserRoutes)
+  .route('/api/admin/super-operations', superOperationAdminRoutes)
   .route('/api/admin/rentals', rentalAdminRoutes)
   .route('/api/admin/rentals', terminationAdminRoutes)
   .route('/api/admin/rental-extensions', rentalExtensionAdminRoutes)

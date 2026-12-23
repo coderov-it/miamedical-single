@@ -5,6 +5,9 @@
  *   every code except analytics:read  → 403      no other permission opens it
  *   analytics:read alone (GET only)   → not 403  and nothing else is needed
  *
+ * A banner saying `(superuser)` names no code: every code together → 403, only
+ * `isSuperuser` opens it.
+ *
  * The routers are read out of app.ts, so a new one is covered without touching this file.
  * There is no database: a request the guard lets through just fails past it.
  */
@@ -40,8 +43,9 @@ const mounts = [...appSource.matchAll(/\.route\('(\/api\/admin\/[^']+)', (\w+)\)
 );
 
 let acting: number[] = [];
+let superuser = false;
 const app = new Hono<AppEnv>().use(async (c, next) => {
-  c.set('user', { id: ID, isSuperuser: false, permissions: acting } as unknown as SessionUser);
+  c.set('user', { id: ID, isSuperuser: superuser, permissions: acting } as unknown as SessionUser);
   await next();
 });
 for (const { prefix, name, file } of mounts) {
@@ -67,12 +71,15 @@ async function refused(codes: number[], method: string, path: string): Promise<b
 
 /** `METHOD /path` → the codes its banner names. */
 const banners = new Map<string, number[]>();
+/** `METHOD /path` whose banner says `(superuser)`. */
+const superuserOnly = new Set<string>();
 const files = new Set([...mounts.map((mount) => mount.file), 'modules/orders/manual/routes.ts']);
 for (const file of files) {
   for (const match of read(file).matchAll(/^\s*(GET|POST|PUT|PATCH|DELETE) (\S+) \(([^)]+)\)/gm)) {
     const [, method = '', path = '', keys = ''] = match;
     const codes = keys.split(' + ').flatMap((key) => CODE_BY_KEY.get(key as never) ?? []);
     banners.set(`${method} ${path.replace(/\/$/, '')}`, codes);
+    if (keys === 'superuser') superuserOnly.add(`${method} ${path.replace(/\/$/, '')}`);
   }
 }
 
@@ -89,6 +96,14 @@ test('app.ts mounts are all found', () => {
 
 for (const [key, { method, path }] of endpoints) {
   test(key, async () => {
+    if (superuserOnly.has(key)) {
+      assert.equal(await refused(ALL, method, path), true, 'opens with every code');
+      superuser = true;
+      const opened = !(await refused([], method, path));
+      superuser = false;
+      assert.equal(opened, true, 'refuses a superuser');
+      return;
+    }
     const codes = banners.get(key) ?? [];
     assert.ok(codes.length > 0, 'the banner names no known permission');
     for (const code of codes) {

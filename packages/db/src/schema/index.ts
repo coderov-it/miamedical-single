@@ -27,3 +27,4 @@ export * from './order-refunds.ts';
 export * from './order-links.ts';
 export * from './stock-movements.ts';
 export * from './db-backups.ts';
+export * from './super-operations.ts';

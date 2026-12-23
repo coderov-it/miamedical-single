@@ -59,6 +59,17 @@ export function requireAnyPermission(...codes: number[]) {
 }
 
 /**
+ * Superuser only. Not a permission code on purpose: no grant, however complete,
+ * opens what this guards.
+ */
+export const requireSuperuser = createMiddleware<AppEnv>(async (c, next) => {
+  const user = c.get('user');
+  if (!user) throw unauthorized();
+  if (!user.isSuperuser) throw forbidden('Only a superuser may do this.');
+  await next();
+});
+
+/**
  * Storefront counterpart of `requireAuth`. Pairs with `withCustomerSession`.
  *
  * There is no permission dimension here and never will be: a customer's access is

@@ -81,7 +81,10 @@ export interface OrderEventDto {
     | 'email'
     | 'discount'
     | 'link'
-    | 'inspection';
+    | 'inspection'
+    /** Superuser changes (modules/super-operations); values are dates. */
+    | 'rentalDates'
+    | 'paymentDeadline';
   fromValue: string | null;
   toValue: string;
   note: string | null;
