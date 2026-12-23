@@ -38,8 +38,14 @@ export type SubmitOutcome =
   /**
    * Server field paths (`customer.email`) → its message. Empty when none.
    * `outOfStock` names the product the shelf could not cover.
+   * `blocked`: the shop takes no online order from this address (`account_blocked`).
    */
-  | { kind: 'rejected'; fields: Record<string, string>; outOfStock: string | null }
+  | {
+      kind: 'rejected';
+      fields: Record<string, string>;
+      outOfStock: string | null;
+      blocked: boolean;
+    }
   | { kind: 'uncertain' };
 
 /**
@@ -83,7 +89,8 @@ async function readRejection(response: Response): Promise<SubmitOutcome> {
   const error = payload?.error;
   const product = typeof error?.product === 'string' ? error.product : '';
   const outOfStock = error?.code === 'out_of_stock' ? product : null;
-  return { kind: 'rejected', fields: fieldsOf(payload), outOfStock };
+  const blocked = error?.code === 'account_blocked';
+  return { kind: 'rejected', fields: fieldsOf(payload), outOfStock, blocked };
 }
 
 export async function submitOrder(apiBase: string, body: unknown): Promise<SubmitOutcome> {

@@ -188,6 +188,10 @@ would be asking twice.
 reject an order they confirmed months earlier — the timeline records
 `confirmed → rejected`, not an assumed `unverified`.
 
+**Banned account** (`is_active = false`): a guest checkout under its address is
+refused with `403 account_blocked` before anything is written
+(see [super-operations.md](super-operations.md)).
+
 ## Signed-in checkout
 
 A session is proof, so the link is written `confirmed` immediately and no activation

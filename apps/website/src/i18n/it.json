@@ -835,6 +835,7 @@
   "pdp.delivery.noteUnpriced": "La consegna a domicilio si paga al corriere: il costo te lo confermiamo al telefono. Il ritiro in sede è gratuito.",
   "openingPayment": "Apertura della pagina di pagamento…",
   "outOfStock": "{product} non è più disponibile. Toglilo dalla richiesta e riprova.",
+  "accountBlocked": "Non possiamo accettare questo ordine online. Contatta il negozio.",
   "javascriptToPay": "Attiva JavaScript per pagare online.",
   "orderAwaitingPayment": "Il tuo ordine è in attesa di pagamento",
   "orderAwaitingPaymentDetail": "L’ordine {number} tiene da parte i prodotti per un tempo limitato. Paga ora per confermarlo.",

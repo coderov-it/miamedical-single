@@ -835,6 +835,7 @@
   "pdp.delivery.noteUnpriced": "Home delivery is paid to the courier: we confirm the cost by phone. Collecting from a branch is free.",
   "openingPayment": "Opening the payment page…",
   "outOfStock": "{product} is no longer available. Remove it from your request and try again.",
+  "accountBlocked": "We cannot take this order online. Please contact the shop.",
   "javascriptToPay": "Turn on JavaScript to pay online.",
   "orderAwaitingPayment": "Your order is waiting for payment",
   "orderAwaitingPaymentDetail": "Order {number} keeps your items for a limited time. Pay now to confirm it.",

@@ -147,15 +147,11 @@ export function wirePlaceOrder(context: CheckoutContext, options: PlaceOrderOpti
     if (account && order.accountInvite === 'activate') account.hidden = false;
   }
 
-  /** Refused before anything was written: say so — naming a sold-out product — and offer the retry. */
-  function showError(outOfStock: string | null = null): void {
+  /** Refused before anything was written: say why, when we know, and offer the retry. */
+  function showError(reason: string | null = null): void {
     if (!errorPanel) return;
     const detail = errorPanel.querySelector<HTMLElement>('[data-error-detail]');
-    if (detail) {
-      const fallback = detail.dataset.default ?? '';
-      detail.textContent =
-        outOfStock === null ? fallback : label('outOfStock').replace('{product}', outOfStock);
-    }
+    if (detail) detail.textContent = reason ?? detail.dataset.default ?? '';
     errorPanel.hidden = false;
     errorPanel.scrollIntoView({ block: 'nearest' });
   }
@@ -265,7 +261,11 @@ export function wirePlaceOrder(context: CheckoutContext, options: PlaceOrderOpti
     lock.clear();
     setIdle();
     if (outcome.outOfStock !== null) {
-      showError(outcome.outOfStock);
+      showError(label('outOfStock').replace('{product}', outcome.outOfStock));
+      return;
+    }
+    if (outcome.blocked) {
+      showError(label('accountBlocked'));
       return;
     }
     if (!options.onRejected(outcome.fields)) showError();

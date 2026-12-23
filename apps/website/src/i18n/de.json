@@ -835,6 +835,7 @@
   "pdp.delivery.noteUnpriced": "Die Lieferung nach Hause wird beim Kurier bezahlt: Die Kosten bestätigen wir telefonisch. Die Abholung in der Filiale ist kostenlos.",
   "openingPayment": "Zahlungsseite wird geöffnet…",
   "outOfStock": "{product} ist nicht mehr verfügbar. Entfernen Sie es aus Ihrer Anfrage und versuchen Sie es erneut.",
+  "accountBlocked": "Wir können diese Bestellung nicht online annehmen. Bitte wenden Sie sich an das Geschäft.",
   "javascriptToPay": "Aktivieren Sie JavaScript, um online zu bezahlen.",
   "orderAwaitingPayment": "Ihre Bestellung wartet auf die Zahlung",
   "orderAwaitingPaymentDetail": "Die Bestellung {number} reserviert Ihre Artikel für begrenzte Zeit. Zahlen Sie jetzt, um sie zu bestätigen.",

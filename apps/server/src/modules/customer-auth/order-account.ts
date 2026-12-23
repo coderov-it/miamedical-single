@@ -2,7 +2,7 @@ import type { Database } from '@mia/db';
 import type { LanguageCode } from '@mia/validators/language';
 
 import type { SessionCustomer } from '../../shared/http/context.ts';
-import { notFound } from '../../shared/http/errors.ts';
+import { httpError, notFound } from '../../shared/http/errors.ts';
 import { rememberLanguage, requestLanguage } from './language.ts';
 import * as repo from './repo.ts';
 import * as service from './service.ts';
@@ -55,6 +55,10 @@ export interface OrderCustomerInput {
   language?: LanguageCode;
 }
 
+/** Neutral on purpose: it says what to do, not why. The storefront words it by `code`. */
+const accountBlocked = () =>
+  httpError(403, 'We cannot take this order online. Please contact the shop.', 'account_blocked');
+
 /**
  * Resolves the account an order belongs to.
  *
@@ -76,6 +80,8 @@ export async function resolveForOrder(
   if (session) return resolveForSession(db, session, customer);
 
   const existing = await repo.findByEmail(db, customer.email);
+  /* A banned account orders as a guest no more than it signs in. Before any write. */
+  if (existing && !existing.isActive) throw accountBlocked();
 
   const account = existing
     ? await fillBlankProfile(db, existing, customer)

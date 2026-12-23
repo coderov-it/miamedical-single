@@ -835,6 +835,7 @@
   "pdp.delivery.noteUnpriced": "La livraison à domicile se paie au livreur : le coût est confirmé par téléphone. Le retrait en agence est gratuit.",
   "openingPayment": "Ouverture de la page de paiement…",
   "outOfStock": "{product} n’est plus disponible. Retirez-le de votre demande et réessayez.",
+  "accountBlocked": "Nous ne pouvons pas accepter cette commande en ligne. Veuillez contacter la boutique.",
   "javascriptToPay": "Activez JavaScript pour payer en ligne.",
   "orderAwaitingPayment": "Votre commande attend le paiement",
   "orderAwaitingPaymentDetail": "La commande {number} réserve vos articles pour une durée limitée. Payez maintenant pour la confirmer.",

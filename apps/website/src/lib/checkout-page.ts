@@ -63,6 +63,7 @@ export function checkoutScriptLabels() {
     termsNoticePay: t('termsNoticePay'),
     termsNoticeConfirm: t('termsNoticeConfirm'),
     outOfStock: t('outOfStock'),
+    accountBlocked: t('accountBlocked'),
     contractSigned: t('checkoutContract.signed'),
   } as const;
 }
