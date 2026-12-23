@@ -10,6 +10,7 @@ import {
 } from '@mia/db/schema';
 import type { RentalPackage } from '@mia/db/schema';
 
+import { rentalDays } from '../../shared/day-range.ts';
 import type { ExtensionRow, ExtensionStatus, RentalLine } from './types.ts';
 
 /** Both open states — the partial unique index allows one of these per order. */
@@ -208,12 +209,7 @@ export async function extendRentalLines(
     if (config?.pricingMode !== 'rental') continue;
     const rental = (config.rental as Record<string, unknown> | undefined) ?? {};
     const start = typeof rental.startDate === 'string' ? rental.startDate : toDate;
-    const duration = Math.max(
-      1,
-      Math.round(
-        (Date.parse(`${toDate}T00:00:00Z`) - Date.parse(`${start}T00:00:00Z`)) / 86_400_000,
-      ),
-    );
+    const duration = rentalDays(start, toDate);
     await db
       .update(orderItems)
       .set({ configuration: { ...config, rental: { ...rental, endDate: toDate, duration } } })

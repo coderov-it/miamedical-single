@@ -12,6 +12,8 @@ import type { Database } from '@mia/db';
 import { and, desc, ilike, inArray, isNull, or, sql } from '@mia/db';
 import { customerAccounts, orders } from '@mia/db/schema';
 
+import { likeTerm } from '../../../shared/like.ts';
+
 export interface CustomerAccountMatch {
   id: string;
   email: string;
@@ -27,9 +29,6 @@ export interface CustomerAccountMatch {
 }
 
 const MAX_RESULTS = 10;
-
-/** `%` and `_` typed by the agent are text, not wildcards. */
-const likeTerm = (q: string): string => `%${q.replace(/[\\%_]/g, '\\$&')}%`;
 
 export async function searchAccounts(db: Database, q: string): Promise<CustomerAccountMatch[]> {
   const term = likeTerm(q);

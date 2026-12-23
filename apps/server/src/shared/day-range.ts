@@ -44,6 +44,11 @@ export function spanDays(from: string, to: string): number {
   return Math.round((toMs(to) - toMs(from)) / DAY_MS) + 1;
 }
 
+/** Days a rental bills: `10-01 → 10-04` is 3, and never less than 1. */
+export function rentalDays(start: string, end: string): number {
+  return Math.max(1, spanDays(start, end) - 1);
+}
+
 /** `2026-02-30` matches the shape but is not a day; round-tripping catches it. */
 export function isRealDay(day: string): boolean {
   const ms = toMs(day);
