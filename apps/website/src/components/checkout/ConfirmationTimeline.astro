@@ -1,0 +1,84 @@
+---
+/**
+ * The confirmation's "order status" list. All possible steps are rendered, in
+ * order; `scripts/confirmation/timeline.ts` says which ones show. Only the first
+ * steps draw a line down to the next: the alternatives at the end are always
+ * last. Done and to-do are spoken, not only coloured.
+ */
+import { t, type StorefrontLabelKey } from '~/lib/labels';
+import type { TimelineStep } from '~/scripts/confirmation/timeline';
+
+interface Step {
+  id: TimelineStep;
+  title: StorefrontLabelKey;
+  detail: StorefrontLabelKey;
+  done?: boolean;
+  /** Never the last visible step, so it carries the joining line. */
+  joined?: boolean;
+}
+
+const STEPS: Step[] = [
+  {
+    id: 'received',
+    title: 'orderReceived',
+    detail: 'orderDone.receivedDetail',
+    done: true,
+    joined: true,
+  },
+  {
+    id: 'payment',
+    title: 'payment.paidTitle',
+    detail: 'orderDone.paymentDetail',
+    done: true,
+    joined: true,
+  },
+  { id: 'contact', title: 'orderDone.contact', detail: 'orderDone.contactDetail', joined: true },
+  { id: 'delivery', title: 'homeDeliveryShort', detail: 'checkoutReview.cardReceive' },
+  { id: 'pickup', title: 'storePickupShort', detail: 'orderDone.pickupDetail' },
+  { id: 'deliveryPay', title: 'orderDone.deliveryPay', detail: 'orderDone.deliveryPayDetail' },
+  { id: 'pickupPay', title: 'orderDone.pickupPay', detail: 'orderDone.pickupPayDetail' },
+  { id: 'either', title: 'orderDone.either', detail: 'checkoutReview.cardReceive' },
+];
+
+const ITEM = 'relative grid grid-cols-[2rem_1fr] gap-x-4';
+const LINE =
+  'pb-5 after:absolute after:top-9 after:bottom-1 after:left-[15px] after:w-0.5 after:rounded-full after:content-[""]';
+const DOT = 'grid size-8 place-items-center rounded-full border-2';
+---
+
+<ol class="m-0 list-none p-0">
+  {STEPS.map((step) => (
+    <li
+      class:list={[ITEM, step.joined && LINE, step.done ? 'after:bg-ok' : 'after:bg-hair-strong']}
+      data-done-step={step.id}
+    >
+      <span
+        class:list={[DOT, step.done ? 'border-ok bg-ok text-white' : 'border-hair-strong bg-white']}
+        aria-hidden="true"
+      >
+        {step.done ? (
+          <svg
+            class="size-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4.5 12.5 10 18 19.5 7" />
+          </svg>
+        ) : (
+          <span class="bg-hair-strong size-2 rounded-full" />
+        )}
+      </span>
+      <div class="flex min-w-0 flex-col gap-0.5 pt-1">
+        <strong class:list={['font-ui text-[16.5px] leading-snug', step.done && 'text-ok']}>
+          <span class="sr-only">{t(step.done ? 'orderDone.done' : 'orderDone.todo')}: </span>
+          {t(step.title)}
+        </strong>
+        <span class="text-ink-2 text-[14.5px] leading-normal">{t(step.detail)}</span>
+      </div>
+    </li>
+  ))}
+</ol>

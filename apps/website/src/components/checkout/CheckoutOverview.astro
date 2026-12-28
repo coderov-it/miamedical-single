@@ -106,7 +106,7 @@ function addonsFor(item: CheckoutItem): string {
 
     <ul class="m-0 flex list-none flex-col gap-4 p-0">
       {items.map((item) => (
-        <li class="flex items-start gap-3">
+        <li class="flex items-start gap-3" data-line data-line-quantity={item.request.quantity}>
           {item.product.media.thumbnail ? (
             <img
               class="bg-tint size-14 flex-none rounded-[10px] object-contain p-1 mix-blend-multiply"
@@ -118,22 +118,32 @@ function addonsFor(item: CheckoutItem): string {
             <span class="bg-tint size-14 flex-none rounded-[10px]" aria-hidden="true" />
           )}
           <div class="flex min-w-0 flex-1 flex-col gap-0.5">
-            <strong class="font-ui text-[14.5px] leading-snug font-bold [overflow-wrap:anywhere]">
+            <strong
+              class="font-ui text-[14.5px] leading-snug font-bold [overflow-wrap:anywhere]"
+              data-line-name
+            >
               {item.product.title}
             </strong>
             <span class="text-ink-2 text-[13px] leading-snug">
-              {leadFor(item)} {/* The quantity travels with its separator as one piece. */}
+              <span data-line-lead>{leadFor(item)}</span>{' '}
+              {/* The quantity travels with its separator as one piece. */}
               <span class="whitespace-nowrap">
                 {leadFor(item) ? '· ' : ''}×{item.request.quantity}
               </span>
             </span>
             {item.request.addons.length > 0 && (
-              <span class="text-ink-2 text-[13px] leading-snug [overflow-wrap:anywhere]">
+              <span
+                class="text-ink-2 text-[13px] leading-snug [overflow-wrap:anywhere]"
+                data-line-addons
+              >
                 + {addonsFor(item)}
               </span>
             )}
           </div>
-          <span class="font-ui text-[14.5px] font-bold whitespace-nowrap tabular-nums">
+          <span
+            class="font-ui text-[14.5px] font-bold whitespace-nowrap tabular-nums"
+            data-line-total
+          >
             {item.subtotal}
           </span>
         </li>

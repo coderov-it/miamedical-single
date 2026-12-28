@@ -27,8 +27,11 @@ storefront in `apps/website/src/scripts/payment/` and `views/payment/`.
  5. settle.ts asks Nexi            GET /orders/MIA2026001042P1 → AUTHORIZATION EXECUTED, VISA
                                    → attempt paid; order pending → paid, payment unpaid → paid
                                      timeline "Paid online by card (VISA): 30.00 EUR, nexi ref. …"
- 6. Nexi sends the browser to      /payment/?token=Xy3… → GET /api/payments/Xy3… → paid → ✓
+ 6. Nexi sends the browser to      /payment/?token=Xy3… → GET /api/payments/Xy3… → paid → confirmation view
 ```
+
+A paid order shows the confirmation view; a paid renewal keeps the small ✓ panel.
+What the view shows: `docs/code/storefront-checkout.md`.
 
 Steps 4 and 6 race. Whichever reaches `settle.ts` first settles the attempt
 (`attempt-repo.finish` only moves a `pending` row); the other finds it final.
@@ -46,8 +49,8 @@ store pickup. Nothing is paid online and the gateway is never opened.
                                      payment_due_at = NULL
  2. orders/routes.ts              → startsGatewayPayment('on_delivery') is false: no attempt, no Nexi
  3. 201 { number, paymentMethod: 'on_delivery', payment: null, ... }
-                                   → "Order received" panel, no redirect, cart lines cleared;
-                                     placement-lock remembers it, so a reload shows the same panel
+                                   → confirmation view, no redirect, cart lines cleared;
+                                     placement-lock remembers it, so a reload shows the same view
  4. We call the customer           confirm delivery or pickup
  5. Courier / shop takes the money admin order page → "Record payment" (cash | card_pos | bank_transfer)
                                    → POST /api/admin/orders/:id/record-payment → pending → paid

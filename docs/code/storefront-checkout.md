@@ -365,8 +365,8 @@ All business-driven, and all for the same reasons the PDP's are:
   diagonal-stripe pattern because it has no catalogue behind it.
 - **The confirmation claims only what happened.** The reference promises a
   confirmation email with nothing behind it. This one is really sent, by
-  `orders/service.place` once the transaction has committed, so the panel says
-  the order is waiting for payment, and — when the server reports
+  `orders/service.place` once the transaction has committed, so the waiting panel
+  says the order is waiting for payment, and — when the server reports
   `accountInvite: 'activate'` — that an activation link is waiting in the inbox.
   That last line stays hidden for a customer who was already signed in or whose
   account was activated long ago; telling them to activate it would read as the
@@ -405,9 +405,9 @@ what matters on this page:
   "Pay and Confirm", the overview footnote becomes `onDeliveryFootnote[Carrier]`,
   and `paymentMethod` is sent with the order (`placementBody()` in `order-body.ts`;
   not in `draftBody`, which the contract preview shares). The answer to an
-  `on_delivery` order has `payment: null`: no redirect, the "Order received" panel
-  (`data-confirm-received`) shows the number, the lock record keeps `method`, and a
-  reload shows the same panel — never the form, never "Pay now".
+  `on_delivery` order has `payment: null`: no redirect, the confirmation view
+  replaces the checkout, the lock record keeps `method`, and a reload shows the
+  same view — never the form, never "Pay now".
 - **With the card, the CTA is "Pay and Confirm".** The POST answers with the order number and
   where to pay; the browser goes to the gateway's page at once. The order is
   written first and holds its stock until paid or expired
@@ -419,6 +419,28 @@ what matters on this page:
   resolvable duration has a daily rate and no total; a line missing a required
   choice is one the API refuses. Either way the panel names what is missing and
   links back to the page where it can be fixed — see `Checkout.blocked`.
+
+## The confirmation view
+
+`components/checkout/OrderConfirmation.astro`, filled by `scripts/confirmation/`.
+Used here for `on_delivery` and on `/payment/` for a paid card order.
+
+```text
+ POST /api/orders → 201        checkout.ts reads the overview and the form, and stores
+                               a snapshot in sessionStorage under the order number
+ on_delivery                   the whole checkout is hidden; the view takes its place
+ card → gateway → /payment/    result.ts reads the snapshot by the paid order's number
+
+ No snapshot (other tab or browser, link from an email)
+                               number, timeline ending in "Consegna o ritiro", the
+                               amount from the API, contact card; no lines, no address
+ Order body unreadable         no number row
+```
+
+The snapshot is display-only: amounts are the strings the server rendered. It is
+in `sessionStorage` because it holds an address and a phone. The timeline's steps
+are chosen by `timeline.ts`. No step promises a time limit or claims an email;
+only `accountInvite: 'activate'` adds the activation line.
 
 ## One click, one order
 
@@ -438,7 +460,7 @@ sent again?
     → Back from the gateway / reload      "waiting for payment" panel, same number,
                                           "Pay now" (a new attempt), no POST
     on_delivery: { placed, order, method: 'on_delivery' } → no redirect;
-                                          "Order received" panel, now and after a reload
+                                          confirmation view, now and after a reload
 2b. 422 naming fields                     idle         (cleared)
     customer.email, delivery.address.line1
     → step 1 opens, email AND address marked, focus on email; "Continua"

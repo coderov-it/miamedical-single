@@ -10,6 +10,8 @@ import { BUTTON_SOFT } from '~/styles/buttons';
  * tint, a step row, and the order summary beside it (a bar on top below `wide`).
  * Layout, rationale and every deliberate deviation: docs/code/storefront-checkout.md
  *
+ * Once a pay-on-delivery order exists, `OrderConfirmation` replaces all of it.
+ *
  * ONE BODY SERVES BOTH ENTRY POINTS. `resolveCheckout()` reads the single-item
  * form a product page writes and the `i<n>.`-indexed form a cart writes into the
  * same list, so the body branches on how many items came with it — and on where
@@ -27,6 +29,7 @@ import CheckoutRetryForm, {
 } from '~/components/checkout/CheckoutRetryForm.astro';
 import CheckoutReturn from '~/components/checkout/CheckoutReturn.astro';
 import CheckoutStep from '~/components/checkout/CheckoutStep.astro';
+import OrderConfirmation from '~/components/checkout/OrderConfirmation.astro';
 import { CTA } from '~/components/checkout/styles';
 import PhoneCta from '~/components/global/PhoneCta.astro';
 import { formatMoney } from '~/lib/api';
@@ -126,7 +129,7 @@ function gateHref(): string {
     {body === 'items' && (
       /* Below `wide` the order is: header, summary bar, step. From `wide` the
        summary takes the right column across both rows. */
-      <div class="wide:grid-cols-[minmax(0,1fr)_24rem] grid gap-x-12 gap-y-6">
+      <div class="wide:grid-cols-[minmax(0,1fr)_24rem] grid gap-x-12 gap-y-6" data-checkout-grid>
         <header
           class="wide:col-start-1 wide:row-start-1 max-wide:order-1 flex max-w-160 scroll-mt-24 flex-col gap-5"
           data-checkout-top
@@ -198,6 +201,9 @@ function gateHref(): string {
         <CheckoutOverview {checkout} />
       </div>
     )}
+
+    {/* Takes the grid's place once a pay-on-delivery order exists. */}
+    {body === 'items' && <OrderConfirmation />}
 
     {body === 'unavailable' && (
       /*

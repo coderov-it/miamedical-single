@@ -8,13 +8,13 @@
  *
  *   idle ──click──→ sending ──201──────────→ placed     (final; cart lines cleared;
                      │                               the record keeps the payment method, so
-                     │                               on_delivery reloads as "Order received")
+                     │                               on_delivery reloads as the confirmation)
  *                     │    ──4xx──────────→ idle       (refused before anything was written)
  *                     │    ──5xx/timeout/
  *                     │      dropped link─→ uncertain  (it may exist — never re-POSTed)
  *                     └─ another tab holds it ──→ uncertain until that tab writes its outcome
  *
- *   load / other tab wrote:  placed record → placed panel, sending|uncertain → uncertain
+ *   load / other tab wrote:  placed record → its outcome, sending|uncertain → uncertain
  *
  * WHY 4xx IS THE ONLY WAY BACK TO IDLE: the server refuses a body (422), a rate
  * (429) or a route before it opens the transaction, so a 4xx proves nothing was

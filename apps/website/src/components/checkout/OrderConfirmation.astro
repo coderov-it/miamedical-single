@@ -1,0 +1,167 @@
+---
+/**
+ * "We have received your order": the number, what happens next, what was
+ * ordered and how to reach us. One view for two outcomes — a pay-on-delivery
+ * order, where it replaces the whole checkout, and a paid card order on
+ * `/payment/`. Rendered hidden with every variant's words;
+ * `scripts/confirmation/view.ts` picks the variant and fills the values.
+ * docs/code/storefront-checkout.md
+ */
+import PhoneCta from '~/components/global/PhoneCta.astro';
+import { t } from '~/lib/labels';
+import { localeForRequest, translate } from '~/lib/i18n';
+import { routePath } from '~/lib/routes';
+import { CONTACT_HOURS_KEY, LOCATIONS, whatsappUrl } from '~/lib/site';
+import { BUTTON_PRIMARY, BUTTON_SECONDARY, BUTTON_SM, BUTTON_WHATSAPP } from '~/styles/buttons';
+import ConfirmationTimeline from './ConfirmationTimeline.astro';
+
+const locale = localeForRequest();
+const [callBefore, callAfter] = t('orderDone.callAt').split('{phone}');
+const plainWhatsapp = whatsappUrl(t('orderDone.whatsappPlain'));
+
+const CARD = 'border-hair shadow-pdp-card rounded-card border bg-white p-5 mid:p-6';
+const CARD_TITLE = 'font-display m-0 mb-4 text-[19px] font-extrabold';
+const MONEY_ROW = 'flex items-baseline justify-between gap-4';
+const AMOUNT = 'text-right tabular-nums [overflow-wrap:anywhere]';
+---
+
+<div
+  class="mx-auto flex w-full max-w-180 flex-col gap-4"
+  data-order-done
+  data-document-title={t('orderDone.metaTitle')}
+  hidden
+>
+  <header class="mb-2 flex flex-col items-center gap-3 text-center">
+    <span
+      class="border-ok-border bg-ok-tint text-ok grid size-22 place-items-center rounded-full border-2"
+      aria-hidden="true"
+    >
+      <svg
+        class="size-10"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M4.5 12.5 10 18 19.5 7" />
+      </svg>
+    </span>
+    <h1
+      class="font-display mid:text-[34px] m-0 text-[28px] leading-tight font-extrabold outline-none"
+      tabindex="-1"
+      data-done-title
+      data-received={t('orderDone.titleReceived')}
+      data-paid={t('orderDone.titlePaid')}
+    ></h1>
+    <p class="text-ink-2 m-0 text-[17px]" data-done-number-row>
+      {t('payment.orderNumber')}:{' '}
+      <strong class="font-ui text-ink tabular-nums [overflow-wrap:anywhere]" data-done-number />
+    </p>
+  </header>
+
+  <section class={CARD}>
+    <h2 class={CARD_TITLE}>{t('orderDone.status')}</h2>
+    <ConfirmationTimeline />
+  </section>
+
+  <section class={CARD} data-done-summary>
+    <h2 class={CARD_TITLE}>{t('checkoutReview.title')}</h2>
+    <ul
+      class="border-hair m-0 mb-4 flex list-none flex-col gap-3 border-b p-0 pb-4"
+      data-done-lines
+      hidden
+    />
+    <template data-done-line>
+      <li class="flex items-start justify-between gap-4">
+        <div class="flex min-w-0 flex-col">
+          <strong
+            class="font-ui text-[15.5px] leading-snug [overflow-wrap:anywhere]"
+            data-done-line-name
+          />
+          <span class="text-ink-2 text-[14px] [overflow-wrap:anywhere]" data-done-line-detail />
+        </div>
+        <span
+          class="font-ui text-[15.5px] font-bold whitespace-nowrap tabular-nums"
+          data-done-line-total
+        />
+      </li>
+    </template>
+
+    <div class="flex flex-col gap-1.5">
+      <div class={MONEY_ROW} data-done-total-row hidden>
+        <span class="font-ui text-[17px] font-bold">{t('total')}</span>
+        <strong class="font-ui text-[19px] tabular-nums" data-done-total />
+      </div>
+      <div class={`${MONEY_ROW} text-ink-2 text-[14.5px]`} data-done-transport-row hidden>
+        <span data-done-transport-label />
+        <span class={AMOUNT} data-done-transport />
+      </div>
+      <div class={`${MONEY_ROW} text-ok font-bold`} data-done-pay>
+        <span data-done-pay-label="paid">{t('account.paymentStatus.paid')}</span>
+        <span data-done-pay-label="pickup">{t('orderDone.payAtPickup')}</span>
+        <span data-done-pay-label="delivery">{t('orderDone.payAtDelivery')}</span>
+        <span data-done-pay-label="either">{t('orderDone.payEither')}</span>
+        <strong class="font-ui text-[18px] tabular-nums" data-done-pay-amount />
+      </div>
+    </div>
+
+    <div
+      class="border-hair mt-4 border-t pt-4 text-[15px] leading-normal [overflow-wrap:anywhere]"
+      data-done-destination
+      hidden
+    >
+      <p class="m-0" data-done-address-row>
+        <strong class="font-ui">{t('orderDone.deliveryTo')}:</strong> <span data-done-address />
+      </p>
+      {LOCATIONS.map((branch) => (
+        <p class="m-0" data-done-branch={branch.city} hidden>
+          <strong class="font-ui">{t('orderDone.pickupAt')}:</strong>{' '}
+          {t('branchIn', { city: branch.city })}, {branch.street}
+        </p>
+      ))}
+    </div>
+  </section>
+
+  <section class="border-accent-edge bg-accent-tint rounded-card flex flex-col gap-3 border p-5 mid:p-6">
+    <div class="flex flex-col gap-1 text-[15.5px] leading-normal">
+      <p class="m-0" data-done-call-phone hidden>
+        {callBefore}
+        <strong class="font-ui whitespace-nowrap" data-done-phone />
+        {callAfter}
+      </p>
+      <p class="m-0" data-done-call-plain>
+        {t('orderDone.callPlain')}
+      </p>
+      <p class="text-ink-2 m-0 text-[14px]">{translate(locale, CONTACT_HOURS_KEY)}</p>
+    </div>
+    <div class="mid:flex-row mid:flex-wrap flex flex-col gap-2.5">
+      <PhoneCta variant="soft" class="!bg-white" />
+      <a
+        class={`${BUTTON_WHATSAPP} ${BUTTON_SM}`}
+        href={plainWhatsapp}
+        target="_blank"
+        rel="noopener"
+        data-done-whatsapp
+        data-plain-href={plainWhatsapp}
+        data-number-href={whatsappUrl(t('orderDone.whatsappMessage'))}
+      >
+        {t('pdp.whatsappUs')}
+      </a>
+    </div>
+  </section>
+
+  <p class="text-ink-2 m-0 text-center text-[14px]" data-done-account hidden>
+    {t('requestSentActivate')}
+  </p>
+
+  <div class="mid:grid-cols-2 grid gap-3">
+    <a class={BUTTON_SECONDARY} href={routePath(locale, 'home')}>
+      {t('orderDone.backHome')}
+    </a>
+    <a class={BUTTON_PRIMARY} href={routePath(locale, 'accountOrders')}>
+      {t('account.myOrders')}
+    </a>
+  </div>
+</div>

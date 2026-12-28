@@ -3,12 +3,16 @@
  * asking while the gateway has not confirmed, and start a new payment on
  * "Try again". Panels: views/payment/PaymentResultBody.astro.
  *
- *   back from Nexi, paid              GET → paid               → ✓ panel
- *   back before Nexi's notification   GET → pending (×n, 3 s)  → paid → ✓ panel
+ *   back from Nexi, paid              GET → paid               → confirmation view
+ *                                                                (renewal: ✓ panel)
+ *   back before Nexi's notification   GET → pending (×n, 3 s)  → paid → the same
  *   card declined                     GET → failed, canRetry   → "Try again" → Nexi
  *   came back after the deadline      GET → failed, !canRetry  → "can no longer be paid"
  */
+import { moneyFormatter } from '../../lib/money';
 import { fill, readAccountCopy } from '../account/copy';
+import { readSnapshot } from '../confirmation/snapshot.ts';
+import { showConfirmation } from '../confirmation/view.ts';
 import { documentLocale } from '../locale';
 import {
   goToPayment,
@@ -54,12 +58,33 @@ function wire(root: HTMLElement): void {
     }).format(new Date(iso));
   }
 
+  /** A paid order: the confirmation view, with what this tab remembers of it. */
+  function showOrderPaid(result: PaymentResult): void {
+    const view = root.querySelector<HTMLElement>('[data-order-done]');
+    if (!view) return;
+    const card = root.querySelector<HTMLElement>('[data-pay-card]');
+    if (card) card.hidden = true;
+    const snapshot = readSnapshot(result.orderNumber);
+    const money = moneyFormatter(documentLocale(), result.currency);
+    showConfirmation(view, {
+      method: 'card',
+      number: result.orderNumber,
+      snapshot,
+      amount: money.format(Number(result.amount)),
+      accountInvite: snapshot?.accountInvite ?? null,
+    });
+  }
+
   function paintPaid(result: PaymentResult): void {
+    if (result.kind === 'order') {
+      showOrderPaid(result);
+      return;
+    }
     const number = root.querySelector('[data-pay-number]');
     if (number) number.textContent = result.orderNumber;
     const detail = root.querySelector('[data-pay-paid-detail]');
-    const key = result.kind === 'renewal' ? 'payment.renewalPaidDetail' : 'payment.paidDetail';
-    if (detail) detail.textContent = fill(say(key), { number: result.orderNumber });
+    if (detail)
+      detail.textContent = fill(say('payment.renewalPaidDetail'), { number: result.orderNumber });
     show('paid');
   }
 

@@ -7,11 +7,10 @@
  *                                   → the browser goes to the gateway's page (Nexi)
  *                                   → back on /payment/?token=…, which says how it went
  *   on_delivery  "Confirm order"    → POST /api/orders → order placed, stock held
- *                                   → "Order received" here, nothing to pay online
+ *                                   → the confirmation view replaces the checkout
  *
  * The panels below the button are for when the browser never leaves:
  *
- *   received   an on_delivery order exists; it is paid at delivery or collection.
  *   awaiting   a card order exists and is unpaid — the back button from the
  *              gateway, a reload, or a gateway that could not be reached.
  *              "Pay now" opens the result page, which starts a new payment.
@@ -235,27 +234,6 @@ const NOTICE = 'border-hair flex flex-col items-start gap-3 rounded-xl border bg
   </p>
   <a class={PRIMARY_CTA + ' self-stretch'} href="#" hidden data-awaiting-pay>
     {t('payNow')}
-  </a>
-</div>
-
-{/*
-    An on_delivery order exists. Nothing is owed online, so no "Pay now" — the
-    number is the one the server issued.
-  */}
-<div class={NOTICE} data-confirm-received role="status" hidden>
-  <strong class="font-ui text-[16px] font-bold">{t('orderReceived')}</strong>
-  <div class="border-hair bg-tint flex flex-col gap-0.5 rounded-xl border px-5 py-3">
-    <span class={EYEBROW}>{t('payment.orderNumber')}</span>
-    <strong class="font-ui text-[19px] tracking-[0.01em] tabular-nums" data-received-number>
-      —
-    </strong>
-  </div>
-  <p class="text-ink-2 m-0 text-[14px] leading-[1.55]">{t('orderReceivedDetail')}</p>
-  <p class="text-ink-2 m-0 text-[14px] leading-[1.55]" hidden data-received-account>
-    {t('requestSentActivate')}
-  </p>
-  <a class={SECONDARY_CTA} href={routePath(locale, 'accountOrders')}>
-    {t('account.myOrders')}
   </a>
 </div>
 

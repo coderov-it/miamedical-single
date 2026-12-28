@@ -5,18 +5,19 @@
  *   card         "Pay and Confirm" → POST /api/orders → 201 { number, payment }
  *                                  → "Opening the payment page…" → the gateway's page
  *   on_delivery  "Confirm order"   → POST /api/orders → 201 { number, payment: null }
- *                                  → "Order received" panel, no redirect
+ *                                  → the confirmation view, no redirect
  *
  * The order is written BEFORE the customer pays, holding its stock, so the
  * page remembers it (placement-lock.ts): a back button from the gateway, a
  * reload, or a second tab finds "waiting for payment" with a "Pay now" — or, for
- * on_delivery, "Order received" — never a form that would place it twice.
+ * on_delivery, the confirmation view — never a form that would place it twice.
  * Flow: docs/code/online-payments.md, docs/code/storefront-checkout.md.
  *
  * NOT ONE PRICE IS SENT. The body carries choices only; the API prices them
  * again from the catalogue and would ignore any figure from here.
  */
 import { routes } from '../../lib/routes.ts';
+import { createCheckoutConfirmation } from '../confirmation/checkout.ts';
 import { goToPayment, pageLanguage, retryPayment } from '../payment/client.ts';
 import type { CheckoutContext } from './context.ts';
 import {
@@ -59,7 +60,6 @@ export function wirePlaceOrder(context: CheckoutContext, options: PlaceOrderOpti
   const cta = root.querySelector<HTMLButtonElement>('[data-place-order]');
   const pending = root.querySelector<HTMLElement>('[data-confirm-pending]');
   const awaitingPanel = root.querySelector<HTMLElement>('[data-confirm-awaiting]');
-  const receivedPanel = root.querySelector<HTMLElement>('[data-confirm-received]');
   const errorPanel = root.querySelector<HTMLElement>('[data-confirm-error]');
   const uncertainPanel = root.querySelector<HTMLElement>('[data-confirm-uncertain]');
   const resultPath = root.dataset.paymentResult ?? routes.paymentResult;
@@ -67,6 +67,7 @@ export function wirePlaceOrder(context: CheckoutContext, options: PlaceOrderOpti
   const idleLabel = () => label(onDelivery() ? 'confirmOrder' : 'payAndConfirm');
   const busyLabel = () => label(onDelivery() ? 'placingOrder' : 'openingPayment');
   const lock = createPlacementLock(context.orderItems);
+  const confirmation = createCheckoutConfirmation(context);
 
   function setIdle(): void {
     state.placement = 'idle';
@@ -129,22 +130,12 @@ export function wirePlaceOrder(context: CheckoutContext, options: PlaceOrderOpti
   }
 
   /**
-   * An `on_delivery` order exists: nothing is owed online, so there is no "Pay now" —
-   * only the number and what happens next. Final for this form, like `showAwaiting`.
+   * An `on_delivery` order exists: nothing is owed online, so the confirmation
+   * view takes the whole page. Final for this form, like `showAwaiting`.
    */
   function showReceived(order: PlacedOrder | null): void {
     state.placement = 'placed';
-    if (pending) pending.hidden = true;
-    if (errorPanel) errorPanel.hidden = true;
-    if (uncertainPanel) uncertainPanel.hidden = true;
-    if (!receivedPanel) return;
-    receivedPanel.hidden = false;
-    if (!order) return;
-
-    const number = receivedPanel.querySelector<HTMLElement>('[data-received-number]');
-    if (number) number.textContent = order.number;
-    const account = receivedPanel.querySelector<HTMLElement>('[data-received-account]');
-    if (account && order.accountInvite === 'activate') account.hidden = false;
+    confirmation.show(order);
   }
 
   /** Refused before anything was written: say why, when we know, and offer the retry. */
@@ -181,7 +172,7 @@ export function wirePlaceOrder(context: CheckoutContext, options: PlaceOrderOpti
     showUncertain();
   }
 
-  /** Placed: off to the gateway, the waiting panel when none is configured, or "received" on delivery. */
+  /** Placed: off to the gateway, the waiting panel when none is configured, or the confirmation. */
   function leaveForPayment(order: PlacedOrder | null): void {
     if (onDelivery()) {
       showReceived(order);
@@ -247,6 +238,7 @@ export function wirePlaceOrder(context: CheckoutContext, options: PlaceOrderOpti
         order: outcome.order,
         method: state.paymentMethod,
       });
+      confirmation.remember(outcome.order);
       clearOrderedCartLines(context.cartKeys);
       state.placement = 'placed';
       leaveForPayment(outcome.order);
@@ -280,8 +272,9 @@ export function wirePlaceOrder(context: CheckoutContext, options: PlaceOrderOpti
   });
 
   function takeOver(record: PlacementRecord): void {
-    adopt(record);
+    /* The step opens first: the confirmation view takes focus and must keep it. */
     options.onAdopted();
+    adopt(record);
   }
 
   lock.onChange(() => {
