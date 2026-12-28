@@ -439,8 +439,9 @@ Used here for `on_delivery` and on `/payment/` for a paid card order.
 
 The snapshot is display-only: amounts are the strings the server rendered. It is
 in `sessionStorage` because it holds an address and a phone. The timeline's steps
-are chosen by `timeline.ts`. No step promises a time limit or claims an email;
-only `accountInvite: 'activate'` adds the activation line.
+are chosen by `timeline.ts`. The call "within 2 working hours" is a promise the shop
+made; `checkoutReview.call` says it before the order, so change both together. No step
+claims an email; only `accountInvite: 'activate'` adds the activation line.
 
 ## One click, one order
 
